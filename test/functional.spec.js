@@ -836,13 +836,9 @@ for (const { slug } of SERVICE_HUBS) {
     });
 
     test('compact pricing policy block present', async ({ page }) => {
-      if (await isV2(page)) {
-        // v2 equivalent: the policy list plus the $99 price card.
-        await expect(page.locator('.v2-policy')).toBeAttached();
-        await expect(page.locator('.v2-price')).toBeAttached();
-        return;
-      }
-      await expect(page.locator('.pricing-policy-card')).toBeAttached();
+      // The policy list plus the $99 price card.
+      await expect(page.locator('.v2-policy')).toBeAttached();
+      await expect(page.locator('.v2-price')).toBeAttached();
     });
 
     test('at least one CTA links to contact or tel:', async ({ page }) => {
@@ -851,9 +847,8 @@ for (const { slug } of SERVICE_HUBS) {
     });
 
     test('pricing disclaimer links to cost hub', async ({ page }) => {
-      // v2: the disclaimer is the .v2-fine line under the policy list.
-      const sel = (await isV2(page)) ? '.v2-policy ~ .v2-fine a' : '.policy-disclaimer a';
-      const href = await page.locator(sel).first().getAttribute('href');
+      // The disclaimer is the .v2-fine line under the policy list.
+      const href = await page.locator('.v2-policy ~ .v2-fine a').first().getAttribute('href');
       expect(href).toMatch(/cost/);
     });
 
@@ -1387,6 +1382,21 @@ test('city hubs: the migrated cities are discovered as v2', () => {
   }
 });
 
+// Every city hub is on the v2 template except the two parked cities (owner decision 2026-10-12: Corona and
+// Riverside are never shown as served; both stay legacy and noindex). This is what stops a new city page from
+// shipping on the legacy template and silently taking the legacy-side assertions of the CITY_HUBS loop below.
+// Remove a slug from this list when its page is ported to v2 or deleted; the test fails until you do.
+const PARKED_LEGACY_CITY_HUBS = ['appliance-repair-corona-ca', 'appliance-repair-riverside-ca'];
+
+test('city hubs: every city page is v2 except the parked legacy list', () => {
+  const legacy = CITY_HUBS.filter(slug => !isV2File(slug + '.html'));
+  expect(legacy, 'city pages on the legacy template that are not parked').toEqual(PARKED_LEGACY_CITY_HUBS);
+  for (const slug of PARKED_LEGACY_CITY_HUBS) {
+    expect(fs.existsSync(path.join(PAGES_DIR, slug + '.html')), slug + ' is parked but its file is gone').toBe(true);
+    expect(isV2File(slug + '.html'), slug + ' is parked but is now v2: remove it from PARKED_LEGACY_CITY_HUBS').toBe(false);
+  }
+});
+
 // v2 city pages whose #neighborhoods section is prose with no ZIP chips, mapped to the ZIP pattern the
 // text must state. Every other v2 city page keeps the chip assertion. Add a page here only if its section
 // really has no chips; do not loosen the pattern.
@@ -1582,7 +1592,7 @@ for (const slug of CITY_HUBS) {
         await expect(page.locator('section.service-area a[href^="tel:"]').first()).toBeAttached();
       });
 
-      // Only the pages that carry the featured job block (Santa Ana today); detected from the markup, not the
+      // Only the pages that carry the featured job block (Santa Ana, Garden Grove and Brea today); detected from the markup, not the
       // filename. The suite-level test after this loop fails if no city page carries one, so this is not vacuous.
       test('v2 featured job block (when present) has a photo and a non-empty review quote', async ({ page }) => {
         const feature = page.locator('article.v2-job--feature');
@@ -2332,7 +2342,7 @@ test.describe('Testimonials page', () => {
   });
 
   test('testimonial cards present', async ({ page }) => {
-    const count = await page.locator('.testimonial-card, .t-card, [class*="testimonial"]').count();
+    const count = await page.locator('.t-card, [class*="testimonial"]').count();
     expect(count).toBeGreaterThan(0);
   });
 
@@ -3383,7 +3393,7 @@ for (const file of articleFiles) {
     });
 
     test('has CTA linking to contact or tel:', async ({ page }) => {
-      const links = await hrefs(page, 'a.btn-primary, a.btn-dark, .inline-cta a, .cta-box a');
+      const links = await hrefs(page, 'a.btn-primary, a.btn-dark, .inline-cta a');
       expect(links.some(h => h && (h.includes('contact') || h.startsWith('tel:')))).toBe(true);
     });
 
@@ -4090,7 +4100,7 @@ const BRAND_HUBS = [
 // existed they had no functional coverage, which is how Frigidaire shipped 4 dead `tel:`
 // links.
 //
-// Two tiers. The generic block runs on every page. The redesign block (expect-strip, no
+// Two tiers. The generic block runs on every page. The redesign block (trust strip, no
 // .ai-block, .service-area, reviews right after the strip) is derived at load time from
 // test/hub-redesign-baseline.json: a page gets it the moment it is removed from that
 // baseline, so redesigning a hub needs no edit here. It is a conditional describe, not a
@@ -4108,10 +4118,9 @@ const MAINSTREAM_HUBS = [
   { brand: 'Whirlpool',  file: 'whirlpool-appliance-repair-orange-county.html' },
 ];
 
-// Brand hubs exist in two templates while they migrate (old `.hub-hero` markup, v2 `main.v2`). Every
-// brand-hub assertion below asserts the SAME FACT on both, selected by what the page actually contains
-// (`isV2`), so a page needs no edit here when it migrates. The v2 sections are found by the
-// `aria-labelledby` ids the migrated pages share (`models-title`, `issues-title`, `costs-title`).
+// Every brand hub is on the v2 template (`main.v2`); the brand-hub tests below assert only the v2 markup.
+// The v2 sections are found by the `aria-labelledby` ids the pages share (`models-title`,
+// `issues-title`, `costs-title`).
 const BRAND_V2 = {
   models: 'section[aria-labelledby="models-title"]',
   issues: 'section[aria-labelledby="issues-title"]',
@@ -4133,9 +4142,8 @@ const v2VisibleTiles = loc => loc.evaluateAll(els => els.filter(e => {
   return !(d && !d.open) && e.getClientRects().length > 0;
 }).length);
 
-// Brand-hub Recent Repairs galleries, all 17 hubs. Old template: phones show six behind a "Show all N
-// repairs" button (site.js initJobGridCap), desktop shows every card and no button. v2 template: the job
-// count is READ FROM THE PAGE and the pattern follows it. Big two-up cards (`.v2-grid2`) hold 1 to 4 jobs,
+// Brand-hub Recent Repairs galleries, all 17 hubs. The job count is READ FROM THE PAGE and the pattern
+// follows it. Big two-up cards (`.v2-grid2`) hold 1 to 4 jobs,
 // all visible, no disclosure. The small-tile gallery (`.v2-jobs--brand`) shows the FIRST FOUR tiles on
 // desktop and phones alike (owner rule, 2026-11-15) and keeps the rest in `details.v2-more` whose summary
 // names the total ("Show all N <Brand> repairs"); with four tiles or fewer there is no disclosure. Electrolux and Kenmore have no job photos at all (none on master either,
@@ -4145,7 +4153,6 @@ const BRAND_GALLERY_PAGES = [
   ...BRAND_HUBS, ...MAINSTREAM_HUBS, { brand: 'Dacor', file: 'dacor-appliance-repair-orange-county.html' },
 ];
 const NO_GALLERY = new Set(['electrolux-appliance-repair-orange-county.html', 'kenmore-appliance-repair-orange-county.html']);
-const OLD_GRID_IDS = { Bosch: 'bosch-job-grid', GE: 'ge-job-grid', KitchenAid: 'kitchenaid-job-grid', LG: 'lg-job-grid', Samsung: 'samsung-job-grid' };
 
 test('brand gallery: all 17 brand hubs are covered', () => {
   expect(new Set(BRAND_GALLERY_PAGES.map(h => h.file)).size).toBe(17);
@@ -4204,31 +4211,13 @@ for (const { brand, file } of BRAND_GALLERY_PAGES) {
     test('phone: gallery matches the job count (four first, disclosure past four)', async ({ page }) => {
       await page.setViewportSize(MOBILE);
       await page.goto(`/pages/${file}`);
-      if (await isV2(page)) { await expectV2Gallery(page); return; }
-      const grid = OLD_GRID_IDS[brand];
-      expect(grid, 'old-template page has a known capped grid').toBeTruthy();
-      const cards = page.locator(`#${grid} > div`);
-      const total = await cards.count();
-      expect(total).toBeGreaterThan(6);
-      expect(await visibleChildren(cards)).toBe(6);
-      const btn = page.locator(`#${grid} + .job-grid-more-row .job-grid-more`);
-      await expect(btn).toBeVisible();
-      await expect(btn).toHaveText('Show all ' + total + ' repairs');
-      expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(44);
-      await btn.click();
-      expect(await visibleChildren(cards)).toBe(total);
-      await expect(btn).toBeHidden();
+      await expectV2Gallery(page);
     });
 
     test('desktop: gallery matches the job count (four first, disclosure past four)', async ({ page }) => {
       await page.setViewportSize(DESKTOP);
       await page.goto(`/pages/${file}`);
-      if (await isV2(page)) { await expectV2Gallery(page); return; }
-      const grid = OLD_GRID_IDS[brand];
-      expect(grid, 'old-template page has a known capped grid').toBeTruthy();
-      const cards = page.locator(`#${grid} > div`);
-      expect(await visibleChildren(cards)).toBe(await cards.count());
-      await expect(page.locator(`#${grid} + .job-grid-more-row .job-grid-more`)).toBeHidden();
+      await expectV2Gallery(page);
     });
   });
 }
@@ -4464,7 +4453,7 @@ for (const { brand, file } of MAINSTREAM_HUBS) {
     });
 
     test('hero CTA row has the call and contact links', async ({ page }) => {
-      const row = (await isV2(page)) ? page.locator('.v2-hero .v2-hero-cta').first() : page.locator('.hub-hero .hub-cta-row').first();
+      const row = page.locator('.v2-hero .v2-hero-cta').first();
       expect(await row.locator('a[href="tel:+19496295365"]').count()).toBeGreaterThan(0);
       expect(await row.locator('a[href="contact.html"]').count()).toBeGreaterThan(0);
     });
@@ -4548,17 +4537,16 @@ for (const { brand, file } of MAINSTREAM_HUBS) {
     });
 
     test('has at least 3 testimonial cards', async ({ page }) => {
-      const cards = (await isV2(page)) ? 'figure.v2-review' : '.testimonial-card';
-      expect(await page.locator(cards).count()).toBeGreaterThanOrEqual(3);
+      expect(await page.locator('figure.v2-review').count()).toBeGreaterThanOrEqual(3);
     });
 
     // Count-guarded and polled like the premium job-card check: the imgs sit below the
     // fold and are lazy, so from a cold cache they are not `complete` at goto() time.
     // A page with no real-job photos has nothing to check.
     test('real-job photos all resolve (no broken images)', async ({ page }) => {
-      // v2: most tiles sit in a closed details.v2-more, and a hidden image can be neither scrolled to nor
+      // Most tiles sit in a closed details.v2-more, and a hidden image can be neither scrolled to nor
       // loaded, so open every disclosure first (the property, not a click: only the photos matter here).
-      if (await isV2(page)) await page.evaluate(() => document.querySelectorAll('details.v2-more').forEach(d => { d.open = true; }));
+      await page.evaluate(() => document.querySelectorAll('details.v2-more').forEach(d => { d.open = true; }));
       const imgs = page.locator('img[src*="images/real/business/"]');
       const n = await imgs.count();
       if (n === 0) return;
@@ -4572,12 +4560,11 @@ for (const { brand, file } of MAINSTREAM_HUBS) {
 }
 
 // The redesign block asserts the redesigned-hub facts (trust strip, no .ai-block, service-area block,
-// order, no price in the hero). Mainstream hubs get it unless baselined; a premium hub gets it once it is
-// on the v2 template (derived from its file, so migrating one needs no edit here). On v2 the trust strip is
-// `section.v2-facts`, the review cards are `figure.v2-review` and the hero lead is `.v2-hero-lead`.
+// order, no price in the hero). Every mainstream and premium hub gets it unless baselined. The trust strip
+// is `section.v2-facts`, the review cards are `figure.v2-review` and the hero lead is `.v2-hero-lead`.
 const REDESIGN_HUBS = [
   ...MAINSTREAM_HUBS.map(h => ({ ...h, kind: 'Mainstream' })),
-  ...BRAND_HUBS.filter(h => isV2File(h.file)).map(h => ({ ...h, kind: 'Premium' })),
+  ...BRAND_HUBS.map(h => ({ ...h, kind: 'Premium' })),
 ].filter(({ file }) => !(`pages/${file}` in HUB_REDESIGN_BASELINE));
 
 for (const { brand, file, kind } of REDESIGN_HUBS) {
@@ -4592,31 +4579,16 @@ for (const { brand, file, kind } of REDESIGN_HUBS) {
     });
 
     test('expect-strip is the single trust strip: fee, warranty, trust line, no logo', async ({ page }) => {
-      if (await isV2(page)) {
-        const facts = page.locator('section.v2-facts');
-        await expect(facts).toHaveCount(1);
-        const text = await facts.textContent();
-        expect(text).toContain('$99');
-        expect(text).toContain('90-day');
-        expect(text).toContain('30-day');
-        expect(await facts.locator('img').count()).toBe(0);
-        const lastIsTrust = await facts.evaluate(el => {
-          const inner = el.querySelector('.v2-wrap') || el;
-          return inner.lastElementChild.classList.contains('v2-facts-trust');
-        });
-        expect(lastIsTrust).toBe(true);
-        return;
-      }
-      const strip = page.locator('section.expect-strip');
-      await expect(strip).toHaveCount(1);
-      const text = await strip.textContent();
+      const facts = page.locator('section.v2-facts');
+      await expect(facts).toHaveCount(1);
+      const text = await facts.textContent();
       expect(text).toContain('$99');
       expect(text).toContain('90-day');
       expect(text).toContain('30-day');
-      expect(await strip.locator('img').count()).toBe(0);
-      const lastIsTrust = await strip.evaluate(el => {
-        const inner = el.querySelector('.expect-inner') || el;
-        return inner.lastElementChild.classList.contains('expect-trust');
+      expect(await facts.locator('img').count()).toBe(0);
+      const lastIsTrust = await facts.evaluate(el => {
+        const inner = el.querySelector('.v2-wrap') || el;
+        return inner.lastElementChild.classList.contains('v2-facts-trust');
       });
       expect(lastIsTrust).toBe(true);
     });
@@ -4626,16 +4598,15 @@ for (const { brand, file, kind } of REDESIGN_HUBS) {
     });
 
     test('reviews come right after the strip: strip < first review < service-area < FAQ', async ({ page }) => {
-      const v2 = await isV2(page);
-      const order = await page.evaluate((v2) => {
+      const order = await page.evaluate(() => {
         const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-        const strip = document.querySelector(v2 ? 'section.v2-facts' : 'section.expect-strip');
-        const review = document.querySelector(v2 ? 'figure.v2-review' : '.testimonial-card');
+        const strip = document.querySelector('section.v2-facts');
+        const review = document.querySelector('figure.v2-review');
         const area = document.querySelector('section.service-area');
         const faq = document.querySelector('#faq, .faq-list');
         if (!strip || !review || !area || !faq) return null;
         return { stripBeforeReview: before(strip, review), reviewBeforeArea: before(review, area), areaBeforeFaq: before(area, faq) };
-      }, v2);
+      });
       expect(order).toEqual({ stripBeforeReview: true, reviewBeforeArea: true, areaBeforeFaq: true });
     });
 
@@ -4652,8 +4623,7 @@ for (const { brand, file, kind } of REDESIGN_HUBS) {
     });
 
     test('hero paragraph states no price', async ({ page }) => {
-      const sel = (await isV2(page)) ? '.v2-hero-lead' : '.hub-hero-content p';
-      const p = await page.locator(sel).first().textContent();
+      const p = await page.locator('.v2-hero-lead').first().textContent();
       expect(p).not.toContain('$');
     });
   });
@@ -4874,119 +4844,95 @@ for (const { brand, file } of BRAND_HUBS) {
 
     // ── Breadcrumb ────────────────────────────────────────────────────────────
     test('breadcrumb has Home and Services links', async ({ page }) => {
-      const scope = (await isV2(page)) ? 'nav.v2-crumbs ' : '';
+      const scope = 'nav.v2-crumbs ';
       const breadcrumbLinks = await hrefs(page, `${scope}a[href="../"], ${scope}a[href*="services.html"]`);
       expect(breadcrumbLinks.some(h => h === '../')).toBe(true);
       expect(breadcrumbLinks.some(h => h && h.includes('services'))).toBe(true);
     });
 
-    // ── AI answer block (legacy .ai-block, or the .service-area section on redesigned hubs) ──
+    // ── AI answer block (the .service-area section) ──
     test('AI answer block present and contains phone number', async ({ page }) => {
-      await expect(page.locator('.ai-block, .service-area')).toBeAttached();
-      const text = await page.locator('.ai-block, .service-area').textContent();
+      await expect(page.locator('.service-area')).toBeAttached();
+      const text = await page.locator('.service-area').textContent();
       expect(text).toContain('(949) 629-5365');
     });
 
     test('AI answer block contains brand name', async ({ page }) => {
-      const text = await page.locator('.ai-block, .service-area').textContent();
+      const text = await page.locator('.service-area').textContent();
       expect(text).toContain(brand);
     });
 
     // ── Hero ─────────────────────────────────────────────────────────────────
     test('hero section has H1 and two CTAs', async ({ page }) => {
-      if (await isV2(page)) {
-        await expect(page.locator('.v2-hero h1')).toBeAttached();
-        const cta = page.locator('.v2-hero .v2-hero-cta');
-        await expect(cta.locator('a[href="tel:+19496295365"]')).toHaveCount(1);
-        const req = cta.locator('a[href="contact.html"]');
-        await expect(req).toHaveCount(1);
-        expect((await req.textContent()).trim()).toBe('Request a Repair');
-        return;
-      }
-      await expect(page.locator('.hub-hero h1')).toBeAttached();
-      const ctaLinks = await hrefs(page, '.hub-cta-row a');
-      expect(ctaLinks.some(h => h && h.startsWith('tel:'))).toBe(true);
-      expect(ctaLinks.some(h => h && h.includes('contact'))).toBe(true);
+      await expect(page.locator('.v2-hero h1')).toBeAttached();
+      const cta = page.locator('.v2-hero .v2-hero-cta');
+      await expect(cta.locator('a[href="tel:+19496295365"]')).toHaveCount(1);
+      const req = cta.locator('a[href="contact.html"]');
+      await expect(req).toHaveCount(1);
+      expect((await req.textContent()).trim()).toBe('Request a Repair');
     });
 
     test('H1 contains brand name', async ({ page }) => {
-      const h1 = await page.locator((await isV2(page)) ? '.v2-hero h1' : '.hub-hero h1').textContent();
+      const h1 = await page.locator('.v2-hero h1').textContent();
       expect(h1).toContain(brand);
     });
 
     // ── Models section ────────────────────────────────────────────────────────
-    // v2: `dl.v2-defs` rows (`div > dt + dd`) in the models section.
+    // `dl.v2-defs` rows (`div > dt + dd`) in the models section.
     test('models grid has at least 4 cards', async ({ page }) => {
-      const models = (await isV2(page)) ? await (await v2DefRows(page, BRAND_V2.models)).count()
-        : await page.locator('.model-card').count();
+      const models = await (await v2DefRows(page, BRAND_V2.models)).count();
       expect(models).toBeGreaterThanOrEqual(4);
     });
 
     test('each model card has a name and description', async ({ page }) => {
-      const v2 = await isV2(page);
-      const cards = await (v2 ? await v2DefRows(page, BRAND_V2.models) : page.locator('.model-card')).all();
+      const cards = await (await v2DefRows(page, BRAND_V2.models)).all();
       expect(cards.length, 'there are model cards to check').toBeGreaterThan(0);
       for (const card of cards) {
-        const name = await card.locator(v2 ? 'dt' : '.model-name').textContent();
-        const desc = await card.locator(v2 ? 'dd' : '.model-desc').textContent();
+        const name = await card.locator('dt').textContent();
+        const desc = await card.locator('dd').textContent();
         expect(name.trim().length).toBeGreaterThan(0);
         expect(desc.trim().length).toBeGreaterThan(0);
       }
     });
 
     // ── Common issues section ─────────────────────────────────────────────────
-    // v2: the bold lead is the `dt`; the description is the `dd`.
+    // The bold lead is the `dt`; the description is the `dd`.
     test('issues grid has at least 6 items', async ({ page }) => {
-      const items = (await isV2(page)) ? await (await v2DefRows(page, BRAND_V2.issues)).count()
-        : await page.locator('.issue-item').count();
+      const items = await (await v2DefRows(page, BRAND_V2.issues)).count();
       expect(items).toBeGreaterThanOrEqual(6);
     });
 
     test('each issue item has a heading and description', async ({ page }) => {
-      const v2 = await isV2(page);
-      const items = await (v2 ? await v2DefRows(page, BRAND_V2.issues) : page.locator('.issue-item')).all();
+      const items = await (await v2DefRows(page, BRAND_V2.issues)).all();
       expect(items.length, 'there are issue items to check').toBeGreaterThan(0);
       for (const item of items) {
-        const strong = await item.locator(v2 ? 'dt' : 'strong').textContent();
+        const strong = await item.locator('dt').textContent();
         expect(strong.trim().length).toBeGreaterThan(0);
-        if (v2) expect((await item.locator('dd').textContent()).trim().length).toBeGreaterThan(0);
+        expect((await item.locator('dd').textContent()).trim().length).toBeGreaterThan(0);
       }
     });
 
     // ── Repair process ────────────────────────────────────────────────────────
-    // v2: `ol.v2-steps > li > h3`, numbered by the ordered list itself.
+    // `ol.v2-steps > li > h3`, numbered by the ordered list itself.
     test('repair process has exactly 4 steps', async ({ page }) => {
-      const steps = await page.locator((await isV2(page)) ? 'ol.v2-steps > li' : '.process-step').count();
+      const steps = await page.locator('ol.v2-steps > li').count();
       expect(steps).toBe(4);
     });
 
     test('each process step has a number, title, and description', async ({ page }) => {
-      if (await isV2(page)) {
-        const steps = await page.locator('ol.v2-steps > li').all();
-        expect(steps.length).toBe(4);
-        for (const step of steps) {
-          const title = (await step.locator('> h3').textContent()).trim();
-          const all = (await step.textContent()).trim();
-          expect(title.length).toBeGreaterThan(0);
-          expect(all.slice(title.length).trim().length, 'step text after its title').toBeGreaterThan(0);
-        }
-        return;
-      }
-      const steps = await page.locator('.process-step').all();
+      const steps = await page.locator('ol.v2-steps > li').all();
+      expect(steps.length).toBe(4);
       for (const step of steps) {
-        const num = await step.locator('.step-number').textContent();
-        const title = await step.locator('.step-title').textContent();
-        const desc = await step.locator('.step-desc').textContent();
-        expect(num.trim()).toMatch(/^[1-4]$/);
-        expect(title.trim().length).toBeGreaterThan(0);
-        expect(desc.trim().length).toBeGreaterThan(0);
+        const title = (await step.locator('> h3').textContent()).trim();
+        const all = (await step.textContent()).trim();
+        expect(title.length).toBeGreaterThan(0);
+        expect(all.slice(title.length).trim().length, 'step text after its title').toBeGreaterThan(0);
       }
     });
 
     // ── Cost table ────────────────────────────────────────────────────────────
-    // v2: `table.v2-table` in the costs section, shown open, then `p.v2-fine` carrying the disclaimer.
+    // `table.v2-table` in the costs section, shown open, then `p.v2-fine` carrying the disclaimer.
     const costTable = async (page) => {
-      if (!(await isV2(page))) return page.locator('table.cost-table');
       const sec = page.locator(BRAND_V2.costs);
       await expect(sec, 'exactly one costs section').toHaveCount(1);
       return sec.locator('table.v2-table');
@@ -4995,14 +4941,9 @@ for (const { brand, file } of BRAND_HUBS) {
     test('has cost table with disclaimer', async ({ page }) => {
       const table = await costTable(page);
       await expect(table).toBeAttached();
-      if (await isV2(page)) {
-        await expect(table, 'the v2 cost table is shown open, not inside a disclosure').toBeVisible();
-        const fine = await page.locator(`${BRAND_V2.costs} p.v2-fine`).allTextContents();
-        expect(fine.join(' ')).toMatch(/Estimates vary by brand/i);
-        return;
-      }
-      const disclaimer = await page.locator('.cost-disclaimer').textContent();
-      expect(disclaimer).toMatch(/Estimates vary by brand/i);
+      await expect(table, 'the v2 cost table is shown open, not inside a disclosure').toBeVisible();
+      const fine = await page.locator(`${BRAND_V2.costs} p.v2-fine`).allTextContents();
+      expect(fine.join(' ')).toMatch(/Estimates vary by brand/i);
     });
 
     test('cost table has at least 5 rows including diagnostic fee row', async ({ page }) => {
@@ -5048,50 +4989,36 @@ for (const { brand, file } of BRAND_HUBS) {
     });
 
     // ── Testimonials ──────────────────────────────────────────────────────────
-    // v2: `figure.v2-review` (`.v2-stars`, `blockquote`, `footer > strong` for the name). The v2 card has
-    // no initial avatar, so that one element has no v2 counterpart.
+    // `figure.v2-review` (`.v2-stars`, `blockquote`, `footer > strong` for the name). The v2 card has
+    // no initial avatar.
     test('has exactly 3 testimonial cards', async ({ page }) => {
-      const cards = await page.locator((await isV2(page)) ? 'figure.v2-review' : '.testimonial-card').count();
+      const cards = await page.locator('figure.v2-review').count();
       expect(cards).toBe(3);
     });
 
     test('each testimonial card has stars, quote, initial, and name', async ({ page }) => {
-      if (await isV2(page)) {
-        const reviews = await page.locator('figure.v2-review').all();
-        expect(reviews.length).toBe(3);
-        for (const card of reviews) {
-          await expect(card.locator('.v2-stars')).toBeAttached();
-          expect((await card.locator('blockquote').textContent()).trim().length).toBeGreaterThan(5);
-          expect((await card.locator('footer > strong').textContent()).trim().length).toBeGreaterThan(0);
-        }
-        return;
-      }
-      const cards = await page.locator('.testimonial-card').all();
-      expect(cards.length).toBe(3);
-      for (const card of cards) {
-        await expect(card.locator('.stars')).toBeAttached();
-        const quote = await card.locator('.testimonial-quote').textContent();
-        expect(quote.trim().length).toBeGreaterThan(5);
-        await expect(card.locator('.t-initial')).toBeAttached();
-        const name = await card.locator('.testimonial-name').textContent();
-        expect(name.trim().length).toBeGreaterThan(0);
+      const reviews = await page.locator('figure.v2-review').all();
+      expect(reviews.length).toBe(3);
+      for (const card of reviews) {
+        await expect(card.locator('.v2-stars')).toBeAttached();
+        expect((await card.locator('blockquote').textContent()).trim().length).toBeGreaterThan(5);
+        expect((await card.locator('footer > strong').textContent()).trim().length).toBeGreaterThan(0);
       }
     });
 
     // ── Luxury brands cross-link ──────────────────────────────────────────────
-    // v2: `ul.v2-cross > li > a > strong + span`; the link is the `li`'s anchor.
+    // `ul.v2-cross > li > a > strong + span`; the link is the `li`'s anchor.
     test('luxury brands cross-link grid has 6 cards', async ({ page }) => {
-      const cards = await page.locator((await isV2(page)) ? 'ul.v2-cross > li' : '.luxury-brand-card').count();
+      const cards = await page.locator('ul.v2-cross > li').count();
       expect(cards).toBe(6);
     });
 
     test('each luxury brand card has a name, description, and valid href', async ({ page }) => {
-      const v2 = await isV2(page);
-      const cards = await page.locator(v2 ? 'ul.v2-cross > li > a' : '.luxury-brand-card').all();
+      const cards = await page.locator('ul.v2-cross > li > a').all();
       expect(cards.length, 'there are cross-link cards to check').toBeGreaterThan(0);
       for (const card of cards) {
-        const name = await card.locator(v2 ? 'strong' : '.lb-name').textContent();
-        const desc = await card.locator(v2 ? 'span' : '.lb-desc').textContent();
+        const name = await card.locator('strong').textContent();
+        const desc = await card.locator('span').textContent();
         const href = await card.getAttribute('href');
         expect(name.trim().length).toBeGreaterThan(0);
         expect(desc.trim().length).toBeGreaterThan(0);
@@ -5102,26 +5029,23 @@ for (const { brand, file } of BRAND_HUBS) {
     });
 
     test('current brand is NOT linked in its own cross-link grid', async ({ page }) => {
-      const v2 = await isV2(page);
-      const cards = await page.locator(v2 ? 'ul.v2-cross > li > a' : '.luxury-brand-card').all();
+      const cards = await page.locator('ul.v2-cross > li > a').all();
       expect(cards.length, 'there are cross-link cards to check').toBeGreaterThan(0);
-      const names = await Promise.all(cards.map(c => c.locator(v2 ? 'strong' : '.lb-name').textContent()));
+      const names = await Promise.all(cards.map(c => c.locator('strong').textContent()));
       expect(names.map(n => n.trim())).not.toContain(brand);
-      if (v2) {
-        const linked = await Promise.all(cards.map(c => c.getAttribute('href')));
-        expect(linked, "no card links to the brand's own hub").not.toContain(file);
-      }
+      const linked = await Promise.all(cards.map(c => c.getAttribute('href')));
+      expect(linked, "no card links to the brand's own hub").not.toContain(file);
     });
 
     // ── CTA box ───────────────────────────────────────────────────────────────
     test('CTA box links to tel: and contact', async ({ page }) => {
-      const ctaLinks = await hrefs(page, (await isV2(page)) ? '.v2-cta a' : '.cta-box a');
+      const ctaLinks = await hrefs(page, '.v2-cta a');
       expect(ctaLinks.some(h => h && h.startsWith('tel:'))).toBe(true);
       expect(ctaLinks.some(h => h && h.includes('contact'))).toBe(true);
     });
 
     test('CTA box heading contains brand name or repair', async ({ page }) => {
-      const heading = await page.locator((await isV2(page)) ? '.v2-cta h2' : '.cta-box h2').textContent();
+      const heading = await page.locator('.v2-cta h2').textContent();
       expect(heading).toMatch(/repair|Repair/i);
     });
 
@@ -5905,92 +5829,28 @@ test('mobile 375px: hero text clears the fixed nav, tables fit, callout paragrap
 });
 
 // ─── Capped review row (site.js initReviewsCap) ──────────────────────────────
-// slug -> number of review cards on the page. Grids of 4+ cards are capped to two on phones behind a
-// "Show more" disclosure button; grids of 3 or fewer show every card, with no button (desktop shows all),
-// unless the grid opts in with data-cap-from (Sub-Zero: 3 cards, third review very long).
+// slug -> number of review cards on the page. Only pages still on the old template carry `.reviews-cap`;
+// every v2 page uses `.v2-reviews` instead (covered by "v2 reviews" above). Today that is Riverside (parked,
+// 3 cards). A grid of 4 or more cards is capped to two on phones behind a "Show more" button, and a grid with
+// data-cap-from opts in below four (Sub-Zero did, before it moved to v2); Riverside has 3 cards and no
+// data-cap-from, so the tests below cover the uncapped case only. If an old-template page with 4 or more
+// cards ever returns, add its row here and a capped phone test back (see git history before this change).
 const REVIEWS_CAP_PAGES = {
-  'washer-repair-orange-county': 3,
-  'appliance-repair-huntington-beach-ca': 3,
-  'dryer-repair-orange-county': 5,
-  'dishwasher-repair-orange-county': 6,
-  'sub-zero-appliance-repair-orange-county': 3,
-  'wolf-appliance-repair-orange-county': 3,
-  'appliance-repair-anaheim-ca': 3,
-  'appliance-repair-santa-ana-ca': 4,
-  'appliance-repair-irvine-ca': 3,
-  'appliance-repair-garden-grove-ca': 4,
-  'appliance-repair-westminster-ca': 3,
-  'appliance-repair-costa-mesa-ca': 3,
-  'appliance-repair-fullerton-ca': 3,
-  'appliance-repair-orange-ca': 3,
-  'appliance-repair-tustin-ca': 3,
-  'appliance-repair-fountain-valley-ca': 3,
-  'appliance-repair-buena-park-ca': 3,
-  'appliance-repair-stanton-ca': 3,
-  'appliance-repair-cypress-ca': 3,
-  'appliance-repair-los-alamitos-ca': 3,
-  'appliance-repair-seal-beach-ca': 3,
-  'appliance-repair-la-habra-ca': 3,
-  'appliance-repair-brea-ca': 4,
-  'appliance-repair-placentia-ca': 3,
-  'appliance-repair-yorba-linda-ca': 3,
-  'appliance-repair-lake-forest-ca': 3,
-  'appliance-repair-mission-viejo-ca': 3,
-  'appliance-repair-aliso-viejo-ca': 3,
-  'appliance-repair-laguna-niguel-ca': 3,
-  'appliance-repair-rancho-santa-margarita-ca': 3,
-  'appliance-repair-newport-beach-ca': 3,
-  'appliance-repair-laguna-beach-ca': 3,
-  'appliance-repair-dana-point-ca': 3,
-  'appliance-repair-san-clemente-ca': 3,
-  'appliance-repair-san-juan-capistrano-ca': 3,
-  'appliance-repair-long-beach-ca': 3,
-  'appliance-repair-whittier-ca': 3,
-  'appliance-repair-montebello-ca': 3,
   'appliance-repair-riverside-ca': 3,
-  'appliance-repair-palm-springs-ca': 3,
-  'appliance-repair-chino-hills-ca': 3,
-  'appliance-repair-pico-rivera-ca': 3,
 };
-// Pages on the v2 template use .v2-reviews instead (covered by "v2 reviews" above), so they drop out
-// of this old-template loop by themselves when they migrate; no edit to the map is needed.
+// A page that migrates to v2 drops out of this loop by itself; the guard below then fails so the section is deleted.
 const OLD_REVIEW_PAGES = Object.entries(REVIEWS_CAP_PAGES).filter(([slug]) => !isV2File(slug + '.html'));
 for (const [slug, total] of OLD_REVIEW_PAGES) {
-  const capped = total >= 4 || slug === 'sub-zero-appliance-repair-orange-county';
   test.describe('Reviews cap: ' + slug, () => {
-    if (capped) {
-      test('phone: two reviews, Show more reveals the rest', async ({ page }) => {
-        await page.setViewportSize(MOBILE);
-        await page.goto('/pages/' + slug + '.html');
-        const cards = page.locator('.reviews-cap > .testimonial-card');
-        expect(await cards.count()).toBe(total);
-        expect(await visibleChildren(cards)).toBe(2);
-        const btn = page.locator('.reviews-cap-more');
-        await expect(btn).toBeVisible();
-        await expect(btn).toHaveText(total - 2 === 1 ? 'Show 1 more review' : 'Show ' + (total - 2) + ' more reviews');
-        await expect(btn).toHaveAttribute('aria-expanded', 'false');
-        const controls = await btn.getAttribute('aria-controls');
-        expect(controls).toBeTruthy();
-        await expect(page.locator('#' + controls)).toHaveClass(/reviews-cap/);
-        await page.evaluate(() => document.fonts.ready);
-        expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(44);
-        await btn.click();
-        expect(await visibleChildren(cards)).toBe(total);
-        await expect(btn).toBeHidden();
-        await expect(btn).toHaveAttribute('aria-expanded', 'true');
-        await expect(cards.nth(2)).toBeFocused();
-      });
-    } else {
-      test('phone: all ' + total + ' reviews visible, no Show more button', async ({ page }) => {
-        await page.setViewportSize(MOBILE);
-        await page.goto('/pages/' + slug + '.html');
-        const cards = page.locator('.reviews-cap > .testimonial-card');
-        expect(await cards.count()).toBe(total);
-        expect(await visibleChildren(cards)).toBe(total);
-        await expect(page.locator('.reviews-cap-more')).toBeHidden();
-        await expect(page.locator('.reviews-cap')).not.toHaveAttribute('data-cap-ready', /.*/);
-      });
-    }
+    test('phone: all ' + total + ' reviews visible, no Show more button', async ({ page }) => {
+      await page.setViewportSize(MOBILE);
+      await page.goto('/pages/' + slug + '.html');
+      const cards = page.locator('.reviews-cap > .testimonial-card');
+      expect(await cards.count()).toBe(total);
+      expect(await visibleChildren(cards)).toBe(total);
+      await expect(page.locator('.reviews-cap-more')).toBeHidden();
+      await expect(page.locator('.reviews-cap')).not.toHaveAttribute('data-cap-ready', /.*/);
+    });
 
     test('desktop: all reviews, no Show more button', async ({ page }) => {
       await page.setViewportSize(DESKTOP);
@@ -6003,11 +5863,10 @@ for (const [slug, total] of OLD_REVIEW_PAGES) {
 }
 
 // With JavaScript off the cap is never armed, so every review stays visible and the button row stays hidden.
-// The subject is the old .reviews-cap markup, so it runs on the first capped page that still has it
-// (the refrigerator page moved to v2; its no-JS behaviour is covered by "v2 reviews ... without JavaScript").
-// Once no old-template page has 4+ cards, the no-JS check runs on the first old page that still has the markup; the guard
-// below fails loudly (rather than letting the block skip) when the last one ports, and then the whole section is dead.
-const OLD_NOJS = OLD_REVIEW_PAGES.find(([, total]) => total >= 4) || OLD_REVIEW_PAGES[0];
+// The subject is the old .reviews-cap markup, so it runs on the first old-template page that still has it. The
+// guard below fails loudly (rather than letting the block skip) when the last one ports, and then the whole
+// section is dead.
+const OLD_NOJS = OLD_REVIEW_PAGES[0];
 test('reviews cap: at least one old-template page still carries .reviews-cap', () => {
   expect(OLD_REVIEW_PAGES.length, 'no page has .reviews-cap any more: delete the Reviews cap tests, the .reviews-cap CSS and initReviewsCap in site.js').toBeGreaterThan(0);
 });
