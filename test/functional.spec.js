@@ -1375,7 +1375,7 @@ test('city hubs: the migrated cities are discovered as v2', () => {
     'appliance-repair-los-alamitos-ca',
     'appliance-repair-palm-springs-ca', 'appliance-repair-long-beach-ca', 'appliance-repair-pico-rivera-ca',
     'appliance-repair-chino-hills-ca', 'appliance-repair-whittier-ca', 'appliance-repair-downey-ca',
-    'appliance-repair-montebello-ca', 'appliance-repair-la-habra-ca',
+    'appliance-repair-montebello-ca', 'appliance-repair-la-habra-ca', 'appliance-repair-cerritos-ca',
     'appliance-repair-brea-ca', 'appliance-repair-yorba-linda-ca', 'appliance-repair-seal-beach-ca',
   ]) {
     expect(CITY_V2_SLUGS, slug + ' no longer carries <main class="v2">').toContain(slug);
@@ -1405,6 +1405,8 @@ const CITY_PROSE_NEIGHBORHOODS = {
   'appliance-repair-laguna-niguel-ca': /(?<!\d)926\d\d(?!\d)/,
   // Downey's ZIPs are 90240, 90241 and 90242 (90239 is a PO-box ZIP and is named only to say so).
   'appliance-repair-downey-ca': /(?<!\d)9024[012](?!\d)/,
+  // Cerritos is ZIP 90703; its section is prose with no ZIP chips.
+  'appliance-repair-cerritos-ca': /(?<!\d)90703(?!\d)/,
 };
 
 // City pages with no real job photo yet. By owner decision (2026-11-23) the hero shows a freely licensed
@@ -1414,6 +1416,7 @@ const CITY_PROSE_NEIGHBORHOODS = {
 const CITY_PHOTO_HEROES = [
   'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca',
   'appliance-repair-laguna-niguel-ca', 'appliance-repair-los-alamitos-ca', 'appliance-repair-whittier-ca',
+  'appliance-repair-cerritos-ca',
 ];
 
 // Owner decision 2026-11-24: a city with no job photo and no usable landmark photo shows a real photo of our
