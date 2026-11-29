@@ -38,3 +38,10 @@ taken from the hero caption on each city page.
 - Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Commons file page: https://commons.wikimedia.org/wiki/File:Southern_Pacific_Railroad_Depot,_Whittier.JPG
 - Changes: cropped and resized
+
+## Cerritos: Cerritos Civic Center
+- Files: `cerritos-civic-center.*`
+- Author: Jengod (Wikimedia Commons user), as recorded on the file's Commons page
+- Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Commons file page: https://commons.wikimedia.org/wiki/File:Cerritos_Civic_Center_-_2026_January.jpg
+- Changes: cropped and resized
