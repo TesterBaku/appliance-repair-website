@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-11-28** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-11-29** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -15,14 +15,14 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 136 |
-| On exactly 1 hub (1 free slot each) | 40 |
+| Distinct reviews currently on >=1 hub | 137 |
+| On exactly 1 hub (1 free slot each) | 41 |
 | On exactly 2 hubs (at cap) | 92 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **40** |
+| **Free hub-slots available now** | **41** |
 | Approx. new city hubs supportable @ 3/hub | **~13** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 40 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 41 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -54,6 +54,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Javier Tellez | maytag-hub |
 | Jayson Hawley | maytag-hub |
 | Jeff Lane Songs | kitchenaid-hub |
+| Jennifer Trette | costa-mesa |
 | Justine Shaw | buena-park |
 | Karen Myhra | dishwasher-repair-cost-hub |
 | Karina Cardenas | cerritos |
@@ -109,6 +110,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Dave Brisbin | irvine, refrigerator-repair-hub |
 | David Lindley | dryer-repair-cost-hub, electrolux-hub |
 | Dena Fisher | buena-park, dryer-repair-hub |
+| Doug Williams | cypress, dryer-repair-hub |
 | Elizabeth Lovejoy | laguna-beach, oven-stove-repair-hub |
 | Emily Bees | stanton, frigidaire-hub |
 | Emily Palmer | laguna-beach, freezer-repair-hub |
@@ -123,7 +125,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
 | Jeff C | san-juan-capistrano, refrigerator-repair-cost-hub |
-| Jennifer Trette | costa-mesa, cypress |
 | Jesus Mendoza | palm-springs, electrolux-hub |
 | John Dinger | cost-hub, dana-point |
 | John Suveges | montebello, dishwasher-repair-hub |
