@@ -210,8 +210,10 @@ Palm Springs in Riverside County; and Chino Hills in San Bernardino County)
 testimonial cards drop the location segment entirely. The Riverside hub is also parked and offline
 (owner decision, 2026-11-10), with the same file-still-exists caveat. The Corona hub is parked and offline (owner
 decision, 2026-10-12), so it is not a live member of this set; its file still exists and its cards
-still follow the rule. One live card is a deliberate exception: the Chino Hills card whose location is
-attested under Exception 2 above keeps its attested `Chino Hills, CA` label. Render
+still follow the rule. Cards whose location is attested under Exception 2 above are the deliberate exception and keep
+their attested label. On the Chino Hills hub there are two as of 2026-12-01 (ronney collosi and
+Todd Crites, both `Chino Hills, CA`); check the record's `_note` for the attestation, not this
+count. Render
 `Name · Job type` and stop. Do not write `Orange County, CA`, and do not substitute the hub's own
 city.
 
