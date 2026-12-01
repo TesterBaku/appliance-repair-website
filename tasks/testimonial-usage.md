@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-11-29** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-01** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -64,6 +64,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | LethKris B&H | electrolux-hub |
 | Leticia Caro | downey |
 | Maaddiie Machar | maytag-hub |
+| Matt Semonza | whirlpool-hub |
 | Matt Snyder | pico-rivera |
 | Melissa | dryer-repair-cost-hub |
 | Naoki MacInnes | wine-cooler-repair-hub |
@@ -73,7 +74,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Sam Sippl | garbage-disposal-repair-hub |
 | Satara Armstrong Charlson | viking-hub |
 | Sonny Todorovich | dishwasher-repair-cost-hub |
-| Stacey Etnire | chino-hills |
 | T G | san-juan-capistrano |
 | Tog Valizada | sub-zero-hub |
 | William Nugent | la-habra |
@@ -149,7 +149,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Mark Lauria | san-clemente, sub-zero-hub |
 | Mark Rivera | lake-forest, whirlpool-hub |
 | Marla Katz | santa-ana, kitchenaid-hub |
-| Matt Semonza | kitchenaid-hub, whirlpool-hub |
 | Michele Ohanian | ge-hub, refrigerator-repair-cost-hub |
 | Muhammed Nusratli | kenmore-hub, oven-repair-cost-hub |
 | Noelle B | palm-springs, yorba-linda |
@@ -169,6 +168,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Susan Ryan | orange, oven-stove-repair-hub |
 | Susie Arii | orange, seal-beach |
 | Suzan Hier | buena-park, sub-zero-hub |
+| Todd Crites | chino-hills, kitchenaid-hub |
 | Tony Tomassini | anaheim, dishwasher-repair-hub |
 | Veronique Reaver | fullerton, miele-hub |
 | Wendy Henderson | los-alamitos, pico-rivera |
