@@ -38,3 +38,7 @@ The default image directory is `images/real/business`. `--output <path>` may sel
 The report records a SHA-256 hash of each source. A write run reads each source once and encodes all three variants from that same byte snapshot, so a source change during the run cannot produce mismatched variants. Each output entry records its own SHA-256 hash, dimensions and byte size from the actual encoded file, then verifies that the file contains no EXIF. The `-480w.webp` file uses `withoutEnlargement`, so a source narrower than 480 pixels keeps its actual width; use the report's `outputs` values in HTML rather than assuming it is 480 pixels wide.
 
 If encoding or report creation fails after output paths have been reserved, the importer removes only the new files it reserved for that run. It does not delete or replace pre-existing files. The importer does not decide whether a photo is suitable for publication, add HTML, or optimize visual composition beyond the explicit crop.
+
+## After placing the job on hub pages
+
+Check the lead sentence above the job tiles on each hub the job was added to. It names at most three highlighted jobs and never all of them. Swap the new job in only if it is more useful to a reader than a current highlight (a symptom in the customer's words, an unusual repair, a brand or appliance not yet shown); otherwise leave the sentence alone, it is still true. Do not write "latest" or a month name. `npm test` (`jobs-lead`) checks length, wording and that every highlighted job is a tile on the page with a card on `recent-repairs.html`.
