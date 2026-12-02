@@ -488,6 +488,23 @@
  *                    legacy layout unnoticed. Text scan of tracked files only, so a
  *                    scratch .html in the tree is ignored.
  *
+ *   jobs-lead:     on every tracked page under pages/ that has `<h2 id="jobs-title"`, the
+ *                    optional lead `<p>` after that h2 (inside its `.v2-head`) is held to
+ *                    four rules. (a) At most 60 words once tags are stripped. (b) No
+ *                    "latest", "newest", "this week", "this month", "this year" or "this
+ *                    <month name>" as whole words, case-insensitive: the lead must never
+ *                    claim to be current. (c) At most 3 links to `recent-repairs.html#<id>`.
+ *                    (d) Each such id must exist as an `id="…"` on pages/recent-repairs.html
+ *                    AND be the href of one of the page's own `a.v2-link` tiles inside an
+ *                    `<article class="v2-job"`, so a highlighted job is always a tile the
+ *                    visitor can see. No lead is fine. Rules (a) and (b) are a ratchet via
+ *                    test/jobs-lead-baseline.json (repo-relative path -> reason, can only
+ *                    shrink): a listed page that passes both FAILS (prune it), and a listed
+ *                    path that does not exist FAILS. Rules (c) and (d) have no baseline.
+ *                    Added 2026-12-01 with the Recent Repairs intro pilot (PR #1019) because a
+ *                    prose list of every job went stale each time a job photo was added and
+ *                    no test related the lead to the tiles.
+ *
  *   img-dimensions — every `<img>` tag that declares BOTH `width` and `height` attributes
  *                    must have those attributes roughly match the image FILE's real decoded
  *                    intrinsic aspect ratio, not just be present. Reuses the srcset-width
@@ -4323,6 +4340,99 @@ if (run('picture-source-parity')) {
   }
 }
 
+// ── Check 31: jobs-lead ─────────────────────────────────────────────────────
+// See the docblock above. Rules (a) length and (b) wording are ratcheted via
+// test/jobs-lead-baseline.json; (c) link count and (d) link resolution are not.
+if (run('jobs-lead')) {
+  checked['jobs-lead'] = { pages: 0, leads: 0, links: 0, baselined: 0 };
+  const MAX_WORDS = 60;
+  const MAX_LINKS = 3;
+  const MONTHS = 'january|february|march|april|may|june|july|august|september|october|november|december';
+  const BANNED_RE = new RegExp('\\b(latest|newest|this week|this month|this year|this (?:' + MONTHS + '))\\b', 'i');
+
+  let tracked;
+  try {
+    tracked = require('child_process')
+      .execFileSync('git', ['ls-files', 'pages/*.html'], { cwd: root, encoding: 'utf8' })
+      .split('\n').map(l => l.trim()).filter(Boolean);
+  } catch (e) {
+    tracked = allHtml.map(rel).filter(p => p.startsWith('pages/'));
+  }
+  tracked = tracked.filter(p => /^pages\/[^/]+\.html$/.test(p));
+
+  const rrSrc = fs.readFileSync(path.join(root, 'pages', 'recent-repairs.html'), 'utf8');
+  const rrIds = new Set([...rrSrc.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+
+  const BASELINE_PATH = path.join(root, 'test', 'jobs-lead-baseline.json');
+  let baseline = {};
+  try {
+    baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'));
+  } catch (e) {
+    issues.push(`[JOBS-LEAD] cannot read test/jobs-lead-baseline.json: ${e.message}`);
+  }
+  checked['jobs-lead'].baselined = Object.keys(baseline).length;
+
+  for (const relPath of tracked) {
+    const abs = path.join(root, relPath);
+    if (!fs.existsSync(abs)) continue;
+    const content = fs.readFileSync(abs, 'utf8');
+    const h2 = content.indexOf('<h2 id="jobs-title"');
+    if (h2 === -1) continue;
+    checked['jobs-lead'].pages++;
+    const headEnd = content.indexOf('</div>', h2);
+    const head = content.slice(h2, headEnd === -1 ? content.length : headEnd);
+    const lead = head.match(/<p\b[^>]*>([\s\S]*?)<\/p>/);
+    const listed = Object.prototype.hasOwnProperty.call(baseline, relPath);
+    let softFail = false;
+    if (lead) {
+      checked['jobs-lead'].leads++;
+      const text = lead[1].replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+      const words = text ? text.split(' ').length : 0;
+      if (words > MAX_WORDS) {
+        softFail = true;
+        if (!listed) issues.push(`[JOBS-LEAD] ${relPath}: rule a (length), lead is ${words} words, limit ${MAX_WORDS}. Shorten it to name at most a few highlighted jobs, or, for a deliberate hold, list the page in test/jobs-lead-baseline.json with a reason.`);
+      }
+      const banned = text.match(BANNED_RE);
+      if (banned) {
+        softFail = true;
+        if (!listed) issues.push(`[JOBS-LEAD] ${relPath}: rule b (wording), lead contains "${banned[1]}"; a lead must never claim to be current. Reword it, or list the page in test/jobs-lead-baseline.json with a reason.`);
+      }
+
+      const leadLinks = [...lead[1].matchAll(/<a\b[^>]*\shref="recent-repairs\.html#([^"]*)"/g)].map(m => m[1]);
+      checked['jobs-lead'].links += leadLinks.length;
+      if (leadLinks.length > MAX_LINKS) {
+        issues.push(`[JOBS-LEAD] ${relPath}: rule c (link count), lead links ${leadLinks.length} jobs, limit ${MAX_LINKS}.`);
+      }
+      if (leadLinks.length) {
+        // The page's own tiles: a.v2-link hrefs inside article.v2-job elements.
+        const tileIds = new Set();
+        for (const art of content.matchAll(/<article class="v2-job[^"]*"[^>]*>([\s\S]*?)<\/article>/g)) {
+          for (const m of art[1].matchAll(/<a\b[^>]*class="v2-link"[^>]*\shref="recent-repairs\.html#([^"]*)"|<a\b[^>]*\shref="recent-repairs\.html#([^"]*)"[^>]*class="v2-link"/g)) {
+            tileIds.add(m[1] || m[2]);
+          }
+        }
+        for (const id of leadLinks) {
+          if (!rrIds.has(id)) {
+            issues.push(`[JOBS-LEAD] ${relPath}: rule d (resolves), lead links recent-repairs.html#${id} but no id="${id}" exists on pages/recent-repairs.html.`);
+          }
+          if (!tileIds.has(id)) {
+            issues.push(`[JOBS-LEAD] ${relPath}: rule d (is a tile), lead links recent-repairs.html#${id} but no v2-link tile on this page points to it; a highlighted job must be one of the page's own tiles.`);
+          }
+        }
+      }
+    }
+    if (listed && !softFail) {
+      issues.push(`[JOBS-LEAD] ${relPath} passes rules a and b but is still listed in test/jobs-lead-baseline.json. Remove it from the baseline.`);
+    }
+  }
+  const trackedSet = new Set(tracked);
+  for (const relPath of Object.keys(baseline)) {
+    if (!trackedSet.has(relPath) && !fs.existsSync(path.join(root, relPath))) {
+      issues.push(`[JOBS-LEAD] ${relPath} is listed in test/jobs-lead-baseline.json but the file does not exist. Remove it from the baseline.`);
+    }
+  }
+}
+
 // ── Report ────────────────────────────────────────────────────────────────────
 // Informational title-length report — printed regardless of enforced-check
 // outcome, and never affects the exit code.
@@ -4406,5 +4516,6 @@ if (checked['testimonial-hub-cap']) {
 if (checked['hub-redesign'])         parts.push(`hub redesign ratchet held: ${checked['hub-redesign'].hubs} hub pages (${checked['hub-redesign'].v2} on the v2 template), ${checked['hub-redesign'].baselined} baselined as not yet redesigned`);
 if (checked['brand-tile-links'])     parts.push(`brand-hub job tiles whose photo has a recent-repairs entry link to it: ${checked['brand-tile-links'].linked} of ${checked['brand-tile-links'].tiles} tiles on ${checked['brand-tile-links'].pages} brand hubs`);
 if (checked['picture-source-parity']) parts.push(`<picture> source and img show the same image on ${checked['picture-source-parity'].pictures} pictures across ${checked['picture-source-parity'].files} files`);
+if (checked['jobs-lead'])            parts.push(`jobs-lead: ${checked['jobs-lead'].leads} Recent Repairs leads checked on ${checked['jobs-lead'].pages} pages with a jobs section (${checked['jobs-lead'].links} highlighted-job links, each a tile with a recent-repairs card; ${checked['jobs-lead'].baselined} pages baselined for length/wording)`);
 if (checked['title-length'])         parts.push(`title-length: ${checked['title-length'].offenders.length}/${checked['title-length'].scanned} titles > ${checked['title-length'].limit} chars (informational)`);
 console.log(`content-integrity: ${parts.join('; ')}.`);
