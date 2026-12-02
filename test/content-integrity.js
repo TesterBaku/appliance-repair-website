@@ -488,7 +488,7 @@
  *                    legacy layout unnoticed. Text scan of tracked files only, so a
  *                    scratch .html in the tree is ignored.
  *
- *   jobs-lead      — on every tracked page under pages/ that has `<h2 id="jobs-title"`, the
+ *   jobs-lead:     on every tracked page under pages/ that has `<h2 id="jobs-title"`, the
  *                    optional lead `<p>` after that h2 (inside its `.v2-head`) is held to
  *                    four rules. (a) At most 60 words once tags are stripped. (b) No
  *                    "latest", "newest", "this week", "this month", "this year" or "this
