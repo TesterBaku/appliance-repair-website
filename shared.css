@@ -952,7 +952,10 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .v2-jobs--city .v2-link, .v2 .v2-job .v2-link { display: block; padding: 10px 0; line-height: 1.5; }
 .v2 .v2-jobs--city .v2-link .v2-ico, .v2 .v2-job .v2-link .v2-ico { display: inline-block; vertical-align: -4px; margin-left: 6px; }
 /* Two-column brand-hub tiles are ~158px wide on a phone: one step smaller so a long label ("Appliance repair in Lake Forest") wraps to two lines, not three */
-@media (max-width: 480px) { .v2 .v2-jobs--brand .v2-link { font-size: 13px; } }
+/* The second link on a tile is the supporting one: lighter weight and the muted token (5.4:1 on ice, 5.9:1 on white) so "See this repair" reads as primary; hover keeps the .v2-link hover colour */
+.v2 .v2-job .v2-link + .v2-link { font-weight: 500; color: var(--muted); }
+.v2 .v2-job .v2-link + .v2-link:hover { color: var(--ember-dark); }
+@media (max-width: 480px) { .v2 .v2-jobs--brand .v2-link, .v2 .v2-job .v2-link + .v2-link { font-size: 13px; } }
 .v2 .v2-arrow-link .v2-ico { width: 16px; height: 16px; vertical-align: -3px; }
 @media (max-width: 768px) {
   .v2 .v2-brands--services { grid-template-columns: repeat(2, minmax(0, 1fr)); }

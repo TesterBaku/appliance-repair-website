@@ -70,6 +70,7 @@
     .repair-card { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); transition: transform 0.18s, box-shadow 0.18s; }
     .repair-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.11); }
     .repair-card[hidden] { display: none; }
+    .repair-card:target { outline: 3px solid var(--brand-dark); outline-offset: 3px; }
     .repair-card[id] { scroll-margin-top: 260px; }
     /* Orphan centering: the grid is 3-col at desktop and the visible count changes with the
        filter chips, so a static nth-child rule can't target "last visible card". The filter
@@ -1476,7 +1477,7 @@
         <div class="repair-card" id="job-lg-washer-drain-pump-lake-forest" data-appliance="washer" data-brand="lg" data-city="lake-forest">
           <picture>
             <source srcset="../images/real/business/completed-repair-washer-lg-drain-pump-lake-forest-480w.webp 480w, ../images/real/business/completed-repair-washer-lg-drain-pump-lake-forest.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
-            <img class="card-photo" style="object-fit:contain;" src="../images/real/business/completed-repair-washer-lg-drain-pump-lake-forest.jpg" alt="From the drain pump replacement on an LG washer in Lake Forest: a stainless front-load washer with its top panel removed, exposing the wiring and hoses on top, and its door open showing the drum." width="768" height="1024" loading="lazy">
+            <img class="card-photo" style="object-fit:contain;" src="../images/real/business/completed-repair-washer-lg-drain-pump-lake-forest.jpg" alt="LG front-load washer with its top panel removed and its door open" width="768" height="1024" loading="eager" fetchpriority="high">
           </picture>
           <div class="card-body">
             <div class="card-pill">Lake Forest, CA</div>
@@ -2609,7 +2610,7 @@
           </div>
         </div>
         <!-- Card: Thermador range burner ignition repair (Orange) -->
-        <div class="repair-card" data-appliance="range" data-brand="thermador" data-city="orange">
+        <div class="repair-card" id="job-range-thermador-burner-ignition-orange" data-appliance="range" data-brand="thermador" data-city="orange">
           <picture>
             <source srcset="../images/real/business/completed-repair-range-thermador-burner-ignition-orange-480w.webp 480w, ../images/real/business/completed-repair-range-thermador-burner-ignition-orange.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-range-thermador-burner-ignition-orange.jpg" alt="Stainless Thermador pro-style gas range pulled forward with its backguard raised, showing the star-shaped cast-iron burner grates, during a burner ignition repair in Orange, CA" width="768" height="1024" loading="lazy">
@@ -2622,7 +2623,7 @@
           </div>
         </div>
         <!-- Card: GE Monogram refrigerator maintenance (Orange), same home as the Thermador range job -->
-        <div class="repair-card" data-appliance="refrigerator" data-brand="ge" data-city="orange">
+        <div class="repair-card" id="job-refrigerator-monogram-water-filter-condenser-orange" data-appliance="refrigerator" data-brand="ge" data-city="orange">
           <picture>
             <source srcset="../images/real/business/completed-repair-refrigerator-monogram-water-filter-condenser-orange-480w.webp 480w, ../images/real/business/completed-repair-refrigerator-monogram-water-filter-condenser-orange.webp 520w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-refrigerator-monogram-water-filter-condenser-orange.jpg" alt="Stainless built-in GE Monogram side-by-side refrigerator fitted between oak cabinets in an Orange, CA kitchen after a water filter replacement and condenser coil cleaning" width="520" height="1024" loading="lazy">
@@ -2739,7 +2740,7 @@
           </div>
         </div>
         <!-- Card: LG washer drain pump replacement (Santa Ana) -->
-        <div class="repair-card" data-appliance="washer" data-brand="lg" data-city="santa-ana">
+        <div class="repair-card" id="job-washer-lg-drain-pump-santa-ana" data-appliance="washer" data-brand="lg" data-city="santa-ana">
           <picture>
             <source srcset="../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana-480w.webp 480w, ../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana.jpg" alt="White LG front-load washer with a genuine LG replacement drain pump in its box on top during a Santa Ana repair" width="768" height="1024" loading="lazy">
@@ -2791,7 +2792,7 @@
           </div>
         </div>
         <!-- Card: Whirlpool dishwasher door adjustment (Mission Viejo) -->
-        <div class="repair-card" data-appliance="dishwasher" data-brand="whirlpool" data-city="mission-viejo">
+        <div class="repair-card" id="job-dishwasher-whirlpool-door-mission-viejo" data-appliance="dishwasher" data-brand="whirlpool" data-city="mission-viejo">
           <picture>
             <source srcset="../images/real/business/completed-repair-dishwasher-whirlpool-door-mission-viejo-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-whirlpool-door-mission-viejo.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-dishwasher-whirlpool-door-mission-viejo.jpg" alt="Stainless Whirlpool built-in dishwasher with its door realigned to close flush under the counter in a Mission Viejo kitchen" width="768" height="1024" loading="lazy">
@@ -2846,7 +2847,7 @@
         <div class="repair-card" id="job-range-wolf-cooktop-newport-beach" data-appliance="range" data-brand="wolf" data-city="newport-beach">
           <picture>
             <source srcset="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-800w.webp 800w, ../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
-            <img class="card-photo" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf 6-burner professional gas range serviced in a Newport Beach kitchen with hex tile backsplash and signature red knobs" width="1200" height="900" fetchpriority="high">
+            <img class="card-photo" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf 6-burner professional gas range serviced in a Newport Beach kitchen with hex tile backsplash and signature red knobs" width="1200" height="900" loading="lazy">
           </picture>
           <div class="card-body">
             <div class="card-pill">Wolf · Range</div>
@@ -2984,7 +2985,7 @@
         </div>
 
         <!-- Card 9: LG dryer no-heat, opened on site (Santa Ana) -->
-        <div class="repair-card" data-appliance="dryer" data-brand="lg" data-city="santa-ana">
+        <div class="repair-card" id="job-dryer-lg-not-heating-santa-ana" data-appliance="dryer" data-brand="lg" data-city="santa-ana">
           <picture>
             <source srcset="../images/real/business/completed-repair-dryer-lg-not-heating-santa-ana-480w.webp 480w, ../images/real/business/completed-repair-dryer-lg-not-heating-santa-ana.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-dryer-lg-not-heating-santa-ana.jpg" alt="LG front-load dryer opened up on site in Santa Ana to diagnose a no-heat fault" width="768" height="1024" loading="lazy">
@@ -2998,7 +2999,7 @@
         </div>
 
         <!-- Card 10: LG dryer overheated exhaust grille (Santa Ana) -->
-        <div class="repair-card" data-appliance="dryer" data-brand="lg" data-city="santa-ana">
+        <div class="repair-card" id="job-dryer-lg-exhaust-grille-santa-ana" data-appliance="dryer" data-brand="lg" data-city="santa-ana">
           <picture>
             <source srcset="../images/real/business/completed-repair-dryer-lg-exhaust-grille-santa-ana-480w.webp 480w, ../images/real/business/completed-repair-dryer-lg-exhaust-grille-santa-ana.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-dryer-lg-exhaust-grille-santa-ana.jpg" alt="Heat scorching around the rear exhaust grille inside an LG dryer drum in Santa Ana" width="768" height="1024" loading="lazy">
@@ -3012,7 +3013,7 @@
         </div>
 
         <!-- Card 11: LG dryer motor and blower inspection (Santa Ana) -->
-        <div class="repair-card" data-appliance="dryer" data-brand="lg" data-city="santa-ana">
+        <div class="repair-card" id="job-dryer-lg-motor-blower-santa-ana" data-appliance="dryer" data-brand="lg" data-city="santa-ana">
           <picture>
             <source srcset="../images/real/business/completed-repair-dryer-lg-motor-blower-santa-ana-480w.webp 480w, ../images/real/business/completed-repair-dryer-lg-motor-blower-santa-ana.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
             <img class="card-photo" src="../images/real/business/completed-repair-dryer-lg-motor-blower-santa-ana.jpg" alt="LG dryer drive motor, blower housing, and wiring exposed during diagnosis in Santa Ana" width="768" height="1024" loading="lazy">
