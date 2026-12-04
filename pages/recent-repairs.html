@@ -71,7 +71,9 @@
     .repair-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.11); }
     .repair-card[hidden] { display: none; }
     .repair-card:target { outline: 3px solid var(--brand-dark); outline-offset: 3px; }
-    .repair-card[id] { scroll-margin-top: 260px; }
+    /* Deep links from the hub tiles land here: clear the fixed nav plus the sticky filter bar
+       (it ends at y=253 at 1150px and wider) with room for the 3px :target ring. */
+    .repair-card[id] { scroll-margin-top: 272px; }
     /* Orphan centering: the grid is 3-col at desktop and the visible count changes with the
        filter chips, so a static nth-child rule can't target "last visible card". The filter
        script below computes it and toggles this class on whichever card is currently alone on
@@ -101,7 +103,11 @@
     /* scrollIntoView margins: the box's own 64px bottom padding already clears the 56px sticky
        mobile bar, so only a little extra is needed; the top margin clears the fixed nav and the
        sticky filter bar. */
-    .gallery-empty { scroll-margin-top: 260px; scroll-margin-bottom: 16px; }
+    .gallery-empty { scroll-margin-top: 272px; scroll-margin-bottom: 16px; }
+    /* Between 769px and 1149px the chips wrap and the sticky bar ends near y=357. */
+    @media (min-width: 769px) and (max-width: 1149px) {
+      .repair-card[id], .gallery-empty { scroll-margin-top: 372px; }
+    }
     .gallery-empty-text { margin: 0; }
     .gallery-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 12px; }
 
