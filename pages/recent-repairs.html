@@ -3475,6 +3475,20 @@
           revealEmpty();
         });
       });
+
+      // Hub tiles deep-link to a card (#job-...). The browser scrolls to it at load, but Inter can
+      // swap in afterwards and reflow the hero, leaving the card under the sticky filter bar.
+      // Re-align once fonts are ready, unless the visitor has already started scrolling.
+      if (location.hash && document.fonts && document.fonts.ready) {
+        let target = null;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { target = null; }
+        if (target && target.classList.contains('repair-card')) {
+          let moved = false;
+          const stop = function () { moved = true; };
+          ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, stop, { once: true, passive: true }); });
+          document.fonts.ready.then(function () { if (!moved) target.scrollIntoView({ block: 'start' }); });
+        }
+      }
     })();
   </script>
 
