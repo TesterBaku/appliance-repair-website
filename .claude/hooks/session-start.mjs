@@ -27,7 +27,7 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
    is blocked by .husky/pre-push; committing
    on master locally is not, so branch FIRST.
 2. Added, removed or renamed an .html file? Run \`npm run build:sitemap\` and commit it.
-   Nothing checks sitemap freshness.
+   \`npm test\` fails if the committed <loc> set is stale (build-sitemap.js --check).
 3. Added, removed or renamed an \`articles/article-*.html\`? Also run \`npm run build:search\`
    and commit \`pagefind/\`. Nothing checks index freshness.
 4. Edited anything in \`articles/\`? Bump BOTH \`article:modified_time\` and the JSON-LD

@@ -150,10 +150,32 @@ function collectFiles(dir, files = []) {
   return files;
 }
 
+// Drop every file git ignores. EXCLUDE_DIRS above names the known local-only folders, but a
+// name list cannot keep up: `.audits/redesign-preview/*.main.html` (gitignored scratch previews)
+// sat on the disk of the machine that rebuilt the sitemap in #1016, were published as two <loc>
+// entries, and Google reported both as 404 (found in the 2026-12-05 indexing read). Asking git
+// covers every ignored path, present and future. A new page that is untracked but not ignored
+// (the normal state of a new page before its first commit) is kept. One `git check-ignore
+// --stdin` call for the whole list; without git, nothing is filtered (same fallback as above).
+function dropIgnored(absPaths) {
+  if (!absPaths.length) return absPaths;
+  const relPaths = absPaths.map(abs => path.relative(ROOT, abs).replace(/\\/g, '/'));
+  let out = '';
+  try {
+    out = execSync('git check-ignore --stdin', { cwd: ROOT, input: relPaths.join('\n') + '\n', encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+  } catch (err) {
+    // Exit code 1 means "none of the paths is ignored": not an error.
+    if (err && err.status === 1) return absPaths;
+    if (err && typeof err.stdout === 'string') out = err.stdout; else return absPaths;
+  }
+  const ignored = new Set(out.split('\n').map(s => unquoteGitPath(s.trim())).filter(Boolean));
+  return absPaths.filter((abs, i) => !ignored.has(relPaths[i]));
+}
+
 // Local calendar date, not UTC: a page created after 17:00 Pacific used to get tomorrow's
 // date from toISOString() (P6-40). toIsoWithOffset() renders in the machine's own zone.
 const today = toIsoWithOffset(new Date()).slice(0, 10);
-const files = collectFiles(ROOT);
+const files = dropIgnored(collectFiles(ROOT));
 
 const urls = files.map(abs => {
   const rel = path.relative(ROOT, abs).replace(/\\/g, '/');
@@ -184,5 +206,25 @@ ${entries}
 </urlset>
 `;
 
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
-console.log(`sitemap.xml written — ${urls.length} URLs`);
+// --check (run by `npm test`): compare the URL set this script would write with the committed
+// sitemap.xml, without writing. It compares <loc> only, never <lastmod>, which legitimately
+// depends on the working tree (see lastmod() above). In CI's clean checkout it fails on a <loc>
+// whose file does not exist in the repo (the #1016 leak) and on a page added, removed or renamed
+// without a rebuild.
+if (process.argv.includes('--check')) {
+  const committed = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const have = new Set([...committed.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim()));
+  const want = new Set(urls.map(u => u.loc));
+  const extra = [...have].filter(l => !want.has(l));
+  const missing = [...want].filter(l => !have.has(l));
+  if (extra.length || missing.length) {
+    for (const l of extra) console.error(`  sitemap.xml lists a URL with no indexable page behind it: ${l}`);
+    for (const l of missing) console.error(`  sitemap.xml is missing an indexable page: ${l}`);
+    console.error(`FAIL sitemap: ${extra.length} extra, ${missing.length} missing. Run \`npm run build:sitemap\` and commit sitemap.xml.`);
+    process.exit(1);
+  }
+  console.log(`PASS sitemap: ${want.size} URLs match sitemap.xml`);
+} else {
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
+  console.log(`sitemap.xml written — ${urls.length} URLs`);
+}
