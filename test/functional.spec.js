@@ -666,6 +666,37 @@ test.describe('Contact page', () => {
   });
 });
 
+// ─── FAQ accordion keeps the tapped question in view (owner, 2026-11-15) ─────────────────
+// Opening row 2 closes row 1's long answer ABOVE it; without compensation the tapped question
+// slid up and off a phone screen (measured top = -94 on the Samsung hub at 375). site.js now
+// scrolls by the shift, so the question stays where it was tapped. One v2 hub and the legacy
+// homepage FAQ, which share the same handler.
+test.describe('FAQ accordion keeps the tapped question in view (mobile 375px)', () => {
+  for (const path of ['/pages/samsung-appliance-repair-orange-county.html', '/']) {
+    test(`tapped question stays put when an open answer above it closes: ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const items = page.locator('.faq-item:has(> button.faq-q)');
+      // Open row 1 (some pages ship it pre-opened) so a long answer sits above row 2.
+      if (!(await items.nth(0).evaluate(el => el.classList.contains('open')))) {
+        await items.nth(0).locator('button.faq-q').click();
+      }
+      await expect(items.nth(0)).toHaveClass(/\bopen\b/);
+      const q2 = items.nth(1).locator('button.faq-q');
+      // Park row 2's question 300px from the top of the viewport, with row 1's answer above it.
+      await q2.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 300));
+      const before = await q2.evaluate(el => el.getBoundingClientRect().top);
+      expect(Math.abs(before - 300)).toBeLessThanOrEqual(2);
+      await q2.click();
+      await expect(items.nth(1)).toHaveClass(/\bopen\b/);
+      await expect(items.nth(0)).not.toHaveClass(/\bopen\b/);
+      const after = await q2.evaluate(el => el.getBoundingClientRect().top);
+      expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
+    });
+  }
+});
+
 // ─── FAQ page ─────────────────────────────────────────────────────────────────
 test.describe('FAQ page', () => {
   test.beforeEach(async ({ page }) => {
