@@ -243,12 +243,23 @@
       if (icon) icon.setAttribute('aria-hidden', 'true');
       btn.addEventListener('click', function () {
         var isOpen = item.classList.contains('open');
+        // Closing a long open answer ABOVE the tapped row shortens the page above it, which
+        // would slide the tapped question up and off the screen (owner report 2026-11-15:
+        // top = -94 on a phone). Note where the question sits, toggle, then scroll by however
+        // far it moved so it stays exactly where the reader tapped it. When nothing above
+        // changes (or the browser's own scroll anchoring already compensated) the shift is 0.
+        var topBefore = btn.getBoundingClientRect().top;
         items.forEach(function (i) {
           i.classList.remove('open');
           var q = i.querySelector('.faq-q');
           if (q && q.tagName === 'BUTTON') q.setAttribute('aria-expanded', 'false');
         });
         if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        var shift = btn.getBoundingClientRect().top - topBefore;
+        if (Math.abs(shift) >= 1) {
+          try { window.scrollBy({ top: shift, left: 0, behavior: 'instant' }); }
+          catch (err) { window.scrollBy(0, shift); }
+        }
       });
     });
   }
