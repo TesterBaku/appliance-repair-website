@@ -48,8 +48,9 @@
  *
  * RATING GUARD (owner decision 2026-12-05, P6-69): the site states the Google rating
  * as "5.0" (AggregateRating "ratingValue", the hero "5.0 &middot; N Google reviews"
- * span and its "5.0, N Google reviews" aria-label, and the "N Google reviews, rated
- * 5.0" prose). Linda Warren (2026-12-04) is the first 4-star Google review in the
+ * span and its "5.0, N Google reviews" aria-label, the "N Google reviews, rated
+ * 5.0" prose, the about page's "5.0 ★★★★★ · N Google reviews" line, the "5.0-rated"
+ * meta descriptions, and the testimonials page's "Average Google Rating" stat). Linda Warren (2026-12-04) is the first 4-star Google review in the
  * pool, so the true mean is no longer exactly 5; it is 4.994, which still rounds to
  * 5.0 at one decimal, as Google's own listing displays it. The guard computes the mean
  * of every Google rating in the pool, rounds it to one decimal, and fails (in every
@@ -167,6 +168,9 @@ const RATING_SURFACES = [
   { name: 'hero "R &middot; N Google reviews" span', regex: /(\d\.\d) &middot; \d+ Google reviews/g },
   { name: 'hero "R, N Google reviews" aria-label', regex: /(\d\.\d), \d+ Google reviews/g },
   { name: '"N Google reviews, rated R" prose', regex: /\d+ Google reviews[^<."]{0,60}?, rated (\d\.\d)/g },
+  { name: 'about-page "R ★★★★★ · N Google reviews" line', regex: /(\d\.\d) ★+ · \d+ Google reviews/g },
+  { name: '"R-rated" meta description', regex: /\b(\d\.\d)-rated\b/g },
+  { name: 'testimonials-page "Average Google Rating" stat', regex: /&#9733; (\d\.\d)<\/div>\s*<div[^>]*>\s*Average Google Rating/g },
 ];
 const RETIRED_PHRASE = /verified 5-star Google reviews/gi;
 
