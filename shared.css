@@ -948,9 +948,14 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 /* The maps link shares the caption with a sentence, so it is underlined like any in-text link */
 .v2 .v2-map figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* City pages only (.v2-jobs--city, .v2-arrow-link, .v2-brands--services): job-tile links keep the arrow right after the label's last word when the label wraps, instead of pinned to the far edge, and an inline text link ends in the same SVG arrow as the other links */
-.v2 .v2-jobs--city .v2-link { display: block; padding: 10px 0; line-height: 1.5; }
-.v2 .v2-jobs--city .v2-link .v2-ico { display: inline-block; vertical-align: -4px; margin-left: 6px; }
+/* Every job tile on v2 pages (.v2-job, which covers the hub and city grids) plus .v2-jobs--city, .v2-arrow-link and .v2-brands--services: job-tile links keep the arrow right after the label's last word when the label wraps, instead of pinned to the far edge, and an inline text link ends in the same SVG arrow as the other links */
+.v2 .v2-jobs--city .v2-link, .v2 .v2-job .v2-link { display: block; padding: 10px 0; line-height: 1.5; }
+.v2 .v2-jobs--city .v2-link .v2-ico, .v2 .v2-job .v2-link .v2-ico { display: inline-block; vertical-align: -4px; margin-left: 6px; }
+/* Tile links: "See this repair" (a link to this job's card on the gallery page) is the primary link; every other tile link is quieter (weight 500, the muted token, 5.9:1 on white, ember-dark on hover), and the two stacked 44px hit areas keep a 4px gap. On a phone, links that sit in a two-column grid (.v2-jobs other than the single-column .v2-jobs--text) drop to 13px so a long label wraps to two lines, not three. */
+.v2 .v2-job .v2-job-links { gap: 4px; }
+.v2 .v2-job .v2-link:not([href^="recent-repairs.html#"]) { font-weight: 500; color: var(--muted); }
+.v2 .v2-job .v2-link:not([href^="recent-repairs.html#"]):hover { color: var(--ember-dark); }
+@media (max-width: 480px) { .v2 .v2-jobs:not(.v2-jobs--text) .v2-link:not([href^="recent-repairs.html#"]) { font-size: 13px; } }
 .v2 .v2-arrow-link .v2-ico { width: 16px; height: 16px; vertical-align: -3px; }
 @media (max-width: 768px) {
   .v2 .v2-brands--services { grid-template-columns: repeat(2, minmax(0, 1fr)); }

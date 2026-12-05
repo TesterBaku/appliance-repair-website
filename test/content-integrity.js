@@ -4302,7 +4302,7 @@ if (run('brand-tile-links')) {
       if (!id) continue;
       const a = t.match(/<a class="v2-link" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
       const want = 'recent-repairs.html#' + id;
-      if (!a || a[1] !== want || !/^See this repair\b/.test(a[2].trim())) {
+      if (!a || a[1] !== want || !/^See this repair\b/.test(a[2].replace(/<[^>]*>/g, '').trim())) {
         issues.push(`[BRAND-TILE-LINKS] ${rel(f)}: the tile for ${stemOf(im[1])} has an entry on pages/recent-repairs.html (#${id}) but links to ${a ? a[1] : 'nothing'}; it must link to ${want} with the label "See this repair".`);
       } else checked['brand-tile-links'].linked++;
     }
