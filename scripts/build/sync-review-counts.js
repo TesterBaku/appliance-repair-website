@@ -44,7 +44,8 @@
  *     pages/freezer-repair-orange-county.html: --check named it, apply restored it.
  *     v2 pages carry no "Read all N reviews" link.
  *   - "Read all N reviews" link text
- *   - the testimonials-page "Verified Google Reviews" stat number
+ *   - the testimonials-page "Google Reviews" stat number (labelled "Verified Google
+ *     Reviews" until 2026-12-05)
  *
  * RATING GUARD (owner decision 2026-12-05, P6-69): the site states the Google rating
  * as "5.0" (AggregateRating "ratingValue", the hero "5.0 &middot; N Google reviews"
@@ -136,8 +137,8 @@ const SURFACES = [
     regex: /Read all (\d+) reviews/g,
   },
   {
-    name: 'testimonials-page "Verified Google Reviews" stat number',
-    regex: />(\d+)<\/div>\s*<div[^>]*>\s*Verified Google Reviews/g,
+    name: 'testimonials-page "Google Reviews" stat number',
+    regex: />(\d+)<\/div>\s*<div[^>]*>\s*Google Reviews<\/div>/g,
   },
 ];
 
@@ -169,7 +170,8 @@ const RATING_SURFACES = [
   { name: 'hero "R, N Google reviews" aria-label', regex: /(\d\.\d), \d+ Google reviews/g },
   { name: '"N Google reviews, rated R" prose', regex: /\d+ Google reviews[^<."]{0,60}?, rated (\d\.\d)/g },
   { name: 'about-page "R ★★★★★ · N Google reviews" line', regex: /(\d\.\d) ★+ · \d+ Google reviews/g },
-  { name: '"R-rated" meta description', regex: /\b(\d\.\d)-rated\b/g },
+  // Meta tags only, so an article sentence such as "a 4.5-rated model" can never trip it.
+  { name: '"R-rated" meta description', regex: /<meta\s[^>]*?content="[^"]*?\b(\d\.\d)-rated\b/g },
   { name: 'testimonials-page "Average Google Rating" stat', regex: /&#9733; (\d\.\d)<\/div>\s*<div[^>]*>\s*Average Google Rating/g },
 ];
 const RETIRED_PHRASE = /verified 5-star Google reviews/gi;
@@ -190,6 +192,13 @@ function findRatingIssues(content, shown) {
       const value = s.inner ? (m[0].match(s.inner) || [])[1] : m[1];
       if (value !== shown) issues.push(`${s.name} states "${value}", pool mean rounds to "${shown}"`);
     }
+  }
+  // An AggregateRating the object regex cannot read (e.g. one holding a nested object)
+  // must fail loudly rather than be skipped.
+  const aggregateTotal = (content.match(/"AggregateRating"/g) || []).length;
+  const aggregateRead = (content.match(RATING_SURFACES[0].regex) || []).length;
+  if (aggregateRead !== aggregateTotal) {
+    issues.push(`${aggregateTotal - aggregateRead} AggregateRating block(s) the guard cannot read; keep each one a flat object`);
   }
   const retired = content.match(RETIRED_PHRASE);
   if (retired) issues.push(`retired phrase "verified 5-star Google reviews" x${retired.length}`);
