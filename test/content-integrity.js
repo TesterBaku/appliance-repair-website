@@ -9,7 +9,7 @@
  *                    `data/testimonials.json` `_meta.sources.google.publishedCount`
  *                    (what the site currently claims). This check parses only that one
  *                    JSON-LD field; it does NOT touch the prose count surfaces (the
- *                    "N verified 5-star Google reviews" copy, "Read all N reviews",
+ *                    "N Google reviews, rated 5.0" copy, "Read all N reviews",
  *                    hero-rating text/aria-label, the testimonials stat, or the
  *                    meta/og/twitter descriptions) — those are enforced separately by
  *                    `scripts/build/sync-review-counts.js --check`, which rewrites them
