@@ -199,7 +199,7 @@ Acceptable spread within a row: roughly 1.5× (e.g., 25-word and 40-word OK; 25-
   **Still never permitted:** inferring a city from the reviewer's display name, surname, profile photo, or a guess about where a brand sells well.
 
   **Not retroactive.** Existing `"Orange County, CA"` labels stay as they are unless someone establishes both parts of the bar for that specific review. Do not sweep the pool relabelling records from memory.
-- Star rating: always render 5 stars (all transcribed pool reviews are verified 5-star Google reviews).
+- Star rating: always render 5 stars (only 5-star reviews are ever displayed; step 1 excludes the rest).
 - Light typo/grammar editing is allowed for reviews flagged `bodyHasTypos: true`. No paraphrasing or substantive rewording.
 - For Yelp records with a `previousBody` field, display only `body` (the current version). `previousBody` is reference-only.
 

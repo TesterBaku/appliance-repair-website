@@ -28,21 +28,39 @@
  *
  * SURFACES KEPT IN SYNC (site-wide, every .html file that carries them):
  *   - AggregateRating "reviewCount" in JSON-LD
- *   - "N verified 5-star Google reviews" prose (also covers the testimonials-page
- *     meta description / og:description / twitter:description, which embed this
- *     same phrase, and the hub-page "From our N verified 5-star Google reviews" variant)
- *   - "N Google reviews" hero-rating copy AND the matching aria-label
+ *   - "N Google reviews" everywhere it appears: the v2 hub/city "From our N Google
+ *     reviews" heading line, the "N Google reviews, rated 5.0" prose where no rating
+ *     pill sits nearby (7 older-template "From our" lines, "Backed by N Google reviews,
+ *     rated 5.0." on three brand hubs, the homepage reviews link, the testimonials-page
+ *     meta description / og:description / twitter:description), the testimonials hero,
+ *     and the hero-rating copy AND the matching aria-label
  *     (aria-label="5.0, N Google reviews, rated 5 out of 5"; it starts with the
  *     visible "5.0 · N Google reviews" text so the accessible name contains the label)
  *     The v2 hub template (`<main class="v2">`) is covered by these same two regexes:
  *     its hero `a.v2-rating` (aria-label="5.0, N Google reviews, rated 5 out of 5" and
  *     `<span>5.0 &middot; N Google reviews</span>`), the `a.v2-rating` under the reviews
- *     (aria-label ending ". Opens Google", same span) and the "From our N verified
- *     5-star Google reviews" heading line. Verified by corrupting each one on
+ *     (aria-label ending ". Opens Google", same span) and the "From our N Google
+ *     reviews" heading line. Verified by corrupting each one on
  *     pages/freezer-repair-orange-county.html: --check named it, apply restored it.
  *     v2 pages carry no "Read all N reviews" link.
  *   - "Read all N reviews" link text
- *   - the testimonials-page "Verified Google Reviews" stat number
+ *   - the testimonials-page "Google Reviews" stat number (labelled "Verified Google
+ *     Reviews" until 2026-12-05)
+ *
+ * RATING GUARD (owner decision 2026-12-05, P6-69): the site states the Google rating
+ * as "5.0" (AggregateRating "ratingValue", the hero "5.0 &middot; N Google reviews"
+ * span and its "5.0, N Google reviews" aria-label, the "N Google reviews, rated
+ * 5.0" prose, the about page's "5.0 ★★★★★ · N Google reviews" line, the "5.0-rated"
+ * meta descriptions, and the testimonials page's "Average Google Rating" stat). Linda Warren (2026-12-04) is the first 4-star Google review in the
+ * pool, so the true mean is no longer exactly 5; it is 4.994, which still rounds to
+ * 5.0 at one decimal, as Google's own listing displays it. The guard computes the mean
+ * of every Google rating in the pool, rounds it to one decimal, and fails (in every
+ * mode, before anything is written) if any of those surfaces states a different
+ * value. It never rewrites a rating: the day the mean rounds to 4.9, the wording and
+ * the schema need an owner decision, not a silent edit. The pool is the proxy for the
+ * listing (capturedCount equals totalReviewsOnListing whenever a batch is current).
+ * It also fails on the retired phrase "verified 5-star Google reviews", which became
+ * false once a 4-star review existed.
  *
  * EXPLICITLY OUT OF SCOPE: the "All (N)" filter pill on pages/testimonials.html. That
  * counts DISPLAYED CARDS on the curated page, not the GBP total, and is enforced
@@ -111,11 +129,7 @@ const SURFACES = [
     regex: /"reviewCount"\s*:\s*"(\d+)"/g,
   },
   {
-    name: 'N verified 5-star Google reviews (prose / meta description / og / twitter)',
-    regex: /\b(\d+) verified 5-star Google reviews/g,
-  },
-  {
-    name: 'N Google reviews (hero-rating copy + aria-label)',
+    name: 'N Google reviews (rated-5.0 prose, meta descriptions, hero-rating copy + aria-label)',
     regex: /\b(\d+) Google reviews\b/g,
   },
   {
@@ -123,8 +137,8 @@ const SURFACES = [
     regex: /Read all (\d+) reviews/g,
   },
   {
-    name: 'testimonials-page "Verified Google Reviews" stat number',
-    regex: />(\d+)<\/div>\s*<div[^>]*>\s*Verified Google Reviews/g,
+    name: 'testimonials-page "Google Reviews" stat number',
+    regex: />(\d+)<\/div>\s*<div[^>]*>\s*Google Reviews<\/div>/g,
   },
 ];
 
@@ -146,6 +160,49 @@ function assertPillsUnchanged(filePath, before, after) {
       `cards, not the GBP total, and must never be touched by this script. Aborting without writing anything.`
     );
   }
+}
+
+// Rating guard (see the docblock). Each pattern captures a stated one-decimal rating as
+// group 1; every one must equal the pool mean rounded to one decimal.
+const RATING_SURFACES = [
+  { name: 'AggregateRating ratingValue', regex: /\{[^{}]*"AggregateRating"[^{}]*\}/g, inner: /"ratingValue"\s*:\s*"([^"]*)"/ },
+  { name: 'hero "R &middot; N Google reviews" span', regex: /(\d\.\d) &middot; \d+ Google reviews/g },
+  { name: 'hero "R, N Google reviews" aria-label', regex: /(\d\.\d), \d+ Google reviews/g },
+  { name: '"N Google reviews, rated R" prose', regex: /\d+ Google reviews[^<."]{0,60}?, rated (\d\.\d)/g },
+  { name: 'about-page "R ★★★★★ · N Google reviews" line', regex: /(\d\.\d) ★+ · \d+ Google reviews/g },
+  // Meta tags only, so an article sentence such as "a 4.5-rated model" can never trip it.
+  { name: '"R-rated" meta description', regex: /<meta\s[^>]*?content="[^"]*?\b(\d\.\d)-rated\b/g },
+  { name: 'testimonials-page "Average Google Rating" stat', regex: /&#9733; (\d\.\d)<\/div>\s*<div[^>]*>\s*Average Google Rating/g },
+];
+const RETIRED_PHRASE = /verified 5-star Google reviews/gi;
+
+function googleMeanRounded(pool) {
+  const ratings = pool.reviews
+    .filter((r) => r.source === 'google' && typeof r.rating === 'number')
+    .map((r) => r.rating);
+  if (!ratings.length) throw new Error('sync-review-counts: no Google ratings in data/testimonials.json');
+  const mean = ratings.reduce((a, b) => a + b, 0) / ratings.length;
+  return { mean, count: ratings.length, shown: mean.toFixed(1) };
+}
+
+function findRatingIssues(content, shown) {
+  const issues = [];
+  for (const s of RATING_SURFACES) {
+    for (const m of content.matchAll(s.regex)) {
+      const value = s.inner ? (m[0].match(s.inner) || [])[1] : m[1];
+      if (value !== shown) issues.push(`${s.name} states "${value}", pool mean rounds to "${shown}"`);
+    }
+  }
+  // An AggregateRating the object regex cannot read (e.g. one holding a nested object)
+  // must fail loudly rather than be skipped.
+  const aggregateTotal = (content.match(/"AggregateRating"/g) || []).length;
+  const aggregateRead = (content.match(RATING_SURFACES[0].regex) || []).length;
+  if (aggregateRead !== aggregateTotal) {
+    issues.push(`${aggregateTotal - aggregateRead} AggregateRating block(s) the guard cannot read; keep each one a flat object`);
+  }
+  const retired = content.match(RETIRED_PHRASE);
+  if (retired) issues.push(`retired phrase "verified 5-star Google reviews" x${retired.length}`);
+  return issues;
 }
 
 // Applies every surface's substitution to `content`, returning the new content plus the
@@ -180,6 +237,26 @@ function main() {
   const dataPath = path.join(repoRoot, 'data', 'testimonials.json');
   const pool = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   const google = pool._meta.sources.google;
+
+  // Rating guard first, in every mode, so nothing is written while a stated rating is wrong.
+  const rating = googleMeanRounded(pool);
+  const ratingIssues = [];
+  // Tracked files only: gitignored previews and critique scratch copies (.audits/,
+  // progress/) keep old wording and must not fail a local run.
+  const trackedHtml = require('child_process')
+    .execFileSync('git', ['ls-files', '-z', '--', '*.html'], { cwd: repoRoot })
+    .toString().split('\0').filter(Boolean).map((f) => path.join(repoRoot, f));
+  for (const filePath of trackedHtml) {
+    for (const issue of findRatingIssues(fs.readFileSync(filePath, 'utf8'), rating.shown)) {
+      ratingIssues.push(`  - ${path.relative(repoRoot, filePath).split(path.sep).join('/')}: ${issue}`);
+    }
+  }
+  if (ratingIssues.length) {
+    console.error(`sync-review-counts: stated Google rating does not match the pool (mean of ${rating.count} Google ratings = ${rating.mean.toFixed(3)}, rounds to ${rating.shown}):`);
+    ratingIssues.forEach((line) => console.error(line));
+    console.error('Ratings are never rewritten by this script. If the mean has moved, the "5.0" wording and schema need an owner decision (P6-69, 2026-12-05).');
+    process.exit(1);
+  }
 
   if (PUBLISH) {
     const oldPublished = google.publishedCount;
