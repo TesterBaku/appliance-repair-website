@@ -28,19 +28,19 @@
  *
  * SURFACES KEPT IN SYNC (site-wide, every .html file that carries them):
  *   - AggregateRating "reviewCount" in JSON-LD
- *   - "N Google reviews" everywhere it appears, which covers the "N Google reviews,
- *     rated 5.0" prose (hub-page "From our N Google reviews, rated 5.0" heading line,
- *     "Backed by N Google reviews, rated 5.0." on three brand hubs, the homepage
- *     reviews link, and the testimonials-page hero plus its meta description /
- *     og:description / twitter:description) as well as the hero-rating copy AND the
- *     matching aria-label
+ *   - "N Google reviews" everywhere it appears: the v2 hub/city "From our N Google
+ *     reviews" heading line, the "N Google reviews, rated 5.0" prose where no rating
+ *     pill sits nearby (7 older-template "From our" lines, "Backed by N Google reviews,
+ *     rated 5.0." on three brand hubs, the homepage reviews link, the testimonials-page
+ *     meta description / og:description / twitter:description), the testimonials hero,
+ *     and the hero-rating copy AND the matching aria-label
  *     (aria-label="5.0, N Google reviews, rated 5 out of 5"; it starts with the
  *     visible "5.0 · N Google reviews" text so the accessible name contains the label)
  *     The v2 hub template (`<main class="v2">`) is covered by these same two regexes:
  *     its hero `a.v2-rating` (aria-label="5.0, N Google reviews, rated 5 out of 5" and
  *     `<span>5.0 &middot; N Google reviews</span>`), the `a.v2-rating` under the reviews
  *     (aria-label ending ". Opens Google", same span) and the "From our N Google
- *     reviews, rated 5.0" heading line. Verified by corrupting each one on
+ *     reviews" heading line. Verified by corrupting each one on
  *     pages/freezer-repair-orange-county.html: --check named it, apply restored it.
  *     v2 pages carry no "Read all N reviews" link.
  *   - "Read all N reviews" link text
