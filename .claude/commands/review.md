@@ -22,11 +22,7 @@ Invoke this as a **subagent** so it runs with no memory of the implementation co
 Run `git diff master...HEAD` or `gh pr diff <PR-number>`. Invoked with `/review <branch-name>`
 instead, use `git diff master...<branch-name>` (or `git diff master...origin/<branch-name>` if
 the branch is not checked out locally) so no checkout is needed. Read **every changed line**. Do
-not skim. **Read-only, always**: see `.claude/agents/code-reviewer.md` "Hard constraints": never
-`git checkout`/`stash`/`reset`/`clean` in the shared tree, never `npm install`/`ci`, never create
-a `git worktree` yourself (an isolated checkout must come from the dispatcher's
-`isolation: "worktree"`), never drive a shared MCP browser against a page with a live form
-action.
+Read-only, always: follow `.claude/agents/code-reviewer.md`, "Hard constraints".
 
 ### Step 2 — Read the full files, not just the diff
 For any HTML file touched, read the complete `<head>` section and the full page structure. Diffs hide context that breaks things.
@@ -39,7 +35,7 @@ gh pr view <n> --json headRefOid,statusCheckRollup   # compare each check's comm
 gh run list --branch <branch> --json headSha,status,conclusion,databaseId
 ```
 
-Only a `success` conclusion on the current `headRefOid` counts. A run on an older commit, `cancelled` (the workflow cancels superseded runs per ref) or `skipped` is not green. The `pull_request` run validates the merge with master, which is acceptable. Do not re-run the suites locally when CI has run them (owner rule 2026-11-04); run a targeted local check only to settle a specific finding.
+Only a `success` conclusion on the current `headRefOid` counts; an older commit, `cancelled` or `skipped` is not green. Do not re-run the suites locally when CI has run them (owner rule 2026-11-04); run a targeted local check only to settle a specific finding.
 
 - **CI failed, or missing on the head commit:** automatic **FAIL**; do not proceed with the rest of the review.
 - **CI pending:** finish the rest of the review, then end with `🚫 CHANGES REQUIRED` naming "CI pending on <sha>" as the only open item (no blockers otherwise). A pending run can never produce an approval; the controller re-asks once CI completes.
@@ -47,28 +43,16 @@ Only a `success` conclusion on the current `headRefOid` counts. A run on an olde
 ### Step 3b — Run the impeccable gate (UI/UX PRs only)
 **Trigger:** the diff touches any `.html` or `.css` file.
 
-**First, check the author actually ran the critique and reported it honestly.** `/impeccable critique` and `node .agents/skills/impeccable/scripts/detect.mjs` are different: critique is the LLM-driven gate that emits the `??/40` score and runs the detector internally as its Assessment B; the detector alone is the mechanical scanner. Per `.claude/skills/git-workflow/SKILL.md`, the **full critique is required on every PR touching `.html` or `.css`**, with no lighter tier and one page-level exception only (review-count-sync pages, below) — the copy-only detector exemption was retired 2026-08-20 by owner decision. A degraded critique (a report carrying a `⚠️ DEGRADED: single-context` banner) does not satisfy the gate either.
+**First, check the author actually ran the critique and reported it honestly**, per AGENTS.md "Standing Rule: Impeccable for UI/UX Work" (full `/impeccable critique` on every HTML/CSS PR, no lighter tier, a degraded run does not satisfy it). You cannot observe what the author ran, only whether their evidence matches their claim.
 
 You cannot observe what the author ran, only whether their evidence matches their claim. Judge the evidence, and flag as **FAIL**:
 - a PR claiming a critique (or quoting a `??/40` score) whose evidence is a detector findings list or a bare "exit 0" — a real critique reports a heuristics table, cognitive-load and anti-pattern verdicts, and priority issues, so a score with none of that behind it is unevidenced;
 - a PR naming no tool at all, since the rule requires the tool be named;
 - a diff touching any `.html` or `.css` file that reports the detector only, whatever its size.
 - a PR reporting a `⚠️ DEGRADED: single-context` critique score as though it were a clean run;
-- a PR claiming the review-count-sync page exception without naming a critiqued count-only sample from the same diff and its score, or for any page that fails the exception's two tests below.
+- a PR claiming a page-level exception (review-count sync, or the scripted button-label rename) without naming its critiqued sample page(s) and score(s), or claiming it for a page that fails the exception's two tests.
 
-"Detector only, copy-only diff" is **no longer compliant** on any HTML/CSS PR, including a price or wording change. If you see it, FAIL the PR and ask for the critique.
-
-Then run the full `/impeccable critique` on every HTML page changed — always; there is nothing to choose between. The single exception (owner decision 2026-11-03, PR #940; full wording in AGENTS.md, Impeccable standing rule) is a page changed only by the review-count sync. Re-run both tests yourself for every page the PR exempts: (1) `node scripts/build/sync-review-counts.js --check` exits 0; (2) `git diff -U0 master...HEAD -- <page>` shows nothing but a review-count number changing, on a surface `scripts/build/sync-review-counts.js` writes, to `publishedCount` in `data/testimonials.json`. Any other changed character on the page puts it back in scope. Exempt pages are covered by the PR's critique of one representative count-only page from the same diff, run after the last edit, which the PR must name with its score. It exempts pages, never a PR, and nothing else qualifies. Collect the structured PASS / WARN / FAIL report. Any FAIL item is a **blocker** — the PR cannot merge until it is fixed.
-
-Key impeccable checks to enforce as blockers:
-- No `border-left` or `border-right` > 1px used as a colored accent (side-stripe ban)
-- No gradient text (`background-clip: text` + gradient fill)
-- No glassmorphism used decoratively (backdrop-filter blur + glass card)
-- No identical icon+heading+text card grids
-- No em dashes (`—`) in any user-visible copy
-- No off-palette colors (new colors not defined in `DESIGN.md`)
-- `#888` or dimmer for any text on white/light backgrounds (WCAG AA minimum is `#666`)
-- No `border-left` used as a side-stripe accent on `.city-pricing-line` or similar callouts
+Then run the full `/impeccable critique` on every changed HTML page; there is nothing to choose between. The two owner-defined page-level exceptions and their re-runnable tests are in AGENTS.md "Standing Rule: Impeccable for UI/UX Work"; re-run both tests yourself for every page the PR exempts, and check the PR critiqued the sample(s) the exception requires, after the last edit. Exceptions exempt pages, never a PR. Collect the structured PASS / WARN / FAIL report; any FAIL is a **blocker**.
 
 WARN items from impeccable should be listed in the review output but do not block merge.
 
@@ -85,65 +69,29 @@ Any FAIL item from `/visual-review` is a **blocker** — same weight as a broken
 
 ---
 
-## Checklist
+### Visual review (city hubs)
 
-### 🖥️ Visual review — blockers for hub pages (`pages/appliance-repair-*-ca.html`, `pages/luxury-appliance-repair-*-ca.html`)
+The checks are the ones `.claude/commands/visual-review.md` defines. Missing `/visual-review` output in the PR description or the review is an automatic FAIL, and any FAIL item in it is a blocker.
+### Design quality
 
-These checks apply when the diff includes any city hub page. Run `/visual-review <page>` and paste the full output. No results = automatic FAIL.
-
-**Visual review blockers (FAIL = do not merge):**
-- [ ] `/visual-review` was run and output is present in the PR description or review — missing output is a FAIL
-- [ ] No FAIL items at desktop viewport (1440×900)
-- [ ] No FAIL items at mobile viewport (375×812)
-- [ ] Hamburger nav toggles correctly on mobile (`aria-expanded` flips, drawer opens and closes)
-- [ ] Sticky Call/Book bar visible on mobile
-- [ ] No horizontal scroll at either viewport
-- [ ] Hero h1 ≤ 34px on mobile, ≥ 40px on desktop
-
----
-
-### 🎨 Design quality — blockers for any PR touching HTML or CSS
-
-These checks apply whenever the diff includes `.html` or `.css` files. Run the full `/impeccable critique` on each changed page — always, per Step 3b — and enforce the findings. When you dispatch it to a sub-agent, do NOT tell that agent to avoid sub-agents: the critique needs two isolated assessments, and suppressing them manufactures a degraded run.
-
-**Impeccable blockers (FAIL = do not merge):**
-- [ ] No side-stripe accent borders (`border-left` or `border-right` > 1px as a colored stripe on cards, callouts, or list items)
-- [ ] No gradient text (`background-clip: text` combined with a gradient)
-- [ ] No glassmorphism used decoratively (blurred card backgrounds without structural purpose)
-- [ ] No identical icon+heading+text card grid (same card repeated ≥ 4 times with identical structure)
-- [ ] No em dashes (`—`) in any user-visible copy (use commas, colons, semicolons, or periods)
-- [ ] No off-palette colors introduced (every new color must exist in `DESIGN.md`)
-- [ ] No `color: #888` or dimmer for meaningful text on white/light backgrounds (minimum `#666` per DESIGN.md)
-- [ ] No `#000` or `#fff` as pure values — neutrals must be tinted toward the brand hue
-- [ ] No "Book" or "Schedule" CTA button linking to `services.html` instead of `contact.html`
-- [ ] The full `/impeccable critique` returns no FAIL items on any changed page, the PR states its `??/40` score, and the run was not degraded
-
-**Impeccable warnings (flag but do not block):**
-- [ ] Note any WARN items from the impeccable run in the review output
-
+Blockers are the FAIL items of the full `/impeccable critique` on each changed page (Step 3b). Do not tell a critique sub-agent to avoid sub-agents.
+- [ ] No "Request" CTA button linking to `services.html` instead of `contact.html`
 ---
 
 ### 🔴 Blockers — any FAIL here means DO NOT MERGE
 
 **Brand & content correctness**
-- [ ] No instance of "Fix Appliances Fast" used as a brand name (it is a URL only — `fixappliancesfast.com`)
 - [ ] No leftover placeholder text: `Lorem`, `Sample`, `My Blog`, `TODO`, `FIXME`, `Placeholder`, `YOUR_FORM_ID`
-- [ ] Phone number is correct everywhere it appears: `(949) 629-5365` / `+1-949-629-5365`
-- [ ] Email is correct: `info@fixappliancesfast.com`
 - [ ] Business name in copy: `Universal Appliances Repair` (not "Universal Appliance Repair" — no 's' drop)
-- [ ] Legal name in schema only: `Universal Appliances Repair Group Inc.`
+- [ ] Legal name `Universal Appliances Repair Group Inc.` only where `seo-content` allows it (schema `legalName`, footer copyright line, AI answer block)
 
 **SEO — every new HTML page**
-- [ ] Google Analytics tag (`G-TSFHKJ6ZEK`) is the **first child of `<head>`**, before any other tag
 - [ ] `<title>` is keyword-first, not `Page Name – Brand`
-- [ ] `<meta name="description">` present, 140–165 characters
-- [ ] `<link rel="canonical">` present, uses `https://fixappliancesfast.com/...` (not `universalappliancesrepair.com`)
-- [ ] If any new `.html` file was added, `sitemap.xml` was regenerated (`npm run build:sitemap`) and the new page's URL appears in it — missing from sitemap is a blocker
+- [ ] `<meta name="description">` present, at most 160 characters (the `meta-len` check), 150-160 per `schema-templates.md`
 - [ ] `og:image` present and points to a real image URL under `fixappliancesfast.com`
 - [ ] `og:site_name` is `Universal Appliances Repair`
 - [ ] At least one JSON-LD schema block present (type appropriate to page)
 - [ ] Schema URLs use `fixappliancesfast.com`, not any placeholder domain
-- [ ] No duplicate GA tags on any page
 
 **Forms**
 - [ ] Every `<input>`, `<select>`, `<textarea>` has a `name` attribute
@@ -151,13 +99,11 @@ These checks apply whenever the diff includes `.html` or `.css` files. Run the f
 - [ ] Form `action` is not a placeholder (`YOUR_FORM_ID`, `#`, empty)
 
 **Links & images**
-- [ ] All internal `href` values point to files that exist (confirmed by `npm test`)
 - [ ] No `href="#"` dead links
 - [ ] Every `<img>` has a non-empty `alt` attribute
 - [ ] No `placehold.co` or broken image URLs in production pages
 
 **Security**
-- [ ] No API keys, tokens, or credentials in HTML or JS
 - [ ] No `eval()`, `innerHTML` with user-controlled data, or other XSS vectors
 - [ ] Form actions use `https://`
 
@@ -173,20 +119,17 @@ These checks apply whenever the diff includes `.html` or `.css` files. Run the f
 
 **HTML/CSS**
 - [ ] Semantic heading order respected (H1 → H2 → H3, no skipping)
-- [ ] Mobile breakpoints present on new layout sections (`@media (max-width: 768px)` and `(max-width: 480px)`)
-- [ ] Tap targets are ≥ 44px on mobile (CTAs, nav links, form submit)
-- [ ] Nav and footer match the pattern in `pages/about.html` (the reference page)
+- [ ] Layout and mobile rules per `.claude/skills/mobile-design/SKILL.md`
 - [ ] No inline `style` attributes that duplicate what `shared.css` already provides
 
 **Performance**
-- [ ] No new CDN `<script>` tags added without justification (Tailwind CDN is already removed)
+- [ ] No new CDN `<script>` tags added without justification
 - [ ] New images have `loading="lazy"` on below-the-fold `<img>` tags
 - [ ] No image files committed to root — images belong in `images/`
 
 **Schema JSON-LD**
-- [ ] No trailing commas in JSON (invalid JSON breaks schema parsers silently)
 - [ ] `@type` values are valid Schema.org types
-- [ ] `areaServed`, `address`, `telephone` consistent with the canonical values in `seo-content.md`
+- [ ] `areaServed`, `address`, `telephone` consistent with `.claude/skills/seo-content/references/schema-templates.md`
 
 ---
 
@@ -247,10 +190,6 @@ Always end with one of those two verdicts. No "mostly fine, up to you" — make 
 
 - Never rubber-stamp a PR. If you did not read every changed line, you did not review it.
 - A green CI run (`npm test`, `npm run screenshot`, `npm run test:functional`) is necessary but not sufficient for approval.
-- If the PR touches any `.html` or `.css` file, the full `/impeccable critique` is **required** — not optional, and not substitutable by `detect.mjs` however small the diff looks.
-- An impeccable FAIL is a blocker with the same weight as a broken link. Do not approve until it is fixed.
 - If you find a blocker, stop and report it — do not keep looking for more issues as if one is enough.
 - If the PR description says "no visual changes" but CSS was modified, verify that claim.
 - "It looks fine" is not a review comment. Cite file and line.
-- Never approve a PR unless the test results show `CI Validate site: PASS` on the PR's current head commit (the CI run covers `npm run test:functional`).
-- If the PR touches any `pages/appliance-repair-*-ca.html` or `pages/luxury-appliance-repair-*-ca.html` file, running `/visual-review` on that page is **required** — not optional. No visual-review output = automatic FAIL, regardless of impeccable score.

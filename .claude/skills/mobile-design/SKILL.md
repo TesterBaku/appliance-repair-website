@@ -22,50 +22,20 @@ Add these `@media` queries to `shared.css` and to any inline `<style>` block in 
 | `(max-width: 768px)` | Tablets and phones | Stack grids, hide desktop nav, scale heroes |
 | `(max-width: 480px)` | Phones only | Tighter padding, smaller hero, hide non-essential floats |
 
-A page that only uses `(max-width: 1024px)` is **not** compliant. (Tailwind was removed in 2026-05 and must not be reintroduced.) The shared overrides below must exist as real CSS.
+A page that only uses `(max-width: 1024px)` is **not** compliant; the `shared.css` rules at these two breakpoints are the reference implementation.
 
 ---
 
-## Required overrides at `≤ 768px`
+## Required overrides
 
-```css
-@media (max-width: 768px) {
-  .nav-links            { display: none; }       /* desktop nav hidden — see hamburger rule */
-  .nav-hamburger        { display: flex; }       /* hamburger appears */
-  .services-grid,
-  .features-grid        { grid-template-columns: 1fr; }
-  .hero h1              { font-size: 32px; line-height: 1.15; }
-  .value-h              { font-size: 26px; }
-  .section              { padding: 48px 16px; }
-  .container, .container-lg { padding: 0 16px; }
-  .letter-card          { padding: 28px 22px; }
-  body                  { padding-bottom: 64px; } /* space for sticky CTA bar */
-  .sticky-mobile-bar    { display: flex; }       /* sticky CTA appears */
-}
-```
-
-## Required overrides at `≤ 480px`
-
-```css
-@media (max-width: 480px) {
-  .hero h1              { font-size: 28px; }
-  .nav-cta              { display: none; }       /* phone has the sticky bar already */
-  .testimonial-card     { padding: 24px 18px; }
-  .footer-grid          { gap: 28px; }
-}
-```
+The `≤ 768px` and `≤ 480px` overrides (stacked grids, hero and section sizing, nav hide, sticky bar on) live in `shared.css`; copy them from there, not from memory. Articles do not link `shared.css` and carry their own inline copy.
 
 ---
 
 ## Hamburger menu (required at `≤ 768px`)
 
-- Replace the desktop `.nav-links` flex row with a toggleable drawer.
-- Vanilla JS, no framework. Toggle `aria-expanded` on the button; toggle `data-open` on the drawer.
-- Drawer slides down from below the nav bar; closes on `Esc`, on link click, and on a click outside.
-- Hamburger button must be 44×44px minimum.
-- Keep the `Call` link (`tel:`) visible at every breakpoint — the call is the primary conversion.
-- **Hide the header `Request a Repair` button (`.nav-cta`) on mobile.** At `≤ 768px` the nav must set `.nav-cta { display: none; }` (alongside `.nav-links { display: none; }`). The header only has room for logo + phone + hamburger; leaving the Book button visible crams and overflows the header. On mobile, Book lives in the sticky bottom bar + the hamburger drawer, not the header.
-  - **Article pages carry their own inline nav CSS** (they do NOT link `shared.css`), so this rule must be present in each article's own `<style>` `@media (max-width: 768px)` block. `shared.css` already does this for every hub/static page. (Fixed site-wide 2026-07-19, PR #610 — 46 legacy articles were missing it.)
+- The nav, hamburger drawer and its JS are single-sourced (`partials/nav-main.html`, `partials/nav-article.html`, `site.js`); never hand-write them on a page. Keep the `Call` (`tel:`) link visible at every breakpoint.
+- **Hide the header `Request a Repair` button (`.nav-cta`) at `≤ 768px`**, alongside `.nav-links`: the header only has room for logo + phone + hamburger, and Request lives in the sticky bottom bar and the drawer. Articles carry their own inline nav CSS (no `shared.css`), so each article needs this rule in its own `@media (max-width: 768px)` block; the `article-mobile-chrome` check in `npm test` enforces it.
 
 ---
 
@@ -81,14 +51,12 @@ Below 768px, a fixed-position bar at the bottom of the viewport:
 ```
 
 Rules:
-- Keep `role="region" aria-label="Quick contact"`. An `aria-label` on a bare `div` is ignored by assistive tech (ARIA prohibits naming generic elements), so the role is what makes the bar announced and reachable as a landmark. Every page with the bar has carried it since 2026-10-06, and the `sticky-bar-a11y` check in `test/content-integrity.js` (`npm test`) enforces it, including the `aria-hidden` phone emoji.
+- Keep `role="region" aria-label="Quick contact"` and the `aria-hidden` phone emoji: an `aria-label` on a bare `div` is ignored by assistive tech. The `sticky-bar-a11y` check enforces both.
 - `position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;`
 - 50/50 split, each half is a 44×44px+ tap target
 - Add `padding-bottom: 64px` to `<body>` so content isn't covered
 - Hidden at `min-width: 769px` (desktop already has a header CTA)
-- **Required on every article too** (standard since 2026-07-19, PR #611). Because the header `Request a Repair` button is hidden on mobile (see the Hamburger rule), this bar is the primary mobile booking CTA on articles — do not ship an article without it. The `padding-bottom: 64px` keeps the FAQ and body content clear of the 56px bar, so the earlier "covers the FAQ" concern does not apply.
-  - **Article-specific wiring:** articles carry their own inline CSS (no `shared.css`), so the three `.sticky-mobile-bar` / `.sticky-call` / `.sticky-book` rules, the `@media (max-width: 768px)` activation (`body { padding-bottom: 64px }` + `.sticky-mobile-bar { display: flex }`), and the markup `<div>` must all be present in the article itself. Book link path is `../pages/contact.html` (articles sit one level down).
-- Enforced site-wide by the `article-mobile-chrome` check in `test/content-integrity.js` (`npm test`): every `articles/article-*.html` must hide `.nav-cta` at `≤768px` AND include the `.sticky-mobile-bar`. New articles cloned from a recent article (e.g. the newest hub/article template) inherit both automatically.
+- **Required on every article too** (standard since 2026-07-19). Articles carry their own inline CSS, so the three `.sticky-mobile-bar` / `.sticky-call` / `.sticky-book` rules, the `≤768px` activation (`body { padding-bottom: 64px }`, bar `display: flex`) and the markup must all be in the article itself, with the Request link at `../pages/contact.html`. The `article-mobile-chrome` check fails an article without them; cloning a recent article brings all of it.
 
 ---
 
@@ -96,10 +64,7 @@ Rules:
 
 Every clickable element must be at least **44 × 44px** on mobile per Apple HIG and WCAG 2.1.
 
-Common offenders to audit:
-- Inline-styled CTAs with `padding: 7px 16px` — bump to `12px 20px` minimum at `≤ 768px`
-- Footer "Privacy Policy" / "Terms" links — bump font-size to 13px and add `padding: 6px 0`
-- FAQ accordion buttons — already wide; ensure height ≥ 44px
+Enforced for `<a>` height by the tap-target sweep in `test/functional.spec.js` (baseline `test/tap-target-baseline.json`, may only shrink). `<button>` and width are not measured: check those by hand (FAQ accordion buttons, the testimonials filter pills).
 
 ---
 
@@ -117,7 +82,6 @@ Common offenders to audit:
 - Above-the-fold fields on mobile: Name, Phone, City, Appliance Type, Message. Anything else moves below the fold.
 - City and Appliance Type are `<select>` dropdowns, never free-text.
 - Inputs must be 16px font minimum on mobile (smaller fonts trigger iOS auto-zoom).
-- Verify the page does not show duplicate "Please enable JavaScript" fallbacks. One fallback element only.
 
 ---
 
@@ -144,7 +108,6 @@ fixed and the image must fit inside it without stretching.
 
 ## Decorative elements
 
-- Floating emoji / shape decorations (`.float`) must be hidden at `≤ 768px`. They overlap the heading on phones.
 - "Sticky note" style elements positioned with negative offsets (`right: -24px`) must be re-anchored or hidden on mobile to avoid clipping off-screen.
 
 ---
@@ -153,11 +116,9 @@ fixed and the image must fit inside it without stretching.
 
 A PR that touches HTML or CSS is not ready to merge until:
 
-- [ ] `npm run screenshot` exits 0
 - [ ] Manual check at 375 × 812 (iPhone) and 414 × 896 (iPhone Plus) shows no horizontal scroll
 - [ ] Hamburger opens, closes, and is keyboard accessible
 - [ ] Sticky bar visible on mobile, hidden on desktop
-- [ ] All tap targets pass Lighthouse mobile audit
-- [ ] Lighthouse mobile score ≥ 90 across Performance, Accessibility, Best Practices, SEO
+- [ ] Tap-target sweep green in CI (`test/functional.spec.js`, see "Tap target sizes")
 - [ ] Hero `<h1>` is fully visible without scrolling on a 375px viewport
 - [ ] No element clips off the right edge of the viewport

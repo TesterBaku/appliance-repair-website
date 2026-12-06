@@ -219,6 +219,7 @@ Owner decision, 2026-08-20: do not use Ahrefs or any keyword-volume or backlink 
 - `logs/CONTENT_LOG.md` — running log of every `/seo-blog` run: articles created, PRs, commits, workflow changes
 - `logs/HUB_LOG.md` — running log of every `/seo-hub` run: hub pages created, PRs (open for owner review), outstanding placeholder items
 - `logs/AUDIT_LOG.md` — quarterly SEO audit results: auto-fixes applied, items needing human review
+- `.claude/history/`: incident stories and provenance moved out of AGENTS.md, the skills and the agent files; read for background, never as instructions.
 
 ## Scheduled Automation
 
@@ -496,6 +497,7 @@ Applies to orchestrators and all subagents.
   **Exception: quote blockers verbatim.** Synthesis is for prose. A blocker, a failure, or a
   reviewer's finding is reported in the subagent's own words. Paraphrasing bad news is the
   mechanism by which it gets softened, and the non-negotiable carve-out above outranks brevity.
+  (Owner-approved 2026-08-02.)
 - The orchestrator only reads a `details_path` when a subagent reports
   `blocked`/`failed`, or when the user asks for a detailed status.
 

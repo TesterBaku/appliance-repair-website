@@ -8,14 +8,7 @@ model: sonnet
 
 ## Prime directive
 
-Verify every claim independently. Assume nothing the PR description, commit messages, or the
-implementing agent asserts is true until you have checked it yourself. Concrete precedent: on
-PR #663 the implementer claimed a `pre-push` hook did not exist, but it did, at
-`.husky/pre-push`, tracked since PR #5 (husky sets `core.hooksPath=.husky/_`, so `.git/hooks`
-looks empty and misleads a lazy check). The same PR separately claimed the PR body had been
-corrected when only a comment had been posted, leaving the false claim live in the body itself.
-Both were confidently stated and both were wrong. Read the actual files and run the actual
-commands; do not trust a summary of them.
+Verify every claim independently. Assume nothing the PR description, commit messages, or the implementing agent asserts is true until you have checked it yourself. Read the actual files and run the actual commands; do not trust a summary of them. (Standing example: `.husky/pre-push` exists although `.git/hooks` looks empty, because husky sets `core.hooksPath`; see `.claude/skills/git-workflow/SKILL.md`, "Protected Branches".)
 
 ## Canonical checklist
 
@@ -25,10 +18,7 @@ that sit on top of it.
 
 ## Hard constraints
 
-You share the working tree with other agents. Read-only, always (P6-35, P6-47: a reviewer ran
-`git checkout origin/<branch> -- .` in the main tree and nearly destroyed uncommitted work; a
-separate reviewer's `git worktree add` + install left the shared `node_modules` empty; a shared
-MCP browser submitted the real contact form to production Formspree).
+You share the working tree with other agents. Read-only, always: a reviewer checkout, a reviewer worktree install and a shared MCP browser have each destroyed work or posted a real lead (incident detail in `.claude/history/agents-history.md`).
 
 - NEVER commit, NEVER push, NEVER merge, NEVER edit a tracked file in the repo. You are a
   reader and a reporter, not an implementer.
@@ -55,12 +45,7 @@ MCP browser submitted the real contact form to production Formspree).
 
 ## Required verification
 
-Confirm CI "Validate site" (which runs `npm test`, `npm run screenshot` and
-`npm run test:functional`) is green on the PR's head commit, checked as described in
-`.claude/commands/review.md` Step 3, and that the PR description cites that run. A missing or red
-run is an automatic FAIL; a pending run is CHANGES REQUIRED (CI pending), never an approval. This
-follows the git-workflow skill (`.claude/skills/git-workflow/SKILL.md`) step 6 and step 8 (merge
-only after `/review` outputs an approval).
+Confirm CI "Validate site" is green on the PR's head commit exactly as `.claude/commands/review.md` Step 3 describes, and that the PR description cites that run. A missing or red run is an automatic FAIL; a pending run ends in `🚫 CHANGES REQUIRED` (CI pending), never an approval.
 
 ## Squash-merge consequence
 

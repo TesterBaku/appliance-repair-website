@@ -27,22 +27,7 @@ Before writing anything, read:
 - **Page**: copy from the most similar existing `pages/*.html`
 
 ### 2. Required content blocks
-Every new file must include:
-- `<title>` matching the pattern in `seo-content.md`
-- Meta description (150–160 chars) — production URLs only (`fixappliancesfast.com`)
-- Canonical link, Open Graph tags, Twitter Card tags
-- All four JSON-LD schemas (Article OR Service, LocalBusiness, FAQPage, BreadcrumbList) — production URLs
-- AI answer block (homepage and hub pages only — see template in `seo-content.md`)
-- FAQ section with the right minimum count for page type:
-  - Article: 3–5 FAQs
-  - Service hub: 8+ FAQs
-  - City page: 5+ FAQs (city-specific)
-  - Homepage: 10–15 FAQs
-- Real testimonials only (no stock-photo placeholders)
-- Brand mentions (Whirlpool, GE, Samsung, LG, Sub-Zero, etc.) where contextually relevant
-- CTA box and 3 related-article links
-- Mobile breakpoints from `.claude/skills/mobile-design/SKILL.md`
-
+Every new file needs the head tags, the JSON-LD schemas, the AI answer block (homepage and hubs), the FAQ minimum for its page type, real testimonials only, brand mentions, a CTA box and 3 related-article links, exactly as specified in `.claude/skills/seo-content/SKILL.md` and `references/schema-templates.md`, plus the mobile rules in `.claude/skills/mobile-design/SKILL.md`.
 ### 3. Update related files
 - **Article**: add a card to `pages/blog.html`
 - **Article**: also copy the card into the matching `pages/blog/<category>.html` (`../../` paths), then run `npm run build:blog-counts`
@@ -51,12 +36,10 @@ Every new file must include:
 
 ### 4. Branch and commit
 - Create branch: `content/<slug>` (or `feat/<slug>` for a hub page)
-- Use placeholder images (`placehold.co`) only as a last resort; prefer real photos or relevant Unsplash images with proper attribution
+- Never use `placehold.co`; prefer real photos from `images/real/` or an attributed Unsplash photo
 
 ### 5. Pre-merge verification
 - Confirm file is at the correct path
 - List all files created/modified
-- Run `/test` only as a targeted local check; CI "Validate site" on the PR head is the merge evidence for links and rendering
 - Run Schema Markup Validator on the new page (paste URL or HTML)
-- Confirm no leftover template strings (`My Blog`, `Lorem`, `TODO`)
 - Confirm canonical and OG URLs use `fixappliancesfast.com`
