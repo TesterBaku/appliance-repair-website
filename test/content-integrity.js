@@ -1123,7 +1123,7 @@ if (run('ga-tag')) {
       issues.push(`[GA-TAG] ${rp} - renders the site nav but has no live gtag.js loader for G-TSFHKJ6ZEK`);
       continue;
     }
-    // Both quote styles are valid GA; AGENTS.md shows the single-quoted snippet.
+    // Both quote styles are valid GA; index.html's gtag block uses single quotes.
     if (!/gtag\(\s*['"]config['"]\s*,\s*['"]G-TSFHKJ6ZEK['"]\s*\)/.test(content)) {
       issues.push(`[GA-TAG] ${rp} - loads gtag.js but never calls gtag('config', 'G-TSFHKJ6ZEK')`);
     }
@@ -1146,7 +1146,7 @@ if (run('ga-tag')) {
     if (preamble) {
       issues.push(`[GA-TAG] ${rp} - gtag.js is not the first child of <head> (preceded by: ${preamble.slice(0, 60).replace(/\s+/g, ' ')})`);
     }
-    // One tag per page: AGENTS.md forbids a second Google tag.
+    // One Google tag per page.
     const loaders = (content.match(new RegExp(LOADER.source, 'g')) || []).length;
     if (loaders > 1) {
       issues.push(`[GA-TAG] ${rp} - ${loaders} live gtag.js loaders; exactly one is allowed`);
