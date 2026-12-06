@@ -1,5 +1,20 @@
 #!/bin/sh
-# Scan ONLY staged files for secrets. The previous `secretlint "**/*"` rescanned
+# 1. Never commit straight to master/main: branch first. `git commit --no-verify` is the
+#    deliberate override. (A detached HEAD, e.g. mid-rebase, has no branch name and passes.)
+branch=$(git symbolic-ref --short -q HEAD)
+case "$branch" in
+  master|main)
+    echo "pre-commit: refusing to commit on '$branch'. Create a branch first (git switch -c <name>)." >&2
+    echo "            Deliberate override: git commit --no-verify" >&2
+    exit 1
+    ;;
+esac
+
+# 2. Refuse staged files over 5 MB or with a banned extension. The limits live in
+#    test/repo-hygiene.js (MAX_BYTES, BANNED_EXTENSIONS, SIZE_ALLOWLIST); --staged reuses them.
+node test/repo-hygiene.js --staged || exit 1
+
+# 3. Scan ONLY staged files for secrets. The previous `secretlint "**/*"` rescanned
 # the whole working tree (incl. node_modules) on every commit -- ~6.5 minutes.
 # Staged-only is the correct pre-commit scope and runs in seconds.
 git diff --cached --name-only --diff-filter=ACM -z |
