@@ -203,7 +203,7 @@ const matchers = {
     const bad = [];
     if (/yelp\.com\/writeareview/i.test(content)) bad.push('link to yelp.com/writeareview');
     const text = textOf(rel, content);
-    const m = /review us on yelp|leave (us )?a review on yelp|write (us )?a review on yelp|(review|rate|rating)\W+(us\W+)?(on|at)\W+yelp|\b(leave|write|post)\b[^.<]{0,20}\byelp\s+review/i.exec(text);
+    const m = /review us on yelp|leave (us )?a review on yelp|write (us )?a review on yelp|(review|rate)\W+us\W+(on|at)\W+yelp|\b(leave|write|post)\b[^.<]{0,20}\byelp\s+review/i.exec(text);
     if (m) bad.push(`Yelp review solicitation: "${m[0]}"`);
     return bad;
   },
@@ -275,6 +275,8 @@ const cases = [
   ['yelp-solicitation', 'x.html', '<p>Please review us at Yelp.</p>', true, 'review us at Yelp'],
   ['yelp-solicitation', 'x.html', '<p>Write a Yelp review today</p>', true, 'write a Yelp review'],
   ['yelp-solicitation', 'x.html', '<p>Find us on Yelp or Google.</p>', false, 'plain mention of Yelp'],
+  ['yelp-solicitation', 'x.html', '<p>Our rating on Yelp is 4.2</p>', false, 'honest rating on Yelp'],
+  ['yelp-solicitation', 'x.html', '<p>Read a review on Yelp</p>', false, 'read a review on Yelp'],
   ['hvac-service', 'x.html', '<meta name="description" content="Fast HVAC repair">', true, 'HVAC in meta description'],
   ['hvac-service', 'x.html', '<meta property="og:title" content="Furnace repair now">', true, 'furnace repair in og:title'],
   ['hvac-service', 'x.html', '<img src="a.jpg" alt="Technician doing A/C&nbsp;repair">', true, 'A/C repair in img alt with &nbsp;'],
