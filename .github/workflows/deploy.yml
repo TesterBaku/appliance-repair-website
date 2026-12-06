@@ -79,7 +79,7 @@ jobs:
       - name: Prune non-public files
         run: |
           rm -rf .claude .agents .codex .hermes .impeccable \
-                 tasks logs test scripts .github \
+                 tasks logs test scripts docs .github \
                  AGENTS.md CLAUDE.md PRODUCT.md DESIGN.md README.md
 
       # deploy-pages fails unless exactly one "github-pages" artifact exists on
