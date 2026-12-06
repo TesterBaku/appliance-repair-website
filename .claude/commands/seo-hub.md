@@ -352,22 +352,10 @@ please review the page and merge from GitHub when you're ready.
 
 ## Phase 10 — LOG
 
-Append an entry to `.claude/logs/HUB_LOG.md` (create the file if it doesn't exist).
+Append an entry to `logs/HUB_LOG.md` (repo root; `logs/` is gitignored, so this is a local file; create it if it doesn't exist).
 
-### Git workflow for the log commit
-Branch first, then commit. Never commit on master.
-
-```bash
-git checkout master && git pull origin master
-git checkout -b chore/hub-log-[slug]
-# edit .claude/logs/HUB_LOG.md
-git add .claude/logs/HUB_LOG.md
-git commit -m "chore(logs): record hub page [slug] in HUB_LOG"
-git push -u origin chore/hub-log-[slug]
-gh pr create --title "chore(logs): record hub page [slug]" --body "Logs the hub page build."
-gh pr merge [N] --squash
-git checkout master && git pull origin master
-```
+### Local log only
+Append the entry to the local gitignored `logs/HUB_LOG.md`. It is never committed: no branch, no commit, no PR for the log.
 
 ### Entry format
 

@@ -45,8 +45,9 @@ Every new file must include:
 
 ### 3. Update related files
 - **Article**: add a card to `pages/blog.html`
-- **Hub or city page**: add to nav in `index.html` and `shared.css`-using pages; add to footer
-- **Any new page**: add an entry to `sitemap.xml` (or run the sitemap builder if it exists)
+- **Article**: also copy the card into the matching `pages/blog/<category>.html` (`../../` paths), then run `npm run build:blog-counts`
+- **Hub or city page**: nav and footer are injected partials; edit `partials/nav-main.html` / `partials/footer.html` (never a page's own `<nav>` or `<footer>`), then run `npm run build:partials`
+- **Any new page**: run `npm run build:sitemap` and commit the result (never hand-edit `sitemap.xml`)
 
 ### 4. Branch and commit
 - Create branch: `content/<slug>` (or `feat/<slug>` for a hub page)

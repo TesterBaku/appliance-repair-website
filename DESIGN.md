@@ -15,7 +15,7 @@ colors:
   chalk:             "#767676"
   ghost:             "#aaaaaa"
   night-workshop:    "#090909"
-  footer-mist:       "#999999"
+  footer-mist:       "#b3b3b3"
   star-gold:         "#f59e0b"
   star-gold-on-light: "#d97706"
   linen:             "#eeeeee"
@@ -62,12 +62,12 @@ spacing:
   xl: "80px"
 components:
   button-primary:
-    backgroundColor: "{colors.craftsmans-ember}"
+    backgroundColor: "{colors.ember-deep}"
     textColor: "{colors.surface}"
     rounded: "{rounded.button}"
     padding: "12px 26px"
   button-primary-hover:
-    backgroundColor: "{colors.ember-deep}"
+    backgroundColor: "{colors.ember-deeper}"
     textColor: "{colors.surface}"
     rounded: "{rounded.button}"
     padding: "12px 26px"
@@ -137,7 +137,7 @@ A committed palette: one saturated accent on a cool-tinted light field, grounded
 - **Ghost** (`#aaaaaa`): Inactive UI elements: decorative dividers and disabled states, button outlines in hover. Never for text that carries meaning.
 - **Linen** (`#eeeeee`): Borders and nav separators. Barely-there boundary lines.
 - **Night Workshop** (`#090909`): Footer background. Deep near-black with a faint warm undertone. Paired with footer-mist text for ~9:1 contrast.
-- **Footer Mist** (`#999999`): All footer text on Night Workshop. Light enough to read, muted enough to recede.
+- **Footer Mist** (`#b3b3b3`, `--footer-text`): Footer text on Night Workshop. Light enough to read, muted enough to recede. The bottom legal line alone uses `#999999`.
 - **Star Gold** (`#f59e0b`, `--amber`): Rating stars only. Never used elsewhere; its restriction gives the rating sections immediate recognition. Use it for stars on dark backgrounds (the hero rating chip). It measures only 2.15:1 on white, under WCAG 1.4.11's 3:1 for graphical objects, so it is not used on white cards.
 - **Star Gold on Light** (`#d97706`, `--star-on-light`): The same rating stars when they sit on a white or light card (hub testimonial cards, the homepage review cards, the testimonials page). 3.19:1 on white. Rating stars only, like Star Gold; it is a contrast-corrected variant, not a second accent.
 
@@ -193,7 +193,7 @@ This system uses **ambient shadows** rather than hard-edged or tonal layering. D
 ### Buttons
 Three variants; clear hierarchy. Firm, gently curved edges (8px radius).
 
-- **Primary** (`btn-primary`): Craftsman's Ember fill, Surface text, 12px 26px padding, 13px 600-weight text. The only orange element that is also a button. Hover shifts to Ember Deep in 150ms.
+- **Primary** (`btn-primary`): Ember Deep fill (`--brand-dark`), Surface text, 12px 26px padding, 13px 700-weight text. The only orange element that is also a button. Hover shifts to Ember Deeper.
 - **Dark** (`btn-dark`): Pressed Steel fill, Surface text, 10px 22px padding, 12.5px 500-weight text. Secondary conversion action (e.g. "Request a Repair" below the hero). Hover shifts to `#222`.
 - **Outline** (`btn-outline`): Transparent fill, Pressed Steel text, 1.5px Linen border. Tertiary or "Discover More" actions that must not compete with the primary. Border shifts to Ghost on hover.
 - **Mobile tap targets:** All buttons grow to `min-height: 44px` at 768px, enforced via shared breakpoint rule.

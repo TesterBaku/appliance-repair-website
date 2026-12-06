@@ -81,7 +81,7 @@ Rule: never claim "factory authorized" or "certified" for a brand without proof.
 |---|---|---|
 | Local service | "[Appliance] Repair in [City], CA — What to Expect" | Transactional |
 | How-to / DIY | "How to Fix [Problem] on Your [Appliance]" | Informational |
-| Cost guide | "[Appliance] Repair Cost in Orange County (2025 Guide)" | Commercial |
+| Cost guide | "[Appliance] Repair Cost in Orange County (<current year> Guide)" | Commercial |
 | Symptom guide | "Why Is My [Appliance] [Symptom]? [N] Common Causes" | Informational |
 | Maintenance | "[N] [Appliance] Maintenance Tips to Avoid Costly Repairs" | Informational |
 | Repair vs Replace | "Repair or Replace Your [Appliance]? A Practical Guide" | Informational |
@@ -205,7 +205,7 @@ These three files must exist at the root and return 200:
 - Nav must collapse on mobile (hamburger or hidden links); the article's own inline `@media (max-width: 768px)` block must hide BOTH `.nav-links` and `.nav-cta` (the header Book button) so the mobile header does not cram
 - CTA box must be full-width on mobile
 - Sticky bottom Call/Book bar on mobile — **required on articles too** (standard since 2026-07-19), not just hubs; it is the primary mobile booking CTA once the header Book button is hidden. Both this and the `.nav-cta` hide are enforced by the `article-mobile-chrome` check in `npm test`. See `.claude/skills/mobile-design/SKILL.md`.
-- Use responsive Tailwind prefixes (`sm:`, `md:`, `lg:`) or `@media` queries in the embedded `<style>` tag
+- Use `@media` queries in the embedded `<style>` tag
 
 ### Writing rules
 - Lead with the reader's problem, not company info

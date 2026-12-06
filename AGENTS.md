@@ -717,7 +717,7 @@ Applies to orchestrators and all subagents.
 
 A review agent's findings ARE its deliverable, not a status, so it returns them in full: ranked
 findings with file:line and a concrete failure scenario, plus the explicit verdict line
-(`✅ APPROVED` / `🚫 CHANGES REQUESTED`). It does not compress them to a summary plus a path. The
+(`✅ APPROVED` / `🚫 CHANGES REQUIRED`). It does not compress them to a summary plus a path. The
 orchestrator has to be able to act on a blocker without opening a second file, and a gitignored
 file is the wrong home for the thing gating a merge. The JSON shape above applies to
 implementation, research, and mechanical subagents.

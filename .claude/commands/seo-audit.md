@@ -11,13 +11,13 @@ Run with `[AUDIT]` in the prompt (scheduled) or invoke manually as `/seo-audit`.
 The audit runs in two passes:
 
 1. **Auto-fix pass** — runs `scripts/add-seo-improvements.js` to ensure all schema, OG tags, and image dimensions are current, then checks for any new issues the script doesn't cover
-2. **Report pass** — for issues that need human attention, produces a written audit report committed to `.claude/logs/AUDIT_LOG.md`
+2. **Report pass** — for issues that need human attention, produces a written audit report appended to the local gitignored `logs/AUDIT_LOG.md` (never committed)
 
 ---
 
 ## Phase 1 — SCAN
 
-Read every `article-*.html` file in the project (under `articles/` and the root) AND check the site-wide required files. Record results in memory — don't write anything yet.
+Read every `articles/article-*.html` file AND check the site-wide required files. Record results in memory — don't write anything yet.
 
 ### Site-wide checks (run once per audit)
 
@@ -84,7 +84,7 @@ If CI fails on the audit PR because of the auto-fix: revert the script's changes
 
 ## Phase 3 — REPORT
 
-Append an entry to `.claude/logs/AUDIT_LOG.md`:
+Append an entry to `logs/AUDIT_LOG.md` (repo root; gitignored, local only):
 
 ```markdown
 ## Audit — [Month DD, YYYY]
@@ -115,7 +115,7 @@ Rules:
 
 ## Phase 4 — PR
 
-1. Stage all changed files: `git add article-*.html .claude/AUDIT_LOG.md`
+1. Stage all changed files: `git add articles/article-*.html` (the audit log is gitignored and is not staged)
 2. Commit: `chore(seo-audit): Q[N] [YYYY] audit — [N] auto-fixes, [N] items flagged`
 3. Push to a branch named `chore/seo-audit-[YYYY]-q[N]` (e.g., `chore/seo-audit-2026-q2`)
 4. Create a PR using the body template below
