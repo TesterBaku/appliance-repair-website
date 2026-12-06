@@ -35,7 +35,8 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
    Exemptions (chrome rollouts, cosmetic href swaps, related-card thumbnails) are in
    AGENTS.md and must be stated in the PR description.
 5. Stage explicit paths. \`git add -A\` swept a 13.6 MB research PDF into a commit on
-   2026-08-02; no gate caught it. Read \`git status --short\` before committing.
+   2026-08-02. CI's repo-hygiene check now fails tracked files over 5 MB or with an archive
+   extension, but nothing stops the commit locally. Read \`git status --short\` first.
 6. Brand is 'Universal Appliances Repair'. NEVER write 'Fix Appliances Fast' as a brand
    name; it is only a URL. Nothing greps for this. Full rules:
    .claude/skills/seo-content/SKILL.md.
@@ -51,11 +52,13 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
    County, the Coachella Valley, and Chino / Chino Hills. Corona, Norco, Eastvale and
    Riverside are PARKED (owner, 2026-10-12; Riverside 2026-11-10): never name them as served in visible copy,
    a city card, a form option or llms.txt; the Corona and Riverside hubs stay offline (noindex); the
-   areaServed JSON-LD arrays still list them and are left alone on purpose. Nothing checks fee or scheduling copy for accuracy. Full rules:
+   areaServed JSON-LD arrays still list them and are left alone on purpose. CI checks a stated fee value (\$99, or \$49 per additional unit)
+   only; nothing checks scheduling or parked-city copy. Full rules:
    .claude/skills/seo-content/SKILL.md.
 9. Never invent a reviewer name, quote, or rating. Testimonials come only from
-   data/testimonials.json, verbatim. A review may appear on at most 2 hub pages -- check
-   tasks/testimonial-usage.md before adding one to a hub; nothing mechanical enforces this.
+   data/testimonials.json, verbatim. A review may appear on at most 2 hub pages. CI's
+   testimonial-hub-cap check enforces the cap and verbatim bodies on hubs; it does not check
+   the homepage or location labels.
    Full rules: .claude/skills/testimonial-selection/SKILL.md.
 10. NEVER solicit Yelp reviews, from anyone, in any copy -- including a generic
     'please leave us a review' email/SMS that could reach a Yelp audience. Google allows

@@ -22,7 +22,7 @@ Add these `@media` queries to `shared.css` and to any inline `<style>` block in 
 | `(max-width: 768px)` | Tablets and phones | Stack grids, hide desktop nav, scale heroes |
 | `(max-width: 480px)` | Phones only | Tighter padding, smaller hero, hide non-essential floats |
 
-A page that only uses `(max-width: 1024px)` or relies entirely on Tailwind's `md:` prefix is **not** compliant. The shared overrides below must exist as real CSS.
+A page that only uses `(max-width: 1024px)` is **not** compliant. (Tailwind was removed in 2026-05 and must not be reintroduced.) The shared overrides below must exist as real CSS.
 
 ---
 
@@ -33,14 +33,12 @@ A page that only uses `(max-width: 1024px)` or relies entirely on Tailwind's `md
   .nav-links            { display: none; }       /* desktop nav hidden — see hamburger rule */
   .nav-hamburger        { display: flex; }       /* hamburger appears */
   .services-grid,
-  .features-grid,
-  .value-row            { grid-template-columns: 1fr; }
+  .features-grid        { grid-template-columns: 1fr; }
   .hero h1              { font-size: 32px; line-height: 1.15; }
   .value-h              { font-size: 26px; }
   .section              { padding: 48px 16px; }
   .container, .container-lg { padding: 0 16px; }
   .letter-card          { padding: 28px 22px; }
-  .float                { display: none; }       /* decorative emoji floats overlap heading on phones */
   body                  { padding-bottom: 64px; } /* space for sticky CTA bar */
   .sticky-mobile-bar    { display: flex; }       /* sticky CTA appears */
 }
@@ -83,7 +81,7 @@ Below 768px, a fixed-position bar at the bottom of the viewport:
 ```
 
 Rules:
-- Keep `role="region" aria-label="Quick contact"`. An `aria-label` on a bare `div` is ignored by assistive tech (ARIA prohibits naming generic elements), so the role is what makes the bar announced and reachable as a landmark. All 167 pages with the bar carry it since 2026-10-06, and the `sticky-bar-a11y` check in `test/content-integrity.js` (`npm test`) enforces it, including the `aria-hidden` phone emoji.
+- Keep `role="region" aria-label="Quick contact"`. An `aria-label` on a bare `div` is ignored by assistive tech (ARIA prohibits naming generic elements), so the role is what makes the bar announced and reachable as a landmark. Every page with the bar has carried it since 2026-10-06, and the `sticky-bar-a11y` check in `test/content-integrity.js` (`npm test`) enforces it, including the `aria-hidden` phone emoji.
 - `position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;`
 - 50/50 split, each half is a 44×44px+ tap target
 - Add `padding-bottom: 64px` to `<body>` so content isn't covered

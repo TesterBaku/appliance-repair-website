@@ -78,7 +78,7 @@ End every review with one of exactly two verdicts:
 ```
 or
 ```
-🚫 CHANGES REQUESTED
+🚫 CHANGES REQUIRED
 ```
 
 List findings most-severe first. For each finding, state the concrete failure it causes (a

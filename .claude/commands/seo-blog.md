@@ -20,7 +20,7 @@ Follow every phase in order. Do not skip phases or combine steps.
 - Show screenshot inline in output, then proceed directly to PR (no approval gate)
 - Run `/review`, fix any FAILs
 - **Merge each PR automatically** after review passes — no human gate
-- Log the run in `CONTENT_LOG.md` after all articles are merged
+- Log the run in `logs/CONTENT_LOG.md` after all articles are merged
 
 Detect scheduled mode when the prompt contains `[SCHEDULED]`.
 
@@ -102,8 +102,7 @@ For each selected topic (run one at a time if multiple):
 
 ### Reference template
 Use `article-fridge-maintenance.html` as the structural template. Keep the same:
-- Nav (exact copy)
-- Footer (exact copy)
+- Nav and footer: injected partials (`partials/nav-article.html`, `partials/footer.html`); copy them from the template article, then run `npm run build:partials`, which re-stamps them (`npm test` fails on drift)
 - Hero section pattern (full-width image, H1, date, read time, gradient overlay)
 - Breadcrumb pattern
 - Related articles grid (3 cards)
@@ -177,25 +176,11 @@ Anchor-text rules:
 - All images must have descriptive `alt` attributes including the primary keyword
 - Add `width="1600"` and the correct `height` (matching the CSS `.article-hero-img` height) to the hero `<img>` tag
 
-### Update `blog.html`
-Append a new card in the blog grid `.blog-grid` section:
-```html
-<div class="blog-card">
-  <div class="blog-img-wrap">
-    <img class="blog-img" src="[hero image url]" alt="[descriptive alt]" />
-    <span class="blog-cat-badge">[Appliance type]</span>
-  </div>
-  <div class="blog-body">
-    <p class="blog-date">[Month DD, YYYY]</p>
-    <h3 class="blog-title">[Article title]</h3>
-    <p class="blog-excerpt">[2-sentence excerpt]</p>
-    <a href="[slug].html" class="blog-link">Read more →</a>
-  </div>
-</div>
-```
+### Update `pages/blog.html`
+Copy an existing `.blog-card` from `pages/blog.html` (it carries `data-category`, the picture/srcset markup and `.blog-date`), change its content to the new article, and fix the relative paths. Then copy the card into the matching `pages/blog/<category>.html` lander with `../../` paths, and run `npm run build:blog-counts` (`sync-blog-counts --check` fails otherwise).
 
 ### Note on `test/screenshot.js`
-No update needed — screenshot.js auto-discovers all `article-*.html` files in the project root.
+No update needed — screenshot.js auto-discovers all `article-*.html` files under `articles/`.
 
 ### Sitemap
 Run `npm run build:sitemap` after writing the article. The script walks the file tree and regenerates `sitemap.xml` with correct `lastmod` dates — include the result in the same commit.
@@ -292,24 +277,13 @@ git log --oneline -3
 
 ## Phase 10 — LOG
 
-Append an entry to `.claude/logs/CONTENT_LOG.md`.
+Append an entry to `logs/CONTENT_LOG.md` (repo root; `logs/` is gitignored, so this is a local file).
 
 **Both modes**: Log after all merges complete.
 
-### Git workflow for the log commit
+### Local log only
 
-**Always branch before committing the log** — never commit directly to master, even for a log-only change. The pre-push hook blocks direct pushes to master, and committing on master before branching creates orphaned local commits that desync from the squash-merged remote.
-
-```bash
-git checkout -b chore/content-log-[YYYY-MM-DD]
-# edit .claude/logs/CONTENT_LOG.md
-git add .claude/logs/CONTENT_LOG.md
-git commit -m "chore(logs): add [Month DD] seo-blog run to CONTENT_LOG"
-git push -u origin chore/content-log-[YYYY-MM-DD]
-gh pr create --title "chore(logs): add [Month DD] seo-blog run to CONTENT_LOG" --body "Logs the [Month DD, YYYY] seo-blog run: [N] articles merged (PRs #X–#Y)."
-gh pr merge [N] --squash
-git checkout master && git pull origin master
-```
+Append the entry to the local gitignored `logs/CONTENT_LOG.md`. It is never committed: no branch, no commit, no PR for the log.
 
 ### Entry format
 
@@ -328,9 +302,9 @@ git checkout master && git pull origin master
 ```
 
 ### Rules
-- Always branch before committing — never commit the log directly on master
+- Never commit the log (`logs/` is gitignored)
 - Always append — never overwrite existing entries
-- File lives at `.claude/logs/CONTENT_LOG.md`
+- File lives at `logs/CONTENT_LOG.md` at the repo root
 - One entry per run, even if multiple articles were created in that run
 - Keep the "Workflow changes" line to one sentence; use "None" if nothing changed
 

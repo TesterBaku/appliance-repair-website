@@ -6,7 +6,7 @@ This is the **deep visual gate**. It complements `/test` — it does not replace
 
 | Command | What it does | When to run | Speed |
 |---|---|---|---|
-| `/test` | Link checker + Puppeteer batch screenshot | After every code change (in `/seo-blog` Phase 4 loop) | Fast |
+| `/test` | Link checker + Playwright batch screenshot | After every code change (in `/seo-blog` Phase 4 loop) | Fast |
 | `/visual-review` | Live browser inspection at 2 viewports + structured checks | Before merging mobile/visual PRs; in `/seo-hub` Phase 5 | Slower |
 
 ---
@@ -195,7 +195,7 @@ Screenshots saved to: .audits/visual-review/
 - **`/test`** — fast smoke gate. Runs in the `/seo-blog` Phase 4 bug-fix loop. `/test` does not call `/visual-review` — they're separate gates.
 - **`/seo-blog` Phase 5 (interactive mode only)** — may invoke `/visual-review` before asking for approval. Skip in scheduled mode (keeps the autonomous run fast).
 - **`/seo-hub` Phase 5** — invokes `/visual-review` for the new hub page at both viewports. Hub pages are conversion-critical; the extra latency is worth it.
-- **Mobile/visual PRs (action plan P1-1 through P1-5)** — run `/visual-review` before opening the PR.
+- **Mobile/visual PRs** — run `/visual-review` before opening the PR.
 
 ---
 

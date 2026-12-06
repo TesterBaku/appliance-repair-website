@@ -30,7 +30,7 @@ CI's "Validate site" job runs these three commands on every PR, and a green run 
 
 Run `/visual-review` after `/test` when:
 - Touching `shared.css` or any `<style>` block (visual change)
-- Working on action plan P1-* (mobile fixes)
+- Making mobile fixes
 - Building a hub page via `/seo-hub` (already wired into Phase 5)
 - Before merging any PR that changed how the site looks
 
