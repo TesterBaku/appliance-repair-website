@@ -156,13 +156,13 @@ arguing reliably runs one direction: toward the cheaper tool. So the boundary is
 tool, and you run it. (The 2026-11-03 review-count exception above is not a tier: it is a page-level
 carve-out with a re-runnable test, and it never exempts a PR.)
 
-**Two duties the critique does not discharge for you either. Both still apply, every time:**
+**Em dashes are caught by `npm test`, not the critique.** The detector's `em-dash-overuse` rule
+fires only at 5 or more per file, but `test/html-integrity.js` fails CI on any em dash in a page,
+a partial or `llms.txt` (verbatim review quotes exempt), so no manual grep is needed.
 
-1. **Grep for em dashes yourself.** The detector's rule is `em-dash-overuse` and fires only at
-   **5 or more** in a file; this project bans them outright, so 1–4 pass clean while violating the
-   rule. Run `grep -n '—' <changed-files>` and state in the PR that you did. `/review` re-runs this
-   grep independently rather than taking your word for it, so a false claim surfaces immediately.
-2. **Read the copy you changed.** Assessment A judges copy, but it judges what is on the page, not
+**One duty the critique does not discharge for you:**
+
+1. **Read the copy you changed.** Assessment A judges copy, but it judges what is on the page, not
    whether you meant it. Read your own wording for tone and clarity before opening the PR.
 
 **Never suppress the critique's sub-agents.** `.agents/skills/impeccable/reference/critique.md:8`
@@ -252,7 +252,7 @@ before merging, and after merging run `git fetch origin` before spot-checking
   so `.git/hooks` holds only `.sample` files and looks empty. Check with
   `git config --get core.hooksPath` and `cat .husky/pre-push` instead.
 - Deliberate override, when you actually mean it: `git push --no-verify`
-- The hook gates **pushes**, not commits. Nothing stops you committing on `master`
-  locally, so branch before you start work, not after.
+- `.husky/pre-commit` also refuses commits on `master` or `main` (override:
+  `git commit --no-verify`), so branch before you start work, not after.
 - Always branch off `master`, make your changes, then open a PR
 - Force-pushing to `master` is also prohibited

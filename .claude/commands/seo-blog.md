@@ -19,7 +19,7 @@ Follow every phase in order. Do not skip phases or combine steps.
 - Skip topic selection — default is **topic 1**
 - Show screenshot inline in output, then proceed directly to PR (no approval gate)
 - Run `/review`, fix any FAILs
-- **Merge each PR automatically** after review passes — no human gate
+- **Merge each PR automatically**, with no human gate, but only once CI "Validate site" is green on the PR's head commit and `/review` returned `✅ APPROVED`
 - Log the run in `logs/CONTENT_LOG.md` after all articles are merged
 
 Detect scheduled mode when the prompt contains `[SCHEDULED]`.
@@ -362,6 +362,6 @@ If `mcp__claude_ai_Gmail__create_draft` is unavailable or returns an error, skip
 - Never merge a PR with open FAIL items from `/review`
 - Always show the screenshot before asking for approval — never ask "does it look good?" without showing it
 - If creating multiple articles (user selected more than one topic): complete all phases for article #1 before starting article #2
-- Scheduled mode never merges — stop at PRs ready
+- Scheduled mode merges on its own only when CI "Validate site" is green on the PR's head commit and `/review` returned `✅ APPROVED`; otherwise it stops with the PR open
 - If the article's appliance × city target has a hub page in `pages/`, the article body must internal-link to it once (see Phase 3, "Hub-page interlinking")
 - Building hub pages themselves is **not** this command — use `/seo-hub` instead. `/seo-hub` is interactive-only and never auto-merges.

@@ -60,6 +60,7 @@ Thumbs.db
 !.claude/agents/
 !.claude/hooks/
 !.claude/skills/
+!.claude/history/
 !.claude/CLAUDE.md
 !.claude/settings.json
 

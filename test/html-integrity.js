@@ -54,7 +54,8 @@ const allHtml    = collectHtmlFiles(root);
 // The em-dash ban covers every page we author, not just articles: the wave-2 LA
 // hub pages had to be grepped by hand on every commit because `pages/` was
 // outside this check. `partials/` is in SKIP_DIRS (fragments have no DOCTYPE, so
-// they must stay out of allHtml) and is added back here explicitly.
+// they must stay out of allHtml) and is added back here explicitly. The root
+// `llms.txt` (editorial copy read by AI crawlers) is appended the same way.
 const partialsDir  = path.join(root, 'partials');
 const emdashFiles  = allHtml.concat(
   fs.existsSync(partialsDir)
@@ -62,7 +63,7 @@ const emdashFiles  = allHtml.concat(
         .filter(n => n.endsWith('.html'))
         .map(n => path.join(partialsDir, n))
     : []
-);
+).concat(fs.existsSync(path.join(root, 'llms.txt')) ? [path.join(root, 'llms.txt')] : []);
 
 // Customer review body text is quoted VERBATIM and is exempt from the ban (see
 // AGENTS.md "Em dashes"). Reviews reach the page as JSON-LD `reviewBody` /

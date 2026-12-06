@@ -24,21 +24,22 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
    The three: \`npm test\`, \`npm run screenshot\`, \`npm run test:functional\`. CI's
    "Validate site" job runs them on every PR; do NOT repeat them locally (owner,
    2026-11-04). Merge only when CI is green on the PR's head commit. Pushing master
-   is blocked by .husky/pre-push; committing
-   on master locally is not, so branch FIRST.
+   is blocked by .husky/pre-push and committing on master by .husky/pre-commit, so
+   branch FIRST.
 2. Added, removed or renamed an .html file? Run \`npm run build:sitemap\` and commit it.
    \`npm test\` fails if the committed <loc> set is stale (build-sitemap.js --check).
 3. Added, removed or renamed an \`articles/article-*.html\`? Also run \`npm run build:search\`
-   and commit \`pagefind/\`. Nothing checks index freshness.
+   and commit \`pagefind/\`. \`npm test\` fails if the index page count differs from the
+   article count; an edited article body is not checked.
 4. Edited anything in \`articles/\`? Bump BOTH \`article:modified_time\` and the JSON-LD
    \`dateModified\` to today UTC. CI checks the two MATCH, not that you bumped them.
    Exemptions (chrome rollouts, cosmetic href swaps, related-card thumbnails) are in
    AGENTS.md and must be stated in the PR description.
 5. Stage explicit paths. \`git add -A\` swept a 13.6 MB research PDF into a commit on
-   2026-08-02. CI's repo-hygiene check now fails tracked files over 5 MB or with an archive
-   extension, but nothing stops the commit locally. Read \`git status --short\` first.
+   2026-08-02. repo-hygiene now fails files over 5 MB or with an archive extension, in CI
+   and on staged files at pre-commit. Read \`git status --short\` first.
 6. Brand is 'Universal Appliances Repair'. NEVER write 'Fix Appliances Fast' as a brand
-   name; it is only a URL. Nothing greps for this. Full rules:
+   name; it is only a URL. \`npm test\` fails on it in pages and llms.txt. Full rules:
    .claude/skills/seo-content/SKILL.md.
 7. Never write content about AC/HVAC/air conditioning in any form (window units, central
    air, heat pumps) -- out of scope for this business. Full rules:
@@ -53,7 +54,8 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
    Riverside are PARKED (owner, 2026-10-12; Riverside 2026-11-10): never name them as served in visible copy,
    a city card, a form option or llms.txt; the Corona and Riverside hubs stay offline (noindex); the
    areaServed JSON-LD arrays still list them and are left alone on purpose. CI checks a stated fee value (\$99, or \$49 per additional unit)
-   only; nothing checks scheduling or parked-city copy. Full rules:
+   and parked-city names in indexed pages and llms.txt; nothing checks scheduling copy.
+   Full rules:
    .claude/skills/seo-content/SKILL.md.
 9. Never invent a reviewer name, quote, or rating. Testimonials come only from
    data/testimonials.json, verbatim. A review may appear on at most 2 hub pages. CI's
