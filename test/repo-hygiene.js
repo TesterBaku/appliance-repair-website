@@ -30,7 +30,8 @@
  * defeats the point; add a narrow allowlist entry instead (see SIZE_ALLOWLIST).
  *
  * Usage:
- *   node test/repo-hygiene.js
+ *   node test/repo-hygiene.js            # every git-tracked file (npm test)
+ *   node test/repo-hygiene.js --staged   # only staged added/copied/modified files (.husky/pre-commit)
  */
 
 'use strict';
@@ -59,8 +60,11 @@ const SIZE_ALLOWLIST = new Set([
 // below currently matches nothing tracked.
 const BANNED_EXTENSIONS = ['.pdf', '.zip', '.tar', '.tar.gz', '.tgz', '.rar', '.7z', '.exe', '.dmg', '.iso'];
 
+const STAGED = process.argv.includes('--staged');
+
 function trackedFiles() {
-  const out = execFileSync('git', ['ls-files', '-z'], { cwd: root, maxBuffer: 1024 * 1024 * 64 });
+  const args = STAGED ? ['diff', '--cached', '--name-only', '--diff-filter=ACM', '-z'] : ['ls-files', '-z'];
+  const out = execFileSync('git', args, { cwd: root, maxBuffer: 1024 * 1024 * 64 });
   return out.toString('utf8').split('\0').filter(Boolean);
 }
 
@@ -109,4 +113,4 @@ if (banned.length) {
 
 if (failed) process.exit(1);
 
-console.log(`repo-hygiene: ${files.length} git-tracked files, all within the ${(MAX_BYTES / (1024 * 1024)).toFixed(0)} MB size limit (${SIZE_ALLOWLIST.size} allowlisted), no banned extensions. OK`);
+console.log(`repo-hygiene: ${files.length} ${STAGED ? 'staged' : 'git-tracked'} files, all within the ${(MAX_BYTES / (1024 * 1024)).toFixed(0)} MB size limit (${SIZE_ALLOWLIST.size} allowlisted), no banned extensions. OK`);
