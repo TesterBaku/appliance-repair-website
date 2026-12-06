@@ -97,15 +97,16 @@ When a test (`npm test` or `npm run screenshot`) reports a failure, follow this 
 - Fix one issue at a time; do not batch unrelated fixes in a single commit
 - Commit each fix separately using `fix(<scope>): <description>` format
 
-The three test commands, and the owner rule (2026-11-04) to cite the green CI "Validate site" run instead of repeating them locally, are in AGENTS.md, "Standing Rule: PR on Every Change".
+The three test commands, and the owner rule (2026-11-04) to cite the green CI "Validate site" run instead of repeating them locally, are in AGENTS.md, standing rule "PR on Every Change".
+
 ---
 
 ## UI/UX Development Requirement
 
 Any PR that touches `.html` or `.css` files **must** use the impeccable skill before creating the PR.
 
-Name the tool you actually ran: `/impeccable critique` is the gate and `detect.mjs` is only its Assessment B, never a substitute. The definitions and reporting rules are in AGENTS.md, "Standing Rule: Impeccable for UI/UX Work".
-**The full `/impeccable critique`, with its `/40` score in the PR description, on every PR that touches an `.html` or `.css` file.** No size threshold and no lighter tier (owner decision, 2026-08-20). The two owner-defined page-level exceptions (review-count sync, 2026-11-03, PR #940; scripted button-label rename, 2026-11-11, PR #967) are defined, with their re-runnable tests and sample requirements, only in AGENTS.md "Standing Rule: Impeccable for UI/UX Work".
+Name the tool you actually ran: `/impeccable critique` is the gate and `detect.mjs` is only its Assessment B, never a substitute. The definitions and reporting rules are in AGENTS.md standing rule "Impeccable for UI/UX Work".
+**The full `/impeccable critique`, with its `/40` score in the PR description, on every PR that touches an `.html` or `.css` file.** No size threshold and no lighter tier (owner decision, 2026-08-20). The two owner-defined page-level exceptions (review-count sync, 2026-11-03, PR #940; scripted button-label rename, 2026-11-11, PR #967) are defined, with their re-runnable tests and sample requirements, only in AGENTS.md standing rule "Impeccable for UI/UX Work".
 **One duty the critique does not discharge for you:**
 
 1. **Read the copy you changed.** Assessment A judges copy, but it judges what is on the page, not
@@ -141,6 +142,7 @@ Every request that results in any code or file change — however small — must
 No direct commits to `master`. No skipping steps for "small" changes. No self-merging without a reviewer verdict.
 
 **Push every fix commit before `gh pr merge`:** it merges the remote branch tip, not local `HEAD`. Use `gh pr merge --squash --match-head-commit <sha>` so a stale tip is refused, and `git fetch origin` before spot-checking `origin/master` afterwards.
+
 ---
 
 ## Protected Branches

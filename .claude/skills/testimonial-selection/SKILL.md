@@ -76,7 +76,7 @@ CSS pattern using `:has()` (Chrome 105+, Firefox 121+, Safari 15.4+ — fallback
 .testimonials-grid:has(.testimonial-card:nth-child(5):last-child) .testimonial-card:nth-child(4) { grid-column: 2 / span 2; }
 .testimonials-grid:has(.testimonial-card:nth-child(5):last-child) .testimonial-card:nth-child(5) { grid-column: 4 / span 2; }
 ```
-**Two traps when adapting the 5-card block (measured 2026-07-28):** (1) place all five cards explicitly in the 6-track grid, not just cards 4 and 5, or row 1 renders unequal; (2) the mobile reset must repeat the `:nth-child(1)` to `:nth-child(5)` selectors and re-declare `grid-template-columns` on the `:has()` selector, because a bare reset has lower specificity and silently loses (measured 394px scrollWidth at 375px).
+**Two traps when adapting the 5-card block (measured 2026-07-28):** (1) place all five cards explicitly in the 6-track grid, not just cards 4 and 5, or row 1 renders unequal; (2) the mobile reset must repeat the `:nth-child(1)` to `:nth-child(5)` selectors and re-declare `grid-template-columns` on the `:has()` selector, because a bare reset has lower specificity and silently loses (measured 394px scrollWidth at 375px). Reference implementation: `pages/dryer-repair-orange-county.html`.
 
 Remember that 5 is still the **least preferred** count (see below): prefer 6, 4, or 3, and only
 reach for this block when the pool genuinely yields 5.

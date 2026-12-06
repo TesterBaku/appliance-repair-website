@@ -72,7 +72,11 @@ Every article must include all four schemas:
   },
   "telephone": "+1-949-629-5365",
   "email": "info@fixappliancesfast.com",
-  "areaServed": ["Orange County CA", "Stanton CA"],
+  "areaServed": [
+    "Orange County CA", "Stanton CA", "Irvine CA", "Anaheim CA", "Santa Ana CA",
+    "Huntington Beach CA", "Costa Mesa CA", "Fullerton CA", "Garden Grove CA",
+    "Tustin CA", "Orange CA", "Lake Forest CA", "Mission Viejo CA", "Newport Beach CA"
+  ],
   "url": "https://fixappliancesfast.com/"
 }
 ```
@@ -119,7 +123,7 @@ Hub pages additionally include `Service` schema; pages with 6+ verifiable review
   "@context": "https://schema.org",
   "@type": "Service",
   "serviceType": "[Appliance] Repair",
-  "provider": { "@type": "LocalBusiness", "name": "Universal Appliances Repair" },
+  "provider": { "@id": "https://fixappliancesfast.com/#business" },
   "areaServed": { "@type": "AdministrativeArea", "name": "Orange County, CA" },
   "url": "https://fixappliancesfast.com/pages/[slug].html"
 }

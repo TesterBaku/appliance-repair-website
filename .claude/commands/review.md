@@ -35,7 +35,7 @@ gh pr view <n> --json headRefOid,statusCheckRollup   # compare each check's comm
 gh run list --branch <branch> --json headSha,status,conclusion,databaseId
 ```
 
-Only a `success` conclusion on the current `headRefOid` counts; an older commit, `cancelled` or `skipped` is not green. Do not re-run the suites locally when CI has run them (owner rule 2026-11-04); run a targeted local check only to settle a specific finding.
+Only a `success` conclusion on the current `headRefOid` counts; an older commit, `cancelled` or `skipped` is not green. The `pull_request` run validates the merge with master, which is acceptable. Do not re-run the suites locally when CI has run them (owner rule 2026-11-04); run a targeted local check only to settle a specific finding.
 
 - **CI failed, or missing on the head commit:** automatic **FAIL**; do not proceed with the rest of the review.
 - **CI pending:** finish the rest of the review, then end with `🚫 CHANGES REQUIRED` naming "CI pending on <sha>" as the only open item (no blockers otherwise). A pending run can never produce an approval; the controller re-asks once CI completes.
@@ -43,7 +43,7 @@ Only a `success` conclusion on the current `headRefOid` counts; an older commit,
 ### Step 3b — Run the impeccable gate (UI/UX PRs only)
 **Trigger:** the diff touches any `.html` or `.css` file.
 
-**First, check the author actually ran the critique and reported it honestly**, per AGENTS.md "Standing Rule: Impeccable for UI/UX Work" (full `/impeccable critique` on every HTML/CSS PR, no lighter tier, a degraded run does not satisfy it). You cannot observe what the author ran, only whether their evidence matches their claim.
+**First, check the author actually ran the critique and reported it honestly**, per AGENTS.md standing rule "Impeccable for UI/UX Work" (full `/impeccable critique` on every HTML/CSS PR, no lighter tier, a degraded run does not satisfy it).
 
 You cannot observe what the author ran, only whether their evidence matches their claim. Judge the evidence, and flag as **FAIL**:
 - a PR claiming a critique (or quoting a `??/40` score) whose evidence is a detector findings list or a bare "exit 0" — a real critique reports a heuristics table, cognitive-load and anti-pattern verdicts, and priority issues, so a score with none of that behind it is unevidenced;
@@ -52,7 +52,7 @@ You cannot observe what the author ran, only whether their evidence matches thei
 - a PR reporting a `⚠️ DEGRADED: single-context` critique score as though it were a clean run;
 - a PR claiming a page-level exception (review-count sync, or the scripted button-label rename) without naming its critiqued sample page(s) and score(s), or claiming it for a page that fails the exception's two tests.
 
-Then run the full `/impeccable critique` on every changed HTML page; there is nothing to choose between. The two owner-defined page-level exceptions and their re-runnable tests are in AGENTS.md "Standing Rule: Impeccable for UI/UX Work"; re-run both tests yourself for every page the PR exempts, and check the PR critiqued the sample(s) the exception requires, after the last edit. Exceptions exempt pages, never a PR. Collect the structured PASS / WARN / FAIL report; any FAIL is a **blocker**.
+Then run the full `/impeccable critique` on every changed HTML page; there is nothing to choose between. The two owner-defined page-level exceptions and their re-runnable tests are in AGENTS.md standing rule "Impeccable for UI/UX Work"; re-run both tests yourself for every page the PR exempts, and check the PR critiqued the sample(s) the exception requires, after the last edit. Exceptions exempt pages, never a PR. Collect the structured PASS / WARN / FAIL report; any FAIL is a **blocker**.
 
 WARN items from impeccable should be listed in the review output but do not block merge.
 
@@ -72,6 +72,7 @@ Any FAIL item from `/visual-review` is a **blocker** — same weight as a broken
 ### Visual review (city hubs)
 
 The checks are the ones `.claude/commands/visual-review.md` defines. Missing `/visual-review` output in the PR description or the review is an automatic FAIL, and any FAIL item in it is a blocker.
+
 ### Design quality
 
 Blockers are the FAIL items of the full `/impeccable critique` on each changed page (Step 3b). Do not tell a critique sub-agent to avoid sub-agents.
@@ -87,7 +88,7 @@ Blockers are the FAIL items of the full `/impeccable critique` on each changed p
 
 **SEO — every new HTML page**
 - [ ] `<title>` is keyword-first, not `Page Name – Brand`
-- [ ] `<meta name="description">` present, at most 160 characters (the `meta-len` check), 150-160 per `schema-templates.md`
+- [ ] `<meta name="description">` present, at most 160 characters (the `meta-desc-len` check), 150-160 per `schema-templates.md`
 - [ ] `og:image` present and points to a real image URL under `fixappliancesfast.com`
 - [ ] `og:site_name` is `Universal Appliances Repair`
 - [ ] At least one JSON-LD schema block present (type appropriate to page)
