@@ -260,7 +260,8 @@
     .policy-rows { margin-top: 24px; text-align: left; }
     .policy-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
     .policy-row:last-child { border-bottom: none; }
-    .policy-row-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    /* Light chip behind each icon: some emoji glyphs (the plug) are dark grey and vanish on the dark card. */
+    .policy-row-icon { font-size: 18px; line-height: 1; flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.72); }
     .policy-row-title { font-size: 13px; font-weight: 700; color: #fff; }
     .policy-row-text { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.65; }
 
@@ -785,19 +786,19 @@
 
         <div class="policy-rows">
           <div class="policy-row">
-            <span class="policy-row-icon">🗓️</span>
+            <span class="policy-row-icon" aria-hidden="true">🗓️</span>
             <div><span class="policy-row-title">30-Day Diagnostic Credit. </span><span class="policy-row-text">Call us back within 30 days of the diagnostic visit and your $99 is credited toward the repair estimate.</span></div>
           </div>
           <div class="policy-row">
-            <span class="policy-row-icon">🔌</span>
+            <span class="policy-row-icon" aria-hidden="true">🔌</span>
             <div><span class="policy-row-title">Multi-Unit Visits. </span><span class="policy-row-text">First unit $99; each additional appliance on the same visit is $49.</span></div>
           </div>
           <div class="policy-row">
-            <span class="policy-row-icon">🎖️</span>
+            <span class="policy-row-icon" aria-hidden="true">🎖️</span>
             <div><span class="policy-row-title">20% Off Labor. </span><span class="policy-row-text">Repeat customers and seniors 60+ receive 20% off labor. Doesn't combine with other promotions; we may verify age.</span></div>
           </div>
           <div class="policy-row">
-            <span class="policy-row-icon">🛡️</span>
+            <span class="policy-row-icon" aria-hidden="true">🛡️</span>
             <div><span class="policy-row-title">Parts &amp; Labor Warranty. </span><span class="policy-row-text">Every repair carries a <span class="nb">90-day</span> parts and <span class="nb">30-day</span> labor warranty. If the same issue returns within 30 days, we come back at no charge.</span></div>
           </div>
         </div>
@@ -806,8 +807,6 @@
           <a href="tel:+19496295365" class="btn-primary" style="background:#fff;color:#1a0a02;">Call (949) 629-5365</a>
           <a href="contact.html" class="btn-outline-white">Request a Repair</a>
         </div>
-
-        <p style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:18px;font-style:italic;">Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</p>
       </div>
     </div>
   </section>
@@ -816,7 +815,7 @@
   <section class="section section-gray">
     <div class="container-lg">
       <h2 class="h2-standard" style="text-align:center;">What Affects the Repair Cost?</h2>
-      <p style="text-align:center;font-size:13.5px;color:#666;margin-top:10px;">Five variables account for most price variation between similar repairs.</p>
+      <p style="text-align:center;font-size:13.5px;color:#666;margin-top:10px;">These factors account for most price variation between similar repairs.</p>
 
       <ol class="factors-list">
         <li><strong>The specific failure.</strong> A faulty thermostat costs far less than a compressor. The root cause matters more than the symptom; diagnosis pins this down before any commitment.</li>
