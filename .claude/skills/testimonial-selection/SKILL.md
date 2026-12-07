@@ -16,13 +16,7 @@ Single source of truth for picking testimonials from the canonical pool. Apply t
 
 All testimonials come from `data/testimonials.json`. Never invent reviewer names, quotes, or ratings.
 
-For a new capture batch, use the read-only `npm run reviews:check -- --batch <manifest.json>`
-helper documented in `docs/review-batch-validation.md`. Store the manifest and source evidence
-under `.audits/work/<dated-task>/`, or reference the owner's supplied screenshot path. It checks
-required record fields, counters, screenshot signatures/hashes, ID coverage and mechanical quote
-eligibility. It does not read screenshots, authenticate reviews, verify photo attribution, or
-replace the visual checks and selection rules below. Reuse `build:review-counts` for publication;
-the validator never writes review data or HTML.
+For a new capture batch, run the read-only `npm run reviews:check -- --batch <manifest.json>` (see `docs/review-batch-validation.md`); it does not replace the visual checks and selection rules below.
 
 **Both Google and Yelp reviews are eligible as quoted hub testimonials** (decided 2026-06-10). A `source: "yelp"` record may be displayed as a quoted testimonial on a hub page on the same footing as a Google record, subject to the identical quality floor, layout, and ≤2-hubs rules below. Yelp reviews count toward the ≤2-hubs limit like any other review. The only Yelp-specific handling is in the display + schema rules (location label uses the Yelp-displayed city; Yelp `Review` JSON-LD is included but Yelp is **never** folded into `AggregateRating` — see "Schema requirements"). This supersedes the older framing that treated Yelp solely as a separate visual element.
 
@@ -30,17 +24,7 @@ the validator never writes review data or HTML.
 
 1. **Exclude non-body records.** Keep only entries where `bodyStatus: "complete"`. Records with `bodyStatus: "photo-only"` or `"no-body"` may be used as image sources but never as quoted testimonials. Also exclude records where `rating < 5` — non-5-star reviews are captured for accurate cross-source rating math and complete record-keeping, but are never displayed as quoted testimonials.
 
-   **Also exclude any record flagged `nameFlag: "non-person"` or whose `_note` contains "do not
-   display" (owner decision, 2026-07-25).** `bodyStatus`/`rating` do not encode "is this a real
-   customer," and the pool carries these flags separately; the `non-person-reviewers` check in
-   `test/content-integrity.js` enforces exactly this filter against the live data, so an excluded
-   record and a passing CI run always agree. This is a default, not an absolute: the flag records a
-   *past* judgment, and the owner has ground truth. If a flagged record looks wrong to exclude (an
-   odd Google display name on an otherwise genuine 5-star review, for example), surface it to the
-   owner rather than silently including or silently excluding it. If the owner confirms the review is
-   real, update the canonical record in `data/testimonials.json` itself (clear the flag, rewrite the
-   `_note`) so the data reflects the decision and the CI guard stays consistent with what's actually
-   displayed, instead of routing around the flag in selection logic.
+   **Also exclude any record flagged `nameFlag: "non-person"` or whose `_note` contains "do not display"** (owner decision, 2026-07-25; the `non-person-reviewers` check enforces it). The flag records a past judgment: if one looks wrong, surface it to the owner, and if he confirms the review is real, clear the flag in `data/testimonials.json` itself rather than routing around it in selection.
 
 2. **Prefer appliance match.** For a service hub, filter for entries whose `appliance` field contains the hub's appliance type (e.g., `"washer"` for the washer hub). For a city hub, any appliance is fine.
 
@@ -56,19 +40,11 @@ the validator never writes review data or HTML.
 
 6. **Apply the quality floor.** A review is displayable as a quoted testimonial if it satisfies one of the following. Otherwise it stays in the pool as an image source only.
 
-   a. **Photo + body ≥2 words** — the photo carries the specificity, so the body can be brief.
-      (Lowered from ≥3 to ≥2 by owner decision, 2026-08-12, prompted by a 5-star review whose body
-      was "Excellent service." and whose photo was a clear shot of the serviced appliance. The
-      threshold's job is to keep a card from being nothing but a bare interjection when there is no
-      photo doing the work; where a photo IS doing the work, 2 words versus 3 was an arbitrary line
-      that would have discarded a usable review. Blast radius was checked before the change: across
-      the 112-record pool, this reclassified exactly one review, because no other sub-floor
-      complete-body record carries a photo. Photo-only and no-body records are still never quotable,
-      per the closing paragraph of this section.)
+   a. **Photo + body ≥2 words** (owner decision, 2026-08-12; lowered from 3 because the photo carries the specificity).
 
    b. **No photo + body ≥8 words** — without a photo the body has to do the credibility work alone. The pool's median body is 14 words; 8 admits genre-normal short praise (e.g., "Friendly, on time, efficient, and successful repair.") while excluding pure single-thought reviews ("AG was awesome!").
 
-   c. **No photo + body <8 words + names a specific appliance or brand** — short reviews that explicitly identify what was repaired carry SEO and trust value even when terse. "Appliance" means one of: refrigerator, fridge, washer, washing machine, dryer, dishwasher, oven, stove, range, cooktop, microwave, freezer, garbage disposal, wine cooler. "Brand" means one of: Whirlpool, GE, Samsung, LG, Sub-Zero, Wolf, Bosch, Viking, KitchenAid, Maytag, Frigidaire, Kenmore, Thermador, Miele, Dacor. Generic phrases like "my appliance" or "the unit" do not qualify.
+   c. **No photo + body <8 words + names a specific appliance or brand.** Short reviews that identify what was repaired carry SEO and trust value even when terse; generic phrases ("my appliance", "the unit") do not qualify. The word lists are the `SPECIFIC_ITEM` pattern in `scripts/validate-review-batch.js`.
 
    Photo-only (`bodyStatus: "photo-only"`) and no-body (`bodyStatus: "no-body"`) records are never displayable as quoted testimonials regardless of any other property; their photos may be used as imagery.
 
@@ -100,25 +76,7 @@ CSS pattern using `:has()` (Chrome 105+, Firefox 121+, Safari 15.4+ — fallback
 .testimonials-grid:has(.testimonial-card:nth-child(5):last-child) .testimonial-card:nth-child(4) { grid-column: 2 / span 2; }
 .testimonials-grid:has(.testimonial-card:nth-child(5):last-child) .testimonial-card:nth-child(5) { grid-column: 4 / span 2; }
 ```
-
-**Two traps when adapting the 5-card block (both verified by measurement, 2026-07-28):**
-
-1. **Place all five cards, not just 4 and 5.** An earlier version of this snippet used a 4-track
-   `1fr 2fr 2fr 1fr` grid and placed only cards 4–5. Cards 1–3 then auto-flowed into tracks 1, 2
-   and 3, so row 1 rendered **140 / 280 / 280 px** (first card half-width, fourth track empty)
-   instead of equal thirds. The 6-track version above renders row 1 as 287 / 287 / 287 spanning
-   the full grid width (0px dead space on either side), and row 2 as an equal 287 / 287 pair with
-   matching side gaps, i.e. centered.
-
-2. **The mobile reset must repeat the `:nth-child()` selectors.** A bare
-   `…:has(…) .testimonial-card { grid-column: auto; }` inside a media query is *lower*
-   specificity than `…:has(…) .testimonial-card:nth-child(N)` and silently loses, leaving the
-   desktop 6-track placement active on phones (measured: 394px scrollWidth at a 375px viewport).
-   Reset each `:nth-child(1)`–`:nth-child(5)` explicitly, and re-declare
-   `grid-template-columns` on the `:has()` selector too, since it also outranks the plain
-   `.testimonials-grid` rule.
-
-Reference implementation: `pages/dryer-repair-orange-county.html`.
+**Two traps when adapting the 5-card block (measured 2026-07-28):** (1) place all five cards explicitly in the 6-track grid, not just cards 4 and 5, or row 1 renders unequal; (2) the mobile reset must repeat the `:nth-child(1)` to `:nth-child(5)` selectors and re-declare `grid-template-columns` on the `:has()` selector, because a bare reset has lower specificity and silently loses (measured 394px scrollWidth at 375px). Reference implementation: `pages/dryer-repair-orange-county.html`.
 
 Remember that 5 is still the **least preferred** count (see below): prefer 6, 4, or 3, and only
 reach for this block when the pool genuinely yields 5.
@@ -128,13 +86,7 @@ Five reviews has the messiest layout (a row of three followed by an off-balance 
 
 ### `pages/testimonials.html`: add cards in multiples of 3, and accept the orphan when you cannot
 
-Owner decision, 2026-08-12. This section's other layout rules are for **curated hub grids** with a
-fixed 3/4/5/6 count. The testimonials page is different: it is still hand-maintained and still a
-curated subset of the pool (see AGENTS.md, "Data"), but unlike a hub it is a **near-complete** one,
-carrying every review that clears the quality floor rather than a hand-picked 3 to 6. So its count
-grows with almost every capture and lands off a multiple of 3 about two-thirds of the time. It is
-**not** equal to the pool size: on 2026-08-12 the pool held 115 records against 108 cards, the
-difference being the sub-floor and photo-only records that are deliberately never carded.
+Owner decision, 2026-08-12. The testimonials page is hand-maintained and near-complete (it cards every review that clears the quality floor), so its count grows with almost every capture and lands off a multiple of 3 about two-thirds of the time.
 
 The rule is: **when adding cards, top the batch up so the visible count stays a multiple of 3.** If
 three new reviews clear the quality floor, add three. If two do, prefer adding a third from the
@@ -157,11 +109,6 @@ fresh `/impeccable critique` will keep flagging the stranded card as a P1 or P2 
 testimonials PR, because the tool is stateless and cannot know it was already ruled on. **Cite this
 rule, by name and heading, and move on.** Do not re-propose either fix, and do not present the finding
 to the owner as a new recommendation.
-
-(The 2026-08-11 half is also recorded as `P6-43` in `tasks/backlog.md`, with the measurements and the
-reasons the obvious CSS one-liner does not work. That file is **gitignored**, so most agents and every
-CI or cloud run cannot read it. Treat the backlog ID as local-only colour: this rule is the citable
-record and must stand on its own without it. That gap is exactly why the decision was moved here.)
 
 **This covers the filtered views too, and that is explicit, not inferred.** The 2026-08-12 decision was
 given in direct answer to a question about the *filtered* case, worded as: when a filter leaves a count
@@ -205,39 +152,16 @@ Acceptable spread within a row: roughly 1.5× (e.g., 25-word and 40-word OK; 25-
 
 ### Non-OC hubs omit the location label (owner decision, 2026-08-15)
 
-On hub pages outside Orange County (currently Long Beach, Pico Rivera and Montebello in LA County;
-Palm Springs in Riverside County; and Chino Hills in San Bernardino County)
-testimonial cards drop the location segment entirely. The Riverside hub is also parked and offline
-(owner decision, 2026-11-10), with the same file-still-exists caveat. The Corona hub is parked and offline (owner
-decision, 2026-10-12), so it is not a live member of this set; its file still exists and its cards
-still follow the rule. Cards whose location is attested under Exception 2 above are the deliberate exception and keep
-their attested label. On the Chino Hills hub there are two as of 2026-12-01 (ronney collosi and
-Todd Crites, both `Chino Hills, CA`); check the record's `_note` for the attestation, not this
-count. Render
-`Name · Job type` and stop. Do not write `Orange County, CA`, and do not substitute the hub's own
-city.
+On hub pages outside Orange County (live: Long Beach, Pico Rivera, Montebello, Palm Springs, Chino Hills; the Corona and Riverside hubs are parked and offline, owner 2026-10-12 and 2026-11-10, but their files still follow this rule), testimonial cards drop the location segment and render `Name · Job type`. Never write `Orange County, CA` there and never substitute the hub's own city. A card whose city is attested under Exception 2 keeps that label (read the record's `_note`, not a count kept here).
 
-**Why.** The review pool is overwhelmingly OC-sourced. Labelling honestly on a Long Beach page tells
-a Long Beach reader that nobody local has reviewed us, which defeats the purpose of the section;
-labelling with the hub's city would be a fabrication and is banned outright above. Dropping the
-segment is the only option that is neither misleading nor self-defeating: the reviews are real, they
-are about this company's work, and nothing on the card claims where the job happened. The owner
-judged the conversion value of showing real proof to outweigh the cost of omitting provenance.
+**Why.** Labelling a Long Beach page "Orange County" tells the reader nobody local reviewed us, and labelling it with the hub's city would be fabrication; dropping the segment is neither misleading nor self-defeating (owner judgment: real proof outweighs omitted provenance).
 
 **One condition attaches, and it is not optional:**
 
 1. **The section heading must not localize the proof either.** A heading reading "What Orange County
    & LA County Customers Say" re-asserts exactly the claim the card just dropped. Non-OC hubs use
    the neutral "What Our Customers Say".
-
-**No speed-claim filter applies, and the reason is worth recording.** A draft of this rule carried a
-second condition barring reviews that mention how fast we arrived from Riverside hubs, on the premise
-that Riverside was next-available-only for want of a local technician. **The owner corrected that
-premise on 2026-08-15: there are local technicians in both LA County and Riverside County, and a
-call is either dispatched to one of them or covered by our own technician, so same-day is not
-off the table in either county.** The condition was removed rather than reworded, because with the
-premise gone there is nothing left for it to protect against. Do not reintroduce it, and do not
-"restore" it from the older wording still sitting in the gitignored plan files.
+**No speed-claim filter applies** (owner correction, 2026-08-15: LA County and Riverside County have local technicians). Do not reintroduce one.
 
 **Scope: hub pages outside Orange County only.** OC hubs, `index.html` and `pages/testimonials.html`
 keep the `Orange County, CA` label. `Review` JSON-LD is unaffected; it never carried a location
@@ -249,12 +173,7 @@ labels came off the three non-OC hubs, the section heading and the small print d
 both still read "Orange County", which re-made the claim the cards had just dropped. Check the whole
 section, not the card.
 
-**A reviewer's own words are never edited to comply with this.** Bodies are verbatim, and that rule
-outranks this one. Elvin Mammadov's quote on the Long Beach hub reads "The best company in Orange
-County", and it stays exactly as he wrote it. The distinction is real rather than convenient: this
-rule constrains what *we* assert about a reviewer's location, and says nothing about what the
-reviewer chose to say. If a verbatim quote naming a county is genuinely unwanted on a page, the
-remedy is to pick a different review, never to trim the quote.
+**A reviewer's own words are never edited to comply with this.** Bodies are verbatim and that rule outranks this one; if a verbatim quote naming a county is unwanted on a page, pick a different review.
 
 **Supersede when real local reviews arrive.** If a review is later confirmed to come from an LA
 County or Riverside County job under the job-photo corroborated attestation bar above, label that
@@ -265,13 +184,12 @@ preference for anonymity.
 
 Every page that displays testimonials must also include:
 
-- **`AggregateRating`** in JSON-LD: `ratingValue: 5.0`, `reviewCount` = `data/testimonials.json` `_meta.sources.google.publishedCount` (read the live value from that field, do not copy a number out of this sentence) — what the site currently claims, promoted from the live GBP listing total (`totalReviewsOnListing`) only during a weekly publish batch, never read directly from `totalReviewsOnListing` — `bestRating: 5`. Never hardcode a stale literal — the `content-integrity` "review-count" check enforces this against `publishedCount`. **`AggregateRating` is Google-only** — never add Yelp's count/average into `ratingValue` or `reviewCount`. Mixing sources in `AggregateRating` is discouraged by Google's structured-data guidance.
+- **`AggregateRating`** in JSON-LD: `ratingValue: 5.0`, `bestRating: 5`, and `reviewCount` = `_meta.sources.google.publishedCount` in `data/testimonials.json` (read the live value; never `totalReviewsOnListing`, never a hardcoded literal; the `review-count` check enforces it). It is **Google-only**: never fold Yelp's count or average into it.
 - **Individual `Review` JSON-LD entries** for each displayed testimonial, with `author.name` matching the pool's `name` field exactly. This applies to displayed **Yelp** reviews too — emit a `Review` entry for each, but they stay out of `AggregateRating` (above).
 
 ## Tracking usage
 
-After adding testimonials to any hub page, update `tasks/testimonial-usage.md` — add a row for each review used and check the hub column. This is how the ≤2-hubs rule is enforced across PRs. The tracker counts **hubs only** (city + service/brand/cost hubs); homepage and testimonials-page appearances are recorded separately and do not count toward the limit. The tracker can be rebuilt from live HTML at any time with `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py` (parses `Review.author.name` across all hubs) — re-run it if the tracker and the live pages are suspected to have drifted.
-
+The 2-hub cap is counted from the live HTML by the `testimonial-hub-cap` check. After adding a review to a hub, also update `tasks/testimonial-usage.md` as the human-readable tracker.
 ## If the pool cannot supply enough reviews
 
 If, after filtering by appliance, fewer than 3 complete-body reviews are available:

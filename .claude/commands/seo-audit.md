@@ -21,13 +21,7 @@ Read every `articles/article-*.html` file AND check the site-wide required files
 
 ### Site-wide checks (run once per audit)
 
-**Required root files (must return 200):**
-- [ ] `/robots.txt` exists and points to `sitemap.xml`
-- [ ] `/sitemap.xml` exists and contains every published HTML file
-- [ ] `/llms.txt` exists with current business summary
-
 **Brand canonicalization:**
-- [ ] No HTML or schema contains the string `Fix Appliances Fast` as a brand name (the domain is fine in URLs)
 - [ ] No HTML contains leftover template strings: `My Blog`, `Lorem`, `Sample`, `Placeholder`, `TODO`, `FIXME`
 - [ ] No schema or canonical link uses the placeholder domain `universalappliancesrepair.com` — must be `fixappliancesfast.com`
 
@@ -46,26 +40,18 @@ Read every `articles/article-*.html` file AND check the site-wide required files
 - [ ] `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image` present
 - [ ] `article:published_time` present
 - [ ] `article:modified_time` present
-- [ ] Canonical link uses `https://fixappliancesfast.com/...`
 
 **Images (auto-fixable via script):**
 - [ ] Hero `<img>` has `width` and `height` attributes
 - [ ] No `placehold.co` images anywhere in the article
 
 **Content quality (report only — needs human review):**
-- [ ] Meta description is 140–165 characters
-- [ ] FAQ section contains at least 3 questions (8+ for hub pages, 10+ for homepage)
+- [ ] Meta description at most 160 characters and ideally 150-160
+- [ ] FAQ section meets the minimum for its page type (`seo-content`, "FAQ requirements by page type")
 - [ ] Article body text is substantial (>4,000 characters of visible text — rough proxy for 800+ words)
-- [ ] No "placehold.co" images (flag for manual replacement)
-- [ ] At least one brand from the supported list mentioned (Whirlpool, GE, Samsung, LG, Sub-Zero, Wolf, Bosch, Viking, KitchenAid, Maytag, Frigidaire, Kenmore, Thermador, Miele, Dacor)
-
-**Mobile checks (report only — needs human review):**
-- [ ] Page has `@media (max-width: 768px)` queries (in `<style>` or inherited from `shared.css`)
-- [ ] Page does not rely solely on Tailwind responsive prefixes (`md:`, `lg:`)
-
+- [ ] At least one brand from the `seo-content` "Brands Serviced" list is mentioned
 **Links:**
 - [ ] Article is linked from `pages/blog.html`
-- [ ] All `href` values in related-articles section point to files that exist
 - [ ] No internal `href="#"` placeholders
 
 ---
@@ -76,7 +62,7 @@ For any issues that the improvement script can resolve:
 
 1. Run `node scripts/add-seo-improvements.js` to apply schema, OG, and image dimension fixes across all articles
 2. Verify the script ran cleanly (exit code 0)
-3. Do not run the test suites locally: CI's "Validate site" job runs `npm test`, `npm run screenshot` and `npm run test:functional` on the audit PR's head commit (see `AGENTS.md`, PR on Every Change).
+3. Do not run the suites locally; CI "Validate site" on the audit PR's head commit is the evidence (AGENTS.md, "PR on Every Change").
 
 If CI fails on the audit PR because of the auto-fix: revert the script's changes on the branch with a new commit (`git revert` of the auto-fix commit) and note the failure in the audit report instead of leaving broken files on the branch.
 

@@ -3659,7 +3659,7 @@ if (run('faq-cost-table-parity')) {
         // The diagnostic/visit-fee row ("Service call / diagnostic: Orange
         // County market average (often credited toward repair)") is a
         // different CONCEPT from every other row: a flat visit fee, not a
-        // repair-part price, site-wide (see AGENTS.md's $99 diagnostic-fee
+        // repair-part price, site-wide (see .claude/skills/seo-content/SKILL.md's $99 diagnostic-fee
         // rule). Its own label's "service call" reduces to the single word
         // "call" once labelSubphrases strips "service" as a JOB_WORD, and
         // "call" alone is generic enough to match ordinary prose ("most

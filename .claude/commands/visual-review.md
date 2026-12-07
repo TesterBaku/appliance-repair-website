@@ -6,7 +6,7 @@ This is the **deep visual gate**. It complements `/test` — it does not replace
 
 | Command | What it does | When to run | Speed |
 |---|---|---|---|
-| `/test` | Link checker + Playwright batch screenshot | After every code change (in `/seo-blog` Phase 4 loop) | Fast |
+| `/test` | Static checks + batch screenshot + functional suite | Only when CI is unavailable (owner rule 2026-11-04) | Fast |
 | `/visual-review` | Live browser inspection at 2 viewports + structured checks | Before merging mobile/visual PRs; in `/seo-hub` Phase 5 | Slower |
 
 ---
@@ -99,10 +99,9 @@ For each page in scope, run **both** viewports. Use a fresh browser context per 
 |---|---|---|
 | Hamburger button visible | `getComputedStyle(document.querySelector(".nav-hamburger")).display !== "none"` | **FAIL** |
 | Desktop nav hidden | `getComputedStyle(document.querySelector(".nav-links")).display === "none"` | **FAIL** |
-| Sticky Call/Book bar visible (homepage + hub pages only) | `getComputedStyle(document.querySelector(".sticky-mobile-bar")).display !== "none"` | **FAIL** on homepage/hub pages; skip on articles |
+| Sticky Call/Request bar visible | `getComputedStyle(document.querySelector(".sticky-mobile-bar")).display !== "none"` | **FAIL** on every page type (articles included) |
 | Hero h1 ≤ 34px | `parseFloat(getComputedStyle(document.querySelector(".hero h1, h1")).fontSize) <= 34` | **FAIL** |
 | Tap targets ≥ 44px | sample 20 largest `<a>` and `<button>` by DOM order; each must have `offsetHeight >= 44 && offsetWidth >= 44` | **WARN** (under 44px) |
-| Decorative `.float` hidden | `Array.from(document.querySelectorAll(".float")).every(el => getComputedStyle(el).display === "none")` | **WARN** (overlap risk) |
 | Body has bottom padding for sticky bar | `parseFloat(getComputedStyle(document.body).paddingBottom) >= 64` | **WARN** on pages with sticky bar |
 
 ### Check list — Desktop-only (1440px)
@@ -192,7 +191,6 @@ Screenshots saved to: .audits/visual-review/
 
 ## Integration with other commands
 
-- **`/test`** — fast smoke gate. Runs in the `/seo-blog` Phase 4 bug-fix loop. `/test` does not call `/visual-review` — they're separate gates.
 - **`/seo-blog` Phase 5 (interactive mode only)** — may invoke `/visual-review` before asking for approval. Skip in scheduled mode (keeps the autonomous run fast).
 - **`/seo-hub` Phase 5** — invokes `/visual-review` for the new hub page at both viewports. Hub pages are conversion-critical; the extra latency is worth it.
 - **Mobile/visual PRs** — run `/visual-review` before opening the PR.

@@ -24,9 +24,7 @@ Follow every phase in order. Do not skip phases or combine steps.
 
 Detect scheduled mode when the prompt contains `[SCHEDULED]`.
 
-**Active routine:** `trig_015WszAyFWDSSsyfP9GF7F2u` — runs Mon/Wed/Fri at 13:00 UTC (6 AM PDT)
-Manage at: https://claude.ai/code/routines/trig_015WszAyFWDSSsyfP9GF7F2u
-
+**Routine:** id, schedule and pause status are in AGENTS.md, "Scheduled Automation" (both routines are paused).
 ---
 
 ## Phase 0 — RESEARCH
@@ -108,54 +106,17 @@ Use `article-fridge-maintenance.html` as the structural template. Keep the same:
 - Related articles grid (3 cards)
 - Embedded `<style>` tag (copy base styles, adjust only what's needed)
 
-### Content to write
-Write real, helpful content — not placeholder text. Include:
-- **Intro** (2–3 sentences, primary keyword in first sentence)
-- **3–6 body sections** with H2 subheadings (each targets a secondary keyword)
-- **Practical details**: common part names, typical repair timelines, when to DIY vs call a pro
-- **FAQ section** (3–5 Q&As drawn from "people also ask" patterns for the keyword)
-- **CTA box**: "Serving [City] and all of Orange County — call or book online"
+### Content
+Write real, helpful content, not placeholder text, following `.claude/skills/seo-content/SKILL.md` ("Article Content Requirements" and "Writing rules"). The CTA box reads "Serving [City] and all of Orange County: call or request a repair online".
 
 ### SEO elements (required — see `.claude/skills/seo-content/SKILL.md`)
-- `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`
-- Open Graph tags including `og:url`, `article:published_time`, `article:modified_time`
-- All four schema blocks: Article, LocalBusiness, FAQPage, BreadcrumbList
-- Primary keyword in H1, first paragraph, one H2, and meta description
-- City name used 3–5 times naturally in body text
+- Head tags, the four schema blocks, keyword placement and city mentions exactly as in `.claude/skills/seo-content/SKILL.md` and `references/schema-templates.md`.
 - **Use the FAQ seeds from Phase 0 research** as the basis for the FAQ section — these are real questions people search, which maximises FAQPage rich result eligibility
 
-### Mobile layout (required — see `.claude/skills/mobile-design/SKILL.md`)
-- All layouts must be responsive at 375px width
-- Use CSS `@media` queries (`max-width: 768px`, `max-width: 480px`) in the embedded `<style>` tag; there is no Tailwind on this site (removed 2026-05, see AGENTS.md)
-- Test mentally: hero text readable, cards stack vertically, nav collapses, CTA box full-width on mobile
-
+### Mobile layout
+Follow `.claude/skills/mobile-design/SKILL.md`; articles carry their own inline CSS.
 ### Sticky mobile bar (required on every article)
-
-Articles are self-contained (no `shared.css`), so both the CSS and the HTML must be added manually.
-
-**Add to the embedded `<style>` block** (base rules + 768px activation):
-```css
-/* Sticky mobile bar */
-.sticky-mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; height: 56px; }
-.sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #e84c1e; color: #fff; gap: 6px; }
-.sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #111; color: #fff; }
-@media (max-width: 768px) {
-  body { padding-bottom: 64px; }
-  .sticky-mobile-bar { display: flex; }
-}
-```
-
-**Add HTML immediately before `</body>`**:
-```html
-  <!-- STICKY MOBILE CALL/BOOK BAR -->
-  <div class="sticky-mobile-bar">
-    <a href="tel:+19496295365" class="sticky-call">📞 Call Now</a>
-    <a href="../pages/contact.html" class="sticky-book">Request Repair</a>
-  </div>
-```
-
-Note: articles live in `articles/`, so the contact link uses `../pages/contact.html`.
-
+Clone the bar (CSS and markup) from the template article; the compliant markup and rules are in `.claude/skills/mobile-design/SKILL.md` ("Sticky bottom Call / Book bar"), and the `article-mobile-chrome` and `sticky-bar-a11y` checks enforce them. The Request link path is `../pages/contact.html`.
 ### Hub-page interlinking (required when applicable)
 If the article targets an appliance × city combination that has a published hub page in `pages/`, the article body **must** include exactly one in-body internal link to the matching hub page(s). This is how article link equity flows into the conversion-focused hubs.
 
@@ -171,25 +132,9 @@ Anchor-text rules:
 - Place the link in a body paragraph, not in the hero or FAQ
 
 ### Images
-- Use `https://images.unsplash.com/photo-[id]?w=1200&q=80` for hero images — only use Unsplash photo IDs you are confident are topically correct
-- Do **not** include in-body images unless you are certain of the photo ID and its relevance — a missing image is better than a wrong one
-- All images must have descriptive `alt` attributes including the primary keyword
-- Add `width="1600"` and the correct `height` (matching the CSS `.article-hero-img` height) to the hero `<img>` tag
-
+Prefer a real job photo from `images/real/` (see `seo-content`, "Real photos"); use Unsplash only for a photo ID you are certain is topically correct. Every image needs a descriptive `alt` with the primary keyword, and the hero `<img>` needs `width="1600"` and the matching `height`.
 ### Update `pages/blog.html`
 Copy an existing `.blog-card` from `pages/blog.html` (it carries `data-category`, the picture/srcset markup and `.blog-date`), change its content to the new article, and fix the relative paths. Then copy the card into the matching `pages/blog/<category>.html` lander with `../../` paths, and run `npm run build:blog-counts` (`sync-blog-counts --check` fails otherwise).
-
-### Note on `test/screenshot.js`
-No update needed — screenshot.js auto-discovers all `article-*.html` files under `articles/`.
-
-### Sitemap
-Run `npm run build:sitemap` after writing the article. The script walks the file tree and regenerates `sitemap.xml` with correct `lastmod` dates — include the result in the same commit.
-
-### Search index (Pagefind)
-Run `npm run build:search` after writing the article. It regenerates the committed Pagefind blog search index (`pagefind/`) so the new article is findable in the blog search box. Commit the `pagefind/` changes in the same commit (same discipline as the sitemap). See the "Search index" standing rule in `AGENTS.md`.
-
-### Blog counts
-Add the new card to `pages/blog.html` (and the matching `pages/blog/<category>.html` lander) with the correct `data-category`, then run `npm run build:blog-counts` — do NOT hand-edit the search placeholder, the category pills, or the `N <Cat> Articles` headers; the script derives them all from the live card counts. `npm test` runs `sync-blog-counts --check` and fails on drift.
 
 ### Commit
 ```
@@ -257,10 +202,10 @@ Spawn `/review` as an **independent subagent** — a fresh Agent with no context
 
 ## Phase 9 — MERGE
 
-Merge via squash using the GitHub CLI:
+Merge only after the CI wait in Phase 4 and `✅ APPROVED`:
 
 ```bash
-gh pr merge --squash
+gh pr merge --squash --match-head-commit <head sha>
 ```
 
 Confirm the merge succeeded:
@@ -281,10 +226,6 @@ Append an entry to `logs/CONTENT_LOG.md` (repo root; `logs/` is gitignored, so t
 
 **Both modes**: Log after all merges complete.
 
-### Local log only
-
-Append the entry to the local gitignored `logs/CONTENT_LOG.md`. It is never committed: no branch, no commit, no PR for the log.
-
 ### Entry format
 
 ```markdown
@@ -302,9 +243,7 @@ Append the entry to the local gitignored `logs/CONTENT_LOG.md`. It is never comm
 ```
 
 ### Rules
-- Never commit the log (`logs/` is gitignored)
 - Always append — never overwrite existing entries
-- File lives at `logs/CONTENT_LOG.md` at the repo root
 - One entry per run, even if multiple articles were created in that run
 - Keep the "Workflow changes" line to one sentence; use "None" if nothing changed
 
@@ -357,11 +296,5 @@ If `mcp__claude_ai_Gmail__create_draft` is unavailable or returns an error, skip
 
 ## Rules
 
-- Never skip a phase — each gate exists for a reason
-- Never push directly to `master` (pre-push hook will block it)
-- Never merge a PR with open FAIL items from `/review`
 - Always show the screenshot before asking for approval — never ask "does it look good?" without showing it
-- If creating multiple articles (user selected more than one topic): complete all phases for article #1 before starting article #2
-- Scheduled mode merges on its own only when CI "Validate site" is green on the PR's head commit and `/review` returned `✅ APPROVED`; otherwise it stops with the PR open
-- If the article's appliance × city target has a hub page in `pages/`, the article body must internal-link to it once (see Phase 3, "Hub-page interlinking")
 - Building hub pages themselves is **not** this command — use `/seo-hub` instead. `/seo-hub` is interactive-only and never auto-merges.

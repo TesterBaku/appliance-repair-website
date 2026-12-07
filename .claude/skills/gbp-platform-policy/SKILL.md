@@ -20,22 +20,20 @@ This is a hard stop — not a suggestion. Unverified advice on live business acc
 - Flag known restrictions proactively before the user acts
 - Never assume copy that works on one platform (e.g., Instagram) works on another (e.g., GBP)
 
-## Origin of this rule
+## Origin
 
-In May 2026, Claude suggested GBP post copy with promotional language ("We handle installs, not just repairs") without checking Google's content policy. Two posts were rejected and the account received a content policy violation warning from Google ("your post violates Google's content policy", Routing ID DPNB). This caused real damage to the business's standing with Google.
-
+A May 2026 GBP policy warning followed unverified promotional copy; details in `.claude/history/skills-history.md`.
 ## GBP-specific rules confirmed — do not deviate
 
 - **Posts must be purely descriptive.** Brand + job type + city. No marketing claims, no comparisons, no promotional framing.
   - ⚠️ **This is OUR house risk rule, stricter than Google's published policy. Do not cite it as Google's own text.** Re-verified 2026-07-30: Google provides a free **Offers** post type explicitly for promotional deals, and the only categorical promotions ban **on the posts content-policy page** is **hotels-only** (that page also incorporates Google's broader prohibited-content policies by reference). The prohibited-content policy does carry a flat "no promotional or commercial content" line, but its examples are review-scoped and Google never states whether it binds owner-authored posts. The two policies are in tension, enforcement is automated, and Google never explains a rejection. Our May 2026 rejection is consistent with the stricter reading, so **the rule stays in force** — we just stop misattributing it.
 - **No phone numbers in post body text.** For new job-placement plans, use **Learn more** with a link to the relevant published page on `fixappliancesfast.com` (owner preference, 2026-09-07). This replaces the earlier Call now-only house preference; it does not change Google's phone-number restriction. Use Call now only if the owner requests it for a particular post. Google supports website action links and the `LEARN_MORE` action: `support.google.com/business/answer/7342169` and `developers.google.com/my-business/content/posts-data` (read 2026-09-07).
 - **No captions on photos.** GBP does not support photo captions. (Confirmed: photo management exposes only photo *type* and the file. Specs: JPG/PNG, 10 KB–5 MB, 720×720 recommended, 250×250 minimum, no heavy filtering, 24–48 h review.)
-  - ⚠️ **This is GBP-specific and does NOT generalise. Yelp's photo upload does have a description field** (see the Yelp section). Do not carry "photos have no caption" across platforms — that inference was made on 2026-08-11 and was wrong.
 - **Links and CTA buttons ARE allowed** — this is Google's intended mechanism, not a loophole. Update posts support a photo/video plus an action button linking to the site. Do not infer that links are banned by analogy to phone numbers.
 - **Avoid "auto-generated" text.** Google's post guidelines name auto-generated content explicitly. Our pipeline is AI-assisted, so a human must read and adjust any GBP post before it is published.
 - **Post lifecycle:** every post is auto-reviewed and lands in **Live / Pending / Not approved**. Pending is not rejection; wait before re-posting.
 - **Character limit: 1,500** (UI-enforced). Undocumented by Google and absent from the API reference, so treat as product behaviour, not policy. Google publishes **no** recommended length — do not invent one.
-- **Approved formula:** `[Brand] [appliance] [job type] — [City], CA.`
+- **Approved formula:** `[Brand] [appliance] [job type], [City], CA.`
 - **Example of approved post:** "Replacing old Thermador cooktop with new KitchenAid cooktop in Newport Beach, California" — published without issue.
 - **Example of rejected post:** "We handle installs, not just repairs — properly fitted, leveled, and tested before we leave." — rejected for promotional language.
 
@@ -54,7 +52,6 @@ In May 2026, Claude suggested GBP post copy with promotional language ("We handl
 ## Instagram — verified 2026-07-30, hashtag cap re-verified 2026-09-04 in a real browser
 
 - **Hashtag cap is 5.** Instagram's Help Center (`help.instagram.com/351460621611097`) states you can use up to 5 tags on a post and that a comment with more than 5 will not post. Use 3–5 specific tags.
-  - Re-verified 2026-09-04 by rendering the page in a live Chrome session (not a fetch): the page reads "You can use up to 5 tags on a post. If you include more than 5 tags on a single photo/video, your comment won't post." Unchanged since 2026-07-30.
   - ⚠️ **The page is JS-rendered, so automated fetches return an empty shell.** Anyone re-verifying this must open it in a real browser. Do not "verify" it from a search-result snippet: cached snippets still show the old cap of 30, and trusting one is exactly how a wrong figure got into this file on 2026-07-30.
   - Whether the cap counts caption and comments combined is **unconfirmed** — assume it does and stay at 5 total.
 - **Caption limit ~2,200 chars, ~125 visible** before truncation. Front-load the hook. (Limit unconfirmed on an official page today; help pages are JS-rendered.)
@@ -64,8 +61,6 @@ In May 2026, Claude suggested GBP post copy with promotional language ("We handl
 
 ## Sources
 
-Re-verified 2026-07-30 against official docs. **One later addition, 2026-08-11:** the Yelp photo-description field is **owner-confirmed from the live business UI**, not from a help-doc citation — it is a product observation, so treat it as current-behaviour rather than published policy, and re-check it if Yelp's upload flow changes.
-
-**Partial re-verification 2026-08-19** (two pages only, everything else in this file still dates from 2026-07-30): `support.google.com/business/answer/7213077` still carries the phone-number ban verbatim and still limits its categorical promotions ban to hotels, incorporating Google's broader prohibited-content policies by reference — the GBP section above holds unchanged. `yelp.com/guidelines` has **tightened**: the AI clause now names revision explicitly, and the review-solicitation ban appears on that page in its own words. Both changes are folded into the Yelp bullets above. **Instagram was NOT re-checked on this date** — its help pages are JS-rendered and need a real browser, so the 5-hashtag cap and the caption limits still rest on the 2026-07-30 browser verification.
+Verified 2026-07-30 against official docs. The Yelp photo-description field is owner-confirmed from the live business UI (2026-08-11), not from a help-doc citation; Instagram help pages are JS-rendered and need a real browser.
 
 GBP: `support.google.com/business/answer/7213077`, `/7342169`, `/7400114`, `/6103862`. Yelp: `yelp.com/guidelines`, `biz.yelp.com/support-center/Reviews/Best_Practices/Don-t-Ask-for-Reviews/en-US`, `.../What-is-Yelp-Connect`, `.../Yelp-Deals-Gift-Certificates-Check-In-Offers-FAQ-for-Business-Owners`. Instagram: `help.instagram.com/351460621611097`, Meta Community Standards + Advertising Standards at `transparency.meta.com`.
