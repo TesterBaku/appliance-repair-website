@@ -52,6 +52,8 @@ For a new capture batch, run the read-only `npm run reviews:check -- --batch <ma
 
 The testimonial section on hub pages uses a 3-column CSS grid. Counts that aren't multiples of 3 leave orphan card(s) on the last row, and orphans default to left-align — which looks broken. Apply these rules:
 
+`node test/content-integrity.js v2-reviews-grid` enforces the v2 review grid: a `.v2-reviews` container holding a multiple of 3 cards must carry `v2-reviews--3`, any other count (2, 4) must not.
+
 ### Orphan centering
 - **3 reviews:** clean single row, no centering needed.
 - **4 reviews:** the 4th card must center horizontally on the second row, not left-align.
