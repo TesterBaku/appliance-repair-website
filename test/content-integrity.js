@@ -1,7 +1,7 @@
 /**
  * content-integrity.js — content/SEO regression guards
  *
- * Thirty-one enforced checks (EXIT 1 on any failure) plus one informational report
+ * Thirty-two enforced checks (EXIT 1 on any failure) plus one informational report
  * (title-length, never fails). Each enforced check exists because a real bug
  * shipped before it was added:
  *
@@ -505,6 +505,15 @@
  *                    prose list of every job went stale each time a job photo was added and
  *                    no test related the lead to the tiles.
  *
+ *   v2-reviews-grid: every `<div class="v2-reviews ...">` container is a 2-column grid in
+ *                    shared.css unless it also carries `v2-reviews--3` (3 columns). A
+ *                    container whose `<figure class="v2-review">` count is a multiple of 3
+ *                    must carry `v2-reviews--3`; any other count (2, 4) must not. Adding a
+ *                    third card without the modifier left it alone on a 2-column row, and 0
+ *                    of 9 agents in a blinded ablation added the modifier unprompted.
+ *                    `--file <path>` restricts the scan to one file (may live outside the
+ *                    repo), for proving the check fails on a scratch copy.
+ *
  *   img-dimensions — every `<img>` tag that declares BOTH `width` and `height` attributes
  *                    must have those attributes roughly match the image FILE's real decoded
  *                    intrinsic aspect ratio, not just be present. Reuses the srcset-width
@@ -767,6 +776,11 @@
  *                                           restrict the scan to exactly one file (may be
  *                                           outside the repo); debug-only, see the
  *                                           faq-cost-table-parity docblock above.
+ *
+ *   node test/content-integrity.js v2-reviews-grid --file <path>
+ *                                           restrict the scan to exactly one file (may be
+ *                                           outside the repo); debug-only, see the
+ *                                           v2-reviews-grid docblock above.
  *
  *   node test/content-integrity.js mojibake --file <path>
  *                                           restrict the scan to exactly one file (may be
@@ -4433,6 +4447,43 @@ if (run('jobs-lead')) {
   }
 }
 
+// ── Check 32: v2-reviews-grid ───────────────────────────────────────────────
+// See the docblock above.
+if (run('v2-reviews-grid')) {
+  checked['v2-reviews-grid'] = { files: 0, containers: 0 };
+  const vg_idx = process.argv.indexOf('--file');
+  const vg_val = vg_idx !== -1 ? process.argv[vg_idx + 1] : null;
+  if (vg_idx !== -1 && (!vg_val || vg_val.startsWith('--') || !fs.existsSync(vg_val))) {
+    console.error('usage: node test/content-integrity.js v2-reviews-grid --file <path-to-html>  (the path must exist)');
+    process.exit(2);
+  }
+  for (const f of (vg_val ? [vg_val] : allHtml)) {
+    const src = fs.readFileSync(f, 'utf8');
+    let any = false;
+    for (const m of src.matchAll(/<div class="(v2-reviews(?:\s[^"]*)?)">/g)) {
+      const start = m.index + m[0].length;
+      const divRe = /<(\/?)div\b[^>]*>/g;
+      divRe.lastIndex = start;
+      let depth = 1, end = src.length, d;
+      while ((d = divRe.exec(src))) {
+        depth += d[1] ? -1 : 1;
+        if (!depth) { end = d.index; break; }
+      }
+      const cards = (src.slice(start, end).match(/<figure class="v2-review"/g) || []).length;
+      const has3 = /(?:^|\s)v2-reviews--3(?:\s|$)/.test(m[1]);
+      any = true;
+      checked['v2-reviews-grid'].containers++;
+      const where = vg_val ? f : rel(f);
+      if (cards % 3 === 0 && !has3) {
+        issues.push(`[V2-REVIEWS-GRID] ${where}: a .v2-reviews container holds ${cards} cards but lacks the v2-reviews--3 modifier, so it renders as 2 columns and leaves an orphan card. Add class "v2-reviews--3" (a multiple of 3 needs the 3-column grid).`);
+      } else if (cards % 3 !== 0 && has3) {
+        issues.push(`[V2-REVIEWS-GRID] ${where}: a .v2-reviews container holds ${cards} cards (not a multiple of 3) but carries v2-reviews--3, which leaves an orphan on a 3-column row. Remove "v2-reviews--3", or change the card count to a multiple of 3.`);
+      }
+    }
+    if (any) checked['v2-reviews-grid'].files++;
+  }
+}
+
 // ── Report ────────────────────────────────────────────────────────────────────
 // Informational title-length report — printed regardless of enforced-check
 // outcome, and never affects the exit code.
@@ -4517,5 +4568,6 @@ if (checked['hub-redesign'])         parts.push(`hub redesign ratchet held: ${ch
 if (checked['brand-tile-links'])     parts.push(`brand-hub job tiles whose photo has a recent-repairs entry link to it: ${checked['brand-tile-links'].linked} of ${checked['brand-tile-links'].tiles} tiles on ${checked['brand-tile-links'].pages} brand hubs`);
 if (checked['picture-source-parity']) parts.push(`<picture> source and img show the same image on ${checked['picture-source-parity'].pictures} pictures across ${checked['picture-source-parity'].files} files`);
 if (checked['jobs-lead'])            parts.push(`jobs-lead: ${checked['jobs-lead'].leads} Recent Repairs leads checked on ${checked['jobs-lead'].pages} pages with a jobs section (${checked['jobs-lead'].links} highlighted-job links, each a tile with a recent-repairs card; ${checked['jobs-lead'].baselined} pages baselined for length/wording)`);
+if (checked['v2-reviews-grid'])      parts.push(`v2-reviews grid modifier matches card count on ${checked['v2-reviews-grid'].containers} containers across ${checked['v2-reviews-grid'].files} files`);
 if (checked['title-length'])         parts.push(`title-length: ${checked['title-length'].offenders.length}/${checked['title-length'].scanned} titles > ${checked['title-length'].limit} chars (informational)`);
 console.log(`content-integrity: ${parts.join('; ')}.`);
