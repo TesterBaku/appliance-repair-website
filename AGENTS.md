@@ -108,7 +108,7 @@ Scripts are listed in `package.json`; `npm start` serves via `test/serve.js` (an
 
 ### Data
 
-`data/testimonials.json` is the canonical source for all customer review TEXT. Never write review body text from scratch in HTML; always copy it verbatim from this file. `pages/testimonials.html` is **hand-maintained, not generated**: the displayed review cards are a curated subset of the JSON pool (with per-card review photos and ordering not derivable from the JSON), so add or edit cards directly.
+`data/testimonials.json` is the canonical source for all customer review TEXT. `pages/testimonials.html` is **hand-maintained, not generated**: the displayed review cards are a curated subset of the JSON pool (with per-card review photos and ordering not derivable from the JSON), so add or edit cards directly.
 
 Review counters live in `_meta.sources.google` of `data/testimonials.json` (`totalReviewsOnListing`, `publishedCount`, `capturedCount`); the header of `scripts/build/sync-review-counts.js` defines them. The weekly publish batch procedure lives only in `tasks/runbook-weekly-review-batch.md` (gitignored): read it before running a batch and never archive it.
 
