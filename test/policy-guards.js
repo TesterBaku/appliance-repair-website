@@ -380,6 +380,7 @@ function main() {
 
   // required-files
   const tracked0 = execFileSync('git', ['ls-files', '-z'], { cwd: root }).toString('utf8').split('\0');
+  counts['required-files'] = tracked0.length;
   requiredFilesCheck(tracked0, (f) => fs.existsSync(path.join(root, f))).forEach((v) => failures.push(`[required-files] ${v}`));
 
   if (failures.length) {
@@ -388,7 +389,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`policy-guards: ${Object.keys(fixtures).length} matchers + ${cases.length} extra cases self-tested, then ${all.length} tracked files scanned (${pagesHtml.length} html pages, ${articles.length} articles), 10 checks. OK`);
+  console.log(`policy-guards: ${Object.keys(fixtures).length} matchers + ${cases.length} extra cases self-tested, then ${all.length} tracked files scanned (${pagesHtml.length} html pages, ${articles.length} articles), ${Object.keys(counts).length} checks. OK`);
 }
 
 main();
