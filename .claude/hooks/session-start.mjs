@@ -50,9 +50,11 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
    statement (the Riverside \$120 tier was retired 2026-08-22). Scheduling follows
    coverage, never distance: same-day service may be stated plainly (no "when the schedule is open" hedge
    required, owner 2026-10-29; never promise a same-day REPAIR) in Orange County, LA
-   County, the Coachella Valley, and Chino / Chino Hills. Corona, Norco, Eastvale and
-   Riverside are PARKED (owner, 2026-10-12; Riverside 2026-11-10): never name them as served in visible copy,
-   a city card, a form option or llms.txt; the Corona and Riverside hubs stay offline (noindex); the
+   County, Riverside and Corona (covered by our Orange County technician team; never call any
+   technician Riverside-based or Riverside-local), the Coachella Valley (its technician lives in
+   Palm Springs), and Chino / Chino Hills. Norco and Eastvale stay PARKED (owner, 2026-10-12;
+   Riverside and Corona were un-parked 2026-12-08): never name Norco or Eastvale as served in
+   visible copy, a city card, a form option or llms.txt; the
    areaServed JSON-LD arrays still list them and are left alone on purpose. CI checks a stated fee value (\$99, or \$49 per additional unit)
    and parked-city names in indexed pages and llms.txt; nothing checks scheduling copy.
    Full rules:

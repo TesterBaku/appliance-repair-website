@@ -454,7 +454,7 @@ test.describe('Contact page', () => {
   // The city select shipped Orange-County-only long after the business added LA and
   // Riverside coverage. Guard the county groups so a future edit cannot silently
   // narrow the form back to one county.
-  for (const county of ['Orange County', 'Los Angeles County', 'Coachella Valley & San Bernardino County']) {
+  for (const county of ['Orange County', 'Los Angeles County', 'Riverside & San Bernardino Counties']) {
     test(`city select offers the "${county}" group`, async ({ page }) => {
       await expect(page.locator(`form [name="city"] optgroup[label="${county}"]`)).toBeAttached();
     });
@@ -1432,11 +1432,11 @@ test('city hubs: the migrated cities are discovered as v2', () => {
   }
 });
 
-// Every city hub is on the v2 template except the two parked cities (owner decision 2026-10-12: Corona and
-// Riverside are never shown as served; both stay legacy and noindex). This is what stops a new city page from
-// shipping on the legacy template and silently taking the legacy-side assertions of the CITY_HUBS loop below.
-// Remove a slug from this list when its page is ported to v2 or deleted; the test fails until you do.
-const PARKED_LEGACY_CITY_HUBS = ['appliance-repair-corona-ca', 'appliance-repair-riverside-ca'];
+// Every city hub is on the v2 template. Corona and Riverside were the last two legacy pages (parked 2026-10-12 and
+// 2026-11-10, un-parked and ported to v2 2026-12-08); Norco and Eastvale stay parked and have no page yet. This list
+// stays so an exception can be named here if one is ever needed, but it is empty: a new city page that ships on the
+// legacy template fails the test below instead of silently taking the legacy-side assertions of the CITY_HUBS loop.
+const PARKED_LEGACY_CITY_HUBS = [];
 
 test('city hubs: every city page is v2 except the parked legacy list', () => {
   const legacy = CITY_HUBS.filter(slug => !isV2File(slug + '.html'));
@@ -1457,6 +1457,10 @@ const CITY_PROSE_NEIGHBORHOODS = {
   'appliance-repair-downey-ca': /(?<!\d)9024[012](?!\d)/,
   // Cerritos is ZIP 90703; its section is prose with no ZIP chips.
   'appliance-repair-cerritos-ca': /(?<!\d)90703(?!\d)/,
+  // Riverside's ZIPs 92501-92508 are named in prose; sources disagree on per-neighborhood ZIPs, so no chips.
+  'appliance-repair-riverside-ca': /(?<!\d)9250[1-8](?!\d)/,
+  // Corona's standard-delivery ZIPs 92878-92883 are named in the neighborhoods prose (92877 is PO-box only); no chips.
+  'appliance-repair-corona-ca': /(?<!\d)9288[0-3](?!\d)/,
 };
 
 // City pages with no real job photo yet. By owner decision (2026-11-23) the hero shows a freely licensed
@@ -1466,7 +1470,7 @@ const CITY_PROSE_NEIGHBORHOODS = {
 const CITY_PHOTO_HEROES = [
   'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca',
   'appliance-repair-laguna-niguel-ca', 'appliance-repair-los-alamitos-ca', 'appliance-repair-whittier-ca',
-  'appliance-repair-cerritos-ca',
+  'appliance-repair-cerritos-ca', 'appliance-repair-riverside-ca', 'appliance-repair-corona-ca',
 ];
 
 // Owner decision 2026-11-24: a city with no job photo and no usable landmark photo shows a real photo of our
@@ -1537,9 +1541,8 @@ for (const slug of CITY_HUBS) {
     });
 
     // Since owner decision 2026-11-07 the city hubs show their brands once, as the .brand-chips logo
-    // strip (15 chips, all linked), not as a lower Premium / All Major Brands pill list. Corona
-    // is parked and still carries the legacy pill groups, so it keeps the old assertions.
-    test('brand section: logo chip strip with no duplicate pill list (Corona: legacy pill groups)', async ({ page }) => {
+    // strip (15 chips, all linked), not as a lower Premium / All Major Brands pill list.
+    test('brand section: logo chip strip with no duplicate pill list', async ({ page }) => {
       if (v2City) {
         // v2: 15 brand links in "Brands we repair", a plain list with no logo strip and no expand control,
         // so all 15 are visible at once.
@@ -1549,11 +1552,6 @@ for (const slug of CITY_HUBS) {
         expect(hs.every(h => h && /-appliance-repair-orange-county\.html$/.test(h))).toBe(true);
         expect(await links.evaluateAll(els => els.filter(e => e.getClientRects().length > 0).length)).toBe(15);
         await expect(page.locator('.brand-chips-more, .brand-chips-list, .brand-pill, .brands-group')).toHaveCount(0);
-        return;
-      }
-      if (slug === 'appliance-repair-corona-ca') {
-        await expect(page.locator('.brands-group-label', { hasText: /Premium/i })).toBeAttached();
-        await expect(page.locator('.brands-group-label', { hasText: /All Major Brands/i })).toBeAttached();
         return;
       }
       await expect(page.locator('.brand-chips a.brand-chip')).toHaveCount(15);
@@ -1783,7 +1781,6 @@ const CONTRAST_PAGES = [
   '/index.html',
   '/pages/refrigerator-repair-orange-county.html',
   '/pages/appliance-repair-garden-grove-ca.html',        // city hub, v2 template
-  '/pages/appliance-repair-riverside-ca.html',           // parked city hub, the last page on the legacy .hub-hero template
   '/pages/luxury-appliance-repair-beverly-hills-ca.html', // luxury variant of v2
   '/articles/article-dorm-appliances.html',
   '/pages/appliance-repair-cost-orange-county.html',   // the flat-fill .cta-box variant
@@ -2105,94 +2102,6 @@ test('premium hubs: every luxury page is listed and is on the v2 template', () =
     expect(isV2Source(html), slug + ' no longer carries <main class="v2">').toBe(true);
     expect(html, slug + ' still carries legacy hub-hero markup').not.toMatch(/class="hub-hero/);
   }
-});
-
-// The brand chip strip survives only on the parked Riverside page (every other city and all five luxury pages left it
-// for plain brand links), so its phone behaviour is measured there. Riverside lists 14 brands, so the "+N more brands"
-// count is derived from the list, not hard-coded. If Riverside ports to v2 these tests fail on the missing strip: the
-// strip's CSS and its site.js code (initBrandCap) are then dead, so delete the tests with them.
-const BRAND_CHIPS_PAGE = '/pages/appliance-repair-riverside-ca.html';
-
-// GE (monogram + tiny wordmark) and KitchenAid (10px script) read small at their attribute size in the
-// 2-column phone grid, so shared.css widens just those two there (2026-11-08).
-test('phone: GE and KitchenAid brand logos render at their enlarged width', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(BRAND_CHIPS_PAGE);
-  await page.locator('.brand-chips-more').click();
-  const width = alt => page.locator(`.brand-chip img[alt="${alt}"]`).evaluate(i => i.getBoundingClientRect().width);
-  expect(await width('GE')).toBeGreaterThanOrEqual(120);
-  expect(await width('KitchenAid')).toBeGreaterThanOrEqual(140);
-});
-
-// The phone brand strip's "+N more brands" button stays visible as "Show fewer brands" once the list is
-// open, and collapses it again (2026-11-08).
-test('phone: brand strip expands and collapses again', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(BRAND_CHIPS_PAGE);
-  const list = page.locator('.brand-chips-list');
-  const btn = page.locator('.brand-chips-more');
-  const lastBrand = page.locator('.brand-chips-list > li:not(.brand-chips-more-item)').last();
-  const more = `+${(await page.locator('.brand-chips-list > li:not(.brand-chips-more-item)').count()) - 5} more brands`;
-  await expect(btn).toHaveText(more);
-  await btn.click();
-  await expect(btn).toHaveText('Show fewer brands');
-  await expect(btn).toHaveAttribute('aria-expanded', 'true');
-  await expect(lastBrand).toBeVisible();
-  await btn.click();
-  await expect(list).not.toHaveAttribute('data-expanded', /.*/);
-  await expect(btn).toHaveText(more);
-  await expect(btn).toHaveAttribute('aria-expanded', 'false');
-  await expect(lastBrand).toBeHidden();
-  await expect(btn).toBeFocused();
-});
-
-// Between the phone grid and wide desktops the strip wraps as a flex row; site.js rebalances it whenever
-// one chip would sit alone on the last row (15 city chips at 1000px were 7+7+1).
-test('tablet/desktop: no brand chip sits alone on the last row', async ({ page }) => {
-  for (const path of [BRAND_CHIPS_PAGE]) {
-    for (const width of [900, 1000, 1009]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
-      const rows = await page.locator('.brand-chips-list').evaluate(l => {
-        const tops = {};
-        [...l.children].filter(li => getComputedStyle(li).display !== 'none')
-          .forEach(li => { const t = Math.round(li.getBoundingClientRect().top); tops[t] = (tops[t] || 0) + 1; });
-        return Object.values(tops);
-      });
-      expect(rows.length === 1 || rows[rows.length - 1] > 1, `${path} at ${width}px: rows ${rows}`).toBe(true);
-    }
-  }
-});
-
-// site.js decodes the URL hash during init to find a link target inside the brand strip; a malformed
-// escape must not throw there, or the scripts initialised after it never run (PR #956 review).
-test('a malformed URL hash does not break site.js init', async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(BRAND_CHIPS_PAGE + '#%E0%A4%A');
-  await expect(page.locator('.brand-chips-list')).toHaveAttribute('data-cap-ready', '');
-  expect(errors).toEqual([]);
-});
-
-// On phones the strip shows 5 chips and "+N more brands"; a link into the strip (the luxury pages carried one,
-// "the brand row at the top of this page", targeting #brand-chips-label) must show the whole list, not the capped one
-// (2026-11-08). No page carries that link any more, so the hash is driven directly: on load, and on a hash change,
-// which is what following such a link does.
-test('phone: a link or hash into the brand row opens the capped strip', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(BRAND_CHIPS_PAGE);
-  const list = page.locator('.brand-chips-list');
-  await expect(list).toHaveAttribute('data-cap-ready', '');
-  await expect(list).not.toHaveAttribute('data-expanded', /.*/);
-  await page.evaluate(() => { location.hash = '#brand-chips-label'; });
-  await expect(list).toHaveAttribute('data-expanded', '');
-  await expect(page.locator('.brand-chips-more')).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.brand-chips-list > li:not(.brand-chips-more-item)').last()).toBeVisible();
-  await page.goto('about:blank');
-  await page.goto(BRAND_CHIPS_PAGE + '#brand-chips-label');
-  await expect(page.locator('.brand-chips-list')).toHaveAttribute('data-expanded', '');
 });
 
 for (const slug of PREMIUM_HUBS) {
@@ -2733,8 +2642,6 @@ test.describe('Testimonials page', () => {
 });
 
 // ─── Capped job grid + gallery city filter ───────────────────────────────────
-const visibleChildren = (loc) => loc.evaluateAll(els => els.filter(e => e.getClientRects().length > 0).length);
-
 // v2 city gallery: the first four tiles sit in #newport-beach-job-grid, the rest in a details.v2-more after it
 // ("Show all N repairs"), on phone and desktop alike. The video row (#newport-beach-real-job) is a separate
 // article, not a tile.
@@ -5881,63 +5788,6 @@ test('mobile 375px: hero text clears the fixed nav, tables fit, callout paragrap
   expect.soft(tableFails, 'table wider than its container (clipped column)').toEqual([]);
   expect.soft(calloutFails, 'service callout paragraph squeezed').toEqual([]);
 });
-
-// ─── Capped review row (site.js initReviewsCap) ──────────────────────────────
-// slug -> number of review cards on the page. Only pages still on the old template carry `.reviews-cap`;
-// every v2 page uses `.v2-reviews` instead (covered by "v2 reviews" above). Today that is Riverside (parked,
-// 3 cards). A grid of 4 or more cards is capped to two on phones behind a "Show more" button, and a grid with
-// data-cap-from opts in below four (Sub-Zero did, before it moved to v2); Riverside has 3 cards and no
-// data-cap-from, so the tests below cover the uncapped case only. If an old-template page with 4 or more
-// cards ever returns, add its row here and a capped phone test back (see git history before this change).
-const REVIEWS_CAP_PAGES = {
-  'appliance-repair-riverside-ca': 3,
-};
-// A page that migrates to v2 drops out of this loop by itself; the guard below then fails so the section is deleted.
-const OLD_REVIEW_PAGES = Object.entries(REVIEWS_CAP_PAGES).filter(([slug]) => !isV2File(slug + '.html'));
-for (const [slug, total] of OLD_REVIEW_PAGES) {
-  test.describe('Reviews cap: ' + slug, () => {
-    test('phone: all ' + total + ' reviews visible, no Show more button', async ({ page }) => {
-      await page.setViewportSize(MOBILE);
-      await page.goto('/pages/' + slug + '.html');
-      const cards = page.locator('.reviews-cap > .testimonial-card');
-      expect(await cards.count()).toBe(total);
-      expect(await visibleChildren(cards)).toBe(total);
-      await expect(page.locator('.reviews-cap-more')).toBeHidden();
-      await expect(page.locator('.reviews-cap')).not.toHaveAttribute('data-cap-ready', /.*/);
-    });
-
-    test('desktop: all reviews, no Show more button', async ({ page }) => {
-      await page.setViewportSize(DESKTOP);
-      await page.goto('/pages/' + slug + '.html');
-      const cards = page.locator('.reviews-cap > .testimonial-card');
-      expect(await visibleChildren(cards)).toBe(total);
-      await expect(page.locator('.reviews-cap-more')).toBeHidden();
-    });
-  });
-}
-
-// With JavaScript off the cap is never armed, so every review stays visible and the button row stays hidden.
-// The subject is the old .reviews-cap markup, so it runs on the first old-template page that still has it. The
-// guard below fails loudly (rather than letting the block skip) when the last one ports, and then the whole
-// section is dead.
-const OLD_NOJS = OLD_REVIEW_PAGES[0];
-test('reviews cap: at least one old-template page still carries .reviews-cap', () => {
-  expect(OLD_REVIEW_PAGES.length, 'no page has .reviews-cap any more: delete the Reviews cap tests, the .reviews-cap CSS and initReviewsCap in site.js').toBeGreaterThan(0);
-});
-if (OLD_NOJS) {
-  const [noJsSlug, noJsTotal] = OLD_NOJS;
-  test.describe('Reviews cap without JavaScript: ' + noJsSlug, () => {
-    test.use({ javaScriptEnabled: false });
-    test('phone: every review visible, Show more row hidden', async ({ page }) => {
-      await page.setViewportSize(MOBILE);
-      await page.goto('/pages/' + noJsSlug + '.html');
-      const cards = page.locator('.reviews-cap > .testimonial-card');
-      expect(await cards.count()).toBe(noJsTotal);
-      expect(await visibleChildren(cards)).toBe(noJsTotal);
-      await expect(page.locator('.reviews-cap-more-row')).not.toBeVisible();
-    });
-  });
-}
 
 // ─── site.js scrollable tables: a hint appears only while a table overflows its wrapper ───
 // Most articles load only site.js (not shared.css), so the cue must style and hide itself.
