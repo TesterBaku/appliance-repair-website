@@ -2971,11 +2971,12 @@ if (run('area-served-parity')) {
     }
 
     const cardNamesNorm = new Set(cardNames.map(norm));
-    // Owner decision 2026-10-12: Corona, Norco and Eastvale are parked; Riverside joined them 2026-11-10 (hub kept live with noindex). Their cards and every
-    // visible mention were removed, but the areaServed arrays were deliberately left untouched
-    // in that same decision, so these three entries are card-less on purpose. Remove this set
-    // when the owner reverses the decision or the arrays are cleaned.
-    const PARKED_CITIES = new Set(['corona', 'norco', 'eastvale', 'riverside']);
+    // Owner decision 2026-10-12: Norco and Eastvale are parked (Corona and Riverside were parked
+    // too, and were un-parked 2026-12-08 when their hubs and city cards returned). Their cards and
+    // every visible mention are absent, but the areaServed arrays were deliberately left untouched,
+    // so these two entries are card-less on purpose. Remove this set when the owner un-parks them
+    // (the Norco and Eastvale follow-up PR) or the arrays are cleaned.
+    const PARKED_CITIES = new Set(['norco', 'eastvale']);
     for (const entry of new Set(areaServed)) {
       const trimmed = entry.trim();
       if (/county,\s*ca$/i.test(trimmed)) continue;   // region-level, card-less by design

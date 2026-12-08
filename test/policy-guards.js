@@ -15,7 +15,7 @@
  * og:description, twitter:description, og:title, twitter:title and every <img alt> appended.
  * Entities (&nbsp;, &amp;, &quot;, &#39;, numeric) are decoded and whitespace collapsed. Other
  * attributes (title, aria-label, ...) are NOT scanned. JSON-LD lives in <script>, so it is
- * excluded on purpose: the parked-city areaServed arrays list Corona/Norco/Eastvale deliberately.
+ * excluded on purpose: the parked-city areaServed arrays list Norco/Eastvale deliberately.
  *
  * Checks (name used in output):
  *   brand-name         "Fix Appliances Fast" is a URL, never a brand (checked after removing every
@@ -26,11 +26,11 @@
  *                      .sticky-mobile-bar, labelled exactly "Book a Repair", "Book Online" or
  *                      "Book Now" (renamed to "Request ..." 2026-11-11). Prose links such as
  *                      `or <a>book online</a>` are deliberately allowed: the owner left sentences alone.
- *   parked-cities      indexed pages and llms.txt must not name Corona, Norco, Eastvale or the city of
- *                      Riverside in scanned text (owner 2026-10-12: parked, never shown as served).
- *                      Case-insensitive with word boundaries ("EASTVALE" fails). "Riverside County"
- *                      and "Riverside" + a street suffix (Dr, Ave, Blvd, St, Way, Rd, ...) and
- *                      "Corona del Mar" (any case) are fine. noindex pages are skipped.
+ *   parked-cities      indexed pages and llms.txt must not name Norco or Eastvale in scanned text
+ *                      (owner 2026-10-12: parked, never shown as served; they stay parked until
+ *                      their own PR). Corona and Riverside were parked too and were un-parked
+ *                      2026-12-08, so they are no longer matched. Case-insensitive with word
+ *                      boundaries ("EASTVALE" fails). noindex pages are skipped.
  *   yelp-solicitation  no yelp.com/writeareview link and no Yelp review ask in scanned text ("review us
  *                      on Yelp", "rate us at Yelp", "leave us a Yelp review", ...).
  *   no-tailwind        no mention of Tailwind in .html, .css or package.json (removed 2026-05).
@@ -186,10 +186,8 @@ const matchers = {
     if (rel.endsWith('.html') && (isNoindex(content) || isStub(content))) return [];
     const text = textOf(rel, content);
     const res = [
-      /\bCorona\b(?!\s+del\b)/i,
       /\bNorco\b/i,
       /\bEastvale\b/i,
-      /\bRiverside\b(?!\s+(?:county|counties|dr|drive|ave|avenue|blvd|boulevard|st|street|way|rd|road)\b)/i,
     ];
     const bad = [];
     for (const re of res) {
@@ -251,8 +249,8 @@ const fixtures = {
     good: ['x.html', '<p>or <a href="../pages/contact.html">book online</a> today</p><a class="btn-primary" href="/c">Request a Repair</a>'],
   },
   'parked-cities': {
-    bad: ['x.html', '<p>We serve Corona and Riverside.</p>'],
-    good: ['x.html', '<p>We serve Riverside County and Corona del Mar.</p><script>{"areaServed":"Norco"}</script>'],
+    bad: ['x.html', '<p>We serve Norco and Eastvale.</p>'],
+    good: ['x.html', '<p>We serve Riverside, Corona and Corona del Mar.</p><script>{"areaServed":"Norco"}</script>'],
   },
   'yelp-solicitation': {
     bad: ['x.html', '<a href="https://www.yelp.com/writeareview/biz/abc">Review us</a>'],
@@ -282,11 +280,12 @@ const cases = [
   ['hvac-service', 'x.html', '<img src="a.jpg" alt="Technician doing A/C&nbsp;repair">', true, 'A/C repair in img alt with &nbsp;'],
   ['hvac-service', 'x.html', '<meta name="description" content="Refrigerator repair"><img alt="A refrigerator">', false, 'clean meta and alt'],
   ['hvac-service', 'x.html', '<script type="application/ld+json">{"description":"HVAC repair"}</script>', false, 'HVAC only in JSON-LD'],
-  ['parked-cities', 'x.html', '<meta name="description" content="Serving Corona and Orange County">', true, 'Corona in meta description'],
+  ['parked-cities', 'x.html', '<meta name="description" content="Serving Norco and Orange County">', true, 'Norco in meta description'],
   ['parked-cities', 'x.html', '<meta name="twitter:description" content="We cover Norco">', true, 'Norco in twitter:description'],
   ['parked-cities', 'x.html', '<img src="a.jpg" alt="Repair in Eastvale">', true, 'Eastvale in img alt'],
   ['parked-cities', 'x.html', '<p>Serving EASTVALE</p>', true, 'ALL-CAPS EASTVALE'],
-  ['parked-cities', 'x.html', '<p>Based in Riverside.</p>', true, 'Riverside as a city'],
+  ['parked-cities', 'x.html', '<p>Based in Riverside.</p>', false, 'Riverside as a city (un-parked 2026-12-08)'],
+  ['parked-cities', 'x.html', '<p>Serving Corona.</p>', false, 'Corona as a city (un-parked 2026-12-08)'],
   ['parked-cities', 'x.html', '<p>Corona Del Mar is lovely</p>', false, 'Corona Del Mar any case'],
   ['parked-cities', 'x.html', '<p>Riverside Dr, Riverside Avenue, Riverside Blvd, Riverside St, Riverside Way, Riverside Rd</p>', false, 'Riverside street suffixes'],
   ['parked-cities', 'x.html', '<p>Riverside County and Riversides</p>', false, 'Riverside County / word boundary'],
@@ -317,7 +316,7 @@ function selfTest() {
   const bar = '<div class="sticky-mobile-bar"><a href="/c">Book Now</a></div><a href="/d">Book Now</a>';
   if (matchers['retired-labels']('x.html', bar).length !== 1) problems.push('retired-labels: sticky-bar scoping wrong');
   if (!matchers['parked-cities']('llms.txt', 'Serving Norco').length) problems.push('parked-cities: llms.txt not scanned');
-  if (matchers['parked-cities']('x.html', '<meta name="robots" content="noindex, follow"><p>Corona</p>').length) problems.push('parked-cities: noindex page not skipped');
+  if (matchers['parked-cities']('x.html', '<meta name="robots" content="noindex, follow"><p>Norco</p>').length) problems.push('parked-cities: noindex page not skipped');
   return problems;
 }
 
