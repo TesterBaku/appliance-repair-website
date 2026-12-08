@@ -1,16 +1,20 @@
 {
   "_meta": {
-    "lastUpdated": "2026-12-05",
+    "lastUpdated": "2026-12-07",
     "sources": {
       "google": {
         "name": "Google Business Profile",
         "listingId": "0x8b077922f41c72e9:0x553def80f47c770e",
         "businessName": "Universal Appliances Repair Group INC",
-        "totalReviewsOnListing": 167,
-        "publishedCount": 167,
-        "capturedCount": 167,
+        "totalReviewsOnListing": 168,
+        "publishedCount": 168,
+        "capturedCount": 168,
         "ratingAverage": 5,
         "captureHistory": [
+          {
+            "date": "2026-12-07",
+            "note": "TRACK A CAPTURE (branch content/long-beach-bosch-combination-oven-install, owner decision 2026-12-07 to card the review on the testimonials page and place it on no hub): one Google review read on 2026-12-07 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session, header 5.0 / 168 reviews. Record added: Blake Dempsey (5-star, '3 days ago', NEW, 13 words, no photo; google-blake-dempsey-2026-12). It accounts exactly for the 167 to 168 move in the listing header: the next item in the Newest list, AA, is already in the pool. Evidence: the orchestrator's own browser screenshot at .audits/work/review-batch-2026-12-07/listing-newest-168.jpg (SHA-256 87dc266e6ef0983924588c3a30bc5d3e7e1819254913082b070a55ed532784d1), which shows the Newest list with Blake Dempsey's and AA's reviews; the '168 reviews' header was read on screen but is NOT in that saved frame. GBP listing total 167 to 168. capturedCount 167 to 168. Quality floor clause (b) passes (no photo, 13 words, at least 8). Carded on pages/testimonials.html (General category; All 156 to 157), no hub placement."
+          },
           {
             "date": "2026-12-05",
             "note": "PUBLISH ONLY, no capture (branch content/review-count-wording-167, backlog P6-69, owner decisions 2026-12-05): publishedCount promoted 164 to 167 by npm run build:review-counts -- --publish, releasing the hold from 2026-12-04. Before publishing, the site-wide phrase \"N verified 5-star Google reviews\" was retired on every page because Linda Warren (google-linda-warren-2026-12) is a 4-star Google review; the owner chose \"N Google reviews, rated 5.0\", then (after four critiques flagged the repeat) dropped \"rated 5.0\" wherever a 5.0 rating is already shown nearby: the 65 v2 hub/city heading lines read \"From our N Google reviews\" (the 5.0 pill sits below them) and the testimonials hero reads \"N Google reviews from Orange County homeowners\" (its stats bar shows 5.0). \"rated 5.0\" stays on 7 older-template \"From our\" lines, the 3 brand-hub \"Backed by N Google reviews, rated 5.0.\" CTAs, the homepage reviews link and the testimonials meta, og and twitter descriptions. Mean of the 167 captured Google ratings is 4.994, which rounds to 5.0 as the listing shows, so ratingValue stays \"5.0\" (owner decision) and ratingAverage stays 5; scripts/build/sync-review-counts.js now fails in every mode if any stated rating differs from the pool mean rounded to one decimal, or if the retired phrase reappears."
@@ -3161,6 +3165,24 @@
       "profilePhoto": null,
       "reviewPhoto": null,
       "_note": "Source: read on 2026-12-04 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session; header 5.0 / 167 reviews. No owner-supplied screenshot; the orchestrator saved its own browser screenshot of the header and the top of the Newest list at .audits/work/review-batch-2026-12-04/listing-newest-167.jpg (SHA-256 95F37949D139957965CF4D99A1EEC396F70F14559DE56EDC449A7D752C68B07F), and the body text was taken from the page text. 4-STAR, shown 'a day ago' (read 2026-12-04); the reviewer's profile line reads '2 reviews'; no review photo. This is the first Google review below 5 stars in the pool; the 4 is the star rating shown on the listing, not inferred. Body copied verbatim (14 words). Appliance recorded as dryer from the body; the body names no brand or city, so brand is null and the location uses the Orange County default. NEVER displayed: testimonial-selection step 1 excludes any record with rating below 5, so it is not carded on pages/testimonials.html, not placed on any hub and has no Review JSON-LD; it is captured only for accurate pool and count records. Whether the listing showed a NEW badge was not recorded, so isNew is false rather than a guess. The owner's reply exists and is not rendered anywhere."
+    },
+    {
+      "id": "google-blake-dempsey-2026-12",
+      "source": "google",
+      "name": "Blake Dempsey",
+      "location": "Orange County, CA",
+      "appliance": null,
+      "brand": null,
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "3 days ago",
+      "isNew": true,
+      "body": "AJ is a pro! Really good communication and was super helpful and fair!",
+      "bodyStatus": "complete",
+      "bodyHasTypos": false,
+      "profilePhoto": null,
+      "reviewPhoto": null,
+      "_note": "Source: read on 2026-12-07 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session; header read on screen as 5.0 / 168 reviews. No owner-supplied screenshot; the orchestrator saved its own browser screenshot at .audits/work/review-batch-2026-12-07/listing-newest-168.jpg (SHA-256 87dc266e6ef0983924588c3a30bc5d3e7e1819254913082b070a55ed532784d1), which shows the Newest list with Blake Dempsey's and AA's reviews. The '168 reviews' header was read on screen but is NOT in the saved frame. NEW badge, 5-star, shown '3 days ago' (read 2026-12-07, so about 2026-12-04); the reviewer's profile line reads '1 review', no photo attached. Body copied verbatim (13 words); no typos, so bodyHasTypos is false. Names no appliance, brand or city, so appliance and brand are null and the location uses the Orange County default. Quality floor: clause (b) passes (no photo, 13 words, at least 8). Owner decision 2026-12-07: card on pages/testimonials.html (General category), no hub placement. The owner's reply ('Thank you so much for the feedback!') exists and is not rendered anywhere."
     }
   ]
 }
