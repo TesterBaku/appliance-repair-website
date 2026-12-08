@@ -1426,7 +1426,7 @@ test('city hubs: the migrated cities are discovered as v2', () => {
     'appliance-repair-palm-springs-ca', 'appliance-repair-long-beach-ca', 'appliance-repair-pico-rivera-ca',
     'appliance-repair-chino-hills-ca', 'appliance-repair-whittier-ca', 'appliance-repair-downey-ca',
     'appliance-repair-montebello-ca', 'appliance-repair-la-habra-ca', 'appliance-repair-cerritos-ca',
-    'appliance-repair-brea-ca', 'appliance-repair-yorba-linda-ca', 'appliance-repair-seal-beach-ca',
+    'appliance-repair-la-mirada-ca', 'appliance-repair-brea-ca', 'appliance-repair-yorba-linda-ca', 'appliance-repair-seal-beach-ca',
   ]) {
     expect(CITY_V2_SLUGS, slug + ' no longer carries <main class="v2">').toContain(slug);
   }
@@ -1450,6 +1450,8 @@ const CITY_PROSE_NEIGHBORHOODS = {
   'appliance-repair-downey-ca': /(?<!\d)9024[012](?!\d)/,
   // Cerritos is ZIP 90703; its section is prose with no ZIP chips.
   'appliance-repair-cerritos-ca': /(?<!\d)90703(?!\d)/,
+  // La Mirada is ZIP 90638 (90639 is Biola's campus ZIP); its section is prose with no ZIP chips.
+  'appliance-repair-la-mirada-ca': /(?<!\d)90638(?!\d)/,
   // Riverside's ZIPs 92501-92508 are named in prose; sources disagree on per-neighborhood ZIPs, so no chips.
   'appliance-repair-riverside-ca': /(?<!\d)9250[1-8](?!\d)/,
   // Corona's standard-delivery ZIPs 92878-92883 are named in the neighborhoods prose (92877 is PO-box only); no chips.
