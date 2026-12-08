@@ -1432,19 +1432,12 @@ test('city hubs: the migrated cities are discovered as v2', () => {
   }
 });
 
-// Every city hub is on the v2 template. Corona and Riverside were the last two legacy pages (parked 2026-10-12 and
-// 2026-11-10, un-parked and ported to v2 2026-12-08); Norco and Eastvale stay parked and have no page yet. This list
-// stays so an exception can be named here if one is ever needed, but it is empty: a new city page that ships on the
-// legacy template fails the test below instead of silently taking the legacy-side assertions of the CITY_HUBS loop.
-const PARKED_LEGACY_CITY_HUBS = [];
-
-test('city hubs: every city page is v2 except the parked legacy list', () => {
+// Every city hub is on the v2 template, with no exceptions (the last legacy pages, Corona and Riverside, were ported
+// 2026-12-08; Norco and Eastvale were created on v2). A new city page that ships on the legacy template fails here
+// instead of silently taking the legacy-side assertions of the CITY_HUBS loop.
+test('city hubs: every city page is v2', () => {
   const legacy = CITY_HUBS.filter(slug => !isV2File(slug + '.html'));
-  expect(legacy, 'city pages on the legacy template that are not parked').toEqual(PARKED_LEGACY_CITY_HUBS);
-  for (const slug of PARKED_LEGACY_CITY_HUBS) {
-    expect(fs.existsSync(path.join(PAGES_DIR, slug + '.html')), slug + ' is parked but its file is gone').toBe(true);
-    expect(isV2File(slug + '.html'), slug + ' is parked but is now v2: remove it from PARKED_LEGACY_CITY_HUBS').toBe(false);
-  }
+  expect(legacy, 'city pages on the legacy template').toEqual([]);
 });
 
 // v2 city pages whose #neighborhoods section is prose with no ZIP chips, mapped to the ZIP pattern the
@@ -1461,6 +1454,9 @@ const CITY_PROSE_NEIGHBORHOODS = {
   'appliance-repair-riverside-ca': /(?<!\d)9250[1-8](?!\d)/,
   // Corona's standard-delivery ZIPs 92878-92883 are named in the neighborhoods prose (92877 is PO-box only); no chips.
   'appliance-repair-corona-ca': /(?<!\d)9288[0-3](?!\d)/,
+  // Norco is ZIP 92860; Eastvale is 92880 (shared with Corona) and part of 91752. Both are prose, no chips.
+  'appliance-repair-norco-ca': /(?<!\d)92860(?!\d)/,
+  'appliance-repair-eastvale-ca': /(?<!\d)9(?:2880|1752)(?!\d)/,
 };
 
 // City pages with no real job photo yet. By owner decision (2026-11-23) the hero shows a freely licensed
@@ -1471,6 +1467,7 @@ const CITY_PHOTO_HEROES = [
   'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca',
   'appliance-repair-laguna-niguel-ca', 'appliance-repair-los-alamitos-ca', 'appliance-repair-whittier-ca',
   'appliance-repair-cerritos-ca', 'appliance-repair-riverside-ca', 'appliance-repair-corona-ca',
+  'appliance-repair-norco-ca',
 ];
 
 // Owner decision 2026-11-24: a city with no job photo and no usable landmark photo shows a real photo of our
@@ -1493,6 +1490,7 @@ const UNCAPTIONED_JOB_PHOTO_HEROES = {
   'appliance-repair-la-habra-ca': 'La Habra',
   'appliance-repair-downey-ca': 'Downey',
   'appliance-repair-montebello-ca': 'Montebello',
+  'appliance-repair-eastvale-ca': 'Eastvale',
 };
 
 for (const slug of CITY_HUBS) {
@@ -1694,7 +1692,13 @@ test.describe('city hubs: hero photo source', () => {
       expect(text, 'a placeholder photo is never called our job').not.toMatch(/^Our job/i);
       expect(text, 'caption says the photo was cropped').toMatch(/\bcropped\b/);
       expect(await cap.locator('a[href*="commons.wikimedia.org/wiki/File:"]').count(), 'link to the photo file page').toBeGreaterThanOrEqual(1);
-      expect(await cap.locator('a[href*="creativecommons.org/licenses/"]').count(), 'link to the licence').toBeGreaterThanOrEqual(1);
+      // A public-domain file has no licence page to link (Commons records no LicenseUrl), so its caption
+      // says "public domain" instead (Norco, 2026-12-08); every other placeholder must link its licence.
+      if (/\bpublic domain\b/i.test(text)) {
+        expect(await cap.locator('a[href*="creativecommons.org/licenses/"]').count(), 'public-domain photo carries no licence link').toBe(0);
+      } else {
+        expect(await cap.locator('a[href*="creativecommons.org/licenses/"]').count(), 'link to the licence').toBeGreaterThanOrEqual(1);
+      }
 
       const preloads = page.locator('head link[rel="preload"][as="image"]');
       await expect(preloads, 'exactly one hero image preload').toHaveCount(1);

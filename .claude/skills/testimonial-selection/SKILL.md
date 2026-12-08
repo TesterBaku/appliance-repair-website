@@ -154,7 +154,7 @@ Acceptable spread within a row: roughly 1.5× (e.g., 25-word and 40-word OK; 25-
 
 ### Non-OC hubs omit the location label (owner decision, 2026-08-15)
 
-On hub pages outside Orange County (live: Long Beach, Pico Rivera, Montebello, Palm Springs, Chino Hills, Riverside, Corona; the Riverside and Corona hubs were parked and offline until the owner un-parked them on 2026-12-08, and follow this rule like every Riverside County hub), testimonial cards drop the location segment and render `Name · Job type`. Never write `Orange County, CA` there and never substitute the hub's own city. A card whose city is attested under Exception 2 keeps that label (read the record's `_note`, not a count kept here).
+On hub pages outside Orange County (live: Long Beach, Pico Rivera, Montebello, Palm Springs, Chino Hills, Riverside, Corona, Norco, Eastvale; no city is parked since 2026-12-08, and these hubs follow this rule like every Riverside County hub), testimonial cards drop the location segment and render `Name · Job type`. Never write `Orange County, CA` there and never substitute the hub's own city. A card whose city is attested under Exception 2 keeps that label (read the record's `_note`, not a count kept here).
 
 **Why.** Labelling a Long Beach page "Orange County" tells the reader nobody local reviewed us, and labelling it with the hub's city would be fabrication; dropping the segment is neither misleading nor self-defeating (owner judgment: real proof outweighs omitted provenance).
 
