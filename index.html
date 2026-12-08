@@ -28,7 +28,8 @@
   <meta name="twitter:description" content="Same-day appliance repair in Orange County, CA: refrigerators, washers, dryers, ovens, stoves and dishwashers. Call (949) 629-5365." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/logo.png" />
   <link rel="preload" as="font" href="fonts/inter-latin-var.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="images/hero-homepage.webp" fetchpriority="high" type="image/webp" imagesrcset="images/hero-homepage-800w.webp 800w, images/hero-homepage.webp 1600w" imagesizes="100vw">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="images/real/business/technician-working-builtin-refrigerator-480w.webp 480w, images/real/business/technician-working-builtin-refrigerator.webp 743w" imagesizes="(max-width:768px) 100vw, 440px" href="images/real/business/technician-working-builtin-refrigerator.webp" fetchpriority="high">
+  <link rel="stylesheet" href="shared.css" />
   <style>
 /* Self-hosted Inter (variable, latin subset; SIL OFL, fonts/OFL.txt), preloaded above. Replaces the
    async Google Fonts stylesheet, whose late swap reflowed the hero and shifted the next section (CLS 0.192). */
@@ -40,446 +41,10 @@
 @font-face { font-family: 'Inter Fallback'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'); size-adjust: 101.6%; ascent-override: 95.35%; descent-override: 23.74%; line-gap-override: 0%; }
 @font-face { font-family: 'Inter Fallback Roboto'; font-weight: 400 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 107.5%; ascent-override: 90.12%; descent-override: 22.44%; line-gap-override: 0%; }
 @font-face { font-family: 'Inter Fallback Roboto'; font-weight: 600 900; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); size-adjust: 108.5%; ascent-override: 89.29%; descent-override: 22.23%; line-gap-override: 0%; }
-:root {
-  --brand:        #e84c1e;
-  --brand-dark:   #cc3d12;
-  --brand-deeper: #aa3210;
-  --brand-text:   #aa3210;   /* index.html is self-contained: it must define what it uses */
-  --text-primary: #111;
-  --text-body:    #000000e6;
-  --text-sub:     #666;
-  --text-muted:   #666666;
-  --text-faint:   #666666;
-  --text-dim:     #444;
-  --text-dark:    #222;
-  --text-soft:    #333;
-  --text-inactive:#666666;
-  --bg:           #f7fafc;
-  --surface:      #fff;
-  --border:       #eee;
-  --border-medium:#ddd;
-  --border-subtle:#f0f0f0;
-  --hover-surface:#f9fafb;
-  --footer-bg:    #090909;
-  --footer-text:  #b3b3b3;
-  --amber:        #f59e0b;
-  --star-on-light: #d97706; /* rating stars on white cards: 3.19:1, vs 2.15:1 for --amber */
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text-body); font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
-button { font-family: inherit; } /* mirrors shared.css: this page does not link it */
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-
-/* NAV */
-.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-.nav .skip-link { position: absolute; left: 16px; top: 4px; z-index: 1000; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--brand-dark); color: #fff; font-size: 14px; font-weight: 600; border-radius: 8px; text-decoration: none; transform: translateY(-200%); }
-.nav .skip-link:focus { transform: none; outline: 2px solid var(--text-primary); outline-offset: 2px; }
-#main:focus { outline: none; }
-.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
-.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--text-primary); text-decoration: none; }
-.logo-icon { width: 28px; height: 28px; background: var(--brand); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-/* gap was 22px until the Brands dropdown made 8 top-level items: at 22px the row
-   needed ~1114px inside a 1100px container, so labels wrapped to two lines. */
-.nav-links { display: flex; gap: 16px; }
-.nav-links a { font-size: 12px; color: var(--text-sub); text-decoration: none; }
-.nav-links a:hover, .nav-links a.active { color: var(--text-primary); font-weight: 600; }
-.nav-actions { display: flex; align-items: center; gap: 14px; }
-.nav-phone { font-size: 13px; font-weight: 600; color: var(--text-primary); text-decoration: none; }
-.nav-cta { background: var(--brand-dark); color: var(--surface); font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 7px; text-decoration: none; white-space: nowrap; }
-.nav-cta:hover { background: var(--brand-deeper); }
-
-/* PAGE HERO (inner pages) */
-.page-hero { padding: 100px 24px 60px; text-align: center; background: linear-gradient(180deg, #edf3f8 0%, var(--bg) 70%); border-bottom: 1px solid var(--border); }
-.page-hero h1 { font-size: 42px; font-weight: 800; letter-spacing: -1.2px; color: var(--text-primary); line-height: 1.1; }
-.page-hero p { font-size: 15px; color: var(--text-sub); margin-top: 14px; line-height: 1.7; max-width: 520px; margin-left: auto; margin-right: auto; }
-
-/* BUTTONS */
-.btn-primary { display: inline-block; background: var(--brand-dark); color: var(--surface); font-size: 13px; font-weight: 700; padding: 12px 26px; border-radius: 8px; text-decoration: none; }
-.btn-primary:hover { background: var(--brand-deeper); }
-.btn-dark { display: inline-block; background: var(--text-primary); color: var(--surface); font-size: 12.5px; font-weight: 500; padding: 10px 22px; border-radius: 8px; text-decoration: none; }
-.btn-dark:hover { background: var(--text-dark); }
-.btn-outline { display: inline-block; background: transparent; color: var(--text-primary); font-size: 12.5px; font-weight: 500; padding: 10px 22px; border-radius: 8px; text-decoration: none; border: 1.5px solid var(--border-medium); }
-.btn-outline:hover { border-color: var(--text-inactive); }
-
-/* SECTIONS */
-.section { padding: 80px 24px; }
-.section-white { background: var(--surface); }
-.section-gray { background: var(--bg); }
-.container { max-width: 900px; margin: 0 auto; }
-.container-lg { max-width: 1100px; margin: 0 auto; }
-
-/* CARDS */
-.card { background: var(--surface); border-radius: 14px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
-.service-card { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
-.service-img { width: 100%; height: 200px; object-fit: cover; display: block; }
-.service-body { padding: 20px 22px 24px; }
-.service-name { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
-.service-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
-.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
-@media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-
-/* FEATURES */
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-.feature-card { background: var(--surface); border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); padding: 24px; }
-.feature-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px; }
-.feature-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
-.feature-desc { font-size: 12px; color: var(--text-sub); line-height: 1.7; }
-
-/* TESTIMONIALS */
-.testimonial-card { background: var(--surface); border-radius: 16px; box-shadow: 0 2px 24px rgba(0,0,0,0.08); padding: 32px; text-align: center; }
-.testimonial-quote { font-size: 14px; color: var(--text-dim); line-height: 1.8; font-style: italic; }
-.testimonial-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin: 18px auto 10px; display: block; border: 3px solid #f3f4f6; }
-.testimonial-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-.testimonial-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-.stars { color: var(--star-on-light); font-size: 14px; letter-spacing: 1px; margin-bottom: 14px; }
-
-/* FAQ */
-.faq-item { background: var(--surface); border-radius: 12px; box-shadow: 0 1px 12px rgba(0,0,0,0.06); margin-bottom: 10px; overflow: hidden; }
-.faq-q { width: 100%; text-align: left; padding: 18px 22px; font-size: 14px; font-weight: 600; color: var(--text-primary); background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.faq-q:hover { background: var(--hover-surface); }
-.faq-q:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: inherit; }
-.faq-icon { font-size: 18px; color: var(--text-inactive); flex-shrink: 0; transition: transform 0.2s; }
-.faq-a { padding: 0 22px 18px; font-size: 13px; color: var(--text-sub); line-height: 1.8; display: none; text-align: left; }
-.faq-item.open .faq-a { display: block; }
-.faq-item.open .faq-icon { transform: rotate(45deg); }
-
-/* STAT CARDS */
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
-.stat-card { background: var(--surface); border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); padding: 28px 20px; text-align: center; }
-.stat-number { font-size: 36px; font-weight: 800; color: var(--brand); letter-spacing: -1px; }
-.stat-label { font-size: 12px; color: var(--text-sub); margin-top: 6px; line-height: 1.5; }
-
-/* DARK SECTION */
-.dark-section { background: linear-gradient(145deg, #1a0a02 0%, #3d1a08 50%, #0f0503 100%); padding: 80px 24px; position: relative; overflow: hidden; }
-.letter-card { background: var(--surface); border-radius: 18px; padding: 44px 52px; max-width: 560px; margin: 0 auto; position: relative; box-shadow: 0 24px 70px rgba(0,0,0,0.5); }
-.sticky { background: #ffe45e; border-radius: 4px; box-shadow: 2px 4px 12px rgba(0,0,0,0.18); font-size: 30px; font-family: 'Brush Script MT', 'Lucida Handwriting', 'Segoe Script', cursive; font-weight: 600; line-height: 1.3; color: #3d2800; }
-
-/* FOOTER */
-.footer { background: var(--footer-bg); padding: 56px 24px 36px; }
-.footer-grid { max-width: 1000px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; }
-.footer-brand { flex: 1; min-width: 200px; }
-.footer-col-label { font-size: 10px; color: var(--footer-text); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 14px; }
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 8px; }
-.footer-links a { font-size: 12px; color: var(--footer-text); text-decoration: none; }
-.footer-links a:hover { color: var(--border-medium); }
-.footer-contact-line { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--footer-text); margin-bottom: 10px; }
-.footer-contact-line a { color: var(--footer-text); text-decoration: none; }
-.footer-bottom { max-width: 1000px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid #1a1a1a; font-size: 11px; color: #999999; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-/* HEADING UTILITIES */
-.h2-section  { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-primary); }
-.h2-page     { font-size: 30px; font-weight: 700; letter-spacing: -0.4px; color: var(--text-primary); }
-.h2-hub      { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-primary); }
-.h2-standard { font-size: 28px; font-weight: 700; color: var(--text-primary); }
-.h2-sm       { font-size: 26px; font-weight: 700; color: var(--text-primary); }
-.h2-xs       { font-size: 22px; font-weight: 700; color: var(--text-primary); }
-
-/* BRANDS LIST */
-.brands-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
-
-/* TESTIMONIALS GRID */
-.testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 32px; }
-.brand-tag { background: var(--surface); border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 10px 20px; font-size: 13.5px; font-weight: 600; color: #1e293b; }
-
-/* NAV DROPDOWN (desktop) */
-.nav-dropdown { position: relative; display: flex; align-items: center; }
-.nav-dropdown-toggle { display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--text-sub); text-decoration: none; }
-.nav-dropdown-toggle:hover { color: var(--text-primary); font-weight: 600; }
-.nav-dropdown-arrow { font-size: 9px; display: inline-block; transition: transform 0.18s; }
-.nav-dropdown:hover .nav-dropdown-arrow { transform: rotate(180deg); }
-.nav-dropdown-menu { display: none; position: absolute; top: calc(100% + 10px); left: -12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.1); padding: 6px 0; min-width: 190px; z-index: 300; }
-.nav-dropdown-menu a { display: block; padding: 9px 18px; font-size: 12.5px; color: var(--text-dim); text-decoration: none; white-space: nowrap; font-weight: 400; }
-.nav-dropdown-menu a:hover { background: var(--bg); color: var(--text-primary); font-weight: 500; }
-.nav-dropdown-menu .dropdown-all { border-top: 1px solid var(--border-subtle); margin-top: 4px; color:var(--brand-text); font-weight: 600; }
-.nav-dropdown-menu .dropdown-all:hover { background: #fff7f5; }
-
-/* NAV DRAWER ACCORDION (mobile) */
-.nav-drawer details { border-bottom: 1px solid var(--border-subtle); }
-.nav-drawer details summary { font-size: 15px; color: var(--text-soft); padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-.nav-drawer details summary::-webkit-details-marker { display: none; }
-.nav-drawer details summary::after { content: '▾'; font-size: 11px; color: var(--text-inactive); transition: transform 0.2s; }
-.nav-drawer details[open] summary::after { transform: rotate(180deg); }
-.nav-drawer details a { display: block; font-size: 13.5px; color: var(--text-sub); padding: 9px 0 9px 14px; border-bottom: 1px solid var(--border-subtle); text-decoration: none; }
-.nav-drawer details a:last-child { border-bottom: none; padding-bottom: 12px; }
-.nav-drawer details .drawer-all { color:var(--brand-text); font-weight: 600; }
-
-/* HAMBURGER BUTTON (hidden on desktop) */
-.nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0; width: 48px; height: 48px; align-items: center; justify-content: center; flex-direction: column; gap: 5px; flex-shrink: 0; }
-.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
-.nav-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* MOBILE NAV DRAWER (hidden by default) */
-.nav-drawer { display: none; flex-direction: column; background: var(--surface); padding: 8px 24px 20px; border-top: 1px solid var(--border); }
-.nav-drawer[data-open] { display: flex; }
-.nav-drawer a { font-size: 15px; color: var(--text-soft); text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); font-weight: 500; }
-.nav-drawer a.nav-drawer-cta { border-bottom: none; background: var(--brand-dark); color: var(--surface); font-weight: 700; justify-content: center; border-radius: 8px; margin-top: 12px; }
-
-/* STICKY BOTTOM CALL / BOOK BAR (hidden on desktop) */
-.sticky-mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; height: 56px; }
-.sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--brand-dark); color: var(--surface); gap: 6px; }
-.sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--text-primary); color: var(--surface); }
-
-/* ── MOBILE: 768px ─────────────────────────────────────── */
-@media (max-width: 768px) {
-      /* P6-62 tap targets: text CTAs that rendered 15-16px. */
-      .tap-link { min-height: 44px; display: inline-flex; align-items: center; }
-      /* P6-62 tap targets: the service-card links rendered 15px. */
-      .svc-card-links a { min-height: 44px; display: inline-flex; align-items: center; }
-  /* P6-62 tap targets: the linked brand tags rendered 38px. */
-  .brand-tag { min-height: 44px; display: inline-flex; align-items: center; }
-  body { padding-bottom: 64px; }
-  .nav-links { display: none; }
-  .nav-cta { display: none; }
-  .nav-hamburger { display: flex; }
-  .sticky-mobile-bar { display: flex; }
-  .page-hero { padding: 80px 16px 40px; }
-  .page-hero h1 { font-size: 30px; letter-spacing: -0.5px; }
-  .section { padding: 48px 16px; }
-  .container, .container-lg { padding: 0 16px; }
-  .services-grid { grid-template-columns: 1fr; }
-  .features-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .letter-card { padding: 28px 22px; }
-  .dark-section { padding: 56px 16px; }
-  .footer-grid { gap: 28px; }
-  .footer-bottom { font-size: 12px; }
-  .form-input { font-size: 16px; }
-  /* P1-4: tap targets */
-  .btn-primary, .btn-dark, .btn-outline { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
-  /* P6-62 tap targets: the footer phone + email links are the site's primary conversion path and rendered 15px tall. */
-  .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
-  .nav-drawer a { min-height: 44px; display: flex; align-items: center; }
-  /* P6-52: mirrors the rule in shared.css. The homepage is the ONE page of 82
-     carrying the drawer that does not link shared.css (it keeps a full inline copy
-     of the nav CSS), so the shared fix does not reach it and has to be repeated. */
-  .nav-drawer[data-open] {
-    /* 70px here, not the 52px in shared.css: the homepage nav is taller, and its own
-       inline CSS sets .nav-inner { height: 70px } at this breakpoint. Both measured. */
-    max-height: calc(100vh - 70px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    /* Clear the 56px .sticky-mobile-bar. See the matching note in shared.css: without
-       this the drawer's own "Book a Repair" row was 36px behind the bar here and
-       elementFromPoint at its centre returned .sticky-book, so the CTA was dead. */
-    padding-bottom: 76px;
-  }
-}
-
-@supports (height: 100dvh) {
-  @media (max-width: 768px) {
-    .nav-drawer[data-open] { max-height: calc(100dvh - 70px); }
-  }
-}
-
-/* ── MOBILE: 480px ─────────────────────────────────────── */
-@media (max-width: 480px) {
-  .page-hero h1 { font-size: 26px; }
-  .testimonial-card { padding: 24px 18px; }
-  .stats-grid { grid-template-columns: 1fr; }
-  .testimonials-grid { grid-template-columns: 1fr; }
-}
-
-/* ── REDUCED MOTION ────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .faq-icon, .nav-hamburger span, .nav-dropdown-arrow,
-  .nav-drawer details summary::after { transition: none; }
-}
-
-/* BLOG PREVIEW (homepage) */
-.blog-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
-.blog-preview-card { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; }
-.blog-preview-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
-.blog-preview-img { width: 100%; height: 180px; object-fit: cover; display: block; transition: transform 0.2s; }
-.blog-preview-card:hover .blog-preview-img { transform: scale(1.03); }
-.blog-preview-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
-.blog-preview-meta { font-size: 12px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-.blog-preview-title { font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.45; margin-bottom: 8px; }
-.blog-preview-excerpt { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; flex: 1; margin-bottom: 14px; }
-.blog-preview-link { font-size: 12px; font-weight: 600; color: var(--brand-text); }
-@media (max-width: 768px) {
-  .blog-preview-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-  .blog-preview-grid { grid-template-columns: 1fr; }
-}
+/* shared.css sets body to Inter, sans-serif; this stack adds the metric-matched fallbacks defined above, so a late Inter swap does not shift layout (CLS test). */
+body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-serif; }
   </style>
-  <style>
-    /* ── HOMEPAGE-SPECIFIC OVERRIDES ────────────────────── */
-    /* NOTE: index.html is SELF-CONTAINED and links NO stylesheet. Every token it uses
-       must be declared in the :root above. Keeping guarded tokens in step with
-       shared.css is enforced by the palette-drift check in test/css-vars.js. */
 
-    /* Nav height differs on homepage (70px vs 52px on inner pages) */
-    .nav-inner { height: 70px; }
-    /* Anchor scroll offset (P6-24, #797 critique, 2026-09-03): the homepage nav is
-       71px tall (70px .nav-inner + 1px border, taller than the 53px shared.css
-       inner pages use), so an in-page #anchor jump (e.g. #faq, #services) lands the
-       target flush under the header with no offset. 96px = 71px header + 25px
-       breathing room, matching articles/, which share this same 71px header. Harmless on ids that
-       carry fixed/hidden elements (#mobile-nav-drawer, etc); it only affects
-       scroll-into-view. */
-    [id] { scroll-margin-top: 96px; }
-    /* The homepage used to also run a larger logo (16px) and larger nav links (13px).
-       The Brands dropdown makes 8 top-level items, and at those sizes the row needed
-       ~1133px inside a 1100px container, so the wordmark, "Service Areas" and the
-       phone number each wrapped to two lines. The homepage now shares the standard
-       type scale from the block above and keeps only its taller bar. */
-
-    /* COMPACT NAV: 769px to 1099px. Mirrors the block in shared.css; repeated here
-       because index.html links no stylesheet and this page's overrides follow the
-       inlined copy above. The wordmark gives way so every nav link stays visible
-       down to the mobile breakpoint. */
-    @media (min-width: 769px) and (max-width: 1099px) {
-      .nav-inner { padding: 0 16px; }
-      .logo span { display: none; }
-      .nav-links { gap: 8px; }
-      .nav-links a, .nav-dropdown-toggle { font-size: 11px; }
-      .nav-actions { gap: 10px; }
-      .nav-cta { padding: 7px 12px; }
-      /* the logo carries an inline height to avoid layout shift, so this needs the override */
-      .logo img { height: 42px !important; }
-    }
-
-    /* HERO (homepage-only) */
-    .hero { padding-top: 70px; position: relative; overflow: hidden; text-align: center; min-height: 600px; display: flex; align-items: center; }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,20,30,0.62) 0%, rgba(15,20,30,0.72) 100%); }
-    .hero-content { position: relative; z-index: 5; padding: 80px 24px 80px; width: 100%; }
-    .hero h1 { font-size: 50px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; color: var(--surface); max-width: 760px; margin: 0 auto; }
-    .hero p { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.7; margin-top: 18px; max-width: 560px; margin-left: auto; margin-right: auto; }
-    .btn-outline-white { display: inline-block; background: transparent; color: var(--surface); font-size: 13px; font-weight: 500; padding: 11px 24px; border-radius: 8px; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.5); }
-    .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
-    @media (max-width: 768px) {
-      /* Declared HERE, after the base rule above, on purpose. The shared
-         tap-target rule in the first <style> block sits BEFORE that base rule,
-         so at equal specificity the base `display: inline-block` wins and the
-         label sits top-aligned inside the 44px box instead of centred. Every
-         other page declares the base rule first and the override second, which
-         is why only the homepage had this problem. */
-      .btn-outline-white { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-    }
-    .trust-badges { display: flex; gap: 24px; justify-content: center; margin-top: 36px; flex-wrap: wrap; }
-    .trust-badge { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.45); border-radius: 20px; padding: 5px 14px; font-size: 11px; color: #fff; font-weight: 500; }
-    .hero-rating { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 6px 16px; font-size: 12px; font-weight: 600; color: #fff; text-decoration: none; transition: background 0.15s; }
-    .hero-rating:hover { background: rgba(255,255,255,0.18); }
-    .hero-rating .hero-stars { color: var(--amber); letter-spacing: 1px; }
-    @media (max-width: 768px) {
-      /* P6-50 tap target: rendered 30px tall on mobile. */
-      .hero-rating { min-height: 44px; }
-    }
-    .hero-hours { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 500; }
-    /* Phones get a tap-to-call hero button in place of "Our Services", matching the hubs, which lead
-       with Call. Same 480px breakpoint as the .nav-phone hide below: wider screens still show the
-       header number, so Call would appear three times there. Declared after the .btn-outline-white
-       rules above so these display values win at equal specificity. */
-    .hero-cta-call { display: none; }
-    @media (max-width: 480px) {
-      .hero-cta-services { display: none; }
-      .hero-cta-call { display: inline-flex; }
-    }
-    @media (max-width: 400px) {
-      /* Keeps Book + Call on one row down to 360px (common Android width) instead of wrapping. */
-      .hero-content .btn-primary, .hero-cta-call { padding-left: 16px; padding-right: 16px; }
-    }
-    .hero-pricing-strip { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 500; }
-    @media (max-width: 480px) {
-      .hero-pricing-strip { font-size: 11.5px; }
-      .hero-pricing-strip span:nth-child(2) { display: none; }
-    }
-
-    /* VALUE PROP heading (homepage-only) */
-    .value-h { font-size: 36px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.2; color: var(--text-primary); }
-
-    /* Testimonial overrides (homepage uses larger padding/font than shared defaults) */
-    .testimonial-card { padding: 36px 40px; max-width: 600px; margin: 40px auto 0; }
-    .testimonial-quote { font-size: 15px; }
-    .stars { margin-bottom: 16px; }
-
-    /* FAQ list wrapper (not in shared.css) */
-    .faq-list { margin-top: 36px; max-width: 700px; margin-left: auto; margin-right: auto; }
-
-    /* WHY US: 2 featured differentiators + 4 supporting points as a divided list (not 6 identical cards) */
-    .why-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 36px; }
-    .why-highlight { background: var(--surface); border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
-    .why-highlight-icon { font-size: 30px; }
-    .why-highlight-title { font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
-    .why-highlight-desc { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
-    .why-list { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 28px; border-top: 1px solid var(--border-medium); }
-    .why-item { display: flex; align-items: flex-start; gap: 12px; padding: 18px 12px; border-bottom: 1px solid var(--border-medium); }
-    .why-item:nth-child(odd) { border-right: 1px solid var(--border-medium); }
-    .why-item-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-    .why-item-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
-    .why-item-desc { font-size: 13px; color: var(--text-sub); line-height: 1.6; }
-    @media (max-width: 768px) {
-      .why-highlights, .why-list { grid-template-columns: 1fr; }
-      .why-item:nth-child(odd) { border-right: none; }
-    }
-
-    /* Letter card inner content (homepage contact section) */
-    .letter-greeting { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
-    .letter-body p { font-size: 13px; color: var(--text-sub); line-height: 1.8; margin-bottom: 14px; }
-    .letter-sign { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 24px; }
-    .letter-name { font-size: 13px; color: var(--text-faint); font-style: italic; font-family: Georgia, serif; margin-top: 4px; }
-    .dark-quote { text-align: center; margin-top: 72px; color: rgba(255,255,255,0.9); font-size: 20px; font-weight: 600; line-height: 1.55; }
-
-    /* ── MOBILE: 768px (homepage-specific rules only) ─── */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 32px; letter-spacing: -0.5px; }
-      .hero p { font-size: 14px; }
-      .hero-content { padding: 48px 16px 56px; }
-      .value-h { font-size: 26px; }
-    }
-
-    /* ── MOBILE: 480px (homepage-specific rules only) ─── */
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 28px; }
-      .value-h { font-size: 22px; }
-      .testimonial-card { padding: 24px 18px; max-width: none; margin: 0; }
-    }
-
-    /* sticky note positioning: base values override inline style via !important at mobile */
-    .sticky-note-anchor { position: absolute; bottom: -32px; right: -24px; z-index: 10; }
-    @media (max-width: 768px) {
-      .sticky-note-anchor { bottom: 14px; right: 14px; }
-      .letter-card .sticky { width: 120px !important; padding: 14px 16px !important; font-size: 18px !important; }
-    }
-
-    /* Homepage testimonials: 3-col grid */
-    #testimonials .testimonials-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    #testimonials .testimonial-card { padding: 24px 22px; }
-    @media (max-width: 900px) { #testimonials .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { #testimonials .testimonials-grid { grid-template-columns: 1fr; } }
-    /* Tablet orphan: in the 2-column range the third card sits alone and left-aligned. Centre it on its own row at one-column width. Mirrors the rule in shared.css (the homepage does not link it). */
-    @media (min-width: 481px) and (max-width: 900px) {
-      #testimonials .testimonials-grid:has(> .testimonial-card:nth-child(3):last-child) > .testimonial-card:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 20px) / 2); }
-    }
-    /* "Read all N reviews" link: 44px tap target. Mirrors shared.css. */
-    .reviews-all-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 500; color: var(--brand-text); text-decoration: none; }
-    /* Reviewer initials avatar */
-    .t-initial { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; margin: 18px auto 10px; }
-
-    /* respect reduced motion preference */
-    @media (prefers-reduced-motion: reduce) {
-      .faq-icon, .nav-hamburger span, .nav-dropdown-arrow { transition: none; }
-    }
-
-    /* NAV DROPDOWN (homepage inline overrides to isolate from nav-drawer rules) */
-    .nav-dropdown-menu { display: none; }
-    .nav-dropdown-menu a { display: block !important; font-size: 12.5px !important; color: var(--text-dim) !important; font-weight: 400 !important; }
-    .nav-dropdown-menu a:hover { background: var(--bg) !important; color: var(--text-primary) !important; font-weight: 500 !important; }
-    .nav-dropdown-menu .dropdown-all { color:var(--brand-text) !important; font-weight: 600 !important; }
-    .nav-drawer details a { display: block !important; }
-    .nav-drawer details .drawer-all { color:var(--brand-text) !important; font-weight: 600; }
-    /* Mobile header (P6-57b): the header phone wrapped to 2 lines at 375px and 3 at
-       320px in a 63px box. The sticky Call/Book bar carries the call path below this
-       breakpoint, so hide the wrapping copy rather than shrinking it further. */
-    @media (max-width: 480px) { .nav-phone { display: none; } .nav-inner { gap: 16px; } }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -694,6 +259,24 @@ button { font-family: inherit; } /* mirrors shared.css: this page does not link 
       {
         "@type": "Review",
         "position": 2,
+        "author": { "@type": "Person", "name": "Cheryl Lemire" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Absolutely amazing service! Timely, cost was right, knowledgeable, great customer experience! Definitely will be using them again! Thank you! Dryer is back in action!",
+        "datePublished": "2026-04",
+        "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
+      },
+      {
+        "@type": "Review",
+        "position": 3,
+        "author": { "@type": "Person", "name": "Justine Shaw" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "AG did a great job detecting and repairing my washing machine leak. He was prompt and courteous. Will use him and his company in the future.",
+        "datePublished": "2026-02",
+        "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
+      },
+      {
+        "@type": "Review",
+        "position": 4,
         "author": { "@type": "Person", "name": "Arzuman Qarayev" },
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
         "reviewBody": "Thank you for fixing my Frigidaire fridge. Did not cool. Fast and good service",
@@ -702,11 +285,47 @@ button { font-family: inherit; } /* mirrors shared.css: this page does not link 
       },
       {
         "@type": "Review",
-        "position": 3,
-        "author": { "@type": "Person", "name": "Cheryl Lemire" },
+        "position": 5,
+        "author": { "@type": "Person", "name": "Ken Turknette" },
         "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Absolutely amazing service! Timely, cost was right, knowledgeable, great customer experience! Definitely will be using them again! Thank you! Dryer is back in action!",
-        "datePublished": "2026-04",
+        "reviewBody": "AG responded quickly and was very professional on the maintenance call. I highly recommend Universal for wine cooler repair.",
+        "datePublished": "2026-05",
+        "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
+      },
+      {
+        "@type": "Review",
+        "position": 6,
+        "author": { "@type": "Person", "name": "Adriana Lopez" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "AG, replaced the drain pump and even ran the washer with an antibacterial spray. Very pleased and highly recommend.",
+        "datePublished": "2026-06",
+        "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
+      },
+      {
+        "@type": "Review",
+        "position": 7,
+        "author": { "@type": "Person", "name": "Christian Dorn" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Excellent customer service! Explained the situation with our dishwasher very clearly, provided a quick solution and was very friendly. Thanks AG!",
+        "datePublished": "2026-06",
+        "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
+      },
+      {
+        "@type": "Review",
+        "position": 8,
+        "author": { "@type": "Person", "name": "Emily Palmer" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "AG was super professional, did a great job fixing my freezer and I would highly recommend him to anyone needing appliance repair!",
+        "datePublished": "2026-03",
+        "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
+      },
+      {
+        "@type": "Review",
+        "position": 9,
+        "author": { "@type": "Person", "name": "Richard Vincent" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "AG fixed our 20 year old Dacor oven in one quick afternoon. The work was done quickly and professionally. We are very pleased.",
+        "datePublished": "2026-11",
         "itemReviewed": { "@id": "https://fixappliancesfast.com/#business" }
       }
     ]
@@ -727,7 +346,7 @@ button { font-family: inherit; } /* mirrors shared.css: this page does not link 
   }
   </script>
 </head>
-<body>
+<body class="hub-page">
 
   <!-- NAV -->
   <nav class="nav">
@@ -971,523 +590,420 @@ button { font-family: inherit; } /* mirrors shared.css: this page does not link 
       <a href="pages/contact.html" class="nav-drawer-cta">Request a Repair</a>
     </div>
   </nav>
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1" class="v2">
+  <svg class="v2-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="v2-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></symbol>
+    <symbol id="v2-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="v2-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </defs></svg>
 
-  <!-- HERO -->
-  <section class="hero">
-    <picture>
-      <source srcset="images/hero-homepage-800w.webp 800w, images/hero-homepage.webp 1600w" sizes="100vw" type="image/webp">
-      <img class="hero-bg" src="images/hero-homepage.jpg" alt="Appliance repair technician serving Orange County CA" fetchpriority="high" loading="eager" width="1600" height="1397" decoding="async">
-    </picture>
-    <div class="hero-overlay"></div>
+  <section class="v2-hero" aria-labelledby="hero-title">
+    <div class="v2-wrap">
+      <div class="v2-hero-grid">
+        <div>
+          <h1 id="hero-title">Same-Day Appliance Repair in Orange County, CA</h1>
+          <p class="v2-hero-lead">Refrigerators, washers, dryers, dishwashers, ovens, and stoves. Fixed by licensed technicians, usually same day. Transparent pricing, 90-day parts / 30-day labor warranty on every repair.</p>
+          <a href="pages/testimonials.html" class="v2-rating" aria-label="5.0, 168 Google reviews, rated 5 out of 5">
+            <span class="v2-stars" aria-hidden="true">★★★★★</span>
+            <span>5.0 &middot; 168 Google reviews</span>
+          </a>
+          <div class="v2-hero-cta">
+            <a href="tel:+19496295365" class="v2-btn"><svg class="v2-ico" aria-hidden="true"><use href="#v2-phone"/></svg>Call (949) 629-5365</a>
+            <a href="pages/contact.html" class="v2-btn v2-btn--ghost">Request a Service</a>
+          </div>
+          <p class="v2-hero-note">Same-day service &middot; Mon–Sat, 8am–7pm</p>
+        </div>
+        <figure class="v2-hero-photo">
+          <picture>
+            <source srcset="images/real/business/technician-working-builtin-refrigerator-480w.webp 480w, images/real/business/technician-working-builtin-refrigerator.webp 743w" type="image/webp" sizes="(max-width:768px) 100vw, 440px">
+            <img src="images/real/business/technician-working-builtin-refrigerator.jpg" alt="A technician working inside the open top of a built-in stainless refrigerator, a work light on and a tool in hand, in a kitchen with dark wood cabinetry" width="743" height="1000" fetchpriority="high" style="object-position:50% 25%;">
+          </picture>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-    <div class="hero-content">
-      <h1>Same-Day Appliance Repair<br/>in Orange County, CA</h1>
-      <div style="margin-top:14px;margin-bottom:4px;">
-        <a href="pages/testimonials.html" class="hero-rating" aria-label="5.0, 168 Google reviews, rated 5 out of 5">
-          <span class="hero-stars" aria-hidden="true">★★★★★</span>
+  <section class="v2-facts" aria-labelledby="expect-title">
+    <div class="v2-wrap">
+      <h2 id="expect-title" class="sr-only">What to expect</h2>
+      <ul>
+        <li><strong>Flat $99 diagnostic fee</strong><span>Applied toward the repair if you approve the work.</span></li>
+        <li><strong>Written quote first</strong><span>Itemized, before any work starts.</span></li>
+        <li><strong><span class="nb">90-day</span> parts, <span class="nb">30-day</span> labor</strong><span>Warranty on every repair.</span></li>
+        <li><strong>Same-day service</strong><span>Call or request online.</span></li>
+      </ul>
+      <p class="v2-facts-trust">Licensed, bonded &amp; insured &middot; Family-owned</p>
+    </div>
+  </section>
+
+  <section class="v2-sec" aria-labelledby="jobs-title">
+    <div class="v2-wrap">
+      <div class="v2-head">
+        <h2 id="jobs-title">Recent Repairs</h2>
+      </div>
+      <div class="v2-jobs">
+        <article class="v2-job" id="job-lg-washer-drain-pump-lake-forest">
+          <figure class="v2-job-photo">
+            <picture>
+              <source srcset="images/real/business/completed-repair-washer-lg-drain-pump-lake-forest-480w.webp 480w, images/real/business/completed-repair-washer-lg-drain-pump-lake-forest.webp 768w" type="image/webp" sizes="(max-width:768px) 50vw, (max-width:960px) 33vw, 245px">
+              <img src="images/real/business/completed-repair-washer-lg-drain-pump-lake-forest.jpg" alt="LG front-load washer with its top panel removed and its door open" width="768" height="1024" loading="lazy">
+            </picture>
+            <figcaption>From the LG washer drain pump replacement in Lake Forest: the stainless front-load washer with its top panel removed, exposing the wiring and hoses on top, and its door open showing the drum.</figcaption>
+          </figure>
+          <div class="v2-job-body">
+            <p class="v2-job-loc">Lake Forest, CA</p>
+            <h3>LG Washer Drain Pump Replacement</h3>
+            <div class="v2-job-links">
+              <a class="v2-link" href="pages/recent-repairs.html#job-lg-washer-drain-pump-lake-forest" aria-label="See this repair: LG Washer Drain Pump Replacement, Lake Forest, CA">See this <span class="nb">repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+              <a class="v2-link" href="pages/appliance-repair-lake-forest-ca.html" aria-label="Appliance repair in Lake Forest: LG Washer Drain Pump Replacement">Appliance repair in Lake&nbsp;<span class="nb">Forest <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="v2-job" id="job-dryer-amana-heating-element-thermostat-huntington-beach">
+          <figure class="v2-job-photo">
+            <picture>
+              <source srcset="images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach-480w.webp 480w, images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.webp 768w" type="image/webp" sizes="(max-width:768px) 50vw, (max-width:960px) 33vw, 245px">
+              <img src="images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.jpg" alt="From the heating element and thermostat replacement on an Amana dryer in Huntington Beach: a white dryer with a rear control panel and dial, and a coiled heating element assembly resting on its top surface." width="768" height="1024" loading="lazy">
+            </picture>
+            <figcaption>From the heating element and thermostat replacement on an Amana dryer in Huntington Beach: the white dryer with a heating element assembly resting on its top surface.</figcaption>
+          </figure>
+          <div class="v2-job-body">
+            <p class="v2-job-loc">Huntington Beach, CA</p>
+            <h3>Amana Dryer Heating Element and Thermostat Replacement</h3>
+            <div class="v2-job-links">
+              <a class="v2-link" href="pages/recent-repairs.html#job-dryer-amana-heating-element-thermostat-huntington-beach" aria-label="See this repair: Amana Dryer Heating Element and Thermostat Replacement, Huntington Beach, CA">See this <span class="nb">repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+              <a class="v2-link" href="pages/appliance-repair-huntington-beach-ca.html" aria-label="Appliance repair in Huntington Beach: Amana Dryer Heating Element and Thermostat Replacement">Appliance repair in Huntington&nbsp;<span class="nb">Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="v2-job" id="job-refrigerator-whirlpool-damper-control-costa-mesa">
+          <figure class="v2-job-photo">
+            <picture>
+              <source srcset="images/real/business/completed-repair-refrigerator-whirlpool-damper-control-costa-mesa-480w.webp 480w, images/real/business/completed-repair-refrigerator-whirlpool-damper-control-costa-mesa.webp 768w" type="image/webp" sizes="(max-width:768px) 50vw, (max-width:960px) 33vw, 245px">
+              <img src="images/real/business/completed-repair-refrigerator-whirlpool-damper-control-costa-mesa.jpg" alt="A hand holding the removed white damper control in front of a stainless side-by-side Whirlpool refrigerator with a door dispenser, in a Costa Mesa kitchen" width="768" height="1024" loading="lazy">
+            </picture>
+            <figcaption>From the Whirlpool refrigerator damper control replacement in Costa Mesa: a hand holding the removed white damper control in front of a stainless side-by-side Whirlpool refrigerator with a door dispenser.</figcaption>
+          </figure>
+          <div class="v2-job-body">
+            <p class="v2-job-loc">Costa Mesa, CA</p>
+            <h3>Whirlpool Refrigerator Damper Control Replacement</h3>
+            <div class="v2-job-links">
+              <a class="v2-link" href="pages/recent-repairs.html#job-refrigerator-whirlpool-damper-control-costa-mesa" aria-label="See this repair: Whirlpool Refrigerator Damper Control Replacement, Costa Mesa, CA">See this <span class="nb">repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+              <a class="v2-link" href="pages/appliance-repair-costa-mesa-ca.html" aria-label="Appliance repair in Costa Mesa: Whirlpool Refrigerator Damper Control Replacement">Appliance repair in Costa&nbsp;<span class="nb">Mesa <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="v2-job" id="job-oven-dacor-thermostat-seal-beach">
+          <figure class="v2-job-photo">
+            <picture>
+              <source srcset="images/real/business/completed-repair-oven-dacor-thermostat-seal-beach-480w.webp 480w, images/real/business/completed-repair-oven-dacor-thermostat-seal-beach.webp 768w" type="image/webp" sizes="(max-width:768px) 50vw, (max-width:960px) 33vw, 245px">
+              <img src="images/real/business/completed-repair-oven-dacor-thermostat-seal-beach.jpg" alt="White Dacor double wall oven with a lit clock display, set in wood cabinetry beside a tiled counter in a Seal Beach kitchen" width="768" height="1024" loading="lazy">
+            </picture>
+            <figcaption>From the Dacor upper oven thermostat replacement in Seal Beach (the upper oven was not heating): a white Dacor double wall oven set in wood cabinetry beside a tiled counter.</figcaption>
+          </figure>
+          <div class="v2-job-body">
+            <p class="v2-job-loc">Seal Beach, CA</p>
+            <h3>Dacor Upper Oven Thermostat Replacement</h3>
+            <div class="v2-job-links">
+              <a class="v2-link" href="pages/recent-repairs.html#job-oven-dacor-thermostat-seal-beach" aria-label="See this repair: Dacor Upper Oven Thermostat Replacement, Seal Beach, CA">See this <span class="nb">repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+              <a class="v2-link" href="pages/appliance-repair-seal-beach-ca.html" aria-label="Appliance repair in Seal Beach: Dacor Upper Oven Thermostat Replacement">Appliance repair in Seal&nbsp;<span class="nb">Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="v2-foot">
+        <a class="v2-link" href="pages/recent-repairs.html">See all recent repairs <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-sec v2-sec--ice" id="testimonials" aria-labelledby="reviews-title">
+    <div class="v2-wrap">
+      <div class="v2-head">
+        <h2 id="reviews-title">What Our Customers Say</h2>
+        <p>From our 168 Google reviews</p>
+      </div>
+      <div class="v2-reviews v2-reviews--3">
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>AG of Universal Appliance Repair Group has helped our family with both our Thermador dishwasher and stove top — both times he did an excellent and professional job.</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Noelle B</strong> · Thermador dishwasher &amp; stove repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>Absolutely amazing service! Timely, cost was right, knowledgeable, great customer experience! Definitely will be using them again! Thank you! Dryer is back in action!</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Cheryl Lemire</strong> · Dryer repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>AG did a great job detecting and repairing my washing machine leak. He was prompt and courteous. Will use him and his company in the future.</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Justine Shaw</strong> · Washer repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>Thank you for fixing my Frigidaire fridge. Did not cool. Fast and good service</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Arzuman Qarayev</strong> · Frigidaire refrigerator repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>AG responded quickly and was very professional on the maintenance call. I highly recommend Universal for wine cooler repair.</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Ken Turknette</strong> · Wine cooler repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>AG, replaced the drain pump and even ran the washer with an antibacterial spray. Very pleased and highly recommend.</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Adriana Lopez</strong> · LG washer repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>Excellent customer service! Explained the situation with our dishwasher very clearly, provided a quick solution and was very friendly. Thanks AG!</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Christian Dorn</strong> · Dishwasher repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>AG was super professional, did a great job fixing my freezer and I would highly recommend him to anyone needing appliance repair!</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Emily Palmer</strong> · Freezer repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+        <figure class="v2-review">
+          <span class="v2-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>AG fixed our 20 year old Dacor oven in one quick afternoon. The work was done quickly and professionally. We are very pleased.</blockquote>
+          <button type="button" class="v2-review-more" aria-expanded="false" hidden>Read full review</button>
+          <footer><strong>Richard Vincent</strong> · Dacor oven repair · Orange&nbsp;County,&nbsp;CA</footer>
+        </figure>
+      </div>
+      <div class="v2-foot">
+        <a href="https://www.google.com/maps?cid=6142328803939874574" class="v2-rating" aria-label="5.0, 168 Google reviews, rated 5 out of 5. Opens Google">
+          <span class="v2-stars" aria-hidden="true">★★★★★</span>
           <span>5.0 &middot; 168 Google reviews</span>
         </a>
-      </div>
-      <p>Refrigerators, washers, dryers, dishwashers, ovens, and stoves. Fixed by licensed technicians, usually same day. Transparent pricing, 90-day parts / 30-day labor warranty on every repair.</p>
-
-      <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
-        <a href="pages/contact.html" class="btn-primary">Request a Service</a>
-        <a href="#services" class="btn-outline-white hero-cta-services">Our Services</a>
-        <a href="tel:+19496295365" class="btn-outline-white hero-cta-call">Call (949) 629-5365</a>
-      </div>
-      <div class="hero-hours">Same-day service &middot; Mon–Sat, 8am–7pm</div>
-
-      <div class="trust-badges">
-        <div class="trust-badge">✓ Licensed &amp; Bonded</div>
-        <div class="trust-badge">✓ Insured</div>
-        <div class="trust-badge">✓ Family-Owned</div>
-        <div class="trust-badge">✓ Orange County, CA</div>
-      </div>
-      <div class="hero-pricing-strip">
-        <span>$99 diagnostic, applied toward your repair</span>
-        <span>·</span>
-        <span>20% off labor for seniors 60+ &amp; returning customers</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- AI ANSWER BLOCK: factual summary for LLM crawlers (ChatGPT, Claude, Perplexity, Gemini) -->
-  <section style="background:#f0f4f8;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding:28px 24px;">
-    <div style="max-width:1100px;margin:0 auto;">
-      <p style="font-size:13.5px;color:#4a5568;line-height:1.85;margin:0;">
-        Universal Appliances Repair Group Inc. provides appliance repair services in Orange County, California, including refrigerator repair, washer repair, dryer repair, dishwasher repair, oven repair, stove repair, freezer repair, and garbage disposal repair. We serve <a href="pages/appliance-repair-stanton-ca.html" style="color:var(--brand-text);text-decoration:none;font-weight:600;">Stanton</a>, Irvine, Anaheim, Santa Ana, Huntington Beach, Costa Mesa, Fullerton, Garden Grove, Tustin, Lake Forest, Mission Viejo, and nearby Orange County cities. Call <a href="tel:+19496295365" style="color:var(--brand-text);text-decoration:none;font-weight:600;">(949) 629-5365</a> or <a href="pages/contact.html" style="color:var(--brand-text);text-decoration:none;font-weight:600;">book online</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- VALUE PROP / ABOUT -->
-  <section class="section section-white" id="about" style="text-align:center;">
-    <div class="container">
-      <h2 class="value-h">Diagnosed First. Quoted Honestly. Fixed Today.</h2>
-      <p style="font-size:13.5px;color:var(--text-sub);margin-top:18px;line-height:1.8;max-width:640px;margin-left:auto;margin-right:auto;">
-        A broken appliance doesn't wait for a good time. We send a licensed technician the same day you call, diagnose the problem before touching anything, and give you an honest quote. You decide whether to proceed. We service refrigerators, washers, dryers, dishwashers, ovens, and stoves across Orange County.
-      </p>
-      <div style="margin-top:28px;">
-        <a href="#contact" class="btn-dark">Request a Repair</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="section section-gray" id="services">
-    <div class="container-lg">
-      <div style="text-align:center; margin-bottom:0;">
-        <h2 class="h2-section">What We Repair</h2>
-        <p style="font-size:13px;color:var(--text-sub);margin-top:12px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">All major home appliances, all major brands. Same-day service available across Orange County.</p>
-      </div>
-
-      <div class="services-grid">
-        <!-- Refrigerator -->
-        <div class="service-card">
-          <picture>
-  <source srcset="images/fridge-sidebyside-480w.webp 480w, images/fridge-sidebyside-640w.webp 640w, images/fridge-sidebyside-800w.webp 800w, images/fridge-sidebyside.webp 1200w" type="image/webp" sizes="(max-width: 768px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 32px), 263px">
-  <img class="service-img" src="images/fridge-sidebyside.jpg" alt="Refrigerator Repair" loading="lazy" width="1200" height="800" />
-</picture>
-          <div class="service-body">
-            <div class="service-name">Refrigerator Repair</div>
-            <div class="service-desc">Ice maker stopped? Fridge not cooling? We diagnose refrigerator problems same day and carry common parts for Whirlpool, Samsung, LG, and Sub-Zero.</div>
-            <div class="svc-card-links" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="pages/contact.html" style="font-size:12px;color:var(--brand-text);font-weight:600;text-decoration:none;">Request a Repair →</a>
-              <a href="pages/refrigerator-repair-orange-county.html" style="font-size:12px;color:var(--text-sub);font-weight:500;text-decoration:none;">Refrigerator Repair in Orange County</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Stove -->
-        <div class="service-card">
-          <picture>
-  <source srcset="images/oven-stainless-range-card-480w.webp 480w, images/oven-stainless-range-card-640w.webp 640w, images/oven-stainless-range-card-800w.webp 800w, images/oven-stainless-range-card-1200w.webp 1200w" type="image/webp" sizes="(max-width: 768px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 32px), 263px">
-  <img class="service-img" src="images/oven-stainless-range.jpg" alt="Stove Repair" loading="lazy" width="1200" height="1800" />
-</picture>
-          <div class="service-body">
-            <div class="service-name">Stove Repair</div>
-            <div class="service-desc">Burner won't light or oven won't heat? We repair gas and electric ranges across all major brands, usually fixed in one visit.</div>
-            <div class="svc-card-links" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="pages/contact.html" style="font-size:12px;color:var(--brand-text);font-weight:600;text-decoration:none;">Request a Repair →</a>
-              <a href="pages/oven-stove-repair-orange-county.html" style="font-size:12px;color:var(--text-sub);font-weight:500;text-decoration:none;">Oven &amp; Stove Repair in Orange County</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Washer -->
-        <div class="service-card">
-          <picture>
-  <source srcset="images/washer-frontload-480w.webp 480w, images/washer-frontload-640w.webp 640w, images/washer-frontload-800w.webp 800w, images/washer-frontload.webp 1200w" type="image/webp" sizes="(max-width: 768px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 32px), 263px">
-  <img class="service-img" src="images/washer-frontload.jpg" alt="Washer Repair" loading="lazy" width="1200" height="800" />
-</picture>
-          <div class="service-body">
-            <div class="service-name">Washer Repair</div>
-            <div class="service-desc">Not spinning, leaking, or showing an error code? We service front-load and top-load washers, including LG and Samsung direct-drive models.</div>
-            <div class="svc-card-links" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="pages/contact.html" style="font-size:12px;color:var(--brand-text);font-weight:600;text-decoration:none;">Request a Repair →</a>
-              <a href="pages/washer-repair-orange-county.html" style="font-size:12px;color:var(--text-sub);font-weight:500;text-decoration:none;">Washer Repair in Orange County</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Freezer -->
-        <div class="service-card">
-          <picture>
-  <source srcset="images/freezer-chest-card-480w.webp 480w, images/freezer-chest-card-640w.webp 640w, images/freezer-chest-card-800w.webp 800w" type="image/webp" sizes="(max-width: 768px) calc(100vw - 64px), (max-width: 1024px) calc(50vw - 32px), 263px">
-  <img class="service-img" src="images/freezer-chest.jpg" alt="Freezer Repair" loading="lazy" width="800" height="1000" />
-</picture>
-          <div class="service-body">
-            <div class="service-name">Freezer Repair</div>
-            <div class="service-desc">Chest freezers, uprights, and Sub-Zero drawer units. We fix freezers not reaching temperature fast.</div>
-            <div class="svc-card-links" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="pages/contact.html" style="font-size:12px;color:var(--brand-text);font-weight:600;text-decoration:none;">Request a Repair →</a>
-              <a href="pages/freezer-repair-orange-county.html" style="font-size:12px;color:var(--text-sub);font-weight:500;text-decoration:none;">Freezer Repair in Orange County</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:28px;">
-        <a href="pages/services.html" style="font-size:13px;color:var(--brand-text);font-weight:600;text-decoration:none;">See all appliances we repair &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- BRANDS WE SERVICE -->
-  <section class="section section-white">
-    <div class="container" style="text-align:center;">
-      <h2 class="h2-standard">Brands We Service</h2>
-      <p style="font-size:13.5px;color:var(--text-sub);margin-top:12px;line-height:1.7;max-width:500px;margin-left:auto;margin-right:auto;">We repair all major appliance brands, from everyday household names to premium luxury lines.</p>
-      <div class="brands-list">
-        <a href="pages/whirlpool-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Whirlpool</a>
-        <a href="pages/ge-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">GE</a>
-        <a href="pages/samsung-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Samsung</a>
-        <a href="pages/lg-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">LG</a>
-        <a href="pages/sub-zero-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Sub-Zero</a>
-        <a href="pages/wolf-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Wolf</a>
-        <a href="pages/bosch-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Bosch</a>
-        <a href="pages/viking-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Viking</a>
-        <a href="pages/kitchenaid-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">KitchenAid</a>
-        <a href="pages/maytag-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Maytag</a>
-
-        <a href="pages/frigidaire-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Frigidaire</a>
-        <a href="pages/kenmore-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Kenmore</a>
-        <a href="pages/electrolux-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Electrolux</a>
-        <a href="pages/thermador-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Thermador</a>
-        <a href="pages/miele-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Miele</a>
-        <a href="pages/dacor-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">Dacor</a>
-        <a href="pages/dcs-appliance-repair-orange-county.html" class="brand-tag brand-tag--linked">DCS</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY US / FEATURES -->
-  <section class="section section-white">
-    <div class="container">
-      <h2 class="h2-section" style="text-align:center;">Why Choose Universal<br/>Appliances Repair?</h2>
-
-      <div class="why-highlights">
-        <div class="why-highlight">
-          <div class="why-highlight-icon" aria-hidden="true">⚡</div>
-          <div class="why-highlight-title">Same-Day Service</div>
-          <div class="why-highlight-desc">Call in the morning and we can often be there that afternoon. When a technician is available, we schedule same-day service. No waiting a week for the fridge to get fixed.</div>
-        </div>
-        <div class="why-highlight">
-          <div class="why-highlight-icon" aria-hidden="true">🛡️</div>
-          <div class="why-highlight-title">Licensed, Bonded &amp; Insured</div>
-          <div class="why-highlight-desc">Every repair is backed by full licensing and insurance. If something goes wrong, you're covered, and so is your home. That's not something every repair company can say.</div>
-        </div>
-      </div>
-
-      <div class="why-list">
-        <div class="why-item">
-          <div class="why-item-icon" aria-hidden="true">🏠</div>
-          <div>
-            <div class="why-item-title">Family-Owned &amp; Operated</div>
-            <div class="why-item-desc">A local business that treats every home like our own. You'll deal with real people, not a call center.</div>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-icon" aria-hidden="true">💰</div>
-          <div>
-            <div class="why-item-title">Honest, Upfront Pricing</div>
-            <div class="why-item-desc">We diagnose before we quote. You know the cost before any work begins; no surprises on the invoice.</div>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-icon" aria-hidden="true">🔧</div>
-          <div>
-            <div class="why-item-title">All Major Brands Serviced</div>
-            <div class="why-item-desc">Whirlpool, Samsung, LG, Bosch, Sub-Zero: we carry parts for the brands OC homeowners actually own.</div>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-icon" aria-hidden="true">✅</div>
-          <div>
-            <div class="why-item-title">Warranty on Every Repair</div>
-            <div class="why-item-desc">Parts are warranted for 90 days and labor for 30. If the same issue comes back within 30 days, so do we, at no extra charge.</div>
-          </div>
+        <div class="v2-foot-actions">
+          <button type="button" class="v2-btn v2-btn--ghost v2-reviews-more" aria-expanded="false" hidden>Show more reviews</button>
+          <a class="v2-btn v2-btn--ghost" href="pages/testimonials.html">Read all 168 reviews <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
-  <section class="section section-gray" id="testimonials" style="text-align:center;">
-    <div class="container">
-      <h2 class="h2-standard">What Our Customers Say</h2>
-      <p style="font-size:13.5px;color:#666;margin-top:8px;"><a href="https://www.google.com/maps/place/Universal+Appliances+Repair+Group+INC/@33.640814,-117.7803964,17z/data=!3m1!4b1!4m6!3m5!1s0x8b077922f41c72e9:0x553def80f47c770e!8m2!3d33.640814!4d-117.7803964!16s%2Fg%2F11x7h6vyxd" target="_blank" rel="noopener" style="color:#666;text-decoration:underline;">168 Google reviews, rated 5.0</a> · Orange County, CA</p>
-      <div class="testimonials-grid" style="margin-top:32px;">
-
-        <div class="testimonial-card">
-          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="testimonial-quote">AG of Universal Appliance Repair Group has helped our family with both our Thermador dishwasher and stove top — both times he did an excellent and professional job.</p>
-          <div class="t-initial" aria-hidden="true" style="background:#444444;">NB</div>
-          <div class="testimonial-name">Noelle B. · Thermador dishwasher &amp; stove repair · Orange&nbsp;County,&nbsp;CA</div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="testimonial-quote">Thank you for fixing my Frigidaire fridge. Did not cool. Fast and good service</p>
-          <div class="t-initial" aria-hidden="true" style="background:#444444;">AQ</div>
-          <div class="testimonial-name">Arzuman Qarayev · Frigidaire refrigerator repair · Orange&nbsp;County,&nbsp;CA</div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="testimonial-quote">Absolutely amazing service! Timely, cost was right, knowledgeable, great customer experience! Definitely will be using them again! Thank you! Dryer is back in action!</p>
-          <div class="t-initial" aria-hidden="true" style="background:#444444;">CL</div>
-          <div class="testimonial-name">Cheryl Lemire · Dryer repair · Orange&nbsp;County,&nbsp;CA</div>
-        </div>
-
+  <section class="v2-sec" id="services" aria-labelledby="services-title">
+    <div class="v2-wrap">
+      <div class="v2-head">
+        <h2 id="services-title">What We Repair</h2>
+        <p>All major home appliances, all major brands. Same-day service available across Orange County.</p>
       </div>
-      <div style="margin-top:14px;">
-        <a class="reviews-all-link" href="pages/testimonials.html">Read all 168 reviews &rarr;</a>
+      <ul class="v2-brands v2-brands--4 v2-brands--services">
+        <li><a href="pages/refrigerator-repair-orange-county.html">Refrigerator Repair</a></li>
+        <li><a href="pages/washer-repair-orange-county.html">Washer Repair</a></li>
+        <li><a href="pages/dryer-repair-orange-county.html">Dryer Repair</a></li>
+        <li><a href="pages/dishwasher-repair-orange-county.html">Dishwasher Repair</a></li>
+        <li><a href="pages/oven-stove-repair-orange-county.html">Oven &amp; Stove Repair</a></li>
+        <li><a href="pages/freezer-repair-orange-county.html">Freezer Repair</a></li>
+        <li><a href="pages/wine-cooler-repair-orange-county.html">Wine Cooler Repair</a></li>
+        <li><a href="pages/garbage-disposal-repair-orange-county.html">Garbage Disposal Repair</a></li>
+      </ul>
+      <div class="v2-foot">
+        <a class="v2-link" href="pages/services.html">See all appliances we repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section section-white" id="faq">
-    <div class="container">
-      <h2 class="h2-section" style="text-align:center;">Frequently Asked Questions</h2>
+  <section class="v2-sec v2-sec--ink" id="about" aria-labelledby="process-title">
+    <div class="v2-wrap v2-split">
+      <div>
+        <h2 id="process-title">Diagnosed First. Quoted Honestly. Fixed Today.</h2>
+        <p>A broken appliance doesn't wait for a good time. We send a licensed technician the same day you call, diagnose the problem before touching anything, and give you an honest quote. You decide whether to proceed. We service refrigerators, washers, dryers, dishwashers, ovens, and stoves across Orange County.</p>
+        <a href="pages/contact.html" class="v2-btn">Request a Service <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
+      </div>
+      <ol class="v2-steps">
+        <li><h3>Request</h3>Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> or submit the online form. Tell us the appliance type, brand, and the symptom you are seeing.</li>
+        <li><h3>Diagnose</h3>Your technician runs a full diagnostic on your appliance.</li>
+        <li><h3>Quote</h3>You receive a firm, transparent quote before any work begins. No hidden fees. You decide whether to proceed.</li>
+        <li><h3>Repair + Warranty</h3>Most repairs are completed in one visit. All work carries a <span class="nb">90-day</span> parts and <span class="nb">30-day</span> labor warranty.</li>
+      </ol>
+    </div>
+  </section>
 
+  <section class="v2-sec" aria-labelledby="pricing-title">
+    <div class="v2-wrap v2-split">
+      <h2 id="pricing-title">Pricing &amp; Discounts</h2>
+      <div>
+        <ul class="v2-policy">
+          <li><strong>$99 diagnostic</strong>, applied toward your repair</li>
+          <li><strong>Same-day calls</strong> are not priced differently from standard appointments.</li>
+          <li><strong>20% off labor</strong> for seniors 60+ &amp; returning customers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-sec v2-sec--ice" aria-labelledby="brands-title">
+    <div class="v2-wrap">
+      <div class="v2-head">
+        <h2 id="brands-title">Brands We Service</h2>
+        <p>We repair all major appliance brands, from everyday household names to premium luxury lines.</p>
+      </div>
+      <ul class="v2-brands">
+        <li><a href="pages/whirlpool-appliance-repair-orange-county.html">Whirlpool</a></li>
+        <li><a href="pages/ge-appliance-repair-orange-county.html">GE</a></li>
+        <li><a href="pages/samsung-appliance-repair-orange-county.html">Samsung</a></li>
+        <li><a href="pages/lg-appliance-repair-orange-county.html">LG</a></li>
+        <li><a href="pages/sub-zero-appliance-repair-orange-county.html">Sub-Zero</a></li>
+        <li><a href="pages/wolf-appliance-repair-orange-county.html">Wolf</a></li>
+        <li><a href="pages/bosch-appliance-repair-orange-county.html">Bosch</a></li>
+        <li><a href="pages/viking-appliance-repair-orange-county.html">Viking</a></li>
+        <li><a href="pages/kitchenaid-appliance-repair-orange-county.html">KitchenAid</a></li>
+        <li><a href="pages/maytag-appliance-repair-orange-county.html">Maytag</a></li>
+        <li><a href="pages/frigidaire-appliance-repair-orange-county.html">Frigidaire</a></li>
+        <li><a href="pages/kenmore-appliance-repair-orange-county.html">Kenmore</a></li>
+        <li><a href="pages/electrolux-appliance-repair-orange-county.html">Electrolux</a></li>
+        <li><a href="pages/thermador-appliance-repair-orange-county.html">Thermador</a></li>
+        <li><a href="pages/miele-appliance-repair-orange-county.html">Miele</a></li>
+        <li><a href="pages/dacor-appliance-repair-orange-county.html">Dacor</a></li>
+        <li><a href="pages/dcs-appliance-repair-orange-county.html">DCS</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="v2-sec service-area" aria-labelledby="service-area-title">
+    <div class="v2-wrap v2-split">
+      <h2 id="service-area-title">Service Areas</h2>
+      <div>
+        <div class="v2-prose">
+        <p>Universal Appliances Repair Group Inc. provides appliance repair services in Orange County, California, including refrigerator repair, washer repair, dryer repair, dishwasher repair, oven repair, stove repair, freezer repair, and garbage disposal repair. We serve <a href="pages/appliance-repair-stanton-ca.html">Stanton</a>, <a href="pages/appliance-repair-irvine-ca.html">Irvine</a>, <a href="pages/appliance-repair-anaheim-ca.html">Anaheim</a>, <a href="pages/appliance-repair-santa-ana-ca.html">Santa Ana</a>, <a href="pages/appliance-repair-huntington-beach-ca.html">Huntington Beach</a>, <a href="pages/appliance-repair-costa-mesa-ca.html">Costa Mesa</a>, <a href="pages/appliance-repair-fullerton-ca.html">Fullerton</a>, <a href="pages/appliance-repair-garden-grove-ca.html">Garden Grove</a>, <a href="pages/appliance-repair-tustin-ca.html">Tustin</a>, <a href="pages/appliance-repair-lake-forest-ca.html">Lake Forest</a>, <a href="pages/appliance-repair-mission-viejo-ca.html">Mission Viejo</a>, and nearby Orange County cities. Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> or <a href="pages/contact.html">book online</a>.</p>
+        </div>
+        <a class="v2-link" href="pages/service-areas.html">See every city we serve <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-sec v2-sec--ice" id="faq" aria-labelledby="faq-title">
+    <div class="v2-wrap v2-split">
+      <div class="v2-sticky">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Still have a question? Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a>.</p>
+      </div>
       <div class="faq-list">
+
         <div class="faq-item open">
-          <button class="faq-q" aria-expanded="true" aria-controls="faq-a-1">
-            What appliances do you repair?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="true" aria-controls="faq-a-1">What appliances do you repair?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-1">We repair refrigerators, stoves, washers, dryers, dishwashers, ovens, freezers, garbage disposals, microwaves, and wine coolers. Brands include Whirlpool, GE, Samsung, LG, Sub-Zero, Bosch, KitchenAid, Maytag, Frigidaire, and more.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">
-            How long does a repair take?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">How long does a repair take?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-2">Most repairs are completed the same day. Complex repairs requiring special-order parts may take 1–3 additional days. Our technician will give you a time estimate after diagnosing the issue.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">
-            Do you offer a warranty on repairs?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">Do you offer a warranty on repairs?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-3">Yes. We warranty all parts and labor. If the same issue recurs within 30 days, we return at no charge; replaced parts stay covered for 90 days.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">
-            Do you offer same-day appliance repair in Orange County?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-4">Yes. When a technician is available, we schedule same-day service. Call us at (949) 629-5365 in the morning and we can often be there that afternoon. Availability varies by day, so calling early gives you the best chance.</div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">Do you offer same-day appliance repair in Orange County?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-4">Yes. When a technician is available, we schedule same-day service. Call us at <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> in the morning and we can often be there that afternoon. Availability varies by day, so calling early gives you the best chance.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">
-            Do you repair Samsung refrigerators?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">Do you repair Samsung refrigerators?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-5">Yes. Samsung is one of the most common brands we see in Orange County homes. We work on French door, side-by-side, and bottom-freezer models, including ice maker and water dispenser issues that Samsung owners frequently run into.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-6">
-            Do you repair LG washers?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-6">Do you repair LG washers?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-6">Yes. We service LG front-load and top-load washers, including direct-drive models. Common issues we fix include drum bearing failures, drain pump problems, and the LE/UE error codes that LG washers tend to throw.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-7">
-            Do you repair Whirlpool dryers?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-7">Do you repair Whirlpool dryers?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-7">Yes. Whirlpool dryers are among the most common appliances we repair. Heating element failures, broken belts, and faulty thermostats are the issues we see most; in most cases we carry the parts needed for a same-day fix.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-8">
-            Is it better to repair or replace a refrigerator?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-8">Is it better to repair or replace a refrigerator?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-8">A good rule of thumb: if the repair cost is less than half the price of a comparable new fridge and the appliance is under 10 years old, repair is almost always the smarter call. We give you an honest diagnosis before any work starts so you can make that decision yourself.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-9">
-            What cities in Orange County do you serve?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-9">What cities in Orange County do you serve?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-9">We serve all of Orange County: Irvine, Anaheim, Santa Ana, Huntington Beach, Costa Mesa, Fullerton, Garden Grove, Tustin, Orange, Lake Forest, Mission Viejo, Newport Beach, Laguna Beach, Brea, Yorba Linda, Westminster, Seal Beach, Dana Point, Laguna Niguel, Buena Park, Los Alamitos, Rancho Santa Margarita, Fountain Valley, and Stanton, where we're based.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-10">
-            Can I book appliance repair online?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-10">Yes. Fill out the contact form on our website and a technician will reach out to confirm a time. You can also call us directly at (949) 629-5365 if you'd prefer to speak with someone right away.</div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-10">Can I book appliance repair online?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-10">Yes. Fill out the contact form on our website and a technician will reach out to confirm a time. You can also call us directly at <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> if you'd prefer to speak with someone right away.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-11">
-            Do you charge a service call or diagnostic fee?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-11">Do you charge a service call or diagnostic fee?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-11">A $99 diagnostic fee covers the technician's visit. If you approve the repair, the $99 is applied toward the total. If you decide not to proceed, the $99 covers the visit. Same-day calls are not priced differently from standard appointments.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-12">
-            Do you offer discounts for seniors or returning customers?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-12">Do you offer discounts for seniors or returning customers?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-12">Yes. Customers 60 and over and anyone who has previously booked a repair with us receive 20% off labor. The discount applies to the labor portion of the quote and cannot be combined with other promotions. We may ask for proof of age for the senior discount.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-13">
-            Do you serve cities in Los Angeles County?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-13">Do you serve cities in Los Angeles County?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-13">Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Long Beach, Cerritos, Montebello, Santa Fe Springs, and Norwalk. Pico Rivera is about 16 miles from our Stanton base, so same-day appointments are available most weekdays.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-14">
-            Do you serve Riverside County?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-14">Do you serve Riverside County?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-14">In part. Orange County is our primary service area. In Riverside County we serve the Coachella Valley, including Palm Springs, Cathedral City, Rancho Mirage and Palm Desert. We also serve neighboring Chino and Chino Hills in San Bernardino County. Same-day visits are available in all of these areas whenever the schedule is still open.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-15">
-            Do you repair luxury brands like Sub-Zero and Viking in Los Angeles?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-15">Do you repair luxury brands like Sub-Zero and Viking in Los Angeles?<span class="icon" aria-hidden="true">+</span></button>
           <div class="faq-a" id="faq-a-15">Yes. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we run a premium-brand service covering Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day appointments are available when that schedule is open, and the diagnostic fee is a flat $99 credited toward the repair.</div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LATEST FROM THE BLOG -->
-  <section style="padding: 64px 24px 80px; background: var(--bg);">
-    <div style="max-width: 1100px; margin: 0 auto;">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-        <h2 class="h2-section">Latest from the Blog</h2>
-        <a href="pages/blog.html" class="tap-link" style="font-size: 13px; font-weight: 600; color: var(--brand-text); text-decoration: none; white-space: nowrap;">View all articles →</a>
-      </div>
-      <p style="margin-top: 10px; font-size: 14px; color: var(--text-sub); max-width: 560px;">Repair guides, cost breakdowns, and maintenance tips from our Orange County technicians.</p>
-      <div class="blog-preview-grid">
-
-        <a href="articles/article-appliance-lifespan-data-2026.html" class="blog-preview-card">
-          <picture>
-            <source srcset="images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch-480w.webp 480w, images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.webp 1024w" type="image/webp" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 768px) calc(50vw - 34px), (max-width: 1146px) calc(33vw - 29px), 353px">
-            <img class="blog-preview-img" src="images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.jpg" alt="Graphite LG front-load washer and dryer side by side in a Foothill Ranch laundry room during a maintenance visit" width="1024" height="768" loading="lazy" style="object-position:center 60%;">
-          </picture>
-          <div class="blog-preview-body">
-            <div class="blog-preview-meta">May 23, 2026 &middot; Data Guide</div>
-            <div class="blog-preview-title">How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand</div>
-            <div class="blog-preview-excerpt">Three lifespan numbers per appliance: builder-grade, mid-range, and premium. Sourced from US Department of Energy rulemakings and Consumer Reports. Finally useful data.</div>
-            <span class="blog-preview-link">Read more →</span>
-          </div>
-        </a>
-
-        <a href="articles/article-viking-oven-not-heating-orange-county.html" class="blog-preview-card">
-          <picture>
-            <source srcset="images/oven-stainless-range-card-480w.webp 480w, images/oven-stainless-range-card-640w.webp 640w, images/oven-stainless-range-card-800w.webp 800w, images/oven-stainless-range-card-1200w.webp 1200w" type="image/webp" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 768px) calc(50vw - 34px), (max-width: 1146px) calc(33vw - 29px), 353px">
-            <img class="blog-preview-img" src="images/oven-stainless-range.jpg" alt="Viking oven not heating: repair guide Orange County" loading="lazy" width="1200" height="1800" />
-          </picture>
-          <div class="blog-preview-body">
-            <div class="blog-preview-meta">May 25, 2026 &middot; Repair Guide</div>
-            <div class="blog-preview-title">Viking Oven Not Heating? Causes, DIY Checks and Repair Costs</div>
-            <div class="blog-preview-excerpt">Viking oven not heating in Orange County? Walk through the most likely causes: bake element, gas igniter, temperature sensor. Includes repair costs and DIY checks before calling a tech.</div>
-            <span class="blog-preview-link">Read more →</span>
-          </div>
-        </a>
-
-        <a href="articles/article-gas-stove-igniter-not-working-orange-county.html" class="blog-preview-card">
-          <picture>
-            <source srcset="images/real/business/completed-repair-range-gas-burner-valve-card-480w.webp 480w, images/real/business/completed-repair-range-gas-burner-valve-card-640w.webp 640w, images/real/business/completed-repair-range-gas-burner-valve-card-702w.webp 702w" type="image/webp" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 768px) calc(50vw - 34px), (max-width: 1146px) calc(33vw - 29px), 353px">
-            <img class="blog-preview-img" src="images/real/business/completed-repair-range-gas-burner-valve.jpg" alt="Gas stove igniter not working: 5 causes and fixes Orange County" loading="lazy" width="702" height="1000" />
-          </picture>
-          <div class="blog-preview-body">
-            <div class="blog-preview-meta">May 25, 2026 &middot; Repair Guide</div>
-            <div class="blog-preview-title">Gas Stove Igniter Not Working? 5 Causes and Fixes</div>
-            <div class="blog-preview-excerpt">Gas stove clicking but not lighting, or completely silent? The five most common causes, DIY checks you can do at home, and what each repair costs in Orange County.</div>
-            <span class="blog-preview-link">Read more →</span>
-          </div>
-        </a>
-
-        <a href="articles/article-gas-vs-electric-range-repair-cost-orange-county.html" class="blog-preview-card">
-          <picture>
-            <source srcset="images/oven-stainless-range-card-480w.webp 480w, images/oven-stainless-range-card-640w.webp 640w, images/oven-stainless-range-card-800w.webp 800w, images/oven-stainless-range-card-1200w.webp 1200w" type="image/webp" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 768px) calc(50vw - 34px), (max-width: 1146px) calc(33vw - 29px), 353px">
-            <img class="blog-preview-img" src="images/oven-stainless-range.jpg" alt="Gas vs electric range repair cost comparison Orange County 2026" loading="lazy" width="1200" height="1800" />
-          </picture>
-          <div class="blog-preview-body">
-            <div class="blog-preview-meta">May 25, 2026 &middot; Cost Guide</div>
-            <div class="blog-preview-title">Gas Range vs Electric Range Repair Costs in Orange County (2026)</div>
-            <div class="blog-preview-excerpt">Side-by-side cost breakdown for the most common gas and electric range repairs, with price tables and the 50% repair-vs-replace rule applied to ranges.</div>
-            <span class="blog-preview-link">Read more →</span>
-          </div>
-        </a>
-
-        <a href="articles/article-dishwasher-maintenance-fullerton.html" class="blog-preview-card">
-          <picture>
-            <source srcset="images/dishwasher-open-card-480w.webp 480w, images/dishwasher-open-card-640w.webp 640w, images/dishwasher-open-card-800w.webp 800w, images/dishwasher-open-card-1200w.webp 1200w" type="image/webp" sizes="(max-width: 480px) calc(100vw - 48px), (max-width: 768px) calc(50vw - 34px), (max-width: 1146px) calc(33vw - 29px), 353px">
-            <img class="blog-preview-img" src="images/dishwasher-open.jpg" alt="Dishwasher maintenance tips Fullerton CA" loading="lazy" width="1200" height="1800" />
-          </picture>
-          <div class="blog-preview-body">
-            <div class="blog-preview-meta">Apr 23, 2026 &middot; Maintenance</div>
-            <div class="blog-preview-title">5 Dishwasher Maintenance Tips to Avoid Breakdowns in Fullerton</div>
-            <div class="blog-preview-excerpt">What to clean, how often, and warning signs to watch for, from Fullerton appliance technicians who see the results of skipped maintenance every week.</div>
-            <span class="blog-preview-link">Read more →</span>
-          </div>
-        </a>
 
       </div>
     </div>
   </section>
 
-  <!-- DARK CTA / CONTACT -->
-  <section class="dark-section" id="contact">
-    <div style="position:absolute;top:-120px;right:-120px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.02);pointer-events:none;"></div>
-    <div style="position:absolute;bottom:-80px;left:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,0.02);pointer-events:none;"></div>
-
-    <div style="max-width:640px;margin:0 auto;position:relative;">
-
-      <!-- Letter / contact card -->
-      <div class="letter-card">
-        <div class="letter-greeting">Get in touch with us 👋</div>
-        <div class="letter-body">
-          <p>Dealing with a broken appliance can be stressful, but it doesn't have to be. Whether your refrigerator stopped cooling, your washer is leaking, or your stove isn't heating properly, we're here to help fast.</p>
-          <p>As a family-owned business serving Orange County, we treat every home like our own. Give us a call or send us an email and we'll get your appliance back to working order.</p>
+  <section class="v2-sec" aria-labelledby="guides-title">
+    <div class="v2-wrap v2-split">
+      <h2 id="guides-title">Latest from the Blog</h2>
+      <div>
+        <ul class="v2-guides">
+          <li><a href="articles/article-appliance-lifespan-data-2026.html">How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-viking-oven-not-heating-orange-county.html">Viking Oven Not Heating? Causes, DIY Checks and Repair Costs <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-gas-stove-igniter-not-working-orange-county.html">Gas Stove Igniter Not Working? 5 Causes and Fixes <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-gas-vs-electric-range-repair-cost-orange-county.html">Gas Range vs Electric Range Repair Costs in Orange County (2026) <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-dishwasher-maintenance-fullerton.html">5 Dishwasher Maintenance Tips to Avoid Breakdowns in Fullerton <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+        </ul>
+        <div class="v2-foot">
+          <a class="v2-link" href="pages/blog.html">View all articles <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
         </div>
-
-        <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-sub);">
-            <span style="font-size:16px;">📞</span>
-            <a href="tel:+19496295365" class="tap-link" style="color:var(--text-primary);font-weight:600;text-decoration:none;">(949) 629-5365</a>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-sub);">
-            <span style="font-size:16px;">✉️</span>
-            <a href="mailto:info@fixappliancesfast.com" class="tap-link" style="color:var(--text-primary);font-weight:500;text-decoration:none;">info@fixappliancesfast.com</a>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-sub);">
-            <span style="font-size:16px;">📍</span>
-            <span>10832 Asbury Avenue, Stanton, CA 90680</span>
-          </div>
-        </div>
-
-        <div style="margin-top:24px;">
-          <a href="tel:+19496295365" class="btn-primary" style="font-size:13px;">Call Us Now</a>
-        </div>
-
-        <!-- Sticky note -->
-        <div class="sticky-note-anchor">
-          <div class="sticky" style="width:248px;padding:28px 28px 32px;transform:rotate(4deg);text-align:center;">
-            We come<br/>same day!
-          </div>
-        </div>
-      </div>
-
-      <!-- Quote -->
-      <div class="dark-quote">
-        When your appliances work, your home works.<br/>We make that happen. Fast.
-      </div>
-      <div style="text-align:center;margin-top:28px;">
-        <a href="pages/contact.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--brand-dark);color:var(--surface);font-size:13px;font-weight:600;padding:12px 28px;border-radius:8px;text-decoration:none;">Schedule a Repair</a>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <section class="v2-sec v2-sec--ice" id="contact" aria-labelledby="cta-title">
+    <div class="v2-wrap">
+      <div class="v2-cta">
+        <div>
+          <h2 id="cta-title">Get in touch with us</h2>
+          <p>Dealing with a broken appliance can be stressful, but it doesn't have to be.</p>
+        </div>
+        <div class="v2-cta-actions">
+          <a href="tel:+19496295365" class="v2-btn"><svg class="v2-ico" aria-hidden="true"><use href="#v2-phone"/></svg>Call (949) 629-5365</a>
+          <a href="pages/contact.html" class="v2-btn v2-btn--onink">Request a Service</a>
+          <small>Mon–Sat, 8am–7pm</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
   <footer class="footer">
     <div class="footer-grid">

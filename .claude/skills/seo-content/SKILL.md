@@ -115,7 +115,7 @@ Rules:
 - Visible HTML, not hidden in JS
 - 60–110 words
 
-Template: the live AI answer block in `index.html`; adapt it for service pages (lead with the appliance) and city pages (lead with the city and neighborhoods).
+Template: the `service-area` section of a v2 page (the homepage carries it in `index.html`, headed "Service Areas", with every named city linked to its hub); adapt it for service pages (lead with the appliance) and city pages (lead with the city and neighborhoods).
 
 ---
 
