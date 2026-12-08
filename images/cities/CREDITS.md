@@ -59,3 +59,10 @@ taken from the hero caption on each city page.
 - Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Commons file page: https://commons.wikimedia.org/wiki/File:CORONA_HIGH_SCHOOL,_RIVERSIDE_COUNTY,_CA.jpg
 - Changes: cropped and resized
+
+## Norco: Lake Norconian Club
+- Files: `norco-lake-norconian-club.*`
+- Author: Rdt8888 (Wikimedia Commons user)
+- Licence: Public domain, as recorded on the file's Commons page
+- Commons file page: https://commons.wikimedia.org/wiki/File:Lake_norconian_pavilion_hotel.jpg
+- Changes: cropped and resized

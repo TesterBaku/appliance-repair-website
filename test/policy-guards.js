@@ -10,12 +10,12 @@
  * where a check says so (brand-name scans partials/*.html because the footer text is stamped
  * into every page from there).
  *
- * "Scanned text" (hvac-service, parked-cities, yelp-solicitation) = the HTML with <script>, <style>
+ * "Scanned text" (hvac-service, yelp-solicitation) = the HTML with <script>, <style>
  * and comments removed, tags replaced by a space, then the content of <meta name="description">,
  * og:description, twitter:description, og:title, twitter:title and every <img alt> appended.
  * Entities (&nbsp;, &amp;, &quot;, &#39;, numeric) are decoded and whitespace collapsed. Other
  * attributes (title, aria-label, ...) are NOT scanned. JSON-LD lives in <script>, so it is
- * excluded on purpose: the parked-city areaServed arrays list Norco/Eastvale deliberately.
+ * excluded on purpose: areaServed arrays list cities that are not prose claims.
  *
  * Checks (name used in output):
  *   brand-name         "Fix Appliances Fast" is a URL, never a brand (checked after removing every
@@ -26,16 +26,16 @@
  *                      .sticky-mobile-bar, labelled exactly "Book a Repair", "Book Online" or
  *                      "Book Now" (renamed to "Request ..." 2026-11-11). Prose links such as
  *                      `or <a>book online</a>` are deliberately allowed: the owner left sentences alone.
- *   parked-cities      indexed pages and llms.txt must not name Norco or Eastvale in scanned text
- *                      (owner 2026-10-12: parked, never shown as served; they stay parked until
- *                      their own PR). Corona and Riverside were parked too and were un-parked
- *                      2026-12-08, so they are no longer matched. Case-insensitive with word
- *                      boundaries ("EASTVALE" fails). noindex pages are skipped.
  *   yelp-solicitation  no yelp.com/writeareview link and no Yelp review ask in scanned text ("review us
  *                      on Yelp", "rate us at Yelp", "leave us a Yelp review", ...).
  *   no-tailwind        no mention of Tailwind in .html, .css or package.json (removed 2026-05).
  *   canonical          every page has exactly one <link rel="canonical"> (HTML comments ignored) equal to
  *                      https://fixappliancesfast.com/ + its repo path (index.html maps to the root).
+ *   faq-answer-placeholder  no indexed HTML page (redirect stubs and noindex pages skipped) has a
+ *                      visible `.faq-a` element, or a JSON-LD `acceptedAnswer.text`, that is empty or
+ *                      exactly `null` / `undefined` (trimmed, case-insensitive). An answer that merely
+ *                      contains the word "null" in a sentence passes. Catches a template or script
+ *                      that wrote a missing value into an answer (Norco warranty FAQ, 2026-12).
  *   search-index       pagefind-entry.json page_count equals the tracked articles/article-*.html count
  *                      (pure function searchIndexCheck, self-tested).
  *   required-files     robots.txt, sitemap.xml, llms.txt exist and are tracked (pure function
@@ -63,11 +63,6 @@ const SITE = 'https://fixappliancesfast.com/';
 
 function isStub(html) {
   return /http-equiv\s*=\s*["']refresh["']/i.test(html);
-}
-
-function isNoindex(html) {
-  const metas = html.match(/<meta\b[^>]*>/gi) || [];
-  return metas.some((m) => /name\s*=\s*["']robots["']/i.test(m) && /noindex/i.test(m));
 }
 
 function decodeEntities(str) {
@@ -182,21 +177,6 @@ const matchers = {
     return bad;
   },
 
-  'parked-cities': (rel, content) => {
-    if (rel.endsWith('.html') && (isNoindex(content) || isStub(content))) return [];
-    const text = textOf(rel, content);
-    const res = [
-      /\bNorco\b/i,
-      /\bEastvale\b/i,
-    ];
-    const bad = [];
-    for (const re of res) {
-      const m = re.exec(text);
-      if (m) bad.push(`parked city "${m[0]}": ...${snippet(text, m)}...`);
-    }
-    return bad;
-  },
-
   'yelp-solicitation': (rel, content) => {
     const bad = [];
     if (/yelp\.com\/writeareview/i.test(content)) bad.push('link to yelp.com/writeareview');
@@ -207,6 +187,34 @@ const matchers = {
   },
 
   'no-tailwind': (rel, content) => (/tailwind/i.test(content) ? ['mentions Tailwind'] : []),
+
+  'faq-answer-placeholder': (rel, content) => {
+    if (!rel.endsWith('.html')) return [];
+    const bad = [];
+    const isPlaceholder = (s) => /^(null|undefined)?$/i.test(s.trim());
+    // Visible answers: every element with class faq-a.
+    for (const [s, e] of elementsWithClass(content, 'faq-a')) {
+      const inner = content.slice(s, e).replace(/^<[^>]*>/, '');
+      const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      if (isPlaceholder(text)) bad.push(`visible .faq-a is ${text === '' ? 'empty' : `"${text}"`}`);
+    }
+    // FAQPage JSON-LD: every acceptedAnswer.text.
+    const walk = (node) => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node || typeof node !== 'object') return;
+      if (node.acceptedAnswer && typeof node.acceptedAnswer === 'object') {
+        const t = node.acceptedAnswer.text;
+        if (typeof t !== 'string' || isPlaceholder(t)) bad.push(`JSON-LD acceptedAnswer.text is ${typeof t === 'string' && t.trim() ? `"${t.trim()}"` : 'empty or missing'}${node.name ? ` (question: ${String(node.name).slice(0, 60)})` : ''}`);
+      }
+      Object.values(node).forEach(walk);
+    };
+    const ld = /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi;
+    let m;
+    while ((m = ld.exec(content))) {
+      try { walk(JSON.parse(m[1])); } catch (e) { /* malformed JSON-LD is another check's job */ }
+    }
+    return bad;
+  },
 
   'canonical': (rel, content) => {
     if (isStub(content)) return [];
@@ -248,10 +256,6 @@ const fixtures = {
     bad: ['x.html', '<a class="btn-primary" href="/c">Book a Repair</a>'],
     good: ['x.html', '<p>or <a href="../pages/contact.html">book online</a> today</p><a class="btn-primary" href="/c">Request a Repair</a>'],
   },
-  'parked-cities': {
-    bad: ['x.html', '<p>We serve Norco and Eastvale.</p>'],
-    good: ['x.html', '<p>We serve Riverside, Corona and Corona del Mar.</p><script>{"areaServed":"Norco"}</script>'],
-  },
   'yelp-solicitation': {
     bad: ['x.html', '<a href="https://www.yelp.com/writeareview/biz/abc">Review us</a>'],
     good: ['x.html', '<a href="https://www.yelp.com/biz/abc">Our Yelp page</a>'],
@@ -259,6 +263,10 @@ const fixtures = {
   'no-tailwind': {
     bad: ['x.css', '/* uses Tailwind */'],
     good: ['x.css', 'body { margin: 0 }'],
+  },
+  'faq-answer-placeholder': {
+    bad: ['x.html', '<div class="faq-a">null</div>'],
+    good: ['x.html', '<div class="faq-a">Yes. We cover it.</div><script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q?","acceptedAnswer":{"@type":"Answer","text":"Yes."}}]}</script>'],
   },
   'canonical': {
     bad: ['pages/a.html', '<link rel="canonical" href="https://fixappliancesfast.com/pages/b.html">'],
@@ -280,16 +288,13 @@ const cases = [
   ['hvac-service', 'x.html', '<img src="a.jpg" alt="Technician doing A/C&nbsp;repair">', true, 'A/C repair in img alt with &nbsp;'],
   ['hvac-service', 'x.html', '<meta name="description" content="Refrigerator repair"><img alt="A refrigerator">', false, 'clean meta and alt'],
   ['hvac-service', 'x.html', '<script type="application/ld+json">{"description":"HVAC repair"}</script>', false, 'HVAC only in JSON-LD'],
-  ['parked-cities', 'x.html', '<meta name="description" content="Serving Norco and Orange County">', true, 'Norco in meta description'],
-  ['parked-cities', 'x.html', '<meta name="twitter:description" content="We cover Norco">', true, 'Norco in twitter:description'],
-  ['parked-cities', 'x.html', '<img src="a.jpg" alt="Repair in Eastvale">', true, 'Eastvale in img alt'],
-  ['parked-cities', 'x.html', '<p>Serving EASTVALE</p>', true, 'ALL-CAPS EASTVALE'],
-  ['parked-cities', 'x.html', '<p>Based in Riverside.</p>', false, 'Riverside as a city (un-parked 2026-12-08)'],
-  ['parked-cities', 'x.html', '<p>Serving Corona.</p>', false, 'Corona as a city (un-parked 2026-12-08)'],
-  ['parked-cities', 'x.html', '<p>Corona Del Mar is lovely</p>', false, 'Corona Del Mar any case'],
-  ['parked-cities', 'x.html', '<p>Riverside Dr, Riverside Avenue, Riverside Blvd, Riverside St, Riverside Way, Riverside Rd</p>', false, 'Riverside street suffixes'],
-  ['parked-cities', 'x.html', '<p>Riverside County and Riversides</p>', false, 'Riverside County / word boundary'],
-  ['parked-cities', 'x.html', '<p>Coronado and Norcos</p>', false, 'word boundaries'],
+  ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q?","acceptedAnswer":{"@type":"Answer","text":"null"}}]}</script>', true, 'JSON-LD answer text "null"'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a">  </div>', true, 'empty visible answer'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a"><span></span></div>', true, 'visible answer with only an empty tag'],
+  ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"mainEntity":[{"acceptedAnswer":{"text":""}}]}</script>', true, 'empty JSON-LD answer'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a">Undefined</div>', true, 'visible answer "Undefined"'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a">The value is null when no part is needed.</div>', false, 'answer merely containing the word null'],
+  ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"mainEntity":[{"acceptedAnswer":{"text":"A null reading means the sensor failed."}}]}</script>', false, 'JSON-LD answer containing the word null'],
   ['canonical', 'pages/a.html', '<!-- <link rel="canonical" href="https://fixappliancesfast.com/pages/b.html"> --><link rel="canonical" href="https://fixappliancesfast.com/pages/a.html">', false, 'commented canonical ignored'],
   ['canonical', 'pages/a.html', '<!-- <link rel="canonical" href="https://fixappliancesfast.com/pages/a.html"> -->', true, 'only a commented canonical'],
 ];
@@ -315,8 +320,6 @@ function selfTest() {
   // sticky-bar context: an unclassed link inside the bar is covered, one outside is not.
   const bar = '<div class="sticky-mobile-bar"><a href="/c">Book Now</a></div><a href="/d">Book Now</a>';
   if (matchers['retired-labels']('x.html', bar).length !== 1) problems.push('retired-labels: sticky-bar scoping wrong');
-  if (!matchers['parked-cities']('llms.txt', 'Serving Norco').length) problems.push('parked-cities: llms.txt not scanned');
-  if (matchers['parked-cities']('x.html', '<meta name="robots" content="noindex, follow"><p>Norco</p>').length) problems.push('parked-cities: noindex page not skipped');
   return problems;
 }
 
@@ -359,10 +362,10 @@ function main() {
   run('brand-name', all.filter((f) => (isHtml(f) && !f.startsWith('test/')) || f === 'llms.txt'), matchers['brand-name']);
   run('hvac-service', textFiles, matchers['hvac-service']);
   run('retired-labels', pagesHtml, matchers['retired-labels']);
-  run('parked-cities', textFiles, matchers['parked-cities']);
   run('yelp-solicitation', textFiles, matchers['yelp-solicitation']);
   run('no-tailwind', all.filter((f) => isHtml(f) || f.endsWith('.css') || f === 'package.json'), matchers['no-tailwind']);
   run('canonical', pagesHtml.filter((f) => !f.startsWith('test/') && liveHtml(f)), matchers['canonical']);
+  run('faq-answer-placeholder', pagesHtml.filter((f) => !f.startsWith('test/') && liveHtml(f) && !/<meta[^>]+name\s*=\s*["']robots["'][^>]*noindex/i.test(read(f))), matchers['faq-answer-placeholder']);
 
   // search-index
   const articles = all.filter((f) => /^articles\/article-.*\.html$/.test(f));
@@ -377,6 +380,7 @@ function main() {
 
   // required-files
   const tracked0 = execFileSync('git', ['ls-files', '-z'], { cwd: root }).toString('utf8').split('\0');
+  counts['required-files'] = tracked0.length;
   requiredFilesCheck(tracked0, (f) => fs.existsSync(path.join(root, f))).forEach((v) => failures.push(`[required-files] ${v}`));
 
   if (failures.length) {
@@ -385,7 +389,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`policy-guards: ${Object.keys(fixtures).length} matchers + ${cases.length} extra cases self-tested, then ${all.length} tracked files scanned (${pagesHtml.length} html pages, ${articles.length} articles), 9 checks. OK`);
+  console.log(`policy-guards: ${Object.keys(fixtures).length} matchers + ${cases.length} extra cases self-tested, then ${all.length} tracked files scanned (${pagesHtml.length} html pages, ${articles.length} articles), ${Object.keys(counts).length} checks. OK`);
 }
 
 main();

@@ -16,13 +16,13 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 | Metric | Value |
 |---|---|
 | Distinct reviews currently on >=1 hub | 139 |
-| On exactly 1 hub (1 free slot each) | 46 |
-| On exactly 2 hubs (at cap) | 89 |
+| On exactly 1 hub (1 free slot each) | 40 |
+| On exactly 2 hubs (at cap) | 95 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **46** |
-| Approx. new city hubs supportable @ 3/hub | **~15** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **40** |
+| Approx. new city hubs supportable @ 3/hub | **~13** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 46 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 40 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -50,22 +50,18 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Charles | corona |
 | Chinese Student Association | dishwasher-repair-cost-hub |
 | Craig Tudor | garden-grove |
-| Daniel Eichkhoff | whittier |
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
 | Henry Lo | brea |
 | Javier Tellez | maytag-hub |
 | Jayson Hawley | maytag-hub |
 | Jeff Lane Songs | kitchenaid-hub |
-| Jennifer Trette | costa-mesa |
-| Justine Shaw | buena-park |
 | Karen Myhra | dishwasher-repair-cost-hub |
 | Karina Cardenas | cerritos |
 | Katherine Bosboom | cost-hub |
 | Kathleen Street | chino-hills |
 | Kathy Calderon | aliso-viejo |
 | Laurie Summers | wolf-hub |
-| LethKris B&H | electrolux-hub |
 | Leticia Caro | downey |
 | Linda B. | laguna-niguel |
 | Maaddiie Machar | maytag-hub |
@@ -74,7 +70,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Melissa | dryer-repair-cost-hub |
 | Naoki MacInnes | wine-cooler-repair-hub |
 | Olga Garcia | maytag-hub |
-| Pat Sepulveda-Garcia | dcs-hub |
 | Patricio Jr Villanueva | la-habra |
 | Reuben Johnson | samsung-hub |
 | Satara Armstrong Charlson | viking-hub |
@@ -85,7 +80,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | atlindacity | whirlpool-hub |
 | dodoleej | downey |
 | mrs d. | aliso-viejo |
-| rick deangelo | orange |
 | ronney collosi | chino-hills |
 
 ## Reviews at cap (on 2 hubs) — do not add to a 3rd hub
@@ -108,6 +102,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | D Light | cost-hub, thermador-hub |
 | Dana McNeill | fountain-valley, rancho-santa-margarita |
 | Danette Vanover | aliso-viejo, washer-repair-hub |
+| Daniel Eichkhoff | eastvale, whittier |
 | Daniel Rojas | dcs-hub, washer-repair-cost-hub |
 | Darina Martirosyan | brea, tustin |
 | Dave Brisbin | irvine, refrigerator-repair-hub |
@@ -129,6 +124,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
 | Jeff C | san-juan-capistrano, refrigerator-repair-cost-hub |
+| Jennifer Trette | costa-mesa, norco |
 | Jesus Mendoza | palm-springs, electrolux-hub |
 | John Dinger | cost-hub, dana-point |
 | John Suveges | montebello, dishwasher-repair-hub |
@@ -137,6 +133,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Jovita Osorio | placentia, wine-cooler-repair-hub |
 | Julianna Gamulao | oven-stove-repair-hub, viking-pico-rivera |
 | Julie L. | huntington-beach, dryer-repair-cost-hub |
+| Justine Shaw | buena-park, norco |
 | Kat Tesh | brea, viking-hub |
 | Katie Holst | fullerton, dishwasher-repair-hub |
 | Kelly Heyden | huntington-beach, washer-repair-hub |
@@ -145,6 +142,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Kim Bowen | downey, dryer-repair-hub |
 | Lale | santa-ana, refrigerator-repair-hub |
 | Laman Anvarli | fullerton, ge-hub |
+| LethKris B&H | eastvale, electrolux-hub |
 | Marcy Kucik | anaheim, cerritos |
 | Marie Bennett | bosch-hub, dcs-hub |
 | Mark Koss | rancho-santa-margarita, thermador-hub |
@@ -154,6 +152,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Michele Ohanian | ge-hub, refrigerator-repair-cost-hub |
 | Muhammed Nusratli | kenmore-hub, oven-repair-cost-hub |
 | Noelle B | palm-springs, yorba-linda |
+| Pat Sepulveda-Garcia | eastvale, dcs-hub |
 | Pawan Deepak | fountain-valley, placentia |
 | Raymond Olinger | garden-grove, samsung-hub |
 | Richard Vincent | dacor-hub, oven-stove-repair-hub |
@@ -181,6 +180,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | mike bonilla | brea, lake-forest |
 | nicole tomlin | palm-springs, dacor-hub |
 | paul guns | cost-hub, seal-beach |
+| rick deangelo | norco, orange |
 
 ## Name-normalization note
 

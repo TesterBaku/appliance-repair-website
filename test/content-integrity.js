@@ -2971,17 +2971,12 @@ if (run('area-served-parity')) {
     }
 
     const cardNamesNorm = new Set(cardNames.map(norm));
-    // Owner decision 2026-10-12: Norco and Eastvale are parked (Corona and Riverside were parked
-    // too, and were un-parked 2026-12-08 when their hubs and city cards returned). Their cards and
-    // every visible mention are absent, but the areaServed arrays were deliberately left untouched,
-    // so these two entries are card-less on purpose. Remove this set when the owner un-parks them
-    // (the Norco and Eastvale follow-up PR) or the arrays are cleaned.
-    const PARKED_CITIES = new Set(['norco', 'eastvale']);
+    // No city is parked any more (owner 2026-12-08), so every city entry in areaServed must have a
+    // matching card; only region-level "<County>, CA" entries are card-less by design.
     for (const entry of new Set(areaServed)) {
       const trimmed = entry.trim();
       if (/county,\s*ca$/i.test(trimmed)) continue;   // region-level, card-less by design
       const cityPart = (trimmed.match(/^(.*),\s*CA$/i) || [null, trimmed])[1];
-      if (PARKED_CITIES.has(norm(cityPart))) continue;   // parked, see above
       if (!cardNamesNorm.has(norm(cityPart))) {
         issues.push(`[AREA-SERVED] ${rel(filePath)} — areaServed lists "${entry}" but no matching city card is rendered on the page.`);
       }
