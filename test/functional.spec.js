@@ -45,8 +45,25 @@ test.describe('Homepage (index.html)', () => {
   });
 
   test('hero CTA links to contact page', async ({ page }) => {
-    const href = await page.locator('a.btn-primary').first().getAttribute('href');
+    const href = await page.locator('.v2-hero-cta a.v2-btn--ghost').getAttribute('href');
     expect(href).toMatch(/contact/);
+  });
+
+  // The homepage is on the v2 template. Its page buttons read "Request a Service" (recorded
+  // exception in DESIGN.md section 7, owner 2026-11-12, reconfirmed 2026-12-08); the stamped
+  // header, drawer, footer and sticky bar keep "Request a Repair" / "Request Repair".
+  test('homepage uses the v2 template: facts, hero actions, reviews', async ({ page }) => {
+    await expect(page.locator('main.v2')).toHaveCount(1);
+    await expect(page.locator('section.v2-facts li')).toHaveCount(4);
+    const hero = page.locator('section.v2-hero');
+    await expect(hero.locator('a[href^="tel:"]')).toHaveCount(1);
+    const request = hero.locator('a.v2-btn--ghost');
+    await expect(request).toHaveText('Request a Service');
+    expect(await request.getAttribute('href')).toBe('pages/contact.html');
+    const labels = await page.locator('main a.v2-btn').allTextContents();
+    expect(labels.map(t => t.trim()).filter(t => /request/i.test(t)).every(t => t === 'Request a Service')).toBe(true);
+    await expect(page.locator('.v2-reviews .v2-review:not([hidden])')).toHaveCount(3);
+    await expect(page.locator('.v2-reviews-more')).toHaveText('Show 6 more reviews');
   });
 
   test('anchor #about exists', async ({ page }) => {
@@ -155,10 +172,12 @@ test.describe('Homepage (index.html)', () => {
     }
   });
 
-  // The homepage hero "Request a Repair" points at an in-page #contact anchor, so it
-  // only fires book_repair_click if the tracker keys on link text, not destination.
-  test('the "#contact" hero CTA fires book_repair_click', async ({ page }) => {
-    await page.locator('a[href="#contact"]').first().click();
+  // The tracker keys on link text, not destination, so the hero "Request a Service" link fires
+  // book_repair_click even though it leaves the page. Navigation is cancelled so the dataLayer
+  // can be read afterwards; the analytics listener on document still runs.
+  test('the hero "Request a Service" CTA fires book_repair_click', async ({ page }) => {
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
+    await page.locator('.v2-hero-cta a.v2-btn--ghost').click();
     const fired = await page.evaluate(() =>
       (window.dataLayer || []).some((e) => e && e[0] === 'event' && e[1] === 'book_repair_click')
     );
@@ -669,8 +688,8 @@ test.describe('Contact page', () => {
 // ─── FAQ accordion keeps the tapped question in view (owner, 2026-11-15) ─────────────────
 // Opening row 2 closes row 1's long answer ABOVE it; without compensation the tapped question
 // slid up and off a phone screen (measured top = -94 on the Samsung hub at 375). site.js now
-// scrolls by the shift, so the question stays where it was tapped. One v2 hub and the legacy
-// homepage FAQ, which share the same handler.
+// scrolls by the shift, so the question stays where it was tapped. One v2 hub and the
+// homepage FAQ (v2 since 2026-12), which share the same handler.
 test.describe('FAQ accordion keeps the tapped question in view (mobile 375px)', () => {
   for (const path of ['/pages/samsung-appliance-repair-orange-county.html', '/']) {
     test(`tapped question stays put when an open answer above it closes: ${path}`, async ({ page }) => {
@@ -3564,8 +3583,8 @@ test.describe('Regression: hamburger cascade order on LA articles (P6-56)', () =
 // (single-sourced in partials/nav-main.html and partials/nav-article.html), hiding
 // it below 480px in favor of the sticky bottom Call/Book bar, and widening the
 // hamburger to 48x48. One page per family is covered: an article (own inline CSS),
-// a pages/ hub (shared.css), the homepage (its own self-contained inline CSS, the
-// one page with no external stylesheet), pages/testimonials.html, which is
+// a pages/ hub (shared.css), the homepage (shared.css since its v2 port, with only the
+// self-hosted Inter @font-face inline), pages/testimonials.html, which is
 // hand-maintained and had NO sticky call bar at all until this same fix added one
 // (see AGENTS.md's testimonials.html note); without it, hiding its header phone
 // would have left it with zero mobile call path, and a pages/blog/ category
@@ -3640,12 +3659,12 @@ test.describe('Regression: mobile header phone + hamburger sizing (P6-57b)', () 
 // to it.
 //
 // Both drawer families are covered on purpose. They are different markup with
-// different CSS (main: .nav-drawer via shared.css, except index.html which inlines
-// its own copy; article: #mobile-nav-drawer with per-file inline CSS), so passing
+// different CSS (main: .nav-drawer via shared.css, homepage included since its v2 port;
+// article: #mobile-nav-drawer with per-file inline CSS), so passing
 // on one proves nothing about the other.
 test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
   const DRAWER_PAGES = [
-    { url: '/index.html', drawer: '.nav-drawer', note: 'inlines its own nav CSS, does not link shared.css' },
+    { url: '/index.html', drawer: '.nav-drawer', note: 'homepage via shared.css (v2)' },
     { url: '/pages/appliance-repair-irvine-ca.html', drawer: '.nav-drawer', note: 'hub page via shared.css' },
     { url: '/pages/service-areas.html', drawer: '.nav-drawer', note: 'static page via shared.css' },
     { url: '/articles/article-fridge-repair-garden-grove.html', drawer: '#mobile-nav-drawer', note: 'article family' },
@@ -3797,7 +3816,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
 // different markup with different close paths, so passing on one proves nothing
 // about the other. Representatives reused from the established lists above: an
 // article page (#mobile-nav-drawer), a shared.css hub page (.nav-drawer), and
-// /index.html, which inlines its own nav CSS (.nav-drawer).
+// /index.html, which since its v2 port gets its nav CSS from shared.css (.nav-drawer).
 //
 // Test-gap note (5th test per page, added after the original 12): the 4 tests
 // above only probe the BOUNDARIES of the Tab cycle (last link -> wrap, hamburger
@@ -3816,7 +3835,7 @@ test.describe('Regression: mobile nav drawer focus trap (P6-57)', () => {
   const PAGES = [
     { url: '/articles/article-fridge-repair-garden-grove.html', drawer: '#mobile-nav-drawer', note: 'article family' },
     { url: '/pages/appliance-repair-irvine-ca.html', drawer: '.nav-drawer', note: 'hub page via shared.css' },
-    { url: '/index.html', drawer: '.nav-drawer', note: 'inlines its own nav CSS' },
+    { url: '/index.html', drawer: '.nav-drawer', note: 'homepage via shared.css (v2)' },
   ];
 
   // Same visible-focusable definition the fix uses: getClientRects().length,
@@ -4058,9 +4077,10 @@ test.describe('Regression: mobile nav drawer focus trap (P6-57)', () => {
 
 // ─── Regression: drawer CTA weight and order (2026-10-06) ─────────────────────
 // The drawer's primary action must render as a filled button, not a text row.
-// Covered per family on purpose: index.html inlines its own copy of the main-drawer
-// rule, and that copy was missed on the first pass of the PR that introduced the
-// filled button (the critique caught it; no test did). Articles lead with Call
+// Covered per family on purpose: until the homepage v2 port (2026-12) index.html inlined
+// its own copy of the main-drawer rule, and that copy was missed on the first pass of the
+// PR that introduced the filled button (the critique caught it; no test did). The homepage
+// stays in the list as a representative of the main family. Articles lead with Call
 // (filled) and follow with Book (outline), matching the sticky bar.
 test.describe('Regression: drawer CTA weight and order', () => {
   const FILLED = 'rgb(204, 61, 18)';

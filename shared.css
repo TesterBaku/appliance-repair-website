@@ -953,9 +953,9 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .v2-jobs--city .v2-link .v2-ico, .v2 .v2-job .v2-link .v2-ico { display: inline-block; vertical-align: -4px; margin-left: 6px; }
 /* Tile links: "See this repair" (a link to this job's card on the gallery page) is the primary link; every other tile link is quieter (weight 500, the muted token, 5.9:1 on white, ember-dark on hover), and the two stacked 44px hit areas keep a 4px gap. On a phone, links that sit in a two-column grid (.v2-jobs other than the single-column .v2-jobs--text) drop to 13px so a long label wraps to two lines, not three. */
 .v2 .v2-job .v2-job-links { gap: 4px; }
-.v2 .v2-job .v2-link:not([href^="recent-repairs.html#"]) { font-weight: 500; color: var(--muted); }
-.v2 .v2-job .v2-link:not([href^="recent-repairs.html#"]):hover { color: var(--ember-dark); }
-@media (max-width: 480px) { .v2 .v2-jobs:not(.v2-jobs--text) .v2-link:not([href^="recent-repairs.html#"]) { font-size: 13px; } }
+.v2 .v2-job .v2-link:not([href*="recent-repairs.html#"]) { font-weight: 500; color: var(--muted); }
+.v2 .v2-job .v2-link:not([href*="recent-repairs.html#"]):hover { color: var(--ember-dark); }
+@media (max-width: 480px) { .v2 .v2-jobs:not(.v2-jobs--text) .v2-link:not([href*="recent-repairs.html#"]) { font-size: 13px; } }
 .v2 .v2-arrow-link .v2-ico { width: 16px; height: 16px; vertical-align: -3px; }
 @media (max-width: 768px) {
   .v2 .v2-brands--services { grid-template-columns: repeat(2, minmax(0, 1fr)); }

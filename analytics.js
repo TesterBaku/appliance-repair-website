@@ -14,9 +14,9 @@
       });
     }
 
-    // Booking intent is signalled by link text, not destination: the homepage
-    // hero "Request a Repair" points at an in-page #contact anchor, and a future
-    // booking route must not silently fall out of tracking. The word-boundary
+    // Booking intent is signalled by link text, not destination: request links
+    // point at the contact page or at in-page anchors, and a future booking
+    // route must not silently fall out of tracking. The word-boundary
     // pattern excludes "Facebook", and dropping the weak "repair" alternative
     // excludes every "Refrigerator Repair" service link.
     if (/\b(book|schedule|quote|estimate|request)\b/i.test(text)) {
