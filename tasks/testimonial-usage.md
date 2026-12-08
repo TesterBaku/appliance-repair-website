@@ -16,13 +16,13 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 | Metric | Value |
 |---|---|
 | Distinct reviews currently on >=1 hub | 139 |
-| On exactly 1 hub (1 free slot each) | 40 |
-| On exactly 2 hubs (at cap) | 95 |
+| On exactly 1 hub (1 free slot each) | 37 |
+| On exactly 2 hubs (at cap) | 98 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **40** |
-| Approx. new city hubs supportable @ 3/hub | **~13** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **37** |
+| Approx. new city hubs supportable @ 3/hub | **~12** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 40 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 37 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -45,14 +45,12 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Ahmed El Korashy | kenmore-hub |
 | Alexander Battaglia | oven-repair-cost-hub |
 | Allie | riverside |
-| Arzuman Qarayev | westminster |
 | Caitlin Singleton | san-juan-capistrano |
 | Charles | corona |
 | Chinese Student Association | dishwasher-repair-cost-hub |
 | Craig Tudor | garden-grove |
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
-| Henry Lo | brea |
 | Javier Tellez | maytag-hub |
 | Jayson Hawley | maytag-hub |
 | Jeff Lane Songs | kitchenaid-hub |
@@ -71,7 +69,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Naoki MacInnes | wine-cooler-repair-hub |
 | Olga Garcia | maytag-hub |
 | Patricio Jr Villanueva | la-habra |
-| Reuben Johnson | samsung-hub |
 | Satara Armstrong Charlson | viking-hub |
 | Sonny Todorovich | dishwasher-repair-cost-hub |
 | T G | san-juan-capistrano |
@@ -90,6 +87,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | AA | lake-forest, lg-hub |
 | Aghasahib Zarbaliyev | riverside, washer-repair-cost-hub |
 | Alexander Vershinin | long-beach, refrigerator-repair-cost-hub |
+| Arzuman Qarayev | la-mirada, westminster |
 | B P | tustin, viking-hub |
 | Carol Spetzman | long-beach, whittier |
 | Catherine Matiasevich | bosch-hub, dishwasher-repair-hub |
@@ -120,6 +118,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | George Mendoza | garden-grove, oven-stove-repair-hub |
 | Gina Kim | los-alamitos, san-clemente |
 | Greg Schnabel | costa-mesa, miele-hub |
+| Henry Lo | brea, la-mirada |
 | J | anaheim, long-beach |
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
@@ -155,6 +154,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Pat Sepulveda-Garcia | eastvale, dcs-hub |
 | Pawan Deepak | fountain-valley, placentia |
 | Raymond Olinger | garden-grove, samsung-hub |
+| Reuben Johnson | la-mirada, samsung-hub |
 | Richard Vincent | dacor-hub, oven-stove-repair-hub |
 | Robert Clemmons | mission-viejo, dishwasher-repair-hub |
 | Roger Antonie | la-habra, viking-pico-rivera |
