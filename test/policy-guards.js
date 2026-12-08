@@ -31,6 +31,11 @@
  *   no-tailwind        no mention of Tailwind in .html, .css or package.json (removed 2026-05).
  *   canonical          every page has exactly one <link rel="canonical"> (HTML comments ignored) equal to
  *                      https://fixappliancesfast.com/ + its repo path (index.html maps to the root).
+ *   faq-answer-placeholder  no indexed HTML page (redirect stubs and noindex pages skipped) has a
+ *                      visible `.faq-a` element, or a JSON-LD `acceptedAnswer.text`, that is empty or
+ *                      exactly `null` / `undefined` (trimmed, case-insensitive). An answer that merely
+ *                      contains the word "null" in a sentence passes. Catches a template or script
+ *                      that wrote a missing value into an answer (Norco warranty FAQ, 2026-12).
  *   search-index       pagefind-entry.json page_count equals the tracked articles/article-*.html count
  *                      (pure function searchIndexCheck, self-tested).
  *   required-files     robots.txt, sitemap.xml, llms.txt exist and are tracked (pure function
@@ -183,6 +188,34 @@ const matchers = {
 
   'no-tailwind': (rel, content) => (/tailwind/i.test(content) ? ['mentions Tailwind'] : []),
 
+  'faq-answer-placeholder': (rel, content) => {
+    if (!rel.endsWith('.html')) return [];
+    const bad = [];
+    const isPlaceholder = (s) => /^(null|undefined)?$/i.test(s.trim());
+    // Visible answers: every element with class faq-a.
+    for (const [s, e] of elementsWithClass(content, 'faq-a')) {
+      const inner = content.slice(s, e).replace(/^<[^>]*>/, '');
+      const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      if (isPlaceholder(text)) bad.push(`visible .faq-a is ${text === '' ? 'empty' : `"${text}"`}`);
+    }
+    // FAQPage JSON-LD: every acceptedAnswer.text.
+    const walk = (node) => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node || typeof node !== 'object') return;
+      if (node.acceptedAnswer && typeof node.acceptedAnswer === 'object') {
+        const t = node.acceptedAnswer.text;
+        if (typeof t !== 'string' || isPlaceholder(t)) bad.push(`JSON-LD acceptedAnswer.text is ${typeof t === 'string' && t.trim() ? `"${t.trim()}"` : 'empty or missing'}${node.name ? ` (question: ${String(node.name).slice(0, 60)})` : ''}`);
+      }
+      Object.values(node).forEach(walk);
+    };
+    const ld = /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi;
+    let m;
+    while ((m = ld.exec(content))) {
+      try { walk(JSON.parse(m[1])); } catch (e) { /* malformed JSON-LD is another check's job */ }
+    }
+    return bad;
+  },
+
   'canonical': (rel, content) => {
     if (isStub(content)) return [];
     const tags = (content.replace(/<!--[\s\S]*?-->/g, ' ').match(/<link\b[^>]*>/gi) || []).filter((t) => /rel\s*=\s*["']canonical["']/i.test(t));
@@ -231,6 +264,10 @@ const fixtures = {
     bad: ['x.css', '/* uses Tailwind */'],
     good: ['x.css', 'body { margin: 0 }'],
   },
+  'faq-answer-placeholder': {
+    bad: ['x.html', '<div class="faq-a">null</div>'],
+    good: ['x.html', '<div class="faq-a">Yes. We cover it.</div><script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q?","acceptedAnswer":{"@type":"Answer","text":"Yes."}}]}</script>'],
+  },
   'canonical': {
     bad: ['pages/a.html', '<link rel="canonical" href="https://fixappliancesfast.com/pages/b.html">'],
     good: ['pages/a.html', '<link rel="canonical" href="https://fixappliancesfast.com/pages/a.html">'],
@@ -251,6 +288,13 @@ const cases = [
   ['hvac-service', 'x.html', '<img src="a.jpg" alt="Technician doing A/C&nbsp;repair">', true, 'A/C repair in img alt with &nbsp;'],
   ['hvac-service', 'x.html', '<meta name="description" content="Refrigerator repair"><img alt="A refrigerator">', false, 'clean meta and alt'],
   ['hvac-service', 'x.html', '<script type="application/ld+json">{"description":"HVAC repair"}</script>', false, 'HVAC only in JSON-LD'],
+  ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q?","acceptedAnswer":{"@type":"Answer","text":"null"}}]}</script>', true, 'JSON-LD answer text "null"'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a">  </div>', true, 'empty visible answer'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a"><span></span></div>', true, 'visible answer with only an empty tag'],
+  ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"mainEntity":[{"acceptedAnswer":{"text":""}}]}</script>', true, 'empty JSON-LD answer'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a">Undefined</div>', true, 'visible answer "Undefined"'],
+  ['faq-answer-placeholder', 'x.html', '<div class="faq-a">The value is null when no part is needed.</div>', false, 'answer merely containing the word null'],
+  ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"mainEntity":[{"acceptedAnswer":{"text":"A null reading means the sensor failed."}}]}</script>', false, 'JSON-LD answer containing the word null'],
   ['canonical', 'pages/a.html', '<!-- <link rel="canonical" href="https://fixappliancesfast.com/pages/b.html"> --><link rel="canonical" href="https://fixappliancesfast.com/pages/a.html">', false, 'commented canonical ignored'],
   ['canonical', 'pages/a.html', '<!-- <link rel="canonical" href="https://fixappliancesfast.com/pages/a.html"> -->', true, 'only a commented canonical'],
 ];
@@ -321,6 +365,7 @@ function main() {
   run('yelp-solicitation', textFiles, matchers['yelp-solicitation']);
   run('no-tailwind', all.filter((f) => isHtml(f) || f.endsWith('.css') || f === 'package.json'), matchers['no-tailwind']);
   run('canonical', pagesHtml.filter((f) => !f.startsWith('test/') && liveHtml(f)), matchers['canonical']);
+  run('faq-answer-placeholder', pagesHtml.filter((f) => !f.startsWith('test/') && liveHtml(f) && !/<meta[^>]+name\s*=\s*["']robots["'][^>]*noindex/i.test(read(f))), matchers['faq-answer-placeholder']);
 
   // search-index
   const articles = all.filter((f) => /^articles\/article-.*\.html$/.test(f));
@@ -343,7 +388,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`policy-guards: ${Object.keys(fixtures).length} matchers + ${cases.length} extra cases self-tested, then ${all.length} tracked files scanned (${pagesHtml.length} html pages, ${articles.length} articles), 9 checks. OK`);
+  console.log(`policy-guards: ${Object.keys(fixtures).length} matchers + ${cases.length} extra cases self-tested, then ${all.length} tracked files scanned (${pagesHtml.length} html pages, ${articles.length} articles), 10 checks. OK`);
 }
 
 main();
