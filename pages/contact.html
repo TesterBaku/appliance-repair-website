@@ -105,6 +105,8 @@
     .form-label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 6px; }
     .form-input { width: 100%; padding: 11px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; color: #111; background: #fff; outline: none; transition: border-color 0.15s; }
     .form-input:focus { border-color: #e84c1e; }
+    /* .form-input sets outline:none, which cancels the site-wide :focus-visible ring (shared.css:33); restore it so keyboard focus is more than a 1.5px border tint. */
+    .form-input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     textarea.form-input { resize: vertical; min-height: 120px; }
     .contact-info-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 36px; }
     .contact-info-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #f3f4f6; }
@@ -455,6 +457,7 @@
                   <option>Placentia</option>
                   <option>Rancho Santa Margarita</option>
                   <option>San Clemente</option>
+                  <option>San Juan Capistrano</option>
                   <option>Santa Ana</option>
                   <option>Seal Beach</option>
                   <option>Stanton</option>
@@ -469,6 +472,7 @@
                   <option>Downey</option>
                   <option>La Mirada</option>
                   <option>Long Beach</option>
+                  <option>Los Angeles</option>
                   <option>Manhattan Beach</option>
                   <option>Montebello</option>
                   <option>Norwalk</option>
