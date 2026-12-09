@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-12-08** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-09** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -15,14 +15,14 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 141 |
-| On exactly 1 hub (1 free slot each) | 35 |
-| On exactly 2 hubs (at cap) | 102 |
+| Distinct reviews currently on >=1 hub | 142 |
+| On exactly 1 hub (1 free slot each) | 37 |
+| On exactly 2 hubs (at cap) | 101 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **35** |
-| Approx. new city hubs supportable @ 3/hub | **~11** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **37** |
+| Approx. new city hubs supportable @ 3/hub | **~12** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 35 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 37 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -49,12 +49,13 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Caitlin Singleton | san-juan-capistrano |
 | Chinese Student Association | dishwasher-repair-cost-hub |
 | Craig Tudor | garden-grove |
+| Daniel Rojas | dcs-hub |
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
 | Javier Tellez | maytag-hub |
+| Jeff C | san-juan-capistrano |
 | Jeff Lane Songs | kitchenaid-hub |
 | Karen Myhra | dishwasher-repair-cost-hub |
-| Karina Cardenas | cerritos |
 | Katherine Bosboom | cost-hub |
 | Kathleen Street | chino-hills |
 | Laurie Summers | wolf-hub |
@@ -63,11 +64,12 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Maaddiie Machar | maytag-hub |
 | Matt Semonza | whirlpool-hub |
 | Matt Snyder | pico-rivera |
+| Michele Ohanian | ge-hub |
 | Naoki MacInnes | wine-cooler-repair-hub |
 | Olga Garcia | maytag-hub |
-| Patricio Jr Villanueva | la-habra |
 | Satara Armstrong Charlson | viking-hub |
 | Sonny Todorovich | dishwasher-repair-cost-hub |
+| Stacey Etnire | washer-repair-cost-hub |
 | T G | san-juan-capistrano |
 | Thang Bui | u-line-hub |
 | Tog Valizada | sub-zero-hub |
@@ -83,7 +85,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 |---|---|
 | A T | costa-mesa, fountain-valley |
 | AA | lake-forest, lg-hub |
-| Aghasahib Zarbaliyev | riverside, washer-repair-cost-hub |
+| Aghasahib Zarbaliyev | riverside, refrigerator-repair-cost-hub |
 | Alexander Vershinin | long-beach, refrigerator-repair-cost-hub |
 | Arzuman Qarayev | la-mirada, westminster |
 | B P | tustin, viking-hub |
@@ -100,7 +102,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Dana McNeill | fountain-valley, rancho-santa-margarita |
 | Danette Vanover | aliso-viejo, washer-repair-hub |
 | Daniel Eichkhoff | eastvale, whittier |
-| Daniel Rojas | dcs-hub, washer-repair-cost-hub |
 | Darina Martirosyan | brea, tustin |
 | Dave Brisbin | irvine, refrigerator-repair-hub |
 | David Lindley | dryer-repair-cost-hub, electrolux-hub |
@@ -122,7 +123,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
 | Jayson Hawley | maytag-hub, speed-queen-hub |
-| Jeff C | san-juan-capistrano, refrigerator-repair-cost-hub |
 | Jennifer Trette | costa-mesa, norco |
 | Jesus Mendoza | palm-springs, electrolux-hub |
 | John Dinger | cost-hub, dana-point |
@@ -133,6 +133,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Julianna Gamulao | oven-stove-repair-hub, viking-pico-rivera |
 | Julie L. | huntington-beach, dryer-repair-cost-hub |
 | Justine Shaw | buena-park, norco |
+| Karina Cardenas | cerritos, refrigerator-repair-cost-hub |
 | Kat Tesh | brea, viking-hub |
 | Kathy Calderon | aliso-viejo, speed-queen-hub |
 | Katie Holst | fullerton, dishwasher-repair-hub |
@@ -150,10 +151,10 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Mark Rivera | lake-forest, whirlpool-hub |
 | Marla Katz | santa-ana, kitchenaid-hub |
 | Melissa | dryer-repair-cost-hub, speed-queen-hub |
-| Michele Ohanian | ge-hub, refrigerator-repair-cost-hub |
 | Muhammed Nusratli | kenmore-hub, oven-repair-cost-hub |
 | Noelle B | palm-springs, yorba-linda |
 | Pat Sepulveda-Garcia | eastvale, dcs-hub |
+| Patricio Jr Villanueva | la-habra, washer-repair-cost-hub |
 | Pawan Deepak | fountain-valley, placentia |
 | Raymond Olinger | garden-grove, samsung-hub |
 | Reuben Johnson | la-mirada, samsung-hub |
