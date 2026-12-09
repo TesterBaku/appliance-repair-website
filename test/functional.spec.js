@@ -119,7 +119,7 @@ test.describe('Homepage (index.html)', () => {
     expect(href).toMatch(/^tel:/);
   });
 
-  test('sticky book button links to contact', async ({ page }) => {
+  test('sticky Request button links to contact', async ({ page }) => {
     const href = await page.locator('.sticky-book').getAttribute('href');
     expect(href).toMatch(/contact/);
   });
@@ -1082,9 +1082,9 @@ for (const name of V2_PAGES) {
       const bar = page.locator('.sticky-mobile-bar');
       await expect(bar).toBeVisible();
       await expect(bar.locator('a.sticky-call[href="tel:+19496295365"]')).toBeVisible();
-      const book = bar.locator('a.sticky-book[href="contact.html"]');
-      await expect(book).toBeVisible();
-      expect((await book.textContent()).trim()).toBe('Request Repair');
+      const request = bar.locator('a.sticky-book[href="contact.html"]');
+      await expect(request).toBeVisible();
+      expect((await request.textContent()).trim()).toBe('Request Repair');
     });
   });
 }
@@ -2284,7 +2284,7 @@ for (const slug of PREMIUM_HUBS) {
       await expect(page.locator('.sticky-mobile-bar')).toBeVisible();
     });
 
-    test('header Book button hidden on mobile', async ({ page }) => {
+    test('header Request button hidden on mobile', async ({ page }) => {
       await page.setViewportSize(MOBILE);
       await expect(page.locator('.nav-cta')).toBeHidden();
     });
@@ -3494,7 +3494,7 @@ test.describe('Regression: hamburger cascade order on LA articles (P6-56)', () =
 // 43x45 across 3 lines. `.nav-hamburger` was exactly 44x44 (the WCAG 2.5.5 floor,
 // with zero margin). Fixed by giving the header phone link `class="nav-phone"`
 // (single-sourced in partials/nav-main.html and partials/nav-article.html), hiding
-// it below 480px in favor of the sticky bottom Call/Book bar, and widening the
+// it below 480px in favor of the sticky bottom Call/Request bar, and widening the
 // hamburger to 48x48. One page per family is covered: an article (own inline CSS),
 // a pages/ hub (shared.css), the homepage (shared.css since its v2 port, with only the
 // self-hosted Inter @font-face inline), pages/testimonials.html, which is
@@ -3626,7 +3626,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
           // asserted properly in the sibling test below, which requires the drawer
           // not to scroll sideways at all.
           const inViewport = b.top >= 0 && b.bottom <= window.innerHeight;
-          // Geometry alone is not reachability. The sticky Call/Book bar is fixed at
+          // Geometry alone is not reachability. The sticky Call/Request bar is fixed at
           // the bottom with z-index 200, so a link can sit inside the viewport and
           // still be untappable because the bar is painted over it. Hit-test the
           // centre point and require it to actually resolve to this link.
@@ -3994,12 +3994,12 @@ test.describe('Regression: mobile nav drawer focus trap (P6-57)', () => {
 // its own copy of the main-drawer rule, and that copy was missed on the first pass of the
 // PR that introduced the filled button (the critique caught it; no test did). The homepage
 // stays in the list as a representative of the main family. Articles lead with Call
-// (filled) and follow with Book (outline), matching the sticky bar.
+// (filled) and follow with Request (outline), matching the sticky bar.
 test.describe('Regression: drawer CTA weight and order', () => {
   const FILLED = 'rgb(204, 61, 18)';
   const MAIN = ['/index.html', '/pages/services.html', '/pages/appliance-repair-irvine-ca.html'];
   for (const url of MAIN) {
-    test(`main drawer Book is a filled button: ${url}`, async ({ page }) => {
+    test(`main drawer Request is a filled button: ${url}`, async ({ page }) => {
       await page.setViewportSize(MOBILE);
       await page.goto(url);
       await page.locator('.nav-hamburger').click();
@@ -4010,7 +4010,7 @@ test.describe('Regression: drawer CTA weight and order', () => {
       await expect(cta).toHaveCSS('color', 'rgb(255, 255, 255)');
     });
   }
-  test('article drawer leads with a filled Call, then an outlined Book', async ({ page }) => {
+  test('article drawer leads with a filled Call, then an outlined Request', async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto('/articles/article-fridge-repair-garden-grove.html');
     await page.locator('.nav-hamburger').click();
@@ -4789,11 +4789,11 @@ for (const { brand, file } of BRAND_HUBS) {
     });
 
     // ── Navigation ────────────────────────────────────────────────────────────
-    test('nav has phone link and Book CTA', async ({ page }) => {
+    test('nav has phone link and Request CTA', async ({ page }) => {
       const phoneLinks = await hrefs(page, '.nav-phone, a[href^="tel:"]');
       expect(phoneLinks.some(h => h && h.includes('9496295365'))).toBe(true);
-      const bookHref = await page.locator('a.nav-cta').getAttribute('href');
-      expect(bookHref).toMatch(/contact/);
+      const requestHref = await page.locator('a.nav-cta').getAttribute('href');
+      expect(requestHref).toMatch(/contact/);
     });
 
     test('nav hamburger button and drawer present', async ({ page }) => {
@@ -5049,11 +5049,11 @@ for (const { brand, file } of BRAND_HUBS) {
       await expect(page.locator('.sticky-mobile-bar')).toBeAttached();
     });
 
-    test('sticky bar has call and book links', async ({ page }) => {
+    test('sticky bar has call and request links', async ({ page }) => {
       const callHref = await page.locator('.sticky-call').getAttribute('href');
       expect(callHref).toMatch(/^tel:/);
-      const bookHref = await page.locator('.sticky-book').getAttribute('href');
-      expect(bookHref).toMatch(/contact/);
+      const requestHref = await page.locator('.sticky-book').getAttribute('href');
+      expect(requestHref).toMatch(/contact/);
     });
 
     test('sticky bar visible on mobile, hidden on desktop', async ({ page }) => {

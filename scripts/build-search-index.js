@@ -84,7 +84,7 @@ const EXCLUDE_SELECTORS = [
   'nav.nav',            // desktop nav + Service Areas dropdown (lists every OC city)
   '#mobile-nav-drawer', // mobile nav drawer (same links)
   'footer.footer',      // site footer (services list + NAP)
-  '.sticky-mobile-bar', // sticky Call/Book bar
+  '.sticky-mobile-bar', // sticky Call/Request bar
   '.related-grid',      // "Related Articles" cards (other articles' titles → cross-talk)
 ];
 

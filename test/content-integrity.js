@@ -131,7 +131,7 @@
  *   article-mobile-chrome — every articles/article-*.html must (a) hide the header
  *                    "Request a Repair" button (`.nav-cta { display: none }`) at
  *                    <=768px so the mobile header does not cram, and (b) include the
- *                    sticky bottom Call/Book bar (`class="sticky-mobile-bar"`), the
+ *                    sticky bottom Call/Request bar (`class="sticky-mobile-bar"`), the
  *                    primary mobile booking CTA. Articles carry their own inline nav
  *                    CSS (no shared.css), so this drifts silently. See
  *                    .claude/skills/mobile-design/SKILL.md. Added 2026-07-19 after 46
@@ -180,7 +180,7 @@
  *                    header phone link (single-sourced in
  *                    partials/nav-main.html and partials/nav-article.html) and
  *                    (b) a `@media (max-width: 480px) { .nav-phone { display:
- *                    none; } }` rule, since the sticky bottom Call/Book bar
+ *                    none; } }` rule, since the sticky bottom Call/Request bar
  *                    already carries the call path below that width. This
  *                    check asserts both halves hold on every page whose
  *                    `<nav class="nav">` carries a `tel:` link (the separate
@@ -193,7 +193,7 @@
  *                    to it, the same class of gap hamburger-cascade exists to
  *                    close for a different selector. Added 2026-08-18.
  *                    WIDENED 2026-08-19 (PR #755 follow-up): the hide rule's
- *                    entire justification is that the sticky bottom Call/Book
+ *                    entire justification is that the sticky bottom Call/Request
  *                    bar carries the call path below 480px, but nothing
  *                    actually verified that bar existed. The measurement that
  *                    justified the site-wide hide enumerated articles/ +
@@ -1286,7 +1286,7 @@ if (run('iso8601-timestamps')) {
 // ── Check 11: article-mobile-chrome ───────────────────────────────────────────
 // Every article must (a) hide the header "Request a Repair" button (.nav-cta) at
 // <=768px so the mobile header does not cram, and (b) include the sticky bottom
-// Call/Book bar — the primary mobile booking CTA once the header button is hidden.
+// Call/Request bar — the primary mobile booking CTA once the header button is hidden.
 // Articles carry their OWN inline nav CSS (no shared.css), so this drifts silently
 // on new or legacy files. See .claude/skills/mobile-design/SKILL.md. Established site-wide
 // 2026-07-19 (PR #610 hid .nav-cta on 46 legacy articles; PR #611 added the sticky
@@ -1297,16 +1297,16 @@ if (run('article-mobile-chrome')) {
     const content = fs.readFileSync(filePath, 'utf8');
     checked['article-mobile-chrome'].files++;
     if (!/\.nav-cta\s*\{\s*display:\s*none/.test(content)) {
-      issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing ".nav-cta { display: none }" at ≤768px (header Book button not hidden on mobile; header crams). See .claude/skills/mobile-design/SKILL.md.`);
+      issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing ".nav-cta { display: none }" at ≤768px (header Request button not hidden on mobile; header crams). See .claude/skills/mobile-design/SKILL.md.`);
     }
     if (!/class="sticky-mobile-bar"/.test(content)) {
-      issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing the sticky-mobile-bar (mobile Call/Book CTA). See .claude/skills/mobile-design/SKILL.md.`);
+      issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing the sticky-mobile-bar (mobile Call/Request CTA). See .claude/skills/mobile-design/SKILL.md.`);
     }
   }
 }
 
 // ── Check 11b: sticky-bar-a11y ──────────────────────────────────────────────
-// Every sticky Call/Book bar on every page must be a named landmark
+// Every sticky Call/Request bar on every page must be a named landmark
 // (role="region" aria-label="Quick contact"; an aria-label on a bare div is
 // ignored by assistive tech), and the decorative phone emoji in its Call link
 // must be aria-hidden so the link reads "Call Now". Added 2026-10-06 after the
@@ -1533,7 +1533,7 @@ if (run('hamburger-cascade')) {
 // (a) the header phone link (single-sourced in partials/nav-main.html and
 // partials/nav-article.html) got a stable `class="nav-phone"` hook, and (b) a
 // `@media (max-width: 480px) { .nav-phone { display: none; } }` rule hides it
-// below that width, where the sticky bottom Call/Book bar already carries the
+// below that width, where the sticky bottom Call/Request bar already carries the
 // call path. This check guards both halves so neither can silently regress.
 //
 // The header tel: link is identified structurally as the tel: href inside
@@ -1553,7 +1553,7 @@ if (run('hamburger-cascade')) {
 // this check calls clean.
 //
 // WIDENED 2026-08-19: PR #755 hid the header phone below 480px site-wide on
-// the basis that the sticky bottom Call/Book bar carries the call path at
+// the basis that the sticky bottom Call/Request bar carries the call path at
 // those widths, but shipped past review on 7 pages/blog/*.html category
 // landers (dishwasher, dryer, freezer, other, oven-stove, refrigerator,
 // washer) that carry the hide but have zero sticky-mobile-bar, leaving no
@@ -1596,7 +1596,7 @@ if (run('nav-phone-mobile')) {
       issues.push(`[NAV-PHONE] ${rp}: no stylesheet this page loads defines "@media (max-width: 480px) { .nav-phone { display: none; } }" (checked its own inline <style> and shared.css if linked).`);
     }
 
-    // The hide rule's whole justification is that the sticky bottom Call/Book
+    // The hide rule's whole justification is that the sticky bottom Call/Request
     // bar carries the call path below 480px. If the rule is in scope for this
     // page, that bar must actually exist here and must actually contain a
     // tel: link, the exact gap that shipped past review on PR #755 (see the
