@@ -4058,7 +4058,7 @@ const BRAND_HUBS = [
   // 2026-11-15 and is covered by the "Brand hub v2 counts" and Dacor blocks further down).
 ];
 // Mainstream brand hubs: Bosch, Electrolux, Frigidaire, GE, Kenmore, KitchenAid, LG, Maytag, Samsung,
-// Whirlpool. A separate list from BRAND_HUBS because the two take different assertions:
+// Speed Queen, Whirlpool. A separate list from BRAND_HUBS because the two take different assertions:
 // BRAND_HUBS encodes the LUXURY hubs' decisions (model grid, issue grid, `Service.brand`
 // match, 6-card cross-links), none of which the mainstream hubs share. The mainstream hubs
 // DO carry testimonials (3+ cards, plus AggregateRating) and there are 10 of them. Adding
@@ -4082,6 +4082,7 @@ const MAINSTREAM_HUBS = [
   { brand: 'LG',         file: 'lg-appliance-repair-orange-county.html' },
   { brand: 'Maytag',     file: 'maytag-appliance-repair-orange-county.html' },
   { brand: 'Samsung',    file: 'samsung-appliance-repair-orange-county.html' },
+  { brand: 'Speed Queen', file: 'speed-queen-appliance-repair-orange-county.html' },
   { brand: 'Whirlpool',  file: 'whirlpool-appliance-repair-orange-county.html' },
 ];
 
@@ -4109,20 +4110,20 @@ const v2VisibleTiles = loc => loc.evaluateAll(els => els.filter(e => {
   return !(d && !d.open) && e.getClientRects().length > 0;
 }).length);
 
-// Brand-hub Recent Repairs galleries, all 17 hubs. The job count is READ FROM THE PAGE and the pattern
+// Brand-hub Recent Repairs galleries, all 18 hubs. The job count is READ FROM THE PAGE and the pattern
 // follows it. Big two-up cards (`.v2-grid2`) hold 1 to 4 jobs,
 // all visible, no disclosure. The small-tile gallery (`.v2-jobs--brand`) shows the FIRST FOUR tiles on
 // desktop and phones alike (owner rule, 2026-11-15) and keeps the rest in `details.v2-more` whose summary
 // names the total ("Show all N <Brand> repairs"); with four tiles or fewer there is no disclosure. Electrolux and Kenmore have no job photos at all (none on master either,
-// verified 2026-11-12 with git show), so they are the only pages allowed zero tiles; every other page must
+// verified 2026-11-12 with git show), and Speed Queen has none yet (2026-12-08), so they are the only pages allowed zero tiles; every other page must
 // have at least one.
 const BRAND_GALLERY_PAGES = [
   ...BRAND_HUBS, ...MAINSTREAM_HUBS, { brand: 'Dacor', file: 'dacor-appliance-repair-orange-county.html' },
 ];
-const NO_GALLERY = new Set(['electrolux-appliance-repair-orange-county.html', 'kenmore-appliance-repair-orange-county.html']);
+const NO_GALLERY = new Set(['electrolux-appliance-repair-orange-county.html', 'kenmore-appliance-repair-orange-county.html', 'speed-queen-appliance-repair-orange-county.html']);
 
-test('brand gallery: all 17 brand hubs are covered', () => {
-  expect(new Set(BRAND_GALLERY_PAGES.map(h => h.file)).size).toBe(17);
+test('brand gallery: all 18 brand hubs are covered', () => {
+  expect(new Set(BRAND_GALLERY_PAGES.map(h => h.file)).size).toBe(18);
 });
 
 for (const { brand, file } of BRAND_GALLERY_PAGES) {
@@ -4323,7 +4324,7 @@ for (const name of ['washer-repair-orange-county.html', 'maytag-appliance-repair
   });
 }
 
-// All 17 brand hubs, v2 facts that differ page to page. The counts are pinned per page on purpose (a
+// All 18 brand hubs, v2 facts that differ page to page. The counts are pinned per page on purpose (a
 // regression pin, not derived), and each is guarded so a renamed class cannot turn it into a pass on zero.
 //  - Reviews: 3 cards, except Maytag 6.
 //  - Cross-link cards (`ul.v2-cross > li`): mainstream 8; the six BRAND_HUBS luxury pages 6 (asserted in

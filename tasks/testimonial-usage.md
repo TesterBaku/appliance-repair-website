@@ -16,13 +16,13 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 | Metric | Value |
 |---|---|
 | Distinct reviews currently on >=1 hub | 139 |
-| On exactly 1 hub (1 free slot each) | 37 |
-| On exactly 2 hubs (at cap) | 98 |
+| On exactly 1 hub (1 free slot each) | 34 |
+| On exactly 2 hubs (at cap) | 101 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **37** |
-| Approx. new city hubs supportable @ 3/hub | **~12** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **34** |
+| Approx. new city hubs supportable @ 3/hub | **~11** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 37 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 34 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -52,20 +52,17 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
 | Javier Tellez | maytag-hub |
-| Jayson Hawley | maytag-hub |
 | Jeff Lane Songs | kitchenaid-hub |
 | Karen Myhra | dishwasher-repair-cost-hub |
 | Karina Cardenas | cerritos |
 | Katherine Bosboom | cost-hub |
 | Kathleen Street | chino-hills |
-| Kathy Calderon | aliso-viejo |
 | Laurie Summers | wolf-hub |
 | Leticia Caro | downey |
 | Linda B. | laguna-niguel |
 | Maaddiie Machar | maytag-hub |
 | Matt Semonza | whirlpool-hub |
 | Matt Snyder | pico-rivera |
-| Melissa | dryer-repair-cost-hub |
 | Naoki MacInnes | wine-cooler-repair-hub |
 | Olga Garcia | maytag-hub |
 | Patricio Jr Villanueva | la-habra |
@@ -122,6 +119,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | J | anaheim, long-beach |
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
+| Jayson Hawley | maytag-hub, speed-queen-hub |
 | Jeff C | san-juan-capistrano, refrigerator-repair-cost-hub |
 | Jennifer Trette | costa-mesa, norco |
 | Jesus Mendoza | palm-springs, electrolux-hub |
@@ -134,6 +132,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Julie L. | huntington-beach, dryer-repair-cost-hub |
 | Justine Shaw | buena-park, norco |
 | Kat Tesh | brea, viking-hub |
+| Kathy Calderon | aliso-viejo, speed-queen-hub |
 | Katie Holst | fullerton, dishwasher-repair-hub |
 | Kelly Heyden | huntington-beach, washer-repair-hub |
 | Ken Turknette | laguna-niguel, yorba-linda |
@@ -148,6 +147,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Mark Lauria | san-clemente, sub-zero-hub |
 | Mark Rivera | lake-forest, whirlpool-hub |
 | Marla Katz | santa-ana, kitchenaid-hub |
+| Melissa | dryer-repair-cost-hub, speed-queen-hub |
 | Michele Ohanian | ge-hub, refrigerator-repair-cost-hub |
 | Muhammed Nusratli | kenmore-hub, oven-repair-cost-hub |
 | Noelle B | palm-springs, yorba-linda |
