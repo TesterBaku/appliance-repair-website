@@ -35,8 +35,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Retried: the step intermittently fails when the runner cannot resolve the
+      # Ubuntu apt mirror (azure.archive.ubuntu.com) during --with-deps; a later
+      # attempt usually resolves. Three tries, 20 s apart, then fail the job.
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Install Chromium attempt $attempt failed"
+            [ "$attempt" -lt 3 ] && sleep 20
+          done
+          exit 1
 
       - name: Static checks
         run: npm test
