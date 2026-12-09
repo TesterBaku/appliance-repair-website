@@ -1085,7 +1085,7 @@
 
     /* SHOW MORE */
     .reviews-more-row { text-align: center; margin-top: 32px; }
-    .reviews-more-row:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 24px; }
+    .reviews-more-row:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
     .reviews-more[hidden], .reviews-fewer[hidden] { display: none; }
     .reviews-fewer { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--brand-text); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
     .reviews-fewer:hover { text-decoration-thickness: 2px; }
@@ -3439,9 +3439,13 @@
             if (anchor) {
               var navEl = document.querySelector('.nav');
               var navH = navEl ? navEl.getBoundingClientRect().bottom : 0;
-              var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              window.scrollTo({ top: Math.max(0, anchor.getBoundingClientRect().top + window.pageYOffset - Math.max(navH, 0) - 16), behavior: calm ? 'auto' : 'smooth' });
+              // Instant, not smooth: the page height has just dropped by thousands of pixels, so a glide
+              // would start from a clamped position and look jarring.
+              window.scrollTo({ top: Math.max(0, anchor.getBoundingClientRect().top + window.pageYOffset - Math.max(navH, 0) - 16), behavior: 'auto' });
             }
+            // render() rewrote the live region to the same text as before expanding, so collapsing would
+            // be silent to a screen reader. The next render() overwrites this prefix.
+            if (status) status.textContent = 'Back to the first reviews. ' + status.textContent;
           });
 
           // Source note, written once. Qualitative on purpose: the card count and the Google total
