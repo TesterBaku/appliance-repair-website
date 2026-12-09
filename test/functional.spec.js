@@ -2284,7 +2284,7 @@ for (const slug of PREMIUM_HUBS) {
       await expect(page.locator('.sticky-mobile-bar')).toBeVisible();
     });
 
-    test('header Book button hidden on mobile', async ({ page }) => {
+    test('header Request button hidden on mobile', async ({ page }) => {
       await page.setViewportSize(MOBILE);
       await expect(page.locator('.nav-cta')).toBeHidden();
     });
@@ -3494,7 +3494,7 @@ test.describe('Regression: hamburger cascade order on LA articles (P6-56)', () =
 // 43x45 across 3 lines. `.nav-hamburger` was exactly 44x44 (the WCAG 2.5.5 floor,
 // with zero margin). Fixed by giving the header phone link `class="nav-phone"`
 // (single-sourced in partials/nav-main.html and partials/nav-article.html), hiding
-// it below 480px in favor of the sticky bottom Call/Book bar, and widening the
+// it below 480px in favor of the sticky bottom Call/Request bar, and widening the
 // hamburger to 48x48. One page per family is covered: an article (own inline CSS),
 // a pages/ hub (shared.css), the homepage (shared.css since its v2 port, with only the
 // self-hosted Inter @font-face inline), pages/testimonials.html, which is
@@ -3626,7 +3626,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
           // asserted properly in the sibling test below, which requires the drawer
           // not to scroll sideways at all.
           const inViewport = b.top >= 0 && b.bottom <= window.innerHeight;
-          // Geometry alone is not reachability. The sticky Call/Book bar is fixed at
+          // Geometry alone is not reachability. The sticky Call/Request bar is fixed at
           // the bottom with z-index 200, so a link can sit inside the viewport and
           // still be untappable because the bar is painted over it. Hit-test the
           // centre point and require it to actually resolve to this link.
@@ -3999,7 +3999,7 @@ test.describe('Regression: drawer CTA weight and order', () => {
   const FILLED = 'rgb(204, 61, 18)';
   const MAIN = ['/index.html', '/pages/services.html', '/pages/appliance-repair-irvine-ca.html'];
   for (const url of MAIN) {
-    test(`main drawer Book is a filled button: ${url}`, async ({ page }) => {
+    test(`main drawer Request is a filled button: ${url}`, async ({ page }) => {
       await page.setViewportSize(MOBILE);
       await page.goto(url);
       await page.locator('.nav-hamburger').click();
@@ -4010,7 +4010,7 @@ test.describe('Regression: drawer CTA weight and order', () => {
       await expect(cta).toHaveCSS('color', 'rgb(255, 255, 255)');
     });
   }
-  test('article drawer leads with a filled Call, then an outlined Book', async ({ page }) => {
+  test('article drawer leads with a filled Call, then an outlined Request', async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto('/articles/article-fridge-repair-garden-grove.html');
     await page.locator('.nav-hamburger').click();
@@ -4789,7 +4789,7 @@ for (const { brand, file } of BRAND_HUBS) {
     });
 
     // ── Navigation ────────────────────────────────────────────────────────────
-    test('nav has phone link and Book CTA', async ({ page }) => {
+    test('nav has phone link and Request CTA', async ({ page }) => {
       const phoneLinks = await hrefs(page, '.nav-phone, a[href^="tel:"]');
       expect(phoneLinks.some(h => h && h.includes('9496295365'))).toBe(true);
       const bookHref = await page.locator('a.nav-cta').getAttribute('href');

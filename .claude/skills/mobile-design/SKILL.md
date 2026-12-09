@@ -39,7 +39,7 @@ The `≤ 768px` and `≤ 480px` overrides (stacked grids, hero and section sizin
 
 ---
 
-## Sticky bottom Call / Book bar (required on homepage, hub pages, AND articles)
+## Sticky bottom Call / Request bar (required on homepage, hub pages, AND articles)
 
 Below 768px, a fixed-position bar at the bottom of the viewport:
 

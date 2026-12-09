@@ -116,7 +116,7 @@ Write real, helpful content, not placeholder text, following `.claude/skills/seo
 ### Mobile layout
 Follow `.claude/skills/mobile-design/SKILL.md`; articles carry their own inline CSS.
 ### Sticky mobile bar (required on every article)
-Clone the bar (CSS and markup) from the template article; the compliant markup and rules are in `.claude/skills/mobile-design/SKILL.md` ("Sticky bottom Call / Book bar"), and the `article-mobile-chrome` and `sticky-bar-a11y` checks enforce them. The Request link path is `../pages/contact.html`.
+Clone the bar (CSS and markup) from the template article; the compliant markup and rules are in `.claude/skills/mobile-design/SKILL.md` ("Sticky bottom Call / Request bar"), and the `article-mobile-chrome` and `sticky-bar-a11y` checks enforce them. The Request link path is `../pages/contact.html`.
 ### Hub-page interlinking (required when applicable)
 If the article targets an appliance × city combination that has a published hub page in `pages/`, the article body **must** include exactly one in-body internal link to the matching hub page(s). This is how article link equity flows into the conversion-focused hubs.
 
