@@ -43,6 +43,8 @@
   <style>
     /* MAP (Leaflet container; the markup hooks and the inline script below are unchanged) */
     #service-map { height: 420px; border: 1px solid var(--line, #dbe4e8); border-radius: var(--r, 10px); overflow: hidden; }
+    /* P6-16: the vendor 80%-white attribution backing let map tiles show through; the links (#0078a8) fell to 4.2:1 over pink motorway tiles and 3.1:1 at worst. Opaque white keeps them at 4.94:1. */
+    .leaflet-container .leaflet-control-attribution { background: #fff; }
     .map-caption { margin: 14px 0 0; color: var(--muted, #55676f); font-size: 14px; line-height: 1.6; }
 
     @media (max-width: 768px) {
