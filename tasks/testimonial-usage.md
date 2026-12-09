@@ -42,7 +42,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Review | On hub |
 |---|---|
 | Adriana Lopez | washer-repair-cost-hub |
-| Aghasahib Zarbaliyev | riverside |
 | Ahmed El Korashy | kenmore-hub |
 | Alexander Battaglia | oven-repair-cost-hub |
 | Allie | riverside |
@@ -54,6 +53,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
 | Javier Tellez | maytag-hub |
+| Jeff C | san-juan-capistrano |
 | Jeff Lane Songs | kitchenaid-hub |
 | Karen Myhra | dishwasher-repair-cost-hub |
 | Katherine Bosboom | cost-hub |
@@ -85,6 +85,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 |---|---|
 | A T | costa-mesa, fountain-valley |
 | AA | lake-forest, lg-hub |
+| Aghasahib Zarbaliyev | riverside, refrigerator-repair-cost-hub |
 | Alexander Vershinin | long-beach, refrigerator-repair-cost-hub |
 | Arzuman Qarayev | la-mirada, westminster |
 | B P | tustin, viking-hub |
@@ -122,7 +123,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
 | Jayson Hawley | maytag-hub, speed-queen-hub |
-| Jeff C | san-juan-capistrano, refrigerator-repair-cost-hub |
 | Jennifer Trette | costa-mesa, norco |
 | Jesus Mendoza | palm-springs, electrolux-hub |
 | John Dinger | cost-hub, dana-point |
