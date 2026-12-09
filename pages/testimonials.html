@@ -1087,6 +1087,14 @@
     .reviews-more-row { text-align: center; margin-top: 32px; }
     .reviews-more-row:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
     .reviews-more[hidden], .reviews-fewer[hidden] { display: none; }
+    /* Wider screens: Show more stays centred in its own column, so it does not jump sideways when Show
+       fewer appears beside it; Show fewer takes the centre once it is the only button left. */
+    @media (min-width: 641px) {
+      .reviews-more-row:not([hidden]) { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; }
+      .reviews-more { grid-column: 2; }
+      .reviews-fewer { grid-column: 3; justify-self: start; margin-left: 24px; }
+      .reviews-more[hidden] + .reviews-fewer { grid-column: 2; justify-self: center; margin-left: 0; }
+    }
     .reviews-fewer { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--brand-text); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
     .reviews-fewer:hover { text-decoration-thickness: 2px; }
     .reviews-fewer:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
