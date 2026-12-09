@@ -166,8 +166,8 @@
     .nav-links a:hover { color: #111; font-weight: 600; }
     .nav-cta { background: #cc3d12; color: #fff; font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 7px; text-decoration: none; }
     .article-hero { padding-top: 70px; position: relative; overflow: hidden; }
-    .article-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; }
-    .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 100%); }
+    .article-hero-img { width: 100%; height: 460px; object-fit: cover; object-position: 50% 0%; display: block; }
+    .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.30) 35%, rgba(0,0,0,0.82) 100%); }
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
     .article-intro { font-size: 17px; color: #555; line-height: 1.85; margin-bottom: 40px; background: #fff7f4; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 20px 22px; }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
@@ -178,7 +178,7 @@
     .tip-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 28px 32px; margin: 24px 0; display: flex; gap: 20px; align-items: flex-start; }
     .tip-num { width: 44px; height: 44px; background: linear-gradient(135deg,#cc3d12,#aa3210); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; flex-shrink: 0; }
     .tip-content h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 8px; }
-    .tip-content p { font-size: 13.5px; color: #666; line-height: 1.75; margin: 0; }
+    .tip-content p { font-size: 13.5px; color: #555; line-height: 1.75; margin: 0; }
     .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
     .article-toc__label { font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
     .article-toc ol { margin: 0 0 0 18px; padding: 0; }
@@ -191,7 +191,7 @@
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 13px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-    .inline-cta a { display: inline-block; background: #fff; color: #aa3210; font-size: 13px; font-weight: 700; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
+    .inline-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: #fff; color: #aa3210; font-size: 13px; font-weight: 700; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
     .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #666666; margin-bottom: 28px; flex-wrap: wrap; }
     .breadcrumb a { color: #666666; text-decoration: none; }
     .breadcrumb a:hover { color: #aa3210; }
@@ -236,16 +236,19 @@
       .article-toc li { margin-bottom: 0; }
       .article-toc a { display: flex; align-items: center; min-height: 44px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-      .article-hero-img { height: 280px; }
+      .article-hero-img { height: 360px; object-position: 50% 0%; }
       .article-wrap { padding: 40px 20px 64px; }
       .article-hero h1 { font-size: 30px !important; }
       .related-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
-      .article-hero-img { height: 230px; }
+      .article-hero-img { height: 400px; object-position: 50% 0%; }
       .article-hero h1 { font-size: 26px !important; }
       .article-intro { font-size: 15px; padding: 18px; }
+      .tip-card { padding: 18px; gap: 14px; }
+      .tip-num { width: 32px; height: 32px; font-size: 15px; border-radius: 10px; }
+      .tip-content p { font-size: 15px; color: #444; }
     }
 
     /* HAMBURGER NAV (mobile) */
@@ -479,7 +482,7 @@
   <div class="article-hero">
     <picture>
       <source srcset="../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach-480w.webp 480w, ../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.webp 768w" type="image/webp" sizes="100vw">
-      <img class="article-hero-img" style="object-position:50% 18%;" src="../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.jpg" alt="Control panel of the Amana electric dryer we repaired in Huntington Beach, CA" width="768" height="1024" fetchpriority="high">
+      <img class="article-hero-img" src="../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.jpg" alt="Control panel of the Amana electric dryer we repaired in Huntington Beach, CA" width="768" height="1024" fetchpriority="high">
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
@@ -529,11 +532,12 @@
       <p>Then look at airflow. Clean the lint screen, unplug the dryer, and pull it away from the wall to look at the hose and duct. Run a short timed cycle on high heat with an empty drum and check the flap outside, since it should push open firmly. A weak puff means lint is choking the vent. This matters beyond the heat: failure to clean is the leading cause of home dryer fires, according to the U.S. Fire Administration and NFPA, so a clear vent is worth having even if the heat comes back without it.</p>
 
       <div class="callout-blue">
-        <strong>&#128161; Try this first:</strong> Reset the double-pole breaker fully off and on, empty the lint screen, clear the vent hose, then run a short heated cycle with nothing in the drum. Warm air at the end of that cycle means you're done. Cold air means a part on the heat circuit has failed.
+        <strong>Try this first:</strong> Reset the double-pole breaker fully off and on, empty the lint screen, clear the vent hose, then run a short heated cycle with nothing in the drum. Warm air at the end of that cycle means you're done. Cold air means a part on the heat circuit has failed.
       </div>
 
       <h2 id="heat-parts">The four heat parts on an electric Amana</h2>
-      <p>Unplug the dryer before you open any panel. This circuit carries 240 volts, and for most people this is the point to hand it over. Each of these four is tested the same way: power off, wires disconnected from the part, and a multimeter set to check continuity. A good part passes current. A failed one doesn't.</p>
+      <div class="callout"><strong>Safety first:</strong> Unplug the dryer before you open any panel. This circuit carries 240 volts, and for most people this is the point to hand it over.</div>
+      <p>Each of these four is tested the same way: power off, wires disconnected from the part, and a multimeter set to check continuity. A good part passes current. A failed one doesn't.</p>
 
       <div class="tip-card">
         <div class="tip-num">1</div>
