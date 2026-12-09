@@ -17,8 +17,8 @@
  *
  *   dupattr  — no start tag may repeat an attribute (`<a href="x" href="y">`). Browsers
  *              keep the FIRST and drop the rest silently, so a duplicated class, href or
- *              alt ships a page that differs from its source. Script and style bodies, then
- *              comments, are blanked first; partials/ are scanned too. Two guards: a canary
+ *              alt ships a page that differs from its source. Comments and script/style bodies
+ *              are blanked in one left-to-right pass; partials/ are scanned too. Two guards: a canary
  *              proves the scanner still catches a duplicate, and any tag opener the parser
  *              cannot read (`<a href="x"class="y">`) is reported instead of silently skipped
  *              (only `{{...}}` placeholder tags in partials/ are exempt). Added 2026-12-08
@@ -128,22 +128,22 @@ const ATTR_NAME = /([^\s=\/"'>]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g;
 const blankKeepLines = s => s.replace(/[^\n]/g, ' ');
 
 // Returns one issue per repeated attribute name (case-insensitive, as HTML parses them).
-// Script/style bodies are blanked first, then comments, so markup inside a JS string or a
-// commented-out block is not read as a tag and a `<!--` inside a script string cannot
-// swallow real markup; line numbers are preserved. Any tag opener START_TAG cannot parse
+// Comments and script/style bodies are blanked in ONE left-to-right pass, so whichever
+// construct starts first wins: a `<!--` inside a script string stays inside the script, and
+// a `<script>` inside a comment stays inside the comment. Markup in either is never read
+// as a tag; line numbers are preserved. Any tag opener START_TAG cannot parse
 // is reported (a silent skip would be a false negative); the only exemption is a tag
 // carrying a `{{...}}` template placeholder inside partials/, which is expanded in the
 // stamped pages that are scanned too.
 const TAG_OPENER = /<[a-zA-Z][a-zA-Z0-9-]*[\s>\/]/g;
 function duplicateAttributeIssues(content, rel) {
   const out = [];
-  const scan = content
-    .replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, open, _tag, body, close) => open + blankKeepLines(body) + close)
-    .replace(/<!--[\s\S]*?-->/g, blankKeepLines);
+  const scan = content.replace(/<!--[\s\S]*?-->|(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi,
+    (m, open, _tag, body, close) => open === undefined ? blankKeepLines(m) : open + blankKeepLines(body) + close);
   const lineOf = idx => scan.slice(0, idx).split('\n').length;
-  const parsed = new Set();
+  const spans = [];
   for (const m of scan.matchAll(START_TAG)) {
-    parsed.add(m.index);
+    spans.push([m.index, m.index + m[0].length]);
     dupattrTags++;
     const seen = new Set();
     for (const a of m[2].matchAll(ATTR_NAME)) {
@@ -156,7 +156,7 @@ function duplicateAttributeIssues(content, rel) {
   }
   const isPartial = /^partials[\\/]/.test(rel);
   for (const o of scan.matchAll(TAG_OPENER)) {
-    if (parsed.has(o.index)) continue;
+    if (spans.some(([a, z]) => o.index >= a && o.index < z)) continue;
     const end = scan.indexOf('>', o.index);
     const tagText = scan.slice(o.index, end === -1 ? o.index + 80 : end + 1);
     if (isPartial && tagText.includes('{{')) continue;
@@ -227,6 +227,13 @@ if (mode === 'all' || mode === 'dupattr') {
   const phPage = duplicateAttributeIssues(ph, 'pages/canary.html').filter(i => i.includes('could not be parsed'));
   if (unparsed.length !== 1 || phPartial.length !== 0 || phPage.length !== 1) {
     issues.push(`[DUPATTR] canary — unparsed guard returned ${unparsed.length} / ${phPartial.length} / ${phPage.length}, expected 1 / 0 / 1`);
+  }
+  // A `<b c` inside a quoted value is not a tag; a commented-out <script> must not swallow
+  // the real markup after it.
+  const quoted = duplicateAttributeIssues('<a title="x <b c" href="y">t</a>', 'canary');
+  const commented = duplicateAttributeIssues('<!-- <script src="a"> -->\n<p class="a" class="b">x</p>\n<script>var a=1</script>', 'canary');
+  if (quoted.length !== 0 || commented.length !== 1 || !commented[0].includes('"class"')) {
+    issues.push(`[DUPATTR] canary — quoted-value / commented-opener cases returned ${JSON.stringify(quoted)} / ${JSON.stringify(commented)}, expected [] / one "class" duplicate`);
   }
   dupattrTags = 0;
   const dupattrFiles = allHtml.concat(emdashFiles.filter(f => f.endsWith('.html') && !allHtml.includes(f)));
