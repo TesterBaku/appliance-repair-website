@@ -77,6 +77,25 @@
       transition: opacity 0.15s;
     }
     .error-hero .btn-white:hover { opacity: 0.88; }
+    /* Call first: a visitor who hit a dead link may just want a technician. Secondary
+       Back to Homepage is outlined so the two never compete. */
+    .error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .error-hero .btn-white,
+    .error-hero .btn-outline-white { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+    .error-hero .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border: 1.5px solid rgba(255,255,255,0.7);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .error-hero .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+    /* Equal widths so the two buttons stack as one clean column on phones. */
+    .error-actions > a { min-width: 220px; white-space: nowrap; }
     .quick-links-section {
       padding: 56px 24px 72px;
       background: #f9fafb;
@@ -117,13 +136,13 @@
       color: #1e293b;
     }
     .quick-link-desc {
-      font-size: 12.5px;
+      font-size: 13px;
       color: #64748b;
       line-height: 1.5;
     }
     @media (max-width: 768px) {
       .error-code { font-size: 64px; }
-      .error-hero h1 { font-size: 26px; }
+      .error-hero h1 { font-size: 26px; margin-top: -2px; } /* -16px let the smaller h1 touch the 64px glyph */
       .quick-links-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 480px) {
@@ -398,43 +417,46 @@
   <!-- ERROR HERO -->
   <main id="main" tabindex="-1">
   <div class="error-hero">
-    <div class="error-code">404</div>
+    <div class="error-code" aria-hidden="true">404</div>
     <h1>Page Not Found</h1>
     <p>The link you followed may be outdated or the page may have moved. Try one of the shortcuts below or head back home.</p>
-    <a href="./" class="btn-white">Back to Homepage</a>
+    <div class="error-actions">
+      <a href="tel:+19496295365" class="btn-white">Call (949) 629-5365</a>
+      <a href="./" class="btn-outline-white">Back to Homepage</a>
+    </div>
   </div>
 
   <!-- QUICK LINKS -->
   <section class="quick-links-section">
     <h2>Where would you like to go?</h2>
     <div class="quick-links-grid">
-      <a href="./" class="quick-link-card">
-        <div class="quick-link-icon">🏠</div>
-        <div class="quick-link-label">Homepage</div>
-        <div class="quick-link-desc">Overview of all appliance repair services we offer in Orange County.</div>
+      <a href="pages/recent-repairs.html" class="quick-link-card">
+        <div class="quick-link-icon" aria-hidden="true">📷</div>
+        <div class="quick-link-label">Recent Repairs</div>
+        <div class="quick-link-desc">Real photos from our technician's recent repair visits, by appliance and brand.</div>
       </a>
       <a href="pages/services.html" class="quick-link-card">
-        <div class="quick-link-icon">🔧</div>
+        <div class="quick-link-icon" aria-hidden="true">🔧</div>
         <div class="quick-link-label">Services</div>
         <div class="quick-link-desc">Refrigerators, washers, dryers, dishwashers, ovens, and more.</div>
       </a>
       <a href="pages/service-areas.html" class="quick-link-card">
-        <div class="quick-link-icon">📍</div>
+        <div class="quick-link-icon" aria-hidden="true">📍</div>
         <div class="quick-link-label">Service Areas</div>
         <div class="quick-link-desc">Cities we serve across Orange County, CA.</div>
       </a>
       <a href="pages/contact.html" class="quick-link-card">
-        <div class="quick-link-icon">📅</div>
+        <div class="quick-link-icon" aria-hidden="true">📅</div>
         <div class="quick-link-label">Request a Repair</div>
         <div class="quick-link-desc">Schedule same-day or next-day appliance repair online.</div>
       </a>
       <a href="pages/blog.html" class="quick-link-card">
-        <div class="quick-link-icon">📝</div>
+        <div class="quick-link-icon" aria-hidden="true">📝</div>
         <div class="quick-link-label">Blog</div>
         <div class="quick-link-desc">Tips, guides, and appliance repair advice for Orange County homeowners.</div>
       </a>
       <a href="pages/faq.html" class="quick-link-card">
-        <div class="quick-link-icon">❓</div>
+        <div class="quick-link-icon" aria-hidden="true">❓</div>
         <div class="quick-link-label">FAQ</div>
         <div class="quick-link-desc">Common questions about cost, timeline, brands, and same-day service.</div>
       </a>
