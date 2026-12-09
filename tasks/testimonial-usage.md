@@ -15,14 +15,14 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 139 |
-| On exactly 1 hub (1 free slot each) | 34 |
-| On exactly 2 hubs (at cap) | 101 |
+| Distinct reviews currently on >=1 hub | 141 |
+| On exactly 1 hub (1 free slot each) | 35 |
+| On exactly 2 hubs (at cap) | 102 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **34** |
+| **Free hub-slots available now** | **35** |
 | Approx. new city hubs supportable @ 3/hub | **~11** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 34 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 35 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -45,8 +45,8 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Ahmed El Korashy | kenmore-hub |
 | Alexander Battaglia | oven-repair-cost-hub |
 | Allie | riverside |
+| Brokejayleno | u-line-hub |
 | Caitlin Singleton | san-juan-capistrano |
-| Charles | corona |
 | Chinese Student Association | dishwasher-repair-cost-hub |
 | Craig Tudor | garden-grove |
 | Eleonora Abukova | montebello |
@@ -69,6 +69,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Satara Armstrong Charlson | viking-hub |
 | Sonny Todorovich | dishwasher-repair-cost-hub |
 | T G | san-juan-capistrano |
+| Thang Bui | u-line-hub |
 | Tog Valizada | sub-zero-hub |
 | William Nugent | la-habra |
 | atlindacity | whirlpool-hub |
@@ -88,6 +89,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | B P | tustin, viking-hub |
 | Carol Spetzman | long-beach, whittier |
 | Catherine Matiasevich | bosch-hub, dishwasher-repair-hub |
+| Charles | corona, u-line-hub |
 | Cheryl Kirkpatrick | seal-beach, wine-cooler-repair-hub |
 | Christian Dorn | los-alamitos, pico-rivera |
 | Cindi Nichols | whittier, maytag-hub |
