@@ -179,7 +179,12 @@
     .tip-num { width: 44px; height: 44px; background: linear-gradient(135deg,#cc3d12,#aa3210); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; flex-shrink: 0; }
     .tip-content h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 8px; }
     .tip-content p { font-size: 13.5px; color: #666; line-height: 1.75; margin: 0; }
-    .tip-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #aa3210; background: #fff7ed; padding: 3px 10px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
+    .article-toc__label { font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .article-toc ol { margin: 0 0 0 18px; padding: 0; }
+    .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
+    .article-toc a { color: #aa3210; text-decoration: none; }
+    .article-toc a:hover { text-decoration: underline; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 13.5px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 13.5px; color: #1e40af; line-height: 1.75; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
@@ -228,6 +233,8 @@
          display:inline, which additionally hid them from the tap-target sweep. */
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
+      .article-toc li { margin-bottom: 0; }
+      .article-toc a { display: flex; align-items: center; min-height: 44px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .article-hero-img { height: 280px; }
       .article-wrap { padding: 40px 20px 64px; }
@@ -497,13 +504,25 @@
 
     <p class="article-intro">The drum spins, the cycle ends, and the towels come out cold and damp. Nothing about the sound of the machine seems wrong, which is what makes an Amana dryer not heating so confusing. Here's the reassuring part: the motor and the heat run on separate circuits, so a dryer that tumbles without warming up is rarely a dead machine. Usually one part has quit, and sometimes it's as simple as a breaker.</p>
 
+    <nav class="article-toc" aria-label="Jump to">
+      <p class="article-toc__label">Jump to</p>
+      <ol>
+        <li><a href="#check-first">Check these first: breaker and vent</a></li>
+        <li><a href="#heat-parts">The heat parts</a></li>
+        <li><a href="#why-it-fails">Why it keeps failing</a></li>
+        <li><a href="#our-job">Our Huntington Beach Amana job</a></li>
+        <li><a href="#repair-or-replace">Repair or replace</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
     <div class="article-body">
 
       <h2>Electric or gas? Find out before anything else</h2>
       <p>Look at the back of the cabinet. A heavy power cord going into a large 240-volt outlet means you have an electric dryer. An ordinary cord plus a gas line running to the back means gas. The parts that make heat are completely different in the two, so this one look saves a lot of guessing.</p>
       <p>On a gas Amana, the burner is opened by gas valve solenoid coils, and when those coils fail the burner never lights and the drum turns cold. Gas components aren't a do-it-yourself test, so that's a call to a technician. Everything below is about electric models, like the one we fixed.</p>
 
-      <h2>Check these first: the breaker and the vent</h2>
+      <h2 id="check-first">Check these first: the breaker and the vent</h2>
       <p>An electric dryer runs on 240 volts, delivered through a double-pole breaker, which is really two switches tied together. One side can trip while the other stays on. The drum, the lights and the controls only need 120 volts, so the dryer keeps running, but the heating element needs both sides and gets nothing. A half-tripped breaker doesn't always look tripped. Switch the dryer's breaker all the way off, then back on. If it trips again, stop and call a professional, because a breaker that keeps tripping is telling you about a fault, and resetting it over and over isn't a fix.</p>
       <p>Then look at airflow. Clean the lint screen, unplug the dryer, and pull it away from the wall to look at the hose and duct. Run a short timed cycle on high heat with an empty drum and check the flap outside, since it should push open firmly. A weak puff means lint is choking the vent. This matters beyond the heat: failure to clean is the leading cause of home dryer fires, according to the U.S. Fire Administration and NFPA, so a clear vent is worth having even if the heat comes back without it.</p>
 
@@ -511,7 +530,7 @@
         <strong>&#128161; Try this first:</strong> Reset the double-pole breaker fully off and on, empty the lint screen, clear the vent hose, then run a short heated cycle with nothing in the drum. Warm air at the end of that cycle means you're done. Cold air means a part on the heat circuit has failed.
       </div>
 
-      <h2>The heat parts on an electric Amana, in the order we work through them</h2>
+      <h2 id="heat-parts">The heat parts on an electric Amana, in the order we work through them</h2>
       <p>Unplug the dryer before you open any panel. This circuit carries 240 volts, and for most people this is the point to hand it over. Each of these four is tested the same way: power off, wires disconnected from the part, and a multimeter set to check continuity. A good part passes current. A failed one doesn't.</p>
 
       <div class="tip-card">
@@ -519,7 +538,6 @@
         <div class="tip-content">
           <h3>The heating element</h3>
           <p>It's a coil of resistance wire inside a metal housing at the back of the dryer, and it's the part that actually makes the heat. Over time the coil stretches, sags and eventually breaks, and the dryer runs cold from then on. The break is often invisible, so the meter decides. A broken element gets replaced rather than repaired.</p>
-          <span class="tip-badge">Needs a pro</span>
         </div>
       </div>
 
@@ -528,7 +546,6 @@
         <div class="tip-content">
           <h3>The thermal fuse</h3>
           <p>This one-time safety fuse sits on the blower housing near the exhaust path. If the dryer overheats, it opens and cuts the heat. It can't be reset. No continuity across it means it has blown and has to be replaced. The more useful question is why it blew, which is where the next section comes in.</p>
-          <span class="tip-badge">Needs a pro</span>
         </div>
       </div>
 
@@ -537,7 +554,6 @@
         <div class="tip-content">
           <h3>The thermal cut-off and the high-limit thermostat</h3>
           <p>Both sit on the heater housing and guard against overheating. When the thermal cut-off blows, the high-limit thermostat is replaced along with it, and the two are commonly sold together as a kit. A high-limit thermostat stuck closed won't protect anything, and it can let the dryer run hot enough to blow the fuse or cut-off again.</p>
-          <span class="tip-badge">Needs a pro</span>
         </div>
       </div>
 
@@ -546,24 +562,33 @@
         <div class="tip-content">
           <h3>The cycling thermostat</h3>
           <p>It holds the drying temperature by switching the heat on and off through the cycle. A cycling thermostat that has failed open leaves the circuit broken, and the dryer never warms up. It's checked for continuity at room temperature, and if it reads open, it gets replaced.</p>
-          <span class="tip-badge">Needs a pro</span>
         </div>
       </div>
 
 
-      <h2>Why it keeps failing</h2>
+      <h2 id="why-it-fails">Why it keeps failing</h2>
       <p>These parts usually fail for a reason. Lint packs the vent, hot air can't get out, the dryer overheats, and the fuse or cut-off opens to protect it. The element can burn out early for the same reason. Replace the part without clearing the airflow, and the new one can fail the same way. That's why a good repair includes the vent, not just the part.</p>
       <p>We cover the same no-heat problem from other angles in our guides to a <a href="article-dryer-not-heating-santa-ana.html">dryer that stopped heating in Santa Ana</a> and a <a href="article-dryer-not-heating-lake-forest.html">dryer running cold in Lake Forest</a>, including how gas models differ.</p>
 
-      <h2>Our Huntington Beach Amana job</h2>
-      <p>The dryer in the photo at the top is a real job: an Amana electric dryer in Huntington Beach. We replaced its heating element and a thermostat. The old coil element is the piece resting on top of the dryer in the picture. You can see it, along with our other finished work, in the <a href="../pages/recent-repairs.html#job-dryer-amana-heating-element-thermostat-huntington-beach">recent repairs gallery</a>.</p>
-      <p>If you're nearby, our <a href="../pages/appliance-repair-huntington-beach-ca.html">Huntington Beach appliance repair</a> page has the details on how we serve the city. Amana is part of the Whirlpool family, since Whirlpool bought Maytag, and with it Amana, in 2006, so a technician who knows the <a href="../pages/whirlpool-appliance-repair-orange-county.html">Whirlpool dryers we service</a> is on familiar ground with an Amana.</p>
+      <h2 id="our-job">Our Huntington Beach Amana job</h2>
+      <p>The dryer in the photo below is a real job: an Amana electric dryer in Huntington Beach. We replaced its heating element and a thermostat. The old coil element is the piece resting on top of the dryer in this photo. You can see it, along with our other finished work, in the <a href="../pages/recent-repairs.html#job-dryer-amana-heating-element-thermostat-huntington-beach">recent repairs gallery</a>.</p>
 
-      <h2>Repair or replace an Amana dryer that won't heat?</h2>
+      <figure style="margin:24px auto 30px;max-width:380px;">
+        <picture>
+          <source srcset="../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach-480w.webp 480w, ../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, 380px">
+          <img src="../images/real/business/completed-repair-dryer-amana-heating-element-thermostat-huntington-beach.jpg" alt="White Amana electric dryer in Huntington Beach with a control console showing a cycle dial, the Amana logo and a round Push to start button, and the removed coil heating element assembly resting on top of the dryer" width="768" height="1024" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block;">
+        </picture>
+        <figcaption style="font-size:12px;color:#666;line-height:1.6;margin-top:10px;">Our job in Huntington Beach: the old heating element on top of the Amana dryer after we replaced it.</figcaption>
+      </figure>
+
+      <p>If you're nearby, our <a href="../pages/appliance-repair-huntington-beach-ca.html">Huntington Beach appliance repair</a> page has the details on how we serve the city. Amana has been a Whirlpool brand since 2006, so a technician who knows the <a href="../pages/whirlpool-appliance-repair-orange-county.html">Whirlpool dryers we service</a> is on familiar ground with an Amana.</p>
+      <p>Want us to check yours? <a href="../pages/contact.html">Request a dryer repair</a> or call <a href="tel:+19496295365">(949) 629-5365</a>.</p>
+
+      <h2 id="repair-or-replace">Repair or replace an Amana dryer that won't heat?</h2>
       <p>A single heat-circuit part on an otherwise sound dryer is usually worth fixing. The balance tips the other way with age, a rough or noisy drum from worn bearings, a damaged cabinet, or more than one major part failing at the same time. We tell you which side your dryer is on when we quote it, before any work begins.</p>
       <p>For the numbers, our <a href="../pages/dryer-repair-cost-orange-county.html">dryer repair cost guide</a> breaks down what drives the price, and you can request a visit through our <a href="../pages/dryer-repair-orange-county.html">dryer repair service in Orange County</a>.</p>
 
-      <h2>Frequently Asked Questions: Amana Dryer Not Heating</h2>
+      <h2 id="faq">Frequently Asked Questions: Amana Dryer Not Heating</h2>
 
       <div class="faq-item">
         <h3>Why is my Amana dryer running but not heating?</h3>
