@@ -2183,8 +2183,9 @@ if (run('gallery-parity')) {
 // difference kills three false-positive classes the PR #670 reviewer found by
 // fixture: ordinary prose parentheticals ("premium (fast, reliable) service"),
 // `&`-joined pairs ("Sub-Zero & Wolf") that comma-splitting mangles into one
-// token, and any brand the rules simply do not tier (Speed Queen), which no
-// longer needs a hard-coded exception. An unknown name is not evidence of a
+// token, and any brand the rules simply do not tier, which no longer needs a
+// hard-coded exception (Speed Queen was the example until 2026-12-08, when the
+// owner put it in the standard tier; it is in STANDARD below). An unknown name is not evidence of a
 // mistake; a known standard brand in a premium group is.
 //
 // Line-scoped references stay legal because they are not exact brand names:
@@ -2193,7 +2194,8 @@ if (run('brand-tier')) {
   // Standard-tier brands per seo-content.md ($75–$100 service-call range). These
   // may never appear inside a premium enumeration.
   const STANDARD = new Set(['Whirlpool', 'GE', 'Samsung', 'LG', 'KitchenAid', 'Maytag',
-                            'Frigidaire', 'Kenmore', 'Bosch', 'Electrolux', 'Amana', 'Hotpoint']);
+                            'Frigidaire', 'Kenmore', 'Bosch', 'Electrolux', 'Amana', 'Hotpoint',
+                            'Speed Queen']);
   // seo-content.md defines ONE company fee: $99, everywhere we serve, every city and every
   // brand (owner decision 2026-08-22, collapsing the former $120 Riverside tier). '120' was
   // REMOVED from FEES on that date: it is now a defect inside a company-fee statement. The
