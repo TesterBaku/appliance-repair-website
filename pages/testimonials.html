@@ -1085,6 +1085,11 @@
 
     /* SHOW MORE */
     .reviews-more-row { text-align: center; margin-top: 32px; }
+    .reviews-more-row:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 24px; }
+    .reviews-more[hidden], .reviews-fewer[hidden] { display: none; }
+    .reviews-fewer { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--brand-text); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+    .reviews-fewer:hover { text-decoration-thickness: 2px; }
+    .reviews-fewer:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
     .reviews-more { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--brand-text); background: #fff; border: 1.5px solid var(--brand-text); border-radius: 8px; padding: 10px 28px; cursor: pointer; }
     .reviews-more:hover { background: var(--brand-text); color: #fff; }
 
@@ -3187,6 +3192,7 @@
       <!-- Show more: revealed by the script only; without JS every card is already visible -->
       <div class="reviews-more-row" id="reviews-more-row" hidden>
         <button type="button" class="reviews-more" id="reviews-more" aria-controls="reviews-grid">Show more reviews</button>
+        <button type="button" class="reviews-fewer" id="reviews-fewer" aria-controls="reviews-grid" hidden>Show fewer reviews</button>
       </div>
       <!-- Where the reviews come from: filled once by the script (not a live region), empty without JS -->
       <p class="review-source-note" id="review-source-note"></p>
@@ -3214,6 +3220,7 @@
           var status = document.getElementById('review-status');
           var moreRow = document.getElementById('reviews-more-row');
           var moreBtn = document.getElementById('reviews-more');
+          var fewerBtn = document.getElementById('reviews-fewer');
           var totalEl = document.getElementById('google-review-total');
           var googleTotal = totalEl ? parseInt(totalEl.textContent, 10) : NaN;
           // Source split read from each card's own provenance line, never typed.
@@ -3358,7 +3365,10 @@
             status.textContent = msg;
 
             var remaining = matched.length - shown;
-            moreRow.hidden = remaining <= 0;
+            // Show more while cards remain; Show fewer once the reader has expanded past the first batch.
+            moreBtn.hidden = remaining <= 0;
+            fewerBtn.hidden = limit <= BATCH;
+            moreRow.hidden = moreBtn.hidden && fewerBtn.hidden;
             moreBtn.textContent = 'Show more reviews (' + remaining + ' left)';
             measureVisible();
             relayoutOpenRows();
@@ -3413,6 +3423,25 @@
             var before = Math.min(limit, cards.filter(function (c) { return matches(c, filter); }).length);
             limit += BATCH;
             render(before); // focus the first newly revealed card
+          });
+
+          // Back to the first batch: the list is now far shorter than the reader's scroll position, so
+          // bring the filter bar back just under the fixed nav and put keyboard focus on the first card.
+          fewerBtn.addEventListener('click', function () {
+            limit = BATCH;
+            render();
+            var first = cards.filter(function (c) { return matches(c, filter) && !c.hidden; })[0];
+            if (first) {
+              first.setAttribute('tabindex', '-1');
+              first.focus({ preventScroll: true });
+            }
+            var anchor = document.querySelector('.filter-bar');
+            if (anchor) {
+              var navEl = document.querySelector('.nav');
+              var navH = navEl ? navEl.getBoundingClientRect().bottom : 0;
+              var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: Math.max(0, anchor.getBoundingClientRect().top + window.pageYOffset - Math.max(navH, 0) - 16), behavior: calm ? 'auto' : 'smooth' });
+            }
           });
 
           // Source note, written once. Qualitative on purpose: the card count and the Google total
