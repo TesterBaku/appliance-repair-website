@@ -99,16 +99,22 @@ const GUARDED = /^--(text|brand|footer|bg|surface|border)/;
 //   :root, html { … }                 (selector list)
 // Custom properties cascade like any other declaration, so the selector is irrelevant to
 // whether the value drifts. Collect them all.
-function collectVars(css, aliasBase, isHtml) {
-  // Scan the whole file, but first remove the two contexts that are NOT live CSS.
-  // Reading them raw made the guard report drift on an HTML comment holding an old
-  // palette and on a JS string containing a declaration — cry-wolf findings, and a noisy
-  // guard gets suppressed rather than fixed. Inline style="" attributes ARE live and stay.
+// Scan the whole file, but first remove the contexts that are NOT live CSS: HTML comments
+// and <script> bodies (HTML only) and CSS comments. Reading them raw made the guards report
+// drift on an HTML comment holding an old palette, on a JS string containing a declaration,
+// and (brand scan, lessons 2026-07-29) on a CSS comment that wrote a token name followed by
+// a colon. Cry-wolf findings get suppressed rather than fixed. Inline style="" attributes
+// ARE live and stay.
+function liveCss(css, isHtml) {
   let text = css;
   if (isHtml) {
     text = text.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<script[^>]*>[\s\S]*?<\/script>/gi, ' ');
   }
-  const clean = text.replace(/\/\*[\s\S]*?\*\//g, '');
+  return text.replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+function collectVars(css, aliasBase, isHtml) {
+  const clean = liveCss(css, isHtml);
 
   // Keep EVERY declared value per token, not just the last one. Last-wins reintroduced a
   // source-order assumption the cascade does not share: `body { --text-muted }` beats
@@ -161,7 +167,7 @@ for (const f of files) {
 
   // A page that LINKS shared.css must not re-declare --brand* at all (drift risk).
   if (LINKS_SHARED.test(content)) {
-    for (const [, v] of content.matchAll(BRAND_DEF_RE)) {
+    for (const [, v] of liveCss(content, f.endsWith('.html')).matchAll(BRAND_DEF_RE)) {
       brandOffenders.push(`${relF} — re-declares ${v} while linking shared.css (drift risk; remove the override and use var(${v}))`);
     }
   }

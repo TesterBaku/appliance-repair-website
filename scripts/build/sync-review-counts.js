@@ -165,7 +165,7 @@ function assertPillsUnchanged(filePath, before, after) {
 // Rating guard (see the docblock). Each pattern captures a stated one-decimal rating as
 // group 1; every one must equal the pool mean rounded to one decimal.
 const RATING_SURFACES = [
-  { name: 'AggregateRating ratingValue', regex: /\{[^{}]*"AggregateRating"[^{}]*\}/g, inner: /"ratingValue"\s*:\s*"([^"]*)"/ },
+  { name: 'AggregateRating ratingValue', regex: /\{[^{}]*"AggregateRating"[^{}]*\}/g, inner: /"ratingValue"\s*:\s*("[^"]*"|[^,}\s]+)/ },
   { name: 'hero "R &middot; N Google reviews" span', regex: /(\d\.\d) &middot; \d+ Google reviews/g },
   { name: 'hero "R, N Google reviews" aria-label', regex: /(\d\.\d), \d+ Google reviews/g },
   { name: '"N Google reviews, rated R" prose', regex: /\d+ Google reviews[^<."]{0,60}?, rated (\d\.\d)/g },
@@ -189,7 +189,18 @@ function findRatingIssues(content, shown) {
   const issues = [];
   for (const s of RATING_SURFACES) {
     for (const m of content.matchAll(s.regex)) {
-      const value = s.inner ? (m[0].match(s.inner) || [])[1] : m[1];
+      if (s.inner) {
+        // JSON-LD: read the value as written. A quoted string is compared without its
+        // quotes; an unquoted number (5 or 5.0) or a missing key is reported as such,
+        // never as "undefined" (it still fails: schema here always quotes the rating).
+        const raw = (m[0].match(s.inner) || [])[1];
+        if (raw === undefined) { issues.push(`AggregateRating block has no ratingValue, pool mean rounds to "${shown}"`); continue; }
+        if (!raw.startsWith('"')) { issues.push(`${s.name} states unquoted ${raw}; write it as the string "${shown}" (pool mean)`); continue; }
+        const value = raw.slice(1, -1);
+        if (value !== shown) issues.push(`${s.name} states "${value}", pool mean rounds to "${shown}"`);
+        continue;
+      }
+      const value = m[1];
       if (value !== shown) issues.push(`${s.name} states "${value}", pool mean rounds to "${shown}"`);
     }
   }

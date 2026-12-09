@@ -15,6 +15,12 @@
  *              dashes. Run `npm run test:integrity` to check; violations in files
  *              predating this rule are tracked in tasks/lessons.md.
  *
+ *   dupattr  — no start tag may repeat an attribute (`<a href="x" href="y">`). Browsers
+ *              keep the FIRST and drop the rest silently, so a duplicated class, href or
+ *              alt ships a page that differs from its source. Script and style bodies and
+ *              comments are blanked first; partials/ are scanned too. Added 2026-12-08
+ *              (Copilot on #888). A built-in canary proves the scanner still catches one.
+ *
  *   grid     — no inline `style="…grid-template-columns:…"` with 2+ fixed tracks,
  *              since inline styles cannot be overridden by a CSS @media query and
  *              never collapse on mobile. Responsive `auto-fit`/`auto-fill` and
@@ -26,6 +32,7 @@
  *   node test/html-integrity.js doctype   — DOCTYPE only
  *   node test/html-integrity.js emdash    — em-dash only
  *   node test/html-integrity.js grid      — inline-grid only
+ *   node test/html-integrity.js dupattr   — duplicate attributes only
  */
 
 'use strict';
@@ -35,7 +42,7 @@ const path = require('path');
 
 const root   = path.resolve(__dirname, '..');
 const BOM    = Buffer.from([0xEF, 0xBB, 0xBF]);
-const mode   = process.argv[2] || 'all';   // 'all' | 'doctype' | 'emdash'
+const mode   = process.argv[2] || 'all';   // 'all' | 'doctype' | 'emdash' | 'grid' | 'dupattr'
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.claude', '.agents', '.audits', '.playwright-mcp', 'partials']);
 
@@ -82,6 +89,7 @@ const issues = [];
 let   doctypeChecked = 0;
 let   emdashChecked  = 0;
 let   gridChecked    = 0;
+let   dupattrTags    = 0;
 
 // Inline `grid-template-columns` with 2+ FIXED tracks cannot be overridden by a
 // CSS @media query, so it never collapses on mobile (cards render crammed side by
@@ -107,6 +115,35 @@ function inlineFixedGridIssues(content, rel) {
       }
     }
   });
+  return out;
+}
+
+// A start tag and its attributes. Attribute values may be double-quoted, single-quoted
+// or unquoted; a `>` inside a quoted value does not end the tag.
+const START_TAG = /<([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s=\/"'>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*\/?>/g;
+const ATTR_NAME = /([^\s=\/"'>]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g;
+const blankKeepLines = s => s.replace(/[^\n]/g, ' ');
+
+// Returns one issue per repeated attribute name (case-insensitive, as HTML parses them).
+// Comments and the bodies of <script>/<style> are blanked first, so markup inside a JS
+// string or a commented-out block is not read as a tag; line numbers are preserved.
+function duplicateAttributeIssues(content, rel) {
+  const out = [];
+  const scan = content
+    .replace(/<!--[\s\S]*?-->/g, blankKeepLines)
+    .replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, open, _tag, body, close) => open + blankKeepLines(body) + close);
+  for (const m of scan.matchAll(START_TAG)) {
+    dupattrTags++;
+    const seen = new Set();
+    for (const a of m[2].matchAll(ATTR_NAME)) {
+      const name = a[1].toLowerCase();
+      if (seen.has(name)) {
+        const line = scan.slice(0, m.index).split('\n').length;
+        out.push(`[DUPATTR] ${rel}:${line} — <${m[1]}> repeats the "${name}" attribute (the browser keeps only the first)`);
+      }
+      seen.add(name);
+    }
+  }
   return out;
 }
 
@@ -155,11 +192,28 @@ if (mode === 'all' || mode === 'grid') {
   }
 }
 
+// ── Check 4: No duplicate attributes on one start tag ─────────────────────────
+if (mode === 'all' || mode === 'dupattr') {
+  // Canary: if the scanner ever stops seeing a known duplicate, fail loudly rather than
+  // report a clean site.
+  const canary = duplicateAttributeIssues('<a href="x" class="c" HREF="y">t</a><script>"<p id=1 id=2>"</script>', 'canary');
+  if (canary.length !== 1 || !canary[0].includes('"href"')) {
+    issues.push(`[DUPATTR] canary — scanner returned ${JSON.stringify(canary)}, expected exactly one "href" duplicate`);
+  }
+  dupattrTags = 0;
+  const dupattrFiles = allHtml.concat(emdashFiles.filter(f => f.endsWith('.html') && !allHtml.includes(f)));
+  for (const filePath of dupattrFiles) {
+    const rel = path.relative(root, filePath);
+    issues.push(...duplicateAttributeIssues(fs.readFileSync(filePath, 'utf8'), rel));
+  }
+}
+
 // ── Report ────────────────────────────────────────────────────────────────────
 if (issues.length) {
   const doctypeIssues = issues.filter(i => i.startsWith('[DOCTYPE]'));
   const emdashIssues  = issues.filter(i => i.startsWith('[EM-DASH]'));
   const gridIssues    = issues.filter(i => i.startsWith('[GRID]'));
+  const dupattrIssues = issues.filter(i => i.startsWith('[DUPATTR]'));
 
   if (doctypeIssues.length) {
     console.error(`\nDOCTYPE failures (${doctypeIssues.length}):`);
@@ -176,6 +230,10 @@ if (issues.length) {
     console.error(`\nInline fixed-column grid violations (${gridIssues.length}) — move to a CSS class with a mobile @media breakpoint (or use repeat(auto-fit, minmax(...))):`);
     gridIssues.forEach(i => console.error('  ' + i));
   }
+  if (dupattrIssues.length) {
+    console.error(`\nDuplicate attribute violations (${dupattrIssues.length}) — merge the values into one attribute:`);
+    dupattrIssues.forEach(i => console.error('  ' + i));
+  }
   console.error('');
   process.exit(1);
 } else {
@@ -183,5 +241,6 @@ if (issues.length) {
   if (doctypeChecked) parts.push(`${doctypeChecked} files DOCTYPE-clean`);
   if (emdashChecked)  parts.push(`no em dashes in ${emdashChecked} pages (review quotes exempt)`);
   if (gridChecked)    parts.push(`no inline fixed-column grids in ${gridChecked} files`);
+  if (dupattrTags)    parts.push(`no duplicate attributes in ${dupattrTags} start tags`);
   console.log(`html-integrity: ${parts.join(', ')}.`);
 }
