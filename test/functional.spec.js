@@ -3008,6 +3008,9 @@ test.describe('Blog page', () => {
     // A term with no dryer article but some article elsewhere. Pagefind searches article bodies, so
     // a fixed word can start matching a dryer article as content grows: try candidates and use the
     // first that leaves the Dryer view empty while 'Search all' is offered.
+    // A candidate that matches a dryer article costs its full 4s wait, so budget for all five failing
+    // plus setup; otherwise the suite's 10s timeout kills the test before the message below can fire.
+    test.setTimeout(40000);
     let term = null;
     for (const candidate of ['Sub-Zero', 'wine cooler', 'dishwasher detergent', 'garbage disposal', 'freezer']) {
       await page.locator('#blog-search').fill(candidate);
