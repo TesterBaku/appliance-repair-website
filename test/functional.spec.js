@@ -3005,13 +3005,20 @@ test.describe('Blog page', () => {
     await expect(page.locator('#blog-search')).toHaveValue('');
     await expect(page.locator('#grid-heading')).toHaveText('Dryer articles');
 
-    await page.locator('#blog-search').fill('Sub-Zero');
-    await expect(page.locator('#search-empty')).toBeVisible();
+    // A term with no dryer article but some article elsewhere. Pagefind searches article bodies, so
+    // a fixed word can start matching a dryer article as content grows: try candidates and use the
+    // first that leaves the Dryer view empty while 'Search all' is offered.
+    let term = null;
+    for (const candidate of ['Sub-Zero', 'wine cooler', 'dishwasher detergent', 'garbage disposal', 'freezer']) {
+      await page.locator('#blog-search').fill(candidate);
+      const empty = await expect(page.locator('#search-empty')).toBeVisible({ timeout: 4000 }).then(() => true, () => false);
+      if (empty && await page.locator('#search-all').isVisible()) { term = candidate; break; }
+    }
+    expect(term, 'a search term that is empty in Dryer but matches elsewhere').not.toBeNull();
     await expect(page.locator('#search-empty p').first()).toContainText('No dryer articles match');
-    await expect(page.locator('#search-all')).toBeVisible();
     await page.locator('#search-all').click();
     await expect(page.locator('.cat-pill[data-filter="all"]')).toHaveAttribute('aria-current', 'true');
-    await expect(page.locator('#blog-search')).toHaveValue('Sub-Zero');
+    await expect(page.locator('#blog-search')).toHaveValue(term);
     await expect(page.locator('.blog-card:visible').first()).toBeVisible();
     await expect(page).not.toHaveURL(/category=/);
   });
@@ -4645,8 +4652,10 @@ for (const { file, brandSlug, citySlug } of BRAND_CITY_HUBS) {
       const area = page.locator('section.service-area');
       await expect(area).toHaveCount(1);
       const text = words(await area.textContent());
-      expect(text).toContain(words(brandSlug));
-      expect(text).toContain(words(citySlug));
+      // Whole words, not substrings: "viking" must not pass on "vikings", nor a city on a longer name.
+      const asWord = s => new RegExp('(^|[^a-z0-9])' + words(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])');
+      expect(text).toMatch(asWord(brandSlug));
+      expect(text).toMatch(asWord(citySlug));
       expect(await area.locator('a[href="tel:+19496295365"]').count()).toBeGreaterThan(0);
       expect(await area.locator('a[href$="contact.html"]').count()).toBeGreaterThan(0);
     });

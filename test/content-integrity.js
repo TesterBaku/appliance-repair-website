@@ -3290,7 +3290,12 @@ if (run('img-dimensions')) {
       // Site-absolute ("/images/…") resolves from the repo root; everything
       // else resolves relative to the HTML file's OWN directory, matching
       // srcset-width and every other file-resolving check in this file.
-      const resolved = src.startsWith('/') ? path.join(root, src.slice(1)) : path.resolve(fileDir, src);
+      // A browser drops ?query and #fragment and percent-decodes the path before fetching, so do
+      // the same before touching the disk (no such src exists today; this keeps a future
+      // `photo.jpg?v=2` or `my%20photo.jpg` from being reported as missing).
+      let filePart = src.split(/[?#]/)[0];
+      try { filePart = decodeURIComponent(filePart); } catch (e) { /* malformed escape: keep as written */ }
+      const resolved = filePart.startsWith('/') ? path.join(root, filePart.slice(1)) : path.resolve(fileDir, filePart);
 
       if (!fs.existsSync(resolved)) {
         issues.push(`[IMG-DIMENSIONS] ${p}:${lineNo} — ${src} does not exist on disk (resolved to ${rel(resolved)}).`);
