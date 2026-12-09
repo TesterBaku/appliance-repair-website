@@ -1297,7 +1297,7 @@ if (run('article-mobile-chrome')) {
     const content = fs.readFileSync(filePath, 'utf8');
     checked['article-mobile-chrome'].files++;
     if (!/\.nav-cta\s*\{\s*display:\s*none/.test(content)) {
-      issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing ".nav-cta { display: none }" at ≤768px (header Book button not hidden on mobile; header crams). See .claude/skills/mobile-design/SKILL.md.`);
+      issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing ".nav-cta { display: none }" at ≤768px (header Request button not hidden on mobile; header crams). See .claude/skills/mobile-design/SKILL.md.`);
     }
     if (!/class="sticky-mobile-bar"/.test(content)) {
       issues.push(`[MOBILE-CHROME] ${rel(filePath)} — missing the sticky-mobile-bar (mobile Call/Request CTA). See .claude/skills/mobile-design/SKILL.md.`);

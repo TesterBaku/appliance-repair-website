@@ -119,7 +119,7 @@ test.describe('Homepage (index.html)', () => {
     expect(href).toMatch(/^tel:/);
   });
 
-  test('sticky book button links to contact', async ({ page }) => {
+  test('sticky Request button links to contact', async ({ page }) => {
     const href = await page.locator('.sticky-book').getAttribute('href');
     expect(href).toMatch(/contact/);
   });
@@ -1082,9 +1082,9 @@ for (const name of V2_PAGES) {
       const bar = page.locator('.sticky-mobile-bar');
       await expect(bar).toBeVisible();
       await expect(bar.locator('a.sticky-call[href="tel:+19496295365"]')).toBeVisible();
-      const book = bar.locator('a.sticky-book[href="contact.html"]');
-      await expect(book).toBeVisible();
-      expect((await book.textContent()).trim()).toBe('Request Repair');
+      const request = bar.locator('a.sticky-book[href="contact.html"]');
+      await expect(request).toBeVisible();
+      expect((await request.textContent()).trim()).toBe('Request Repair');
     });
   });
 }
@@ -3994,7 +3994,7 @@ test.describe('Regression: mobile nav drawer focus trap (P6-57)', () => {
 // its own copy of the main-drawer rule, and that copy was missed on the first pass of the
 // PR that introduced the filled button (the critique caught it; no test did). The homepage
 // stays in the list as a representative of the main family. Articles lead with Call
-// (filled) and follow with Book (outline), matching the sticky bar.
+// (filled) and follow with Request (outline), matching the sticky bar.
 test.describe('Regression: drawer CTA weight and order', () => {
   const FILLED = 'rgb(204, 61, 18)';
   const MAIN = ['/index.html', '/pages/services.html', '/pages/appliance-repair-irvine-ca.html'];
@@ -4792,8 +4792,8 @@ for (const { brand, file } of BRAND_HUBS) {
     test('nav has phone link and Request CTA', async ({ page }) => {
       const phoneLinks = await hrefs(page, '.nav-phone, a[href^="tel:"]');
       expect(phoneLinks.some(h => h && h.includes('9496295365'))).toBe(true);
-      const bookHref = await page.locator('a.nav-cta').getAttribute('href');
-      expect(bookHref).toMatch(/contact/);
+      const requestHref = await page.locator('a.nav-cta').getAttribute('href');
+      expect(requestHref).toMatch(/contact/);
     });
 
     test('nav hamburger button and drawer present', async ({ page }) => {
@@ -5049,11 +5049,11 @@ for (const { brand, file } of BRAND_HUBS) {
       await expect(page.locator('.sticky-mobile-bar')).toBeAttached();
     });
 
-    test('sticky bar has call and book links', async ({ page }) => {
+    test('sticky bar has call and request links', async ({ page }) => {
       const callHref = await page.locator('.sticky-call').getAttribute('href');
       expect(callHref).toMatch(/^tel:/);
-      const bookHref = await page.locator('.sticky-book').getAttribute('href');
-      expect(bookHref).toMatch(/contact/);
+      const requestHref = await page.locator('.sticky-book').getAttribute('href');
+      expect(requestHref).toMatch(/contact/);
     });
 
     test('sticky bar visible on mobile, hidden on desktop', async ({ page }) => {
