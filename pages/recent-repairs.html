@@ -51,6 +51,7 @@
     /* Filters */
     .filters-bar { background: var(--surface); border-bottom: 1px solid var(--border-subtle); padding: 16px 24px; position: sticky; top: 53px; z-index: 50; }   /* 53px = the fixed .nav (52px .nav-inner + 1px border, shared.css); at 70px a 17px strip of scrolled content showed between nav and bar */
     .filters-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .rr-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .filter-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
     .chip { background: transparent; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 5px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; color: var(--text-sub); cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
@@ -92,7 +93,7 @@
     .gallery-grid.pair-row .repair-card.pair-b { grid-column: 4 / span 2; }
     .card-photo { width: 100%; height: 240px; object-fit: cover; display: block; }
     .card-body { padding: 18px 20px 22px; }
-    .card-pill { display: inline-block; font-size: 10px; font-weight: 700; color: var(--brand-text); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+    .card-pill { display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand-text); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
     .card-title { font-size: 15px; font-weight: 700; color: var(--text-primary); line-height: 1.3; margin-bottom: 6px; }
     .card-location { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; }
     .card-caption { font-size: 13px; color: #666; line-height: 1.65; }
@@ -1487,7 +1488,7 @@
     <!-- HERO -->
     <section class="rr-hero">
       <div style="max-width:680px;margin:0 auto;">
-        <div style="font-size:11px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;">Real Work, Real Photos</div>
+        <div style="font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;">Real Work, Real Photos</div>
         <h1>Recent Repairs in Orange County<br>and Nearby Communities</h1>
         <p>Photos from our technician's repair and maintenance visits. Browse by appliance or brand to see work in Orange County and nearby communities.</p>
       </div>
@@ -1502,8 +1503,8 @@
     <!-- FILTERS -->
     <div class="filters-bar" role="search" aria-label="Filter repairs by type or brand">
       <div class="filters-inner">
-        <div class="filter-row">
-          <span class="filter-label">Appliance:</span>
+        <div class="filter-row" role="group" aria-labelledby="filter-label-appliance">
+          <span class="filter-label" id="filter-label-appliance">Appliance:</span>
           <button class="chip active" data-filter="appliance" data-value="all">All</button>
           <button class="chip" data-filter="appliance" data-value="range">Range</button>
           <button class="chip" data-filter="appliance" data-value="oven">Oven</button>
@@ -1516,8 +1517,8 @@
           <button class="chip" data-filter="appliance" data-value="freezer">Freezer</button>
           <button class="chip" data-filter="appliance" data-value="vent-hood">Vent Hood</button>
         </div>
-        <div class="filter-row">
-          <span class="filter-label">Brand:</span>
+        <div class="filter-row" role="group" aria-labelledby="filter-label-brand">
+          <span class="filter-label" id="filter-label-brand">Brand:</span>
           <button class="chip active" data-filter="brand" data-value="all">All</button>
           <button class="chip" data-filter="brand" data-value="wolf">Wolf</button>
           <button class="chip" data-filter="brand" data-value="sub-zero">Sub-Zero</button>
@@ -1545,6 +1546,7 @@
           <button class="chip" data-filter="brand" data-value="magic-chef">Magic Chef</button>
         </div>
       </div>
+      <p class="rr-sr-only" id="filter-result-status" role="status"></p>
     </div>
 
     <!-- GALLERY -->
@@ -3498,6 +3500,8 @@
       const cityStatus = document.getElementById('city-status');
       const cityText = document.getElementById('city-status-text');
       const cityClear = document.getElementById('city-clear');
+      const resultStatus = document.getElementById('filter-result-status');
+      let announce = false;
 
       // ?city=newport-beach,corona-del-mar : keep only well-formed slugs that some card carries.
       let cities = [];
@@ -3549,6 +3553,12 @@
           lastVisible.classList.add('pair-b');
         }
         if (empty) empty.classList.toggle('visible', visible === 0);
+        // Chip-driven results only; the city line and the empty state are live regions already.
+        if (resultStatus) {
+          resultStatus.textContent = (announce && cities.length === 0 && visible > 0)
+            ? visible + (visible === 1 ? ' repair shown' : ' repairs shown')
+            : '';
+        }
         if (cityStatus && cityText) {
           cityStatus.hidden = cities.length === 0;
           if (cities.length) {
@@ -3637,15 +3647,16 @@
 
       chips.forEach(function (chip) {
         const group = chip.dataset.filter;
-        if (chip.classList.contains('active')) chip.setAttribute('aria-pressed', 'true');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false');
         chip.addEventListener('click', function () {
           document.querySelectorAll('.filters-bar .chip[data-filter="' + group + '"]').forEach(function (c) {
             c.classList.remove('active');
-            c.removeAttribute('aria-pressed');
+            c.setAttribute('aria-pressed', 'false');
           });
           chip.classList.add('active');
           chip.setAttribute('aria-pressed', 'true');
           active[group] = chip.dataset.value;
+          announce = true;
           apply();
           revealEmpty();
         });
