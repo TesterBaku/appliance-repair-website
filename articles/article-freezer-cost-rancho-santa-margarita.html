@@ -116,11 +116,12 @@
          then ran about 800px tall, so on phones each row becomes a card with the header as a label. */
       .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
       .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .cost-table tr { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
+      .cost-table tr { padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
       .cost-table tr:last-child { border-bottom: none; }
       .cost-table td { padding: 4px 0; border-bottom: none; }
       .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
       .cost-table td:not(:first-child) { padding-top: 8px; }
+      .cost-table td:nth-child(2) { font-size: 16px; font-weight: 700; color: #111; }
       .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
     }
   
@@ -508,44 +509,44 @@
 
       <h2>Typical Freezer Repair Prices in Rancho Santa Margarita</h2>
 
-      <table class="cost-table">
-        <thead>
-        <tr>
-          <th scope="col">Problem Area</th>
-          <th scope="col">Typical Cost</th>
-          <th scope="col">What You Usually Notice</th>
+      <table class="cost-table" role="table">
+        <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Problem Area</th>
+          <th scope="col" role="columnheader">Typical Cost</th>
+          <th scope="col" role="columnheader">What You Usually Notice</th>
         </tr>
         </thead>
-        <tbody>
-        <tr>
-          <td data-label="Problem Area">Door gasket or simple airflow fix</td>
-          <td data-label="Typical Cost">$150-$220</td>
-          <td data-label="What You Usually Notice">Frost around the door, soft food near the front, excess runtime</td>
+        <tbody role="rowgroup">
+        <tr role="row">
+          <td role="cell" data-label="Problem Area">Door gasket or simple airflow fix</td>
+          <td role="cell" data-label="Typical Cost">$150-$220</td>
+          <td role="cell" data-label="What You Usually Notice">Frost around the door, soft food near the front, excess runtime</td>
         </tr>
-        <tr>
-          <td data-label="Problem Area">Thermostat or temperature control</td>
-          <td data-label="Typical Cost">$170-$260</td>
-          <td data-label="What You Usually Notice">Inconsistent temperature, freezer too warm or too cold</td>
+        <tr role="row">
+          <td role="cell" data-label="Problem Area">Thermostat or temperature control</td>
+          <td role="cell" data-label="Typical Cost">$170-$260</td>
+          <td role="cell" data-label="What You Usually Notice">Inconsistent temperature, freezer too warm or too cold</td>
         </tr>
-        <tr>
-          <td data-label="Problem Area">Defrost heater or defrost sensor</td>
-          <td data-label="Typical Cost">$180-$320</td>
-          <td data-label="What You Usually Notice">Back wall frost, fan blocked by ice, slow warming over time</td>
+        <tr role="row">
+          <td role="cell" data-label="Problem Area">Defrost heater or defrost sensor</td>
+          <td role="cell" data-label="Typical Cost">$180-$320</td>
+          <td role="cell" data-label="What You Usually Notice">Back wall frost, fan blocked by ice, slow warming over time</td>
         </tr>
-        <tr>
-          <td data-label="Problem Area">Evaporator fan motor</td>
-          <td data-label="Typical Cost">$220-$340</td>
-          <td data-label="What You Usually Notice">Compressor runs but cold air does not circulate properly</td>
+        <tr role="row">
+          <td role="cell" data-label="Problem Area">Evaporator fan motor</td>
+          <td role="cell" data-label="Typical Cost">$220-$340</td>
+          <td role="cell" data-label="What You Usually Notice">Compressor runs but cold air does not circulate properly</td>
         </tr>
-        <tr>
-          <td data-label="Problem Area">Main control or relay issue</td>
-          <td data-label="Typical Cost">$240-$380</td>
-          <td data-label="What You Usually Notice">Erratic cycling, no restart, clicking without steady cooling</td>
+        <tr role="row">
+          <td role="cell" data-label="Problem Area">Main control or relay issue</td>
+          <td role="cell" data-label="Typical Cost">$240-$380</td>
+          <td role="cell" data-label="What You Usually Notice">Erratic cycling, no restart, clicking without steady cooling</td>
         </tr>
-        <tr>
-          <td data-label="Problem Area">Compressor or sealed-system repair</td>
-          <td data-label="Typical Cost">$400-$700+</td>
-          <td data-label="What You Usually Notice">Runs but will not hold temperature, weak cooling, refrigerant inefficiency</td>
+        <tr role="row">
+          <td role="cell" data-label="Problem Area">Compressor or sealed-system repair</td>
+          <td role="cell" data-label="Typical Cost">$400-$700+</td>
+          <td role="cell" data-label="What You Usually Notice">Runs but will not hold temperature, weak cooling, refrigerant inefficiency</td>
         </tr>
       </tbody>
       </table>
