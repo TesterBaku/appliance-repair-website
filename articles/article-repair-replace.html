@@ -158,13 +158,16 @@
          an inner scroll then hid column 4. Stack each row as a card with the header as a label. */
       .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
       .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .cost-table tr { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+      .cost-table tr { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; display: flex; flex-direction: column; }
       .cost-table tr:last-child { border-bottom: none; }
       .cost-table td { padding: 4px 0; border-bottom: none; }
-      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
+      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; order: -2; }
+      .cost-table td:nth-child(3) { order: -1; }
+      .cost-table td:not(:first-child) { padding-top: 8px; }
       .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .decision-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
       .article-wrap { padding: 40px 16px 60px; }
     }
 

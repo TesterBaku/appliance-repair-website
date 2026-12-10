@@ -112,10 +112,16 @@
       .article-wrap { padding: 34px 16px 60px; }
       .related-grid { grid-template-columns: 1fr; }
       .inline-cta { padding: 24px 20px; }
-      /* The 3-column cost table needed 336px at a 320px viewport (page scrolled sideways,
-         measured 2026-12-10); smaller type and tighter cell padding fit it inside the 288px column. */
-      .cost-table { font-size: 13px; }
-      .cost-table th, .cost-table td { padding: 10px 6px; line-height: 1.4; }
+      /* The 3-column cost table needed 336px at a 320px viewport (page scrolled sideways) and
+         then ran about 800px tall, so on phones each row becomes a card with the header as a label. */
+      .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
+      .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .cost-table tr { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
+      .cost-table tr:last-child { border-bottom: none; }
+      .cost-table td { padding: 4px 0; border-bottom: none; }
+      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
+      .cost-table td:not(:first-child) { padding-top: 8px; }
+      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
     }
   
     /* NAV DROPDOWN */
@@ -498,8 +504,6 @@
 
     <div class="article-body">
 
-      <p>Search results for this topic are surprisingly unhelpful. Instead of clear local repair guidance, the first page often fills with retail listings and freezer buying guides. That creates a good SEO gap for a local cost guide because the real search intent is commercial: people in Rancho Santa Margarita want to know whether a service call is likely to cost $150, $300, or something high enough that replacement should be on the table.</p>
-
       <p>The honest answer is that freezer repairs cluster into tiers. A door seal, thermostat, or defrost issue is usually manageable. A fan motor or control problem sits in the middle. Compressor and sealed-system work is where prices jump. Knowing which symptom belongs to which tier helps you decide quickly whether it is a repair-first situation or a replace-and-move-on conversation.</p>
 
       <h2>Typical Freezer Repair Prices in Rancho Santa Margarita</h2>
@@ -514,34 +518,34 @@
         </thead>
         <tbody>
         <tr>
-          <td>Door gasket or simple airflow fix</td>
-          <td>$150-$220</td>
-          <td>Frost around the door, soft food near the front, excess runtime</td>
+          <td data-label="Problem Area">Door gasket or simple airflow fix</td>
+          <td data-label="Typical Cost">$150-$220</td>
+          <td data-label="What You Usually Notice">Frost around the door, soft food near the front, excess runtime</td>
         </tr>
         <tr>
-          <td>Thermostat or temperature control</td>
-          <td>$170-$260</td>
-          <td>Inconsistent temperature, freezer too warm or too cold</td>
+          <td data-label="Problem Area">Thermostat or temperature control</td>
+          <td data-label="Typical Cost">$170-$260</td>
+          <td data-label="What You Usually Notice">Inconsistent temperature, freezer too warm or too cold</td>
         </tr>
         <tr>
-          <td>Defrost heater or defrost sensor</td>
-          <td>$180-$320</td>
-          <td>Back wall frost, fan blocked by ice, slow warming over time</td>
+          <td data-label="Problem Area">Defrost heater or defrost sensor</td>
+          <td data-label="Typical Cost">$180-$320</td>
+          <td data-label="What You Usually Notice">Back wall frost, fan blocked by ice, slow warming over time</td>
         </tr>
         <tr>
-          <td>Evaporator fan motor</td>
-          <td>$220-$340</td>
-          <td>Compressor runs but cold air does not circulate properly</td>
+          <td data-label="Problem Area">Evaporator fan motor</td>
+          <td data-label="Typical Cost">$220-$340</td>
+          <td data-label="What You Usually Notice">Compressor runs but cold air does not circulate properly</td>
         </tr>
         <tr>
-          <td>Main control or relay issue</td>
-          <td>$240-$380</td>
-          <td>Erratic cycling, no restart, clicking without steady cooling</td>
+          <td data-label="Problem Area">Main control or relay issue</td>
+          <td data-label="Typical Cost">$240-$380</td>
+          <td data-label="What You Usually Notice">Erratic cycling, no restart, clicking without steady cooling</td>
         </tr>
         <tr>
-          <td>Compressor or sealed-system repair</td>
-          <td>$400-$700+</td>
-          <td>Runs but will not hold temperature, weak cooling, refrigerant inefficiency</td>
+          <td data-label="Problem Area">Compressor or sealed-system repair</td>
+          <td data-label="Typical Cost">$400-$700+</td>
+          <td data-label="What You Usually Notice">Runs but will not hold temperature, weak cooling, refrigerant inefficiency</td>
         </tr>
       </tbody>
       </table>
