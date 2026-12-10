@@ -5638,6 +5638,85 @@ for (const url of MOBILE_OCCLUSION_PAGES) {
   });
 }
 
+// ── No sideways scroll at 320px, every served page ────────────────────────────
+// 375px is the width the checks above use, but small phones (iPhone SE 1st gen,
+// older Androids) are 320px wide, and two pages scrolled sideways there while passing
+// cleanly at 375 (found 2026-12-10): the freezer RSM cost table, and a long reference
+// URL on repair-replace. Most of this site's traffic is phones, so this is a gate.
+//
+// It opens every served page (root index.html, pages/**, articles/*) at 320x800,
+// derived from the filesystem so a new page is covered with no spec edit, skipping
+// redirect stubs (<meta http-equiv="refresh">). Every <details> is opened and every
+// .faq-item gets class "open" first, so content hidden in a closed disclosure is
+// measured too. It collects EVERY offender and fails once at the end, naming the
+// widest unclipped element, so a single run lists everything to fix.
+//
+// What it does not catch: the page in its open-disclosure state only. No hover
+// states, open nav drawer or dropdown, lightbox, form error states, or anything
+// that appears after a click. Viewport height is fixed at 800, so a height-dependent
+// layout is not explored. No baseline file: the tree is expected to stay clean.
+const OVERFLOW_320 = { width: 320, height: 800 };
+
+test('mobile 320px: no page scrolls sideways, site-wide', async ({ page }) => {
+  test.setTimeout(600000);                       // one navigation per page in the repo
+  const repoRoot = path.join(__dirname, '..');
+  const urls = collectPageUrls(repoRoot, repoRoot)
+    .filter(u => u === '/index.html' || u.startsWith('/pages/') || u.startsWith('/articles/'))
+    .filter(u => !/http-equiv\s*=\s*["']?refresh/i.test(fs.readFileSync(path.join(repoRoot, u), 'utf8')))
+    .sort();
+  expect(urls.length, 'no .html pages found to sweep').toBeGreaterThan(50);
+
+  await page.setViewportSize(OVERFLOW_320);
+  const failures = [];
+
+  for (const url of urls) {
+    await page.goto(url, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts && document.fonts.ready);
+    await page.evaluate(() => {
+      document.querySelectorAll('details').forEach(d => { d.open = true; });
+      document.querySelectorAll('.faq-item').forEach(f => f.classList.add('open'));
+    });
+    await page.waitForTimeout(200);
+
+    const r = await page.evaluate(() => {
+      const root = document.documentElement;
+      const over = root.scrollWidth - root.clientWidth;
+      if (over <= 0) return { over };
+      const vw = root.clientWidth;
+      let worst = null;
+      for (const el of document.querySelectorAll('body *')) {
+        const cs = getComputedStyle(el);
+        if (cs.position === 'fixed' || cs.display === 'none') continue;
+        const b = el.getBoundingClientRect();
+        if (b.width <= 0 || b.right <= vw) continue;
+        // Skip anything with a clipping/scrolling ancestor below <body>: it cannot widen the page.
+        let clipped = false;
+        for (let a = el.parentElement; a && a !== document.body && a !== root; a = a.parentElement) {
+          if (getComputedStyle(a).overflowX !== 'visible') { clipped = true; break; }
+        }
+        if (clipped) continue;
+        // Leaf only: a wide child makes every ancestor wide too; report the cause, not the chain.
+        if ([...el.children].some(c => c.getBoundingClientRect().right > vw && getComputedStyle(c).position !== 'fixed')) continue;
+        if (!worst || b.right > worst.right) {
+          worst = {
+            el: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''),
+            right: Math.round(b.right),
+            text: (el.textContent || '').trim().slice(0, 30),
+          };
+        }
+      }
+      return { over, vw, worst };
+    });
+
+    if (r.over > 0) {
+      failures.push(`${url}: scrolls ${r.over}px past the ${r.vw}px viewport. Widest unclipped element: ` +
+        (r.worst ? `${r.worst.el} (right edge ${r.worst.right}px, "${r.worst.text}")` : 'none found (likely a clipped or pseudo-element cause)'));
+    }
+  }
+
+  expect(failures, failures.join('\n')).toEqual([]);
+});
+
 // ── Mobile hero H1 size, at 375px ─────────────────────────────────────────────
 // Most articles carry `h1 { font-size: 28px !important; }` inside their inline
 // @media (max-width: 768px) block, capping the hero heading on a phone. A dozen
