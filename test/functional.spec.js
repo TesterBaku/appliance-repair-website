@@ -49,19 +49,18 @@ test.describe('Homepage (index.html)', () => {
     expect(href).toMatch(/contact/);
   });
 
-  // The homepage is on the v2 template. Its page buttons read "Request a Service" (recorded
-  // exception in DESIGN.md section 7, owner 2026-11-12, reconfirmed 2026-12-08); the stamped
-  // header, drawer, footer and sticky bar keep "Request a Repair" / "Request Repair".
+  // The homepage is on the v2 template. Its page buttons read "Request a Repair", like the
+  // stamped header, drawer and footer (the sticky bar reads "Request Repair").
   test('homepage uses the v2 template: facts, hero actions, reviews', async ({ page }) => {
     await expect(page.locator('main.v2')).toHaveCount(1);
     await expect(page.locator('section.v2-facts li')).toHaveCount(4);
     const hero = page.locator('section.v2-hero');
     await expect(hero.locator('a[href^="tel:"]')).toHaveCount(1);
     const request = hero.locator('a.v2-btn--ghost');
-    await expect(request).toHaveText('Request a Service');
+    await expect(request).toHaveText('Request a Repair');
     expect(await request.getAttribute('href')).toBe('pages/contact.html');
     const labels = await page.locator('main a.v2-btn').allTextContents();
-    expect(labels.map(t => t.trim()).filter(t => /request/i.test(t)).every(t => t === 'Request a Service')).toBe(true);
+    expect(labels.map(t => t.trim()).filter(t => /request/i.test(t)).every(t => t === 'Request a Repair')).toBe(true);
     await expect(page.locator('.v2-reviews .v2-review:not([hidden])')).toHaveCount(3);
     await expect(page.locator('.v2-reviews-more')).toHaveText('Show 6 more reviews');
   });
@@ -172,10 +171,10 @@ test.describe('Homepage (index.html)', () => {
     }
   });
 
-  // The tracker keys on link text, not destination, so the hero "Request a Service" link fires
+  // The tracker keys on link text, not destination, so the hero "Request a Repair" link fires
   // book_repair_click even though it leaves the page. Navigation is cancelled so the dataLayer
   // can be read afterwards; the analytics listener on document still runs.
-  test('the hero "Request a Service" CTA fires book_repair_click', async ({ page }) => {
+  test('the hero "Request a Repair" CTA fires book_repair_click', async ({ page }) => {
     await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
     await page.locator('.v2-hero-cta a.v2-btn--ghost').click();
     const fired = await page.evaluate(() =>
