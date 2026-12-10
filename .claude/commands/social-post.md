@@ -26,7 +26,7 @@ where `<job-id>` is the job's card id on `pages/recent-repairs.html` (for exampl
 `job-washer-lg-door-gasket-san-juan-capistrano`).
 
 Link target: the job's city page (`pages/appliance-repair-<city>-ca.html`). A city with no page links to
-the job's appliance hub instead (same rule as the photo workflow).
+the job's appliance hub instead (precedent: the Ladera Ranch job, PR #899).
 
 ## 1. Preflight (stop on any failure and tell the owner)
 
@@ -50,7 +50,10 @@ the job's appliance hub instead (same rule as the photo workflow).
 - **Instagram caption:** `<Brand> <appliance> in <City>, CA. <Outcome in the owner's words>.` then a blank
   line and 3 to 5 hashtags: city, brand, appliance repair, `#ApplianceRepair`, and the county tag used on
   earlier posts for that county (Orange County: `#OrangeCounty`). Five is Instagram's cap.
-- **Yelp caption:** the GBP body, unchanged (140-character field).
+- **Yelp caption:** the GBP body, unchanged. The caption field is limited to 140 characters (its counter
+  read 140 in the Yelp for Business upload dialog on 2026-12-10). If a GBP body is longer, put a
+  shorter caption for that job in the approval table for the owner to approve; never shorten Yelp text
+  after approval.
 - Never ask for a review on any platform, and never mention a customer.
 
 ## 3. Approval table (one message, then wait for the owner's yes)
