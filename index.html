@@ -44,6 +44,8 @@
 /* shared.css sets body to Inter, sans-serif; this stack adds the metric-matched fallbacks defined above, so a late Inter swap does not shift layout (CLS test). */
 body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-serif; }
 .v2 .faq-a p + p { margin-top: 10px; }
+.v2 .faq-group { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 32px 0 8px; }
+.v2 .faq-list > .faq-group:first-child { margin-top: 8px; }
   </style>
 
   <script type="application/ld+json">
@@ -126,15 +128,15 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         "name": "Do you charge a diagnostic fee, and how do I pay?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A $99 diagnostic fee is paid at the visit. If you approve the repair, the $99 is applied toward the total; if you decide not to proceed, it covers the visit. Same-day calls cost the same as standard appointments. If parts need to be ordered, we take a deposit for them, and the balance is due once the repair is done. We accept cash, checks, credit cards, tap to pay, Venmo, and Zelle, and we agree on payment arrangements with you before any work starts."
+          "text": "A $99 diagnostic fee is paid at the visit. If you approve the repair, the $99 is applied toward the total; if you decide not to proceed, it covers the visit. Same-day visits cost the same as standard appointments. If parts need to be ordered, we take a deposit for them, and the balance is due once the repair is done. We accept cash, checks, credit cards, tap to pay, Venmo, and Zelle, and we agree on payment arrangements with you before any work starts."
         }
       },
       {
         "@type": "Question",
-        "name": "Do you offer same-day appliance repair in Orange County?",
+        "name": "Do you offer discounts for seniors or returning customers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. When a technician is available, we schedule same-day service. Call us at (949) 629-5365 in the morning and we can often be there that afternoon. Availability varies by day, so calling early gives you the best chance."
+          "text": "Yes. Customers 60 and over and anyone who has previously booked a repair with us receive 20% off labor. The discount applies to the labor portion of the quote and cannot be combined with other promotions. We may ask for proof of age for the senior discount."
         }
       },
       {
@@ -147,18 +149,34 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       },
       {
         "@type": "Question",
-        "name": "How long does a repair take?",
+        "name": "Is it better to repair or replace a refrigerator?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most repairs are completed the same day. Complex repairs requiring special-order parts may take 1–3 additional days. Our technician will give you a time estimate after diagnosing the issue."
+          "text": "A good rule of thumb: if the repair cost is less than half the price of a comparable new fridge and the appliance is under 10 years old, repair is almost always the smarter call. We give you an honest diagnosis before any work starts so you can make that decision yourself."
         }
       },
       {
         "@type": "Question",
-        "name": "Do you offer discounts for seniors or returning customers?",
+        "name": "Do you offer same-day appliance repair in Orange County?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Customers 60 and over and anyone who has previously booked a repair with us receive 20% off labor. The discount applies to the labor portion of the quote and cannot be combined with other promotions. We may ask for proof of age for the senior discount."
+          "text": "Yes. When a technician is available, we schedule same-day service. Call us at (949) 629-5365 in the morning and we can often be there that afternoon. Availability varies by day, so calling early gives you the best chance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I book appliance repair online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Fill out our request form and a technician will reach out to confirm a time. You can also call us directly at (949) 629-5365 if you'd prefer to speak with someone right away."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a repair take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most repairs are completed in one visit. Complex repairs requiring special-order parts may take 1–3 additional days. Our technician will give you a time estimate after diagnosing the issue."
         }
       },
       {
@@ -190,15 +208,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         "name": "Do you repair Whirlpool dryers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Whirlpool dryers are among the most common appliances we repair. Heating element failures, broken belts, and faulty thermostats are the issues we see most; in most cases we carry the parts needed for a same-day fix."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is it better to repair or replace a refrigerator?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A good rule of thumb: if the repair cost is less than half the price of a comparable new fridge and the appliance is under 10 years old, repair is almost always the smarter call. We give you an honest diagnosis before any work starts so you can make that decision yourself."
+          "text": "Yes. Whirlpool dryers are among the most common appliances we repair. Heating element failures, broken belts, and faulty thermostats are the issues we see most; in most cases we carry the parts needed to fix it in one visit."
         }
       },
       {
@@ -211,18 +221,10 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       },
       {
         "@type": "Question",
-        "name": "Can I book appliance repair online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Fill out the contact form on our website and a technician will reach out to confirm a time. You can also call us directly at (949) 629-5365 if you'd prefer to speak with someone right away."
-        }
-      },
-      {
-        "@type": "Question",
         "name": "Do you serve cities in Los Angeles County?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Long Beach, Cerritos, La Mirada, Montebello, Santa Fe Springs, and Norwalk. Pico Rivera is about 16 miles from our Stanton base, so same-day appointments are available most weekdays."
+          "text": "Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Long Beach, Cerritos, La Mirada, Montebello, Santa Fe Springs, and Norwalk. Same-day visits are available there too."
         }
       },
       {
@@ -238,7 +240,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         "name": "Do you repair luxury brands like Sub-Zero and Viking in Los Angeles?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we run a premium-brand service covering Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day appointments are available when that schedule is open, and the diagnostic fee is a flat $99 credited toward the repair."
+          "text": "Yes. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we run a premium-brand service covering Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day visits are available, and the diagnostic fee is a flat $99 credited toward the repair."
         }
       }
     ]
@@ -620,14 +622,14 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       <div class="v2-hero-grid">
         <div>
           <h1 id="hero-title">Same-Day Appliance Repair in Orange County, CA</h1>
-          <p class="v2-hero-lead">Refrigerators, washers, dryers, dishwashers, ovens, and stoves. Fixed by licensed technicians, usually same day. Transparent pricing, 90-day parts / 30-day labor warranty on every repair.</p>
+          <p class="v2-hero-lead">Licensed technicians repair refrigerators, washers, dryers, dishwashers, ovens, and stoves. Flat $99 diagnostic, credited if you approve the repair, with a written quote before any work starts.</p>
           <a href="pages/testimonials.html" class="v2-rating" aria-label="5.0, 168 Google reviews, rated 5 out of 5">
             <span class="v2-stars" aria-hidden="true">★★★★★</span>
             <span>5.0 &middot; 168 Google reviews</span>
           </a>
           <div class="v2-hero-cta">
             <a href="tel:+19496295365" class="v2-btn"><svg class="v2-ico" aria-hidden="true"><use href="#v2-phone"/></svg>Call (949) 629-5365</a>
-            <a href="pages/contact.html" class="v2-btn v2-btn--ghost">Request a Service</a>
+            <a href="pages/contact.html" class="v2-btn v2-btn--ghost">Request a Repair</a>
           </div>
           <p class="v2-hero-note">Same-day service &middot; Mon–Sat, 8am–7pm</p>
         </div>
@@ -803,7 +805,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
           <span>5.0 &middot; 168 Google reviews</span>
         </a>
         <div class="v2-foot-actions">
-          <a class="v2-btn" href="pages/contact.html">Request a Service</a>
+          <a class="v2-btn" href="pages/contact.html">Request a Repair</a>
           <button type="button" class="v2-btn v2-btn--ghost v2-reviews-more" aria-expanded="false" hidden>Show more reviews</button>
           <a class="v2-btn v2-btn--ghost" href="pages/testimonials.html">Read all 168 reviews <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
         </div>
@@ -836,9 +838,9 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
   <section class="v2-sec v2-sec--ink" id="about" aria-labelledby="process-title">
     <div class="v2-wrap v2-split">
       <div>
-        <h2 id="process-title">Diagnosed First. Quoted Honestly. Fixed Today.</h2>
+        <h2 id="process-title">Diagnosed First. Quoted Honestly. Fixed Right.</h2>
         <p>A broken appliance doesn't wait for a good time. We send a licensed technician the same day you call, diagnose the problem before touching anything, and give you an honest quote. You decide whether to proceed. We service refrigerators, washers, dryers, dishwashers, ovens, and stoves across Orange County.</p>
-        <a href="pages/contact.html" class="v2-btn">Request a Service <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
+        <a href="pages/contact.html" class="v2-btn">Request a Repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
       </div>
       <ol class="v2-steps">
         <li><h3>Request</h3>Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> or submit the online form. Tell us the appliance type, brand, and the symptom you are seeing.</li>
@@ -851,13 +853,14 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
 
   <section class="v2-sec" aria-labelledby="pricing-title">
     <div class="v2-wrap v2-split">
-      <h2 id="pricing-title">Pricing &amp; Discounts</h2>
+      <h2 id="pricing-title">Pricing &amp; Payment</h2>
       <div>
         <ul class="v2-policy">
-          <li><strong>$99 diagnostic</strong>, applied toward your repair</li>
-          <li><strong>Same-day calls</strong> are not priced differently from standard appointments.</li>
+          <li><strong>$99 diagnostic</strong>, paid at the visit and applied toward your repair</li>
+          <li><strong>Parts deposit</strong> only if parts must be ordered; the balance is due when the repair is done</li>
+          <li><strong>Payment</strong> by cash, check, card, tap to pay, Venmo or Zelle</li>
+          <li><strong>Same-day visits</strong> cost the same as standard appointments</li>
           <li><strong>20% off labor</strong> for seniors 60+ &amp; returning customers</li>
-          <li><strong>Cash, check, card, tap to pay, Venmo or Zelle</strong>, with the final payment after the repair</li>
         </ul>
       </div>
     </div>
@@ -913,14 +916,16 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       </div>
       <div class="faq-list">
 
+        <h3 class="faq-group">Cost, payment and warranty</h3>
+
         <div class="faq-item open">
           <button class="faq-q" aria-expanded="true" aria-controls="faq-a-1">Do you charge a diagnostic fee, and how do I pay?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-1"><p>A $99 diagnostic fee is paid at the visit. If you approve the repair, the $99 is applied toward the total; if you decide not to proceed, it covers the visit. Same-day calls cost the same as standard appointments.</p> <p>If parts need to be ordered, we take a deposit for them, and the balance is due once the repair is done. We accept cash, checks, credit cards, tap to pay, Venmo, and Zelle, and we agree on payment arrangements with you before any work starts.</p></div>
+          <div class="faq-a" id="faq-a-1"><p>A $99 diagnostic fee is paid at the visit. If you approve the repair, the $99 is applied toward the total; if you decide not to proceed, it covers the visit. Same-day visits cost the same as standard appointments.</p> <p>If parts need to be ordered, we take a deposit for them, and the balance is due once the repair is done. We accept cash, checks, credit cards, tap to pay, Venmo, and Zelle, and we agree on payment arrangements with you before any work starts.</p></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">Do you offer same-day appliance repair in Orange County?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-2">Yes. When a technician is available, we schedule same-day service. Call us at <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> in the morning and we can often be there that afternoon. Availability varies by day, so calling early gives you the best chance.</div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">Do you offer discounts for seniors or returning customers?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-5">Yes. Customers 60 and over and anyone who has previously booked a repair with us receive 20% off labor. The discount applies to the labor portion of the quote and cannot be combined with other promotions. We may ask for proof of age for the senior discount.</div>
         </div>
 
         <div class="faq-item">
@@ -929,14 +934,28 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">How long does a repair take?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-4">Most repairs are completed the same day. Complex repairs requiring special-order parts may take 1–3 additional days. Our technician will give you a time estimate after diagnosing the issue.</div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-10">Is it better to repair or replace a refrigerator?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-10">A good rule of thumb: if the repair cost is less than half the price of a comparable new fridge and the appliance is under 10 years old, repair is almost always the smarter call. We give you an honest diagnosis before any work starts so you can make that decision yourself.</div>
+        </div>
+
+        <h3 class="faq-group">Booking and timing</h3>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">Do you offer same-day appliance repair in Orange County?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-2">Yes. When a technician is available, we schedule same-day service. Call us at <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> in the morning and we can often be there that afternoon. Availability varies by day, so calling early gives you the best chance.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">Do you offer discounts for seniors or returning customers?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-5">Yes. Customers 60 and over and anyone who has previously booked a repair with us receive 20% off labor. The discount applies to the labor portion of the quote and cannot be combined with other promotions. We may ask for proof of age for the senior discount.</div>
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-12">Can I book appliance repair online?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-12">Yes. Fill out our <a href="pages/contact.html">request form</a> and a technician will reach out to confirm a time. You can also call us directly at <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> if you'd prefer to speak with someone right away.</div>
         </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">How long does a repair take?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-4">Most repairs are completed in one visit. Complex repairs requiring special-order parts may take 1–3 additional days. Our technician will give you a time estimate after diagnosing the issue.</div>
+        </div>
+
+        <h3 class="faq-group">Appliances and brands</h3>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-a-6">What appliances do you repair?<span class="icon" aria-hidden="true">+</span></button>
@@ -955,13 +974,10 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-a-9">Do you repair Whirlpool dryers?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-9">Yes. Whirlpool dryers are among the most common appliances we repair. Heating element failures, broken belts, and faulty thermostats are the issues we see most; in most cases we carry the parts needed for a same-day fix.</div>
+          <div class="faq-a" id="faq-a-9">Yes. Whirlpool dryers are among the most common appliances we repair. Heating element failures, broken belts, and faulty thermostats are the issues we see most; in most cases we carry the parts needed to fix it in one visit.</div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-10">Is it better to repair or replace a refrigerator?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-10">A good rule of thumb: if the repair cost is less than half the price of a comparable new fridge and the appliance is under 10 years old, repair is almost always the smarter call. We give you an honest diagnosis before any work starts so you can make that decision yourself.</div>
-        </div>
+        <h3 class="faq-group">Service area</h3>
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-a-11">What cities in Orange County do you serve?<span class="icon" aria-hidden="true">+</span></button>
@@ -969,13 +985,8 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-12">Can I book appliance repair online?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-12">Yes. Fill out the contact form on our website and a technician will reach out to confirm a time. You can also call us directly at <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> if you'd prefer to speak with someone right away.</div>
-        </div>
-
-        <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-a-13">Do you serve cities in Los Angeles County?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-13">Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Long Beach, Cerritos, La Mirada, Montebello, Santa Fe Springs, and Norwalk. Pico Rivera is about 16 miles from our Stanton base, so same-day appointments are available most weekdays.</div>
+          <div class="faq-a" id="faq-a-13">Yes. Orange County is our primary service area, and we also serve nearby Los Angeles County Gateway Cities: Pico Rivera, Whittier, Downey, Long Beach, Cerritos, La Mirada, Montebello, Santa Fe Springs, and Norwalk. Same-day visits are available there too.</div>
         </div>
 
         <div class="faq-item">
@@ -985,7 +996,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
 
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false" aria-controls="faq-a-15">Do you repair luxury brands like Sub-Zero and Viking in Los Angeles?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-15">Yes. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we run a premium-brand service covering Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day appointments are available when that schedule is open, and the diagnostic fee is a flat $99 credited toward the repair.</div>
+          <div class="faq-a" id="faq-a-15">Yes. In four Los Angeles County cities, Beverly Hills, Santa Monica, Pasadena, and Manhattan Beach, we run a premium-brand service covering Sub-Zero, Viking, Wolf, Miele, Thermador, Dacor, DCS, and the Bosch premium lines. We have a technician based in Los Angeles, so same-day visits are available, and the diagnostic fee is a flat $99 credited toward the repair.</div>
         </div>
 
       </div>
@@ -1019,7 +1030,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         </div>
         <div class="v2-cta-actions">
           <a href="tel:+19496295365" class="v2-btn"><svg class="v2-ico" aria-hidden="true"><use href="#v2-phone"/></svg>Call (949) 629-5365</a>
-          <a href="pages/contact.html" class="v2-btn v2-btn--onink">Request a Service</a>
+          <a href="pages/contact.html" class="v2-btn v2-btn--onink">Request a Repair</a>
           <small>Mon–Sat, 8am–7pm</small>
         </div>
       </div>
