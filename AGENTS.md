@@ -333,6 +333,7 @@ Every new `.html` page needs the `G-TSFHKJ6ZEK` gtag loader as the first child o
 - `/test`: the three test commands: `npm test` + `npm run screenshot` + `npm run test:functional`. Run it only when CI is unavailable or for a targeted local check, not to repeat a CI run; the merge evidence is CI "Validate site" green on the PR's head commit.
 - `/impeccable` — design quality tool. Required before any PR that touches HTML or CSS. Fix all FAIL items before opening the PR. See `.agents/skills/impeccable/` for full documentation.
 - `/visual-review` — Playwright MCP-driven deep visual check at desktop + mobile viewports, scoped to touched pages by default. Use after `/test` for any visual/CSS work; auto-invoked by `/seo-hub` Phase 5.
+- `/social-post`: publish live job photos as posts, one job per morning at 8:00 AM Pacific: GBP (scheduled, Learn more with a GA4 tracking tag), Instagram (scheduled) and Yelp (photo with caption). Runs only when the owner asks, and publishes only after the owner approves the batch table. Platform rules: `.claude/skills/gbp-platform-policy/SKILL.md`.
 - `/new-content` — lightweight scaffolder for a single article, hub page, or static page (no research, no test loop — use when you just need a stub)
 
 ### Workflow Library — cross-agent portability
