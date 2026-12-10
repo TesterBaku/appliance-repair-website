@@ -43,6 +43,7 @@
 @font-face { font-family: 'Inter Fallback Roboto'; font-weight: 600 900; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); size-adjust: 108.5%; ascent-override: 89.29%; descent-override: 22.23%; line-gap-override: 0%; }
 /* shared.css sets body to Inter, sans-serif; this stack adds the metric-matched fallbacks defined above, so a late Inter swap does not shift layout (CLS test). */
 body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-serif; }
+.v2 .faq-a p + p { margin-top: 10px; }
   </style>
 
   <script type="application/ld+json">
@@ -59,6 +60,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
     "email": "info@fixappliancesfast.com",
     "image": "https://fixappliancesfast.com/images/hero-homepage.jpg",
     "priceRange": "$$",
+    "paymentAccepted": "Cash, Check, Credit Card, Contactless (tap to pay), Venmo, Zelle",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "10832 Asbury Avenue",
@@ -121,10 +123,10 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Do you charge a service call or diagnostic fee?",
+        "name": "Do you charge a diagnostic fee, and how do I pay?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A $99 diagnostic fee covers the technician's visit. If you approve the repair, the $99 is applied toward the total. If you decide not to proceed, the $99 covers the visit. Same-day calls are not priced differently from standard appointments."
+          "text": "A $99 diagnostic fee is paid at the visit. If you approve the repair, the $99 is applied toward the total; if you decide not to proceed, it covers the visit. Same-day calls cost the same as standard appointments. If parts need to be ordered, we take a deposit for them, and the balance is due once the repair is done. We accept cash, checks, credit cards, tap to pay, Venmo, and Zelle, and we agree on payment arrangements with you before any work starts."
         }
       },
       {
@@ -855,6 +857,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
           <li><strong>$99 diagnostic</strong>, applied toward your repair</li>
           <li><strong>Same-day calls</strong> are not priced differently from standard appointments.</li>
           <li><strong>20% off labor</strong> for seniors 60+ &amp; returning customers</li>
+          <li><strong>Cash, check, card, tap to pay, Venmo or Zelle</strong>, with the final payment after the repair</li>
         </ul>
       </div>
     </div>
@@ -911,8 +914,8 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       <div class="faq-list">
 
         <div class="faq-item open">
-          <button class="faq-q" aria-expanded="true" aria-controls="faq-a-1">Do you charge a service call or diagnostic fee?<span class="icon" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a-1">A $99 diagnostic fee covers the technician's visit. If you approve the repair, the $99 is applied toward the total. If you decide not to proceed, the $99 covers the visit. Same-day calls are not priced differently from standard appointments.</div>
+          <button class="faq-q" aria-expanded="true" aria-controls="faq-a-1">Do you charge a diagnostic fee, and how do I pay?<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a-1"><p>A $99 diagnostic fee is paid at the visit. If you approve the repair, the $99 is applied toward the total; if you decide not to proceed, it covers the visit. Same-day calls cost the same as standard appointments.</p> <p>If parts need to be ordered, we take a deposit for them, and the balance is due once the repair is done. We accept cash, checks, credit cards, tap to pay, Venmo, and Zelle, and we agree on payment arrangements with you before any work starts.</p></div>
         </div>
 
         <div class="faq-item">
