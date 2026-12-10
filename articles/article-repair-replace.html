@@ -157,14 +157,15 @@
       /* The 4-column cost-table pushed the page sideways at 375px (504px, measured 2026-08-03), and
          an inner scroll then hid column 4. Stack each row as a card with the header as a label. */
       .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
+      .cost-table { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
       .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .cost-table tr { padding: 14px 16px; border-bottom: 1px solid #e5e7eb; display: flex; flex-direction: column; }
-      .cost-table tr:last-child { border-bottom: none; }
+      .cost-table tr { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+      .cost-table tr:last-child { margin-bottom: 0; }
       .cost-table td { padding: 4px 0; border-bottom: none; }
-      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; order: -2; }
-      .cost-table td:nth-child(3) { order: -1; font-size: 16px; font-weight: 700; color: #111; }
+      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
+      .cost-table td:nth-child(2) { font-size: 18px; font-weight: 700; color: #111; }
       .cost-table td:not(:first-child) { padding-top: 8px; }
-      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .decision-grid { grid-template-columns: 1fr; }
       .related-grid { grid-template-columns: 1fr; }
@@ -716,64 +717,64 @@
         <thead role="rowgroup">
           <tr role="row">
             <th scope="col" role="columnheader">Appliance</th>
-            <th scope="col" role="columnheader">Common failure</th>
             <th scope="col" role="columnheader">Typical OC repair cost</th>
+            <th scope="col" role="columnheader">Common failure</th>
             <th scope="col" role="columnheader">Consider replacing when</th>
           </tr>
         </thead>
         <tbody role="rowgroup">
         <tr role="row">
           <td role="cell" data-label="Appliance">Refrigerator (standard)</td>
-          <td role="cell" data-label="Common failure">Defrost timer, ice maker module, fan motor</td>
           <td role="cell" data-label="Typical OC repair cost">$200&ndash;$450</td>
+          <td role="cell" data-label="Common failure">Defrost timer, ice maker module, fan motor</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Refrigerator (Sub-Zero / Viking / Thermador)</td>
-          <td role="cell" data-label="Common failure">Drain tube clog, fan motor, gasket</td>
           <td role="cell" data-label="Typical OC repair cost">$250&ndash;$700</td>
+          <td role="cell" data-label="Common failure">Drain tube clog, fan motor, gasket</td>
           <td role="cell" data-label="Consider replacing when">Compare the written repair estimate with a current replacement-and-installation quote for the exact model and opening</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Washing machine</td>
-          <td role="cell" data-label="Common failure">Drain pump, door latch, inlet valve</td>
           <td role="cell" data-label="Typical OC repair cost">$150&ndash;$350</td>
+          <td role="cell" data-label="Common failure">Drain pump, door latch, inlet valve</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Dryer (electric)</td>
-          <td role="cell" data-label="Common failure">Heating element, thermal fuse, drum belt</td>
           <td role="cell" data-label="Typical OC repair cost">$120&ndash;$280</td>
+          <td role="cell" data-label="Common failure">Heating element, thermal fuse, drum belt</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Dryer (gas)</td>
-          <td role="cell" data-label="Common failure">Igniter, gas valve coils, thermal fuse</td>
           <td role="cell" data-label="Typical OC repair cost">$150&ndash;$320</td>
+          <td role="cell" data-label="Common failure">Igniter, gas valve coils, thermal fuse</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Dishwasher</td>
-          <td role="cell" data-label="Common failure">Drain pump, inlet valve, control panel</td>
           <td role="cell" data-label="Typical OC repair cost">$150&ndash;$320</td>
+          <td role="cell" data-label="Common failure">Drain pump, inlet valve, control panel</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Oven / Stove</td>
-          <td role="cell" data-label="Common failure">Bake element, igniter, control board</td>
           <td role="cell" data-label="Typical OC repair cost">$150&ndash;$420</td>
+          <td role="cell" data-label="Common failure">Bake element, igniter, control board</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Microwave (built-in)</td>
-          <td role="cell" data-label="Common failure">Magnetron, door switch, diode</td>
           <td role="cell" data-label="Typical OC repair cost">$150&ndash;$280</td>
+          <td role="cell" data-label="Common failure">Magnetron, door switch, diode</td>
           <td role="cell" data-label="Consider replacing when">Compare the repair estimate with the current replacement-and-installation cost for the appliance type</td>
         </tr>
         <tr role="row">
           <td role="cell" data-label="Appliance">Wine cooler</td>
-          <td role="cell" data-label="Common failure">Thermostat, fan, compressor</td>
           <td role="cell" data-label="Typical OC repair cost">$200&ndash;$500</td>
+          <td role="cell" data-label="Common failure">Thermostat, fan, compressor</td>
           <td role="cell" data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         </tbody>

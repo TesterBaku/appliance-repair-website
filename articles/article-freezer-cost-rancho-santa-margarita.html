@@ -115,14 +115,15 @@
       /* The 3-column cost table needed 336px at a 320px viewport (page scrolled sideways) and
          then ran about 800px tall, so on phones each row becomes a card with the header as a label. */
       .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
+      .cost-table { background: none; border: 0; box-shadow: none; border-radius: 0; }
       .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .cost-table tr { padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
-      .cost-table tr:last-child { border-bottom: none; }
+      .cost-table tr { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+      .cost-table tr:last-child { margin-bottom: 0; }
       .cost-table td { padding: 4px 0; border-bottom: none; }
       .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
       .cost-table td:not(:first-child) { padding-top: 8px; }
-      .cost-table td:nth-child(2) { font-size: 16px; font-weight: 700; color: #111; }
-      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+      .cost-table td:nth-child(2) { font-size: 18px; font-weight: 700; color: #111; }
+      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
     }
   
     /* NAV DROPDOWN */
