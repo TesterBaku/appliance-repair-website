@@ -113,8 +113,9 @@
       .related-grid { grid-template-columns: 1fr; }
       .inline-cta { padding: 24px 20px; }
       /* The 3-column cost table needed 336px at a 320px viewport (page scrolled sideways,
-         measured 2026-12-10); tighter cell padding lets it fit the column on small phones. */
-      .cost-table th, .cost-table td { padding: 10px 8px; }
+         measured 2026-12-10); smaller type and tighter cell padding fit it inside the 288px column. */
+      .cost-table { font-size: 13px; }
+      .cost-table th, .cost-table td { padding: 10px 6px; line-height: 1.4; }
     }
   
     /* NAV DROPDOWN */
@@ -504,11 +505,14 @@
       <h2>Typical Freezer Repair Prices in Rancho Santa Margarita</h2>
 
       <table class="cost-table">
+        <thead>
         <tr>
-          <th>Problem Area</th>
-          <th>Typical Cost</th>
-          <th>What You Usually Notice</th>
+          <th scope="col">Problem Area</th>
+          <th scope="col">Typical Cost</th>
+          <th scope="col">What You Usually Notice</th>
         </tr>
+        </thead>
+        <tbody>
         <tr>
           <td>Door gasket or simple airflow fix</td>
           <td>$150-$220</td>
@@ -539,6 +543,7 @@
           <td>$400-$700+</td>
           <td>Runs but will not hold temperature, weak cooling, refrigerant inefficiency</td>
         </tr>
+      </tbody>
       </table>
       <p class="cost-table-note"><em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em> The $99 diagnostic fee is applied toward the repair if you proceed.</p>
 
