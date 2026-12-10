@@ -143,6 +143,17 @@
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
       .article-wrap { padding: 36px 16px 60px; }
+      /* The 3-column cost-table fit 320px with zero slack (CI measured 321px). Stack each row as a card with the header as a label, as on article-repair-replace. */
+      .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
+      .cost-table { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+      .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .cost-table tr { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+      .cost-table tr:last-child { margin-bottom: 0; }
+      .cost-table td { padding: 4px 0; border-bottom: none; }
+      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
+      .cost-table td:nth-child(2) { font-size: 18px; font-weight: 700; color: #111; }
+      .cost-table td:not(:first-child) { padding-top: 8px; }
+      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
       .related-grid { grid-template-columns: 1fr; }
       .inline-cta a.cta-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       /* P6-62 tap targets: the footer phone + email links are the site's primary conversion path and rendered 15px tall. */
@@ -633,59 +644,59 @@
 
       <p>These are the ranges we see most often in OC homes. Use them as a reference when evaluating a quote from any service provider.</p>
 
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>Repair</th>
-            <th>Typical OC cost range</th>
-            <th>Notes</th>
+      <table class="cost-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Repair</th>
+            <th scope="col" role="columnheader">Typical OC cost range</th>
+            <th scope="col" role="columnheader">Notes</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Service call / diagnostic (credited toward repair if you proceed)</td>
-            <td>$95&ndash;$150</td>
-            <td>Our fee is $99 flat</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Repair">Service call / diagnostic (credited toward repair if you proceed)</td>
+            <td role="cell" data-label="Typical OC cost range">$95&ndash;$150</td>
+            <td role="cell" data-label="Notes">Our fee is $99 flat</td>
           </tr>
-          <tr>
-            <td>Condenser coil cleaning</td>
-            <td>$100&ndash;$200</td>
-            <td>Often done during the service call</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Condenser coil cleaning</td>
+            <td role="cell" data-label="Typical OC cost range">$100&ndash;$200</td>
+            <td role="cell" data-label="Notes">Often done during the service call</td>
           </tr>
-          <tr>
-            <td>Door gasket replacement</td>
-            <td>$250&ndash;$450</td>
-            <td>Higher for Sub-Zero column doors with integrated panels</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Door gasket replacement</td>
+            <td role="cell" data-label="Typical OC cost range">$250&ndash;$450</td>
+            <td role="cell" data-label="Notes">Higher for Sub-Zero column doors with integrated panels</td>
           </tr>
-          <tr>
-            <td>Defrost system (heater, thermostat, or timer)</td>
-            <td>$300&ndash;$600</td>
-            <td>Often combined with evaporator cleaning</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Defrost system (heater, thermostat, or timer)</td>
+            <td role="cell" data-label="Typical OC cost range">$300&ndash;$600</td>
+            <td role="cell" data-label="Notes">Often combined with evaporator cleaning</td>
           </tr>
-          <tr>
-            <td>Evaporator fan motor</td>
-            <td>$400&ndash;$750</td>
-            <td>Labor-intensive on some integrated models</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Evaporator fan motor</td>
+            <td role="cell" data-label="Typical OC cost range">$400&ndash;$750</td>
+            <td role="cell" data-label="Notes">Labor-intensive on some integrated models</td>
           </tr>
-          <tr>
-            <td>Condenser fan motor</td>
-            <td>$350&ndash;$650</td>
-            <td>Common failure on Sub-Zero 700 and Pro 48 series</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Condenser fan motor</td>
+            <td role="cell" data-label="Typical OC cost range">$350&ndash;$650</td>
+            <td role="cell" data-label="Notes">Common failure on Sub-Zero 700 and Pro 48 series</td>
           </tr>
-          <tr>
-            <td>Electronic control board</td>
-            <td>$600&ndash;$1,400</td>
-            <td>Miele and Sub-Zero boards can be at the high end</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Electronic control board</td>
+            <td role="cell" data-label="Typical OC cost range">$600&ndash;$1,400</td>
+            <td role="cell" data-label="Notes">Miele and Sub-Zero boards can be at the high end</td>
           </tr>
-          <tr>
-            <td>Ice maker module</td>
-            <td>$250&ndash;$500</td>
-            <td>Thermador and Sub-Zero ice makers vary widely by series</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Ice maker module</td>
+            <td role="cell" data-label="Typical OC cost range">$250&ndash;$500</td>
+            <td role="cell" data-label="Notes">Thermador and Sub-Zero ice makers vary widely by series</td>
           </tr>
-          <tr>
-            <td>Sealed-system / compressor replacement</td>
-            <td>$1,200&ndash;$2,400</td>
-            <td>Requires EPA Section 608 certification; most repairs are worth it given replacement costs</td>
+          <tr role="row">
+            <td role="cell" data-label="Repair">Sealed-system / compressor replacement</td>
+            <td role="cell" data-label="Typical OC cost range">$1,200&ndash;$2,400</td>
+            <td role="cell" data-label="Notes">Requires EPA Section 608 certification; most repairs are worth it given replacement costs</td>
           </tr>
         </tbody>
       </table>
