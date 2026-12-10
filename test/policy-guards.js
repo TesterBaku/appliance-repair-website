@@ -36,6 +36,17 @@
  *                      exactly `null` / `undefined` (trimmed, case-insensitive). An answer that merely
  *                      contains the word "null" in a sentence passes. Catches a template or script
  *                      that wrote a missing value into an answer (Norco warranty FAQ, 2026-12).
+ *   unlinked-phone     the business number (949) 629-5365, in any format, must not appear in visible text
+ *                      outside an <a> element (JSON-LD, meta and alt text are out of scope). Scans every
+ *                      live page plus partials/*.html. One exact exception, PHONE_LABEL_ALLOW:
+ *                      pages/contact.html prints it once as the label of its own tel: button (owner,
+ *                      2026-12-09); any other count there still fails.
+ *   dead-link          every <a> has an href that is present, non-empty, not exactly `#` and not
+ *                      `javascript:`. In-page anchors such as `#main` are fine. Same scope.
+ *   booking-control    a <button> labelled like a booking ask (request repair, book, schedule, call now/us)
+ *                      must be type="submit" inside a <form>; and no element other than a, button or
+ *                      input may carry a button class (btn, btn-*, sticky-call, sticky-book, nav-cta).
+ *                      Same scope.
  *   search-index       pagefind-entry.json page_count equals the tracked articles/article-*.html count
  *                      (pure function searchIndexCheck, self-tested).
  *   required-files     robots.txt, sitemap.xml, llms.txt exist and are tracked (pure function
@@ -145,6 +156,20 @@ function elementsWithClass(html, className) {
   return out;
 }
 
+// Business number in any common format: (949) 629-5365, 949-629-5365, 949.629.5365, 9496295365.
+const PHONE_RE = /(?:\(\s*949\s*\)|\b949)[\s.\-]?629[\s.\-]?5365\b/g;
+
+// Exact count of plain (unlinked) numbers a page may print. pages/contact.html: the "Call CTA" box
+// prints the number as its label directly above its own tel: "Call Us Now" button (owner-accepted
+// 2026-12-09). Any other count on that page, or any plain number elsewhere, fails.
+const PHONE_LABEL_ALLOW = { 'pages/contact.html': 1 };
+
+// A <button> with one of these labels is a booking control and must submit a form.
+const BOOKING_LABEL_RE = /\b(request (a )?repair|book|schedule|call (now|us))\b/i;
+
+// Classes that style an element as a button; on anything but a/button/input it has no link.
+const BUTTON_CLASS_RE = /^(btn([-_][\w-]+)?|sticky-call|sticky-book|nav-cta)$/;
+
 // ---------- matchers: (relPath, content) -> array of violation strings ----------
 
 const matchers = {
@@ -216,6 +241,78 @@ const matchers = {
     return bad;
   },
 
+  'unlinked-phone': (rel, content) => {
+    if (!rel.endsWith('.html')) return [];
+    const text = decodeEntities(stripInert(content).replace(/<a\b[\s\S]*?<\/a\s*>/gi, ' ').replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim();
+    const hits = [];
+    const re = new RegExp(PHONE_RE.source, 'g');
+    let m;
+    while ((m = re.exec(text))) hits.push(`phone number printed without a tel: link: ...${snippet(text, m)}...`);
+    const allowed = PHONE_LABEL_ALLOW[rel] || 0;
+    if (hits.length === allowed) return [];
+    if (allowed) hits.push(`allowance for ${rel} is ${allowed} plain number(s) but ${hits.length} found; update PHONE_LABEL_ALLOW in test/policy-guards.js`);
+    return hits;
+  },
+
+  'dead-link': (rel, content) => {
+    if (!rel.endsWith('.html')) return [];
+    const clean = stripInert(content);
+    const bad = [];
+    const re = /<a\b[^>]*>/gi;
+    let m;
+    while ((m = re.exec(clean))) {
+      let href = attrValue(m[0], 'href');
+      if (href === null) {
+        const u = /\shref\s*=\s*([^\s>"']+)/i.exec(m[0]);
+        href = u ? u[1] : null;
+      }
+      const v = href === null ? '' : href.trim();
+      if (v !== '' && v !== '#' && !/^javascript:/i.test(v)) continue;
+      const after = clean.slice(m.index + m[0].length);
+      const end = after.search(/<\/a\s*>/i);
+      const label = decodeEntities((end < 0 ? after.slice(0, 200) : after.slice(0, end)).replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 50);
+      bad.push(`<a> with href=${href === null || v === '' ? (href === null ? 'missing' : '""') : v} goes nowhere: "${label}"`);
+    }
+    return bad;
+  },
+
+  'booking-control': (rel, content) => {
+    if (!rel.endsWith('.html')) return [];
+    const clean = stripInert(content);
+    const bad = [];
+    const forms = [];
+    const formRe = /<form\b[^>]*>[\s\S]*?<\/form\s*>/gi;
+    let f;
+    while ((f = formRe.exec(clean))) forms.push([f.index, f.index + f[0].length]);
+    // (a) booking-labelled <button> must be a submit button inside a form.
+    const btnRe = /<button\b([^>]*)>([\s\S]*?)<\/button\s*>/gi;
+    let m;
+    while ((m = btnRe.exec(clean))) {
+      const label = decodeEntities(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      if (!BOOKING_LABEL_RE.test(label)) continue;
+      // FAQ accordion toggles are questions ("Can I book online?"), not booking controls.
+      if (/(^|\s)faq-q(\s|$)/.test(attrValue(m[0], 'class') || '')) continue;
+      const type = (attrValue(m[0], 'type') || '').trim().toLowerCase();
+      const inForm = forms.some(([s, e]) => m.index > s && m.index < e);
+      if (type !== 'submit' || !inForm) bad.push(`<button> "${label.slice(0, 50)}" goes nowhere (needs type="submit" inside a <form>)`);
+    }
+    // (b) button-styled element that is not a link, button or input.
+    const openRe = /<([a-zA-Z][\w-]*)\b([^>]*)>/g;
+    while ((m = openRe.exec(clean))) {
+      const tag = m[1].toLowerCase();
+      if (tag === 'a' || tag === 'button' || tag === 'input') continue;
+      const cls = (attrValue(m[0], 'class') || '').split(/\s+/).filter(Boolean);
+      const hit = cls.find((c) => BUTTON_CLASS_RE.test(c));
+      if (hit) bad.push(`<${tag}> styled as a button (class "${hit}") but is not a link`);
+    }
+    return bad;
+  },
+
   'canonical': (rel, content) => {
     if (isStub(content)) return [];
     const tags = (content.replace(/<!--[\s\S]*?-->/g, ' ').match(/<link\b[^>]*>/gi) || []).filter((t) => /rel\s*=\s*["']canonical["']/i.test(t));
@@ -272,6 +369,18 @@ const fixtures = {
     bad: ['pages/a.html', '<link rel="canonical" href="https://fixappliancesfast.com/pages/b.html">'],
     good: ['pages/a.html', '<link rel="canonical" href="https://fixappliancesfast.com/pages/a.html">'],
   },
+  'unlinked-phone': {
+    bad: ['x.html', '<p>Call (949) 629-5365 today</p>'],
+    good: ['x.html', '<p>Call <a href="tel:+19496295365">(949) 629-5365</a></p><script type="application/ld+json">{"text":"Call (949) 629-5365"}</script>'],
+  },
+  'dead-link': {
+    bad: ['x.html', '<a>Request a Repair</a>'],
+    good: ['x.html', '<a href="#main">Skip</a><a href="tel:+19496295365">Call</a>'],
+  },
+  'booking-control': {
+    bad: ['x.html', '<button class="x">Request a Repair</button>'],
+    good: ['x.html', '<form action="/f"><button type="submit">Request a Repair</button></form><button>Send another request</button><button class="faq-q">How much does a service call cost?</button>'],
+  },
 };
 
 // Extra cases beyond one bad/good pair per matcher: [matcher, rel, content, shouldFlag, label].
@@ -297,6 +406,27 @@ const cases = [
   ['faq-answer-placeholder', 'x.html', '<script type="application/ld+json">{"mainEntity":[{"acceptedAnswer":{"text":"A null reading means the sensor failed."}}]}</script>', false, 'JSON-LD answer containing the word null'],
   ['canonical', 'pages/a.html', '<!-- <link rel="canonical" href="https://fixappliancesfast.com/pages/b.html"> --><link rel="canonical" href="https://fixappliancesfast.com/pages/a.html">', false, 'commented canonical ignored'],
   ['canonical', 'pages/a.html', '<!-- <link rel="canonical" href="https://fixappliancesfast.com/pages/a.html"> -->', true, 'only a commented canonical'],
+  ['unlinked-phone', 'x.html', '<p>Call 949-629-5365</p>', true, 'dashed number'],
+  ['unlinked-phone', 'x.html', '<p>Call 949.629.5365</p>', true, 'dotted number'],
+  ['unlinked-phone', 'x.html', '<p>Call 9496295365</p>', true, 'bare digits'],
+  ['unlinked-phone', 'x.html', '<meta name="description" content="Call (949) 629-5365">', false, 'number only in meta description'],
+  ['unlinked-phone', 'x.html', '<a href="tel:+19496295365"><span>(949)</span> <span>629-5365</span></a>', false, 'number in an a with nested spans'],
+  ['unlinked-phone', 'pages/contact.html', '<div>(949) 629-5365</div><a href="tel:+19496295365">Call Us Now</a>', false, 'contact.html single allowed label'],
+  ['unlinked-phone', 'pages/contact.html', '<div>(949) 629-5365</div><p>or 949-629-5365</p>', true, 'contact.html two plain numbers'],
+  ['unlinked-phone', 'pages/contact.html', '<a href="tel:+19496295365">Call Us Now</a>', true, 'contact.html allowance not used'],
+  ['dead-link', 'x.html', '<a href="#">x</a>', true, 'href="#"'],
+  ['dead-link', 'x.html', '<a href="">x</a>', true, 'empty href'],
+  ['dead-link', 'x.html', '<a href="javascript:void(0)">x</a>', true, 'javascript: href'],
+  ['dead-link', 'x.html', '<a href="JavaScript:void(0)">x</a>', true, 'JavaScript: href, mixed case'],
+  ['dead-link', 'x.html', '<a href="#cost-table">Costs</a>', false, 'in-page anchor'],
+  ['dead-link', 'x.html', '<abbr title="x">AC</abbr><article>y</article>', false, 'abbr and article are not anchors'],
+  ['booking-control', 'x.html', '<span class="btn-primary">Request a Repair</span>', true, 'span styled btn-primary'],
+  ['booking-control', 'x.html', '<div class="sticky-book">Request Repair</div>', true, 'div styled sticky-book'],
+  ['booking-control', 'x.html', '<form><button type="button">Book now</button></form>', true, 'booking button not submit'],
+  ['booking-control', 'x.html', '<button>Send another request</button>', false, 'Send another request is not a booking label'],
+  ['booking-control', 'x.html', '<button class="faq-q">How much does a service call cost?</button>', false, 'service call in a faq button'],
+  ['booking-control', 'x.html', '<button class="faq-q" aria-expanded="false">Can I book appliance repair online?</button>', false, 'faq accordion question containing book'],
+  ['booking-control', 'x.html', '<div class="sticky-mobile-bar"><a class="btn-primary" href="/c">Request Repair</a></div>', false, 'btn on a link, sticky-mobile-bar container'],
 ];
 
 function selfTest() {
@@ -366,6 +496,12 @@ function main() {
   run('no-tailwind', all.filter((f) => isHtml(f) || f.endsWith('.css') || f === 'package.json'), matchers['no-tailwind']);
   run('canonical', pagesHtml.filter((f) => !f.startsWith('test/') && liveHtml(f)), matchers['canonical']);
   run('faq-answer-placeholder', pagesHtml.filter((f) => !f.startsWith('test/') && liveHtml(f) && !/<meta[^>]+name\s*=\s*["']robots["'][^>]*noindex/i.test(read(f))), matchers['faq-answer-placeholder']);
+
+  // Links and booking controls: every page plus partials/ (footer and nav are stamped from there).
+  const linkFiles = all.filter((f) => isHtml(f) && !f.startsWith('test/') && liveHtml(f));
+  run('unlinked-phone', linkFiles, matchers['unlinked-phone']);
+  run('dead-link', linkFiles, matchers['dead-link']);
+  run('booking-control', linkFiles, matchers['booking-control']);
 
   // search-index
   const articles = all.filter((f) => /^articles\/article-.*\.html$/.test(f));
