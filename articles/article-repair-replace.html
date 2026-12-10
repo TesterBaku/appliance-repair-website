@@ -104,8 +104,7 @@
     .references-block li:last-child { margin-bottom: 0; }
     /* A source URL used as link text cannot break, so it pushed the page 5px sideways at 320px
        (measured 2026-12-10). Let long link text wrap anywhere inside the references list. */
-    .references-block a { overflow-wrap: anywhere; }
-    .references-block a { color: #aa3210; text-decoration: none; font-weight: 500; }
+    .references-block a { color: #aa3210; text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
     .references-block a:hover { text-decoration: underline; }
 
     /* DATA CALLOUT */
@@ -155,10 +154,15 @@
          display:inline, which additionally hid them from the tap-target sweep. */
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
-      /* A wide cost-table pushed the whole page sideways at 375px (measured 504px against a
-         375px viewport). Scroll the table inside its own box rather than the document, per
-         the horizontal-overflow rule in .claude/rules/mobile-design.md. Measured 2026-08-03. */
-      .cost-table { display: block; overflow-x: auto; }
+      /* The 4-column cost-table pushed the page sideways at 375px (504px, measured 2026-08-03), and
+         an inner scroll then hid column 4. Stack each row as a card with the header as a label. */
+      .cost-table, .cost-table tbody, .cost-table tr, .cost-table td { display: block; }
+      .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .cost-table tr { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+      .cost-table tr:last-child { border-bottom: none; }
+      .cost-table td { padding: 4px 0; border-bottom: none; }
+      .cost-table td:first-child { font-size: 15px; font-weight: 700; color: #111; }
+      .cost-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .decision-grid { grid-template-columns: 1fr; }
       .article-wrap { padding: 40px 16px 60px; }
@@ -708,66 +712,66 @@
       <table class="cost-table">
         <thead>
           <tr>
-            <th>Appliance</th>
-            <th>Common failure</th>
-            <th>Typical OC repair cost</th>
-            <th>Consider replacing when</th>
+            <th scope="col">Appliance</th>
+            <th scope="col">Common failure</th>
+            <th scope="col">Typical OC repair cost</th>
+            <th scope="col">Consider replacing when</th>
           </tr>
         </thead>
         <tbody>
         <tr>
-          <td>Refrigerator (standard)</td>
-          <td>Defrost timer, ice maker module, fan motor</td>
-          <td>$200&ndash;$450</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Refrigerator (standard)</td>
+          <td data-label="Common failure">Defrost timer, ice maker module, fan motor</td>
+          <td data-label="Typical OC repair cost">$200&ndash;$450</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr>
-          <td>Refrigerator (Sub-Zero / Viking / Thermador)</td>
-          <td>Drain tube clog, fan motor, gasket</td>
-          <td>$250&ndash;$700</td>
-          <td>Compare the written repair estimate with a current replacement-and-installation quote for the exact model and opening</td>
+          <td data-label="Appliance">Refrigerator (Sub-Zero / Viking / Thermador)</td>
+          <td data-label="Common failure">Drain tube clog, fan motor, gasket</td>
+          <td data-label="Typical OC repair cost">$250&ndash;$700</td>
+          <td data-label="Consider replacing when">Compare the written repair estimate with a current replacement-and-installation quote for the exact model and opening</td>
         </tr>
         <tr>
-          <td>Washing machine</td>
-          <td>Drain pump, door latch, inlet valve</td>
-          <td>$150&ndash;$350</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Washing machine</td>
+          <td data-label="Common failure">Drain pump, door latch, inlet valve</td>
+          <td data-label="Typical OC repair cost">$150&ndash;$350</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr>
-          <td>Dryer (electric)</td>
-          <td>Heating element, thermal fuse, drum belt</td>
-          <td>$120&ndash;$280</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Dryer (electric)</td>
+          <td data-label="Common failure">Heating element, thermal fuse, drum belt</td>
+          <td data-label="Typical OC repair cost">$120&ndash;$280</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr>
-          <td>Dryer (gas)</td>
-          <td>Igniter, gas valve coils, thermal fuse</td>
-          <td>$150&ndash;$320</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Dryer (gas)</td>
+          <td data-label="Common failure">Igniter, gas valve coils, thermal fuse</td>
+          <td data-label="Typical OC repair cost">$150&ndash;$320</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr>
-          <td>Dishwasher</td>
-          <td>Drain pump, inlet valve, control panel</td>
-          <td>$150&ndash;$320</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Dishwasher</td>
+          <td data-label="Common failure">Drain pump, inlet valve, control panel</td>
+          <td data-label="Typical OC repair cost">$150&ndash;$320</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr>
-          <td>Oven / Stove</td>
-          <td>Bake element, igniter, control board</td>
-          <td>$150&ndash;$420</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Oven / Stove</td>
+          <td data-label="Common failure">Bake element, igniter, control board</td>
+          <td data-label="Typical OC repair cost">$150&ndash;$420</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         <tr>
-          <td>Microwave (built-in)</td>
-          <td>Magnetron, door switch, diode</td>
-          <td>$150&ndash;$280</td>
-          <td>Compare the repair estimate with the current replacement-and-installation cost for the appliance type</td>
+          <td data-label="Appliance">Microwave (built-in)</td>
+          <td data-label="Common failure">Magnetron, door switch, diode</td>
+          <td data-label="Typical OC repair cost">$150&ndash;$280</td>
+          <td data-label="Consider replacing when">Compare the repair estimate with the current replacement-and-installation cost for the appliance type</td>
         </tr>
         <tr>
-          <td>Wine cooler</td>
-          <td>Thermostat, fan, compressor</td>
-          <td>$200&ndash;$500</td>
-          <td>Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
+          <td data-label="Appliance">Wine cooler</td>
+          <td data-label="Common failure">Thermostat, fan, compressor</td>
+          <td data-label="Typical OC repair cost">$200&ndash;$500</td>
+          <td data-label="Consider replacing when">Repair estimate approaches replacement-and-installation cost, or required parts are unavailable</td>
         </tr>
         </tbody>
       </table>
