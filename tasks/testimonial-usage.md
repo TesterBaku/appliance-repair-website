@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-12-09** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-12** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -15,14 +15,14 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 142 |
-| On exactly 1 hub (1 free slot each) | 37 |
-| On exactly 2 hubs (at cap) | 101 |
+| Distinct reviews currently on >=1 hub | 143 |
+| On exactly 1 hub (1 free slot each) | 39 |
+| On exactly 2 hubs (at cap) | 100 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **37** |
-| Approx. new city hubs supportable @ 3/hub | **~12** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **39** |
+| Approx. new city hubs supportable @ 3/hub | **~13** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 37 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 39 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -52,6 +52,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Daniel Rojas | dcs-hub |
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
+| George Mendoza | garden-grove |
 | Javier Tellez | maytag-hub |
 | Jeff C | san-juan-capistrano |
 | Jeff Lane Songs | kitchenaid-hub |
@@ -67,6 +68,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Michele Ohanian | ge-hub |
 | Naoki MacInnes | wine-cooler-repair-hub |
 | Olga Garcia | maytag-hub |
+| Roger Antonie | viking-pico-rivera |
 | Satara Armstrong Charlson | viking-hub |
 | Sonny Todorovich | dishwasher-repair-cost-hub |
 | Stacey Etnire | washer-repair-cost-hub |
@@ -115,7 +117,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Ernesto Ruiz | montebello, placentia |
 | Frank Rokhideh | ge-hub, oven-repair-cost-hub |
 | George | kenmore-hub, miele-hub |
-| George Mendoza | garden-grove, oven-stove-repair-hub |
 | Gina Kim | los-alamitos, san-clemente |
 | Greg Schnabel | costa-mesa, miele-hub |
 | Henry Lo | brea, la-mirada |
@@ -160,11 +161,11 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Reuben Johnson | la-mirada, samsung-hub |
 | Richard Vincent | dacor-hub, oven-stove-repair-hub |
 | Robert Clemmons | mission-viejo, dishwasher-repair-hub |
-| Roger Antonie | la-habra, viking-pico-rivera |
 | Rosalyn Darling | corona, refrigerator-repair-hub |
 | Russell Kadota | laguna-beach, washer-repair-hub |
 | Sam Sippl | riverside, garbage-disposal-repair-hub |
 | Shawne King | cost-hub, cypress |
+| Shayne Li | la-habra, oven-stove-repair-hub |
 | Steph WW | lg-hub, maytag-hub |
 | Stephen Stephen | cerritos, cypress |
 | Steve D | newport-beach, viking-pico-rivera |
