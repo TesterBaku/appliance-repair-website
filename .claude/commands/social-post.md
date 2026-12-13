@@ -85,8 +85,17 @@ content** and set the date and 8:00 AM; share. Never press Escape in this dialog
 **Yelp, all jobs now.** biz.yelp.com > **Photos and Videos**; `file_upload` on the hidden file input; type
 the caption; **Upload**. Yelp shows "Your photo has been uploaded."
 
-The scheduling date pickers on GBP and Instagram were seen but not yet used (2026-12-10). On the first
-run, confirm which time zone each picker uses before setting 8:00 AM, and record what you found here.
+**Scheduler time zones (first used 2026-12-12).** Both pickers use the browser's local time zone; on this
+machine that is America/Los_Angeles, so 8:00 AM in the picker is 8:00 AM Pacific. Check it with
+`Intl.DateTimeFormat().resolvedOptions().timeZone` in the page if the machine changes.
+- GBP: the Date field takes typed `MM/DD/YYYY`; Time is a 30-minute list (pick "8:00 AM"). No zone label
+  is shown. After posting, the posts list reads "Scheduled <Mon DD>".
+- Instagram: Date opens a calendar; Time is three spinbuttons (Hours, Minutes, AM PM) that default to the
+  current local time. Type `08`, `00`, `A` and read the spinbuttons back before pressing **Schedule**.
+  Instagram confirms "Your post has been scheduled."
+
+The owner may set his own dates for a batch (for example one job today and one on Monday); his dates
+win over the one-job-per-morning default.
 
 ## 5. Verify and record
 
