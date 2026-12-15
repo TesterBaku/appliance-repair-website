@@ -78,4 +78,75 @@ function validateManifest(manifest, { photoDir }) {
   return errors;
 }
 
-module.exports = { TIMING, LIMITS, loadManifest, durationOf, validateManifest };
+const FPS = 30;
+const ZOOM_END = 1.04;
+
+// Build the ffmpeg argument list for one Short. Every file goes in as its own `-i` argument and
+// the filter graph refers to inputs by index only: the user folder holds an apostrophe
+// (C:\Users\Rufat's\...), which breaks paths written inside a filter string.
+function ffmpegArgs({ group, photoDir, overlays, width: W, height: H, music, out }) {
+  const total = durationOf(group);
+  const args = ['-y', '-hide_banner', '-loglevel', 'error'];
+  const still = (file, seconds) => args.push('-loop', '1', '-framerate', String(FPS), '-t', String(seconds), '-i', file);
+
+  still(overlays.title, TIMING.title); // input 0
+  group.photos.forEach((photo, i) => {
+    args.push('-i', path.join(photoDir, `${photo.file}.jpg`)); // single frame, zoompan makes the motion
+    still(overlays.captions[i], TIMING.photo);
+  });
+  still(overlays.end, TIMING.end);
+  const endIndex = 1 + group.photos.length * 2;
+  if (music) args.push('-i', music);
+  else args.push('-f', 'lavfi', '-t', String(total), '-i', `anullsrc=r=44100:cl=stereo`);
+  const audioIndex = endIndex + 1;
+
+  const frames = Math.round(TIMING.photo * FPS);
+  const card = (index, label) => `[${index}:v]scale=${W}:${H},setsar=1,format=yuv420p[${label}]`;
+  const parts = [card(0, 'title')];
+  const segments = ['[title]'];
+  group.photos.forEach((_, i) => {
+    const p = 1 + i * 2;
+    parts.push(
+      `[${p}:v]split=2[bg${i}][fg${i}]`,
+      `[bg${i}]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=24:2[bgb${i}]`,
+      `[fg${i}]scale=${W}:${H}:force_original_aspect_ratio=decrease:flags=lanczos[fgs${i}]`,
+      `[bgb${i}][fgs${i}]overlay=(W-w)/2:(H-h)/2,` +
+        `zoompan=z='1+${(ZOOM_END - 1).toFixed(2)}*on/${frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'` +
+        `:d=${frames}:s=${W}x${H}:fps=${FPS}[z${i}]`,
+      `[z${i}][${p + 1}:v]overlay=0:0:shortest=1,setsar=1,format=yuv420p[v${i}]`,
+    );
+    segments.push(`[v${i}]`);
+  });
+  parts.push(card(endIndex, 'end'));
+  segments.push('[end]');
+  parts.push(`${segments.join('')}concat=n=${segments.length}:v=1:a=0[vout]`);
+  if (music) {
+    parts.push(`[${audioIndex}:a]atrim=0:${total},afade=t=out:st=${total - 1}:d=1,volume=-18dB[aout]`);
+  }
+
+  args.push('-filter_complex', parts.join(';'), '-map', '[vout]', '-map', music ? '[aout]' : `${audioIndex}:a`);
+  args.push('-r', String(FPS), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-b:a', '160k');
+  args.push('-t', String(total), '-movflags', '+faststart', out);
+  return args;
+}
+
+// Rendered MP4s must never land in the repo (repo-hygiene fails files over 5 MB).
+function resolveOutDir(dir, repoRoot) {
+  const resolved = dir ? path.resolve(dir) : path.resolve(repoRoot, '..', 'social-video');
+  const rel = path.relative(path.resolve(repoRoot), resolved);
+  if (rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel))) {
+    throw new Error(`output folder ${resolved} is inside the repo; choose a folder outside it`);
+  }
+  return resolved;
+}
+
+function findFfmpeg(env = process.env) {
+  const { spawnSync } = require('node:child_process');
+  const probe = spawnSync('ffmpeg', ['-version'], { env, encoding: 'utf8' });
+  if (probe.error || probe.status !== 0) throw new Error('ffmpeg not found on PATH (install it, e.g. winget install Gyan.FFmpeg)');
+  return 'ffmpeg';
+}
+
+module.exports = {
+  TIMING, LIMITS, loadManifest, durationOf, validateManifest, ffmpegArgs, resolveOutDir, findFfmpeg,
+};

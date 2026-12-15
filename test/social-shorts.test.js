@@ -124,3 +124,110 @@ test('loadManifest reads groups from disk', () => {
   fs.writeFileSync(file, JSON.stringify({ groups: [group()] }));
   assert.equal(lib.loadManifest(file).groups[0].id, 'dryer-not-heating');
 });
+
+// ---- Task 3: rendering helpers ----
+const { escapeHtml } = require('../scripts/social/render-overlays.js');
+
+function renderInput(overrides = {}) {
+  const photoDir = "C:\\Users\\Rufat's\\x";
+  return {
+    group: group(),
+    photoDir,
+    overlays: {
+      title: "C:\\Users\\Rufat's\\o\\title.png",
+      captions: [0, 1, 2].map((i) => `C:\\Users\\Rufat's\\o\\cap-${i}.png`),
+      end: "C:\\Users\\Rufat's\\o\\end.png",
+    },
+    width: 1080,
+    height: 1920,
+    out: "C:\\Users\\Rufat's\\out\\dryer.mp4",
+    ...overrides,
+  };
+}
+
+test('escapeHtml escapes & < > \' "', () => {
+  assert.equal(escapeHtml(`Tom & Jerry's <b>"x"</b>`), 'Tom &amp; Jerry&#39;s &lt;b&gt;&quot;x&quot;&lt;/b&gt;');
+});
+
+test('ffmpegArgs keeps paths out of the filter graph', () => {
+  const args = lib.ffmpegArgs(renderInput());
+  const graph = args[args.indexOf('-filter_complex') + 1];
+  assert.ok(!graph.includes("Rufat's") && !graph.includes('.jpg') && !graph.includes('.png'), graph);
+  const files = args.filter((a) => /\.(jpg|png)$/.test(a));
+  assert.equal(files.length, 1 + 3 + 3 + 1, 'title + 3 photos + 3 captions + end');
+  for (const f of files) assert.equal(args[args.indexOf(f) - 1], '-i', `${f} is not an -i argument`);
+});
+
+test('ffmpegArgs fits photos whole', () => {
+  const args = lib.ffmpegArgs(renderInput());
+  const graph = args[args.indexOf('-filter_complex') + 1];
+  assert.equal(graph.split('force_original_aspect_ratio=decrease').length - 1, 3);
+  assert.ok(graph.includes('1080:1920'));
+  const small = lib.ffmpegArgs(renderInput({ width: 720, height: 1280 }));
+  assert.ok(small[small.indexOf('-filter_complex') + 1].includes('720:1280'));
+});
+
+test('ffmpegArgs without music adds anullsrc', () => {
+  const args = lib.ffmpegArgs(renderInput());
+  assert.ok(args.some((a) => a.startsWith('anullsrc')));
+  assert.equal(args[args.length - 1], "C:\\Users\\Rufat's\\out\\dryer.mp4");
+  for (const opt of ['libx264', 'yuv420p', 'aac', '+faststart']) assert.ok(args.includes(opt), opt);
+});
+
+test('ffmpegArgs with music has no anullsrc and one extra -i', () => {
+  const plain = lib.ffmpegArgs(renderInput());
+  const music = lib.ffmpegArgs(renderInput({ music: "C:\\Users\\Rufat's\\m\\track.mp3" }));
+  assert.ok(!music.some((a) => a.startsWith('anullsrc')));
+  const inputs = (a) => a.filter((x) => x === '-i').length;
+  assert.equal(inputs(music), inputs(plain));
+  assert.equal(music[music.indexOf("C:\\Users\\Rufat's\\m\\track.mp3") - 1], '-i');
+});
+
+test('resolveOutDir refuses repo paths', () => {
+  const repoRoot = path.resolve(__dirname, '..');
+  assert.throws(() => lib.resolveOutDir('.', repoRoot), /inside the repo/);
+  assert.throws(() => lib.resolveOutDir(path.join(repoRoot, 'social'), repoRoot), /inside the repo/);
+  assert.match(lib.resolveOutDir(undefined, repoRoot), /social-video$/);
+  assert.equal(lib.resolveOutDir(os.tmpdir(), repoRoot), path.resolve(os.tmpdir()));
+});
+
+test('findFfmpeg error message', () => {
+  assert.throws(() => lib.findFfmpeg({ PATH: '', Path: '' }), /ffmpeg not found on PATH/);
+});
+
+const { chromium } = require('@playwright/test');
+const chromiumReady = (() => { try { return fs.existsSync(chromium.executablePath()); } catch { return false; } })();
+
+test('longest caption stays out of the right 15% of the frame', { skip: !chromiumReady && 'Playwright Chromium not installed' }, async () => {
+  const sharp = require('sharp');
+  const { renderOverlays } = require('../scripts/social/render-overlays.js');
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'shorts-overlays-'));
+  try {
+    const caption = 'Whirlpool dishwasher, drain pump, Newport Beach'.padEnd(48, 'W');
+    const { captions } = await renderOverlays(
+      { hook: 'x', photos: [{ caption }] }, { width: 1080, height: 1920, outDir },
+    );
+    const { data, info } = await sharp(captions[0]).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const limit = Math.floor(info.width * 0.85);
+    let stray = 0;
+    for (let y = 0; y < info.height; y++) {
+      for (let x = limit; x < info.width; x++) if (data[(y * info.width + x) * 4 + 3] > 0) stray++;
+    }
+    assert.equal(stray, 0, `${stray} caption pixels in the right 15%`);
+  } finally {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+test('a caption that cannot fit on one line is refused, not clipped', { skip: !chromiumReady && 'Playwright Chromium not installed' }, async () => {
+  const { renderOverlays } = require('../scripts/social/render-overlays.js');
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'shorts-overlays-'));
+  try {
+    await assert.rejects(
+      renderOverlays({ hook: 'x', photos: [{ caption: 'W'.repeat(120) }] }, { width: 1080, height: 1920, outDir }),
+      /does not fit/,
+    );
+  } finally {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
+});
