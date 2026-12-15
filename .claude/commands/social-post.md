@@ -116,8 +116,46 @@ win over the one-job-per-morning default.
    the approved table, what was published or scheduled where, confirmations seen, anything skipped and why.
 3. Report to the owner in two sentences, with any failure quoted, and close the browser tabs you opened.
 
+## 6. YouTube Shorts and Instagram Reels (owner, 2026-12-15): batch by problem
+
+Channel: `https://www.youtube.com/@universalappliancesrepair` (Brand Account owned by the account that
+manages the verified listing; Rufat is a Manager). Rules: the YouTube and Instagram sections of
+`.claude/skills/gbp-platform-policy/SKILL.md`. Tool: `node scripts/social/make-short.js` (see its header).
+
+New jobs are **not** turned into one Short each. The platform rules require at least 3 distinct jobs per
+Short (YouTube's spam policy bans flooding the platform with near-identical videos), so:
+
+1. **Queue.** For each job in the batch, note in `tasks/youtube-queue.md` (create it if missing): job id, photo
+   basenames, and the problem its published caption on `pages/recent-repairs.html` attests (for example
+   "dryer not heating", "washer drain pump"). Claim only what that caption says.
+2. **Group.** When 3 or more queued jobs share a problem, add a new group to `social/shorts/manifest.json`
+   (new id; title and hook claim only what every job documents; no photo in more than two groups) and run
+   `node scripts/social/make-short.js --check`. The manifest change goes through the normal PR; CI runs the
+   same check.
+3. **Render.** `make-short.js <id> --music "<owner-chosen Audio Library track>" --out ../social-video/final` for
+   YouTube, and `make-short.js <id> --no-music --out ../social-video/final` for Instagram. Inspect a few frames.
+   Re-encode a file over 10 MB (`ffmpeg -crf 21 -c:a copy`) so the browser upload accepts it.
+4. **Approve.** Add a row per Short to the batch's approval table: date and 10:00 AM PT, title, description
+   (problem and cities, then `Universal Appliances Repair · fixappliancesfast.com · (949) 629-5365`, at most 3
+   hashtags), and the Instagram caption. At most 2 Shorts a week, 2 to 3 days apart.
+5. **YouTube upload (first done 2026-12-15).** Chrome profile signed in as the listing's account. Studio >
+   Create > Upload; `file_upload` on the hidden file input; title; description (click a heading to close the
+   hashtag popup, never Escape); **No, it's not made for kids**; Show advanced settings: **No paid promotion**,
+   altered content **No, AI wasn't used**; Next three times (wait for the copyright check); Visibility >
+   Schedule: pick the date, choose the time from the list (typing does not stick), time zone stays "Local
+   Time (GMT-0800)". Verify in Content > **Shorts**: the list must say "Scheduled" and the date. The dialog can
+   say "Video published" for a scheduled video, so never trust it alone.
+6. **Instagram Reel, the day after the YouTube date.** Use the silent render. Business accounts cannot use
+   Instagram's licensed music; add a track from Meta's **Sound Collection** in the Reels audio picker, or post
+   with no music. Never upload the YouTube render: its Audio Library music is not confirmed for use off
+   YouTube. Caption per section 2's Instagram rules (3 to 5 hashtags). Whether the instagram.com web composer
+   offers Sound Collection audio and Reel scheduling is unconfirmed: check on the first Reel and record it here.
+7. **Record** in `tasks/youtube-shorts-<date>.md` (format: `tasks/youtube-shorts-2026-12-15.md`).
+
+Videos are **not** posted to GBP or Yelp (owner, 2026-12-15): GBP caps video at 30 seconds and discourages text
+overlays and phone numbers in media; Yelp bars promotional material outside its paid ads.
+
 ## Later platforms
 
-YouTube, TikTok and X are not part of this workflow (owner discussion, 2026-12-10: reserve the names,
-collect short job clips, post them to GBP and Instagram Reels first). Before adding any platform, verify
-its current content policies and add its rules to the gbp-platform-policy skill.
+TikTok (plan: `tasks/tiktok-plan-2026-12-15.md`) and X are not part of this workflow yet. Before adding any
+platform, verify its current content policies and add its rules to the gbp-platform-policy skill.
