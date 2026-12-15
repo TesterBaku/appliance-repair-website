@@ -116,8 +116,59 @@ win over the one-job-per-morning default.
    the approved table, what was published or scheduled where, confirmations seen, anything skipped and why.
 3. Report to the owner in two sentences, with any failure quoted, and close the browser tabs you opened.
 
+## 6. YouTube Shorts and Instagram Reels (owner, 2026-12-15): batch by problem
+
+Channel: `https://www.youtube.com/@universalappliancesrepair` (Brand Account owned by the account that
+manages the verified listing; Rufat is a Manager). Rules: the YouTube and Instagram sections of
+`.claude/skills/gbp-platform-policy/SKILL.md`. Tool: `node scripts/social/make-short.js` (see its header).
+
+**Every Short is published as a set (owner, 2026-12-15):** YouTube and an Instagram Reel, in parallel, from the
+same batch and the same approval table (the Reel the day after the YouTube date). TikTok joins the set once its
+upload steps are written into this section (plan: `tasks/tiktok-plan-2026-12-15.md`, local and gitignored); until
+then a set is YouTube plus Instagram. A Short is never planned for one platform only.
+
+New jobs are **not** turned into one Short each. The platform rules require at least 3 distinct jobs per
+Short (YouTube's spam policy bans flooding the platform with near-identical videos), so:
+
+Run the commands below from the repo root (the relative `../social-video/...` folders must resolve outside the
+repo, or `make-short.js` refuses them). `tasks/` files named here are local and gitignored.
+
+1. **Queue.** For each job in the batch, note in `tasks/youtube-queue.md` (create it if missing): job id, photo
+   basenames, and the problem its published caption on `pages/recent-repairs.html` attests (for example
+   "dryer not heating", "washer drain pump"). Claim only what that caption says.
+2. **Group.** When 3 or more queued jobs share a problem, add a new group to `social/shorts/manifest.json`
+   (new id; title and hook claim only what every job documents; no photo in more than two groups) and run
+   `node scripts/social/make-short.js --check`. The manifest change goes through the normal PR; CI runs the
+   same check.
+3. **Render.** `make-short.js <id> --music "<owner-chosen Audio Library track>" --out ../social-video/final` for
+   YouTube, and `make-short.js <id> --music "<Meta Sound Collection track>" --out ../social-video/instagram` for
+   Instagram (a separate folder, since both renders share the file name). Inspect a few frames.
+   Re-encode a file over 10 MB (`ffmpeg -crf 21 -c:a copy`) so the browser upload accepts it.
+4. **Approve.** Add a row per Short to the batch's approval table: date and 10:00 AM PT, title, description
+   (problem and cities, then `Universal Appliances Repair · fixappliancesfast.com · (949) 629-5365`, at most 3
+   hashtags), and the Instagram caption. At most 2 Shorts a week, 2 to 3 days apart. Shorts and Reels go out at
+   10:00 AM PT, so a Reel can share a day with an 8:00 AM photo post; that is fine.
+5. **YouTube upload (first done 2026-12-15).** Chrome profile signed in as the listing's account. Studio >
+   Create > Upload; `file_upload` on the hidden file input; title; description (click a heading to close the
+   hashtag popup, never Escape); **No, it's not made for kids**; Show advanced settings: **No paid promotion**,
+   altered content **No, AI wasn't used**; Next three times (wait for the copyright check); Visibility >
+   Schedule: pick the date, choose the time from the list (typing does not stick), time zone stays "Local
+   Time (GMT-0800)". Verify in Content > **Shorts**: the list must say "Scheduled" and the date. The dialog can
+   say "Video published" for a scheduled video, so never trust it alone.
+6. **Instagram Reel, the day after the YouTube date.** Business accounts cannot use Instagram's licensed
+   music, and the instagram.com web composer has **no music picker** (checked 2026-12-15: the Edit step offers
+   only cover, trim and a "Sound on" switch). So the music goes into the file before upload: a track downloaded
+   from Meta's Sound Collection (`facebook.com/sound/collection`, needs a Facebook login and a one-time terms
+   acceptance by the account owner) mixed in with `--music`. The licence basis is in the skill's Instagram section. Never upload the YouTube render: its Audio Library music is
+   not confirmed for use off YouTube. Upload: Create > Post, `file_upload` the MP4 (Instagram says video posts
+   are shared as Reels; press OK), Crop > **Original**, Next, Next, caption per section 2's Instagram rules (3 to
+   5 hashtags), **Add AI label** off, **Schedule content** on with the date and 10:00 AM, Share.
+7. **Record** in `tasks/youtube-shorts-<date>.md` (format: `tasks/youtube-shorts-2026-12-15.md`).
+
+Videos are **not** posted to GBP or Yelp (owner, 2026-12-15): GBP caps video at 30 seconds and discourages text
+overlays and phone numbers in media; Yelp bars promotional material outside its paid ads.
+
 ## Later platforms
 
-YouTube, TikTok and X are not part of this workflow (owner discussion, 2026-12-10: reserve the names,
-collect short job clips, post them to GBP and Instagram Reels first). Before adding any platform, verify
-its current content policies and add its rules to the gbp-platform-policy skill.
+TikTok upload steps are not written yet (see the set rule in section 6), and X is not part of this workflow. Before adding any
+platform, verify its current content policies and add its rules to the gbp-platform-policy skill.
