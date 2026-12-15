@@ -19,9 +19,9 @@
  *                       a reversible "Show N more reviews" button, and every quote held to five lines
  *                       with a "Read full review" toggle.
  *   8. hub v2 gallery disclosure (details.v2-more): keeps keyboard focus when the "Show all N"
- *                       summary hides itself, by moving it to the first revealed link (or, after a mouse
- *                       click or tap, onto the gallery itself so the next Tab reaches that link), and adds a
- *                       "Show fewer repairs" text button after the revealed tiles that closes it again.
+ *                       summary hides itself, by moving it to the first revealed link (without scrolling
+ *                       after a mouse click or tap), and adds a "Show fewer repairs" text button after the
+ *                       revealed tiles that closes it again.
  *   9. hub v2 job video (.v2-video-toggle): a pause/play button for an autoplaying, looping job video;
  *                       the video starts paused when the visitor prefers reduced motion.
  *
@@ -589,15 +589,10 @@
   }
 
   // 8. Hub v2 gallery disclosure. The "Show all N" <summary> of a details.v2-more hides itself once the
-  // details opens (CSS), which would drop focus to <body>. Whenever it opens and focus
-  // is no longer on a real element, move it to the first link in the revealed content, UNLESS the open was
-  // pointer-initiated: a mouse click also focuses the summary, and moving focus (even with preventScroll
-  // off-screen) can scroll the page under a mouse user. Everything else (Enter, Space, a screen reader's
-  // virtual-cursor click, which fires a bare `click` with no keydown or pointerdown) gets the move.
-  // A pointer open instead parks focus on the details element itself (a temporary tabindex="-1", no scroll),
-  // so the next Tab lands on the first revealed link rather than restarting at the top of the page. A touch or
-  // pen open (a VoiceOver tap fires pointerdown too) would announce the stale summary text from the details, so
-  // it moves focus to the first revealed link instead, always without scrolling.
+  // details opens (CSS), which would drop focus to <body>, so whenever it opens and focus is no longer on a
+  // real element, move it to the first link in the revealed content. After a pointer open (mouse, tap, pen)
+  // the move uses preventScroll so the page never scrolls under the reader; a keyboard or screen-reader open
+  // (a bare `click` with no keydown or pointerdown) lets the browser scroll the link into view if needed.
   function initV2More() {
     document.querySelectorAll('details.v2-more').forEach(function (d) {
       if (d.hasAttribute('data-v2-more-ready')) return;
@@ -605,7 +600,7 @@
       var sum = d.querySelector(':scope > summary');
       var byPointer = false;
       if (sum) {
-        sum.addEventListener('pointerdown', function (e) { byPointer = e.pointerType || 'mouse'; });
+        sum.addEventListener('pointerdown', function () { byPointer = true; });
         sum.addEventListener('keydown', function () { byPointer = false; });
         // A press that never completes on the summary (cancelled, or released elsewhere) must not leave the flag
         // set, or a later keyboard activation would be read as a pointer one.
@@ -618,12 +613,6 @@
         if (!d.open) return;
         var a = document.activeElement;
         if (a && a !== document.body && a !== document.documentElement && a.tagName !== 'SUMMARY' && a.getClientRects().length) return;
-        if (fromPointer === 'mouse') {
-          d.setAttribute('tabindex', '-1');
-          d.addEventListener('blur', function () { d.removeAttribute('tabindex'); }, { once: true });
-          d.focus({ preventScroll: true });
-          return;
-        }
         var link = d.querySelector('a[href]');
         if (!link) return;
         var r = link.getBoundingClientRect();
