@@ -595,7 +595,9 @@
   // off-screen) can scroll the page under a mouse user. Everything else (Enter, Space, a screen reader's
   // virtual-cursor click, which fires a bare `click` with no keydown or pointerdown) gets the move.
   // A pointer open instead parks focus on the details element itself (a temporary tabindex="-1", no scroll),
-  // so the next Tab lands on the first revealed link rather than restarting at the top of the page.
+  // so the next Tab lands on the first revealed link rather than restarting at the top of the page. A touch or
+  // pen open (a VoiceOver tap fires pointerdown too) would announce the stale summary text from the details, so
+  // it moves focus to the first revealed link instead, always without scrolling.
   function initV2More() {
     document.querySelectorAll('details.v2-more').forEach(function (d) {
       if (d.hasAttribute('data-v2-more-ready')) return;
@@ -603,7 +605,7 @@
       var sum = d.querySelector(':scope > summary');
       var byPointer = false;
       if (sum) {
-        sum.addEventListener('pointerdown', function () { byPointer = true; });
+        sum.addEventListener('pointerdown', function (e) { byPointer = e.pointerType || 'mouse'; });
         sum.addEventListener('keydown', function () { byPointer = false; });
         // A press that never completes on the summary (cancelled, or released elsewhere) must not leave the flag
         // set, or a later keyboard activation would be read as a pointer one.
@@ -616,7 +618,7 @@
         if (!d.open) return;
         var a = document.activeElement;
         if (a && a !== document.body && a !== document.documentElement && a.tagName !== 'SUMMARY' && a.getClientRects().length) return;
-        if (fromPointer) {
+        if (fromPointer === 'mouse') {
           d.setAttribute('tabindex', '-1');
           d.addEventListener('blur', function () { d.removeAttribute('tabindex'); }, { once: true });
           d.focus({ preventScroll: true });
@@ -626,7 +628,7 @@
         if (!link) return;
         var r = link.getBoundingClientRect();
         var inView = r.top >= 0 && r.bottom <= (window.innerHeight || document.documentElement.clientHeight);
-        link.focus(inView ? { preventScroll: true } : undefined);
+        link.focus(inView || fromPointer ? { preventScroll: true } : undefined);
       });
       // The way back. With the summary hidden while open, the revealed tiles could not be collapsed: a long
       // scroll with no exit (up to 22 tiles). The button sits after the last tile, where the reader is when

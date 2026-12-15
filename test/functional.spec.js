@@ -1401,6 +1401,27 @@ for (const name of V2_MORE_PAGES) {
     expect(next.isFirstLink, 'Tab did not land on the first revealed link').toBe(true);
   });
 
+  // A touch tap (VoiceOver's included) fires pointerdown with pointerType "touch": focus goes to the first revealed
+  // link, not the details (which would announce the hidden summary's stale text), and the page does not scroll.
+  test(`v2 gallery: a touch open moves focus to the first revealed link without scrolling on ${name}`, async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto(`/pages/${name}`);
+    await page.evaluate(() => document.fonts.ready);
+    const details = page.locator('details.v2-more').first();
+    const summary = details.locator('> summary');
+    await summary.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => window.scrollY);
+    await summary.dispatchEvent('pointerdown', { pointerType: 'touch' });
+    await summary.evaluate(el => el.click());
+    await expect(details).toHaveJSProperty('open', true);
+    await expect.poll(() => page.evaluate(() => {
+      const a = document.activeElement;
+      return !!(a && a === document.querySelector('details.v2-more a[href]'));
+    })).toBe(true);
+    const y = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(y - before), 'page scrolled after a touch open').toBeLessThanOrEqual(4);
+  });
+
   // A screen reader's virtual cursor activates the summary with a bare `click`: no keydown, no pointerdown.
   // Focus must still land on the first revealed link, not be lost with the hidden summary.
   test(`v2 gallery: a bare click (screen-reader activation) moves focus into the gallery on ${name}`, async ({ page }) => {

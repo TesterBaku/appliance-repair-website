@@ -1031,6 +1031,10 @@
     @media (max-width: 640px) {
       .t-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
       .t-stat-n { font-size: 24px; letter-spacing: -0.5px; height: 28px; }
+      .t-stat-l { text-wrap: balance; min-height: 2.8em; }
+    }
+    @media (max-width: 340px) {
+      .t-stat-l { min-height: 4.2em; }
     }
     /* TESTIMONIALS GRID */
     .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
