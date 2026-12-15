@@ -1,0 +1,62 @@
+{
+  "_comment": "Problem-group YouTube Shorts. Spec: tasks/youtube-channel-plan-2026-12-15.md. Each photo's fault was checked against its published ImageObject name/description on pages/recent-repairs.html (2026-12-15). Validate: node scripts/social/make-short.js --check",
+  "groups": [
+    {
+      "id": "dryer-not-heating",
+      "title": "Dryer Not Heating? 7 Real Repairs in Southern California",
+      "hook": "Dryer not heating?",
+      "photos": [
+        { "file": "completed-repair-dryer-lg-not-heating-anaheim", "job": "lg-anaheim", "caption": "LG dryer, no-heat repair, Anaheim" },
+        { "file": "completed-repair-dryer-lg-not-heating-santa-ana", "job": "lg-santa-ana", "caption": "LG dryer, no-heat repair, Santa Ana" },
+        { "file": "completed-repair-dryer-lg-not-heating-huntington-beach", "job": "lg-huntington-beach", "caption": "LG dryer, no-heat repair, Huntington Beach" },
+        { "file": "completed-repair-dryer-lg-not-heating-newport-beach", "job": "lg-newport-beach", "caption": "LG dryer, no-heat repair, Newport Beach" },
+        { "file": "completed-repair-dryer-maytag-thermostat-trabuco-canyon", "job": "maytag-trabuco-canyon", "caption": "Maytag dryer, thermostat fix, Trabuco Canyon" },
+        { "file": "completed-repair-dryer-whirlpool-not-heating-long-beach", "job": "whirlpool-long-beach", "caption": "Whirlpool dryer, no-heat repair, Long Beach" },
+        { "file": "completed-repair-dryer-lg-not-heating-chino", "job": "lg-chino", "caption": "LG dryer, no-heat repair, Chino" }
+      ]
+    },
+    {
+      "id": "washer-not-draining",
+      "title": "Washer Not Draining? 7 Real Repairs in Orange County",
+      "hook": "Washer not draining?",
+      "photos": [
+        { "file": "completed-repair-washer-lg-drain-pump-anaheim", "job": "lg-anaheim", "caption": "LG washer, drain pump replaced, Anaheim" },
+        { "file": "completed-repair-washer-lg-drain-pump-santa-ana", "job": "lg-santa-ana", "caption": "LG washer, drain pump replaced, Santa Ana" },
+        { "file": "completed-repair-washer-samsung-not-draining-buena-park", "job": "samsung-buena-park", "caption": "Samsung washer, not draining, Buena Park" },
+        { "file": "completed-repair-washer-lg-drain-pump-tustin", "job": "lg-tustin", "caption": "LG washer, drain pump replaced, Tustin" },
+        { "file": "completed-repair-washer-lg-drain-pump-lake-forest", "job": "lg-lake-forest", "caption": "LG washer, drain pump replaced, Lake Forest" },
+        { "file": "completed-repair-washer-lg-drain-pump-ladera-ranch", "job": "lg-ladera-ranch", "caption": "LG washer, drain pump replaced, Ladera Ranch" },
+        { "file": "completed-repair-washer-lg-drain-pump-newport-beach", "job": "lg-newport-beach", "caption": "LG washer, drain pump replaced, Newport Beach" }
+      ]
+    },
+    {
+      "id": "dishwasher-not-draining",
+      "title": "Dishwasher Not Draining? 7 Real Repairs in Southern California",
+      "hook": "Dishwasher not draining?",
+      "photos": [
+        { "file": "completed-repair-dishwasher-bosch-drain-pump-dana-point", "job": "bosch-dana-point", "caption": "Bosch dishwasher, new drain pump, Dana Point" },
+        { "file": "completed-repair-dishwasher-frigidaire-not-draining-irvine", "job": "frigidaire-irvine", "caption": "Frigidaire dishwasher, not draining, Irvine" },
+        { "file": "completed-repair-dishwasher-bosch-not-draining-newport-beach", "job": "bosch-newport-beach", "caption": "Bosch dishwasher, not draining, Newport Beach" },
+        { "file": "completed-repair-dishwasher-samsung-drain-pump-lake-forest", "job": "samsung-lake-forest", "caption": "Samsung dishwasher, new drain pump, Lake Forest" },
+        { "file": "completed-repair-dishwasher-viking-not-draining-pico-rivera", "job": "viking-pico-rivera", "caption": "Viking dishwasher, not draining, Pico Rivera" },
+        { "file": "completed-repair-dishwasher-bosch-drain-pump-laguna-beach", "job": "bosch-laguna-beach", "caption": "Bosch dishwasher, new drain pump, Laguna Beach" },
+        { "file": "completed-repair-dishwasher-whirlpool-drain-line-placentia", "job": "whirlpool-placentia", "caption": "Whirlpool dishwasher, drain line, Placentia" }
+      ]
+    },
+    {
+      "id": "burners-clicking",
+      "title": "Gas Burners Clicking? 6 Ignition Repairs in Orange County",
+      "hook": "Burners clicking nonstop?",
+      "photos": [
+        { "file": "completed-repair-cooktop-miele-nonstop-clicking-corona-del-mar", "job": "miele-corona-del-mar", "caption": "Miele cooktop, clicking fixed, Corona del Mar" },
+        { "file": "completed-repair-cooktop-thermador-clicking-santa-ana", "job": "thermador-santa-ana", "caption": "Thermador cooktop, clicking fixed, Santa Ana" },
+        { "file": "completed-repair-cooktop-thermador-spark-module-newport-beach", "job": "thermador-newport-beach", "caption": "Thermador cooktop, spark module, Newport Beach" },
+        { "file": "completed-repair-cooktop-viking-spark-module-laguna-niguel", "job": "viking-laguna-niguel", "caption": "Viking cooktop, spark module, Laguna Niguel" },
+        { "file": "completed-repair-cooktop-dacor-spark-module-opened-newport-beach", "job": "dacor-newport-beach", "caption": "Dacor rangetop, spark module, Newport Beach" },
+        { "file": "completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach", "job": "dacor-newport-beach", "caption": "Dacor rangetop, all six burners lit" },
+        { "file": "completed-repair-range-dcs-spark-module-panel-off-orange", "job": "dcs-orange", "caption": "DCS range, spark module, Orange" },
+        { "file": "completed-repair-range-dcs-spark-module-reassembled-orange", "job": "dcs-orange", "caption": "DCS range, back together, Orange" }
+      ]
+    }
+  ]
+}
