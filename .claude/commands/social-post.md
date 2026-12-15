@@ -15,7 +15,7 @@ procedure, not a standing permission: each batch is published only after the own
 |---|---|
 | Cadence | One job per day, **8:00 AM Pacific**, starting the day after the session. 5 jobs = 5 mornings. |
 | Order | The order the jobs went live on the site, oldest first. If posts are already queued, continue after the last queued day. |
-| GBP | **Update** post, scheduled. Button **Learn more** to the job's page with the tracking tag below. |
+| GBP | **Update** post, scheduled. Button **Learn more** to the job's page with the tracking tag below. Also upload the same photo to the profile's **Photos** at scheduling time (owner, 2026-12-15); it carries no text. |
 | Instagram | Single-image post, scheduled for the same morning. |
 | Yelp | No free scheduling (Yelp Connect and Portfolio are paid upgrades: never buy them). Upload each job photo **at scheduling time** with the GBP text as its caption. |
 | Approval | One table for the whole batch; the owner's single yes covers it. |
@@ -75,6 +75,17 @@ opens a native picker the extension cannot see); **Button** > **Learn more** > t
 **Schedule this post** and set the date and 8:00 AM; post. The posts list should show the new post as
 scheduled or pending.
 
+**GBP Photos, all jobs now (owner, 2026-12-15).** Open
+`https://www.google.com/local/business/<listing-id>/promote/photos/add` as a top-level tab (Business Profile
+Manager's "Add photo" link on the verified row opens the same path as a dialog inside google.com search,
+which the extension cannot reach). Confirm "Posting publicly as Universal Appliances Repair Group INC", then
+`file_upload` the same processed `.jpg` on the hidden file input. There is no caption field and no
+"uploaded" message: the page goes blank, then becomes the photo library, and the new photo may not show
+until the library is reloaded. Reload `.../promote/photos/mediatool` and look for the photo with a
+**PENDING** badge and "today" before doing anything else; re-uploading before that check makes a duplicate
+(on 2026-12-15 the first upload had worked and only appeared after the reload). Google reviews it before it
+goes public.
+
 **Instagram, per job.** instagram.com > **Create** > **Post**; `file_upload` on the hidden file input;
 check the crop keeps the subject in frame (the default is square); Next past filters (Original); type the
 caption (use Shift+Enter for the blank line); **Add location** > the city ("San Juan Capistrano,
@@ -99,7 +110,8 @@ win over the one-job-per-morning default.
 
 ## 5. Verify and record
 
-1. Re-open the GBP posts list and Instagram's scheduled content: every job appears once, on its day.
+1. Re-open the GBP posts list and Instagram's scheduled content: every job appears once, on its day. The
+   GBP photo library shows each job's photo once (PENDING until Google approves it).
 2. Write `tasks/social-posts-<first-date>-<jobs>.md` (format: `tasks/archive/social-posts-2026-12-10-*`):
    the approved table, what was published or scheduled where, confirmations seen, anything skipped and why.
 3. Report to the owner in two sentences, with any failure quoted, and close the browser tabs you opened.
