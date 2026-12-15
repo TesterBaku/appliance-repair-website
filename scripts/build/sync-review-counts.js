@@ -51,7 +51,7 @@
  * as "5.0" (AggregateRating "ratingValue", the hero "5.0 &middot; N Google reviews"
  * span and its "5.0, N Google reviews" aria-label, the "N Google reviews, rated
  * 5.0" prose, the about page's "5.0 ★★★★★ · N Google reviews" line, the "5.0-rated"
- * meta descriptions, and the testimonials page's "Average Google Rating" stat). Linda Warren (2026-12-04) is the first 4-star Google review in the
+ * meta descriptions, and the testimonials page's "Google Rating" stat, labelled "Average Google Rating" until 2026-12-15). Linda Warren (2026-12-04) is the first 4-star Google review in the
  * pool, so the true mean is no longer exactly 5; it is 4.994, which still rounds to
  * 5.0 at one decimal, as Google's own listing displays it. The guard computes the mean
  * of every Google rating in the pool, rounds it to one decimal, and fails (in every
@@ -172,7 +172,7 @@ const RATING_SURFACES = [
   { name: 'about-page "R ★★★★★ · N Google reviews" line', regex: /(\d\.\d) ★+ · \d+ Google reviews/g },
   // Meta tags only, so an article sentence such as "a 4.5-rated model" can never trip it.
   { name: '"R-rated" meta description', regex: /<meta\s[^>]*?content="[^"]*?\b(\d\.\d)-rated\b/g },
-  { name: 'testimonials-page "Average Google Rating" stat', regex: /&#9733; (\d\.\d)<\/div>\s*<div[^>]*>\s*Average Google Rating/g },
+  { name: 'testimonials-page "Google Rating" stat', regex: /&#9733; (\d\.\d)<\/div>\s*<div[^>]*>\s*Google Rating<\/div>/g },
 ];
 const RETIRED_PHRASE = /verified 5-star Google reviews/gi;
 
