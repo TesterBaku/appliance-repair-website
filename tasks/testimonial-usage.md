@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-12-12** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-14** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -15,14 +15,14 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 143 |
-| On exactly 1 hub (1 free slot each) | 39 |
-| On exactly 2 hubs (at cap) | 100 |
+| Distinct reviews currently on >=1 hub | 144 |
+| On exactly 1 hub (1 free slot each) | 41 |
+| On exactly 2 hubs (at cap) | 99 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **39** |
+| **Free hub-slots available now** | **41** |
 | Approx. new city hubs supportable @ 3/hub | **~13** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 39 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 41 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -53,6 +53,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Eleonora Abukova | montebello |
 | Elvin Mammadov | wolf-hub |
 | George Mendoza | garden-grove |
+| J | anaheim |
 | Javier Tellez | maytag-hub |
 | Jeff C | san-juan-capistrano |
 | Jeff Lane Songs | kitchenaid-hub |
@@ -63,6 +64,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Leticia Caro | downey |
 | Linda B. | laguna-niguel |
 | Maaddiie Machar | maytag-hub |
+| Marie Bennett | dcs-hub |
 | Matt Semonza | whirlpool-hub |
 | Matt Snyder | pico-rivera |
 | Michele Ohanian | ge-hub |
@@ -120,7 +122,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Gina Kim | los-alamitos, san-clemente |
 | Greg Schnabel | costa-mesa, miele-hub |
 | Henry Lo | brea, la-mirada |
-| J | anaheim, long-beach |
 | J. Feria | dana-point, rancho-santa-margarita |
 | James Wehrman | stanton, frigidaire-hub |
 | Jayson Hawley | maytag-hub, speed-queen-hub |
@@ -146,7 +147,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Laman Anvarli | fullerton, ge-hub |
 | LethKris B&H | eastvale, electrolux-hub |
 | Marcy Kucik | anaheim, cerritos |
-| Marie Bennett | bosch-hub, dcs-hub |
+| Margaret Meloni | long-beach, bosch-hub |
 | Mark Koss | rancho-santa-margarita, thermador-hub |
 | Mark Lauria | san-clemente, sub-zero-hub |
 | Mark Rivera | lake-forest, whirlpool-hub |
