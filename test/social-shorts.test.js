@@ -38,17 +38,15 @@ const check = (groups) => lib.validateManifest({ groups }, { photoDir });
 
 test('valid group passes', () => {
   const g = group();
-  g.photos.push({ file: 'a-job3-detail', job: 'j3', caption: 'Whirlpool dryer, new element' });
+  g.photos.push({ file: 'a-job3-detail', job: 'j3', caption: 'Whirlpool dryer, new element, Irvine' });
   assert.deepEqual(check([g]), []);
 });
 
 test('fewer than 3 distinct jobs fails', () => {
   const g = group();
   g.photos[2].job = 'j2';
-  g.photos.push({ file: 'a-job3-detail', job: 'j1', caption: 'detail' });
-  const errors = check([g]);
-  assert.equal(errors.length, 1);
-  assert.match(errors[0], /3 distinct jobs/);
+  g.photos.push({ file: 'a-job3-detail', job: 'j1', caption: 'detail, Irvine' });
+  assert.ok(check([g]).some((e) => /3 distinct jobs/.test(e)));
 });
 
 test('missing photo file fails', () => {
@@ -227,6 +225,104 @@ test('a caption that cannot fit on one line is refused, not clipped', { skip: !c
       renderOverlays({ hook: 'x', photos: [{ caption: 'W'.repeat(120) }] }, { width: 1080, height: 1920, outDir }),
       /does not fit/,
     );
+  } finally {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+// ---- Fix pass: Codex review findings (2026-12-15) ----
+
+test('output folder whose name starts with two dots is still inside the repo', () => {
+  const repoRoot = path.resolve(__dirname, '..');
+  assert.throws(() => lib.resolveOutDir(path.join(repoRoot, '..drafts'), repoRoot), /inside the repo/);
+});
+
+test('group id and photo file must be plain names', () => {
+  assert.ok(check([group({ id: '../escape' })]).some((e) => /id/.test(e)));
+  const g = group();
+  g.photos[0].file = '../a-job1';
+  assert.ok(check([g]).some((e) => /plain file name/.test(e)));
+});
+
+test('every photo needs a job key', () => {
+  const g = group();
+  delete g.photos[0].job;
+  g.photos.push({ file: 'a-job3-detail', job: 'j4', caption: 'x, Irvine' });
+  assert.ok(check([g]).some((e) => /job key/.test(e)));
+});
+
+test('the number in a title must equal the distinct jobs', () => {
+  assert.ok(check([group({ title: 'Dryer Not Heating? 8 Real Repairs in Orange County' })]).some((e) => /says 8/.test(e)));
+});
+
+test('Orange County in a title needs every caption city in Orange County', () => {
+  const g = group();
+  g.photos[1].caption = 'LG dryer, no-heat repair, Long Beach';
+  assert.ok(check([g]).some((e) => /Long Beach/.test(e) && /Orange County/.test(e)));
+  const ok = group({ title: 'Dryer Not Heating? 3 Real Repairs in Southern California' });
+  ok.photos[1].caption = 'LG dryer, no-heat repair, Long Beach';
+  assert.deepEqual(check([ok]), []);
+});
+
+test('photos are zoom-safe: fitted inside the frame divided by the end zoom', () => {
+  const args = lib.ffmpegArgs(renderInput());
+  const graph = args[args.indexOf('-filter_complex') + 1];
+  assert.equal(graph.split('scale=1038:1846:force_original_aspect_ratio=decrease').length - 1, 3, graph);
+});
+
+test('music is looped, faded and mapped', () => {
+  const music = "C:\\Users\\Rufat's\\m\\track.mp3";
+  const args = lib.ffmpegArgs(renderInput({ music }));
+  const i = args.indexOf(music);
+  assert.deepEqual(args.slice(i - 3, i), ['-stream_loop', '-1', '-i']);
+  const graph = args[args.indexOf('-filter_complex') + 1];
+  assert.match(graph, /afade=t=out/);
+  assert.equal(args[args.indexOf('[vout]') + 2], '[aout]');
+});
+
+test('render targets: per-size overlay folder and a partial file renamed on success', () => {
+  const t = lib.renderTargets('/out', 'dryer-not-heating', { music: undefined, width: 720, height: 1280 });
+  assert.equal(path.basename(t.out), 'dryer-not-heating-silent.mp4');
+  assert.notEqual(t.partial, t.out);
+  assert.match(t.overlayDir, /dryer-not-heating-720x1280$/);
+  assert.equal(path.basename(lib.renderTargets('/out', 'x', { music: 'm.mp3', width: 1080, height: 1920 }).out), 'x.mp4');
+});
+
+const { parseCli } = require('../scripts/social/make-short.js');
+
+test('CLI refuses incomplete or unknown arguments', () => {
+  assert.throws(() => parseCli(['dryer-not-heating', '--music']));
+  assert.throws(() => parseCli(['dryer-not-heating', '--out']));
+  assert.throws(() => parseCli(['dryer-not-heating', '--size', 'big']), /size/);
+  assert.throws(() => parseCli(['dryer-not-heating', '--check', '--bogus']));
+  assert.throws(() => parseCli(['dryer-not-heating', '--check']), /--check/);
+  assert.deepEqual(parseCli(['--check']), { check: true });
+  assert.deepEqual(parseCli(['x', '--size', '720x1280', '--no-music']),
+    { check: false, id: 'x', music: undefined, width: 720, height: 1280, out: undefined });
+});
+
+test('title card shows the job count; title and end cards keep text out of the right 15%', { skip: !chromiumReady && 'Playwright Chromium not installed' }, async () => {
+  const sharp = require('sharp');
+  const { renderOverlays } = require('../scripts/social/render-overlays.js');
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'shorts-overlays-'));
+  try {
+    const g = group({ hook: 'Burners clicking nonstop?' });
+    const o = await renderOverlays(g, { width: 1080, height: 1920, outDir, count: 3 });
+    for (const file of [o.title, o.end]) {
+      const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      const at = (x, y) => data.slice((y * info.width + x) * 3, (y * info.width + x) * 3 + 3).join(',');
+      const bg = at(info.width - 1, 0);
+      let stray = 0;
+      for (let y = 0; y < info.height; y += 2) {
+        for (let x = Math.floor(info.width * 0.85); x < info.width; x++) if (at(x, y) !== bg) stray++;
+      }
+      assert.equal(stray, 0, `${path.basename(file)}: ${stray} text pixels in the right 15%`);
+    }
+    const cap = await sharp(o.captions[0]).ensureAlpha().raw().toBuffer();
+    let opaque = 0;
+    for (let i = 3; i < cap.length; i += 4) if (cap[i] > 0) opaque++;
+    assert.ok(opaque > 1000, 'caption overlay is not empty');
+    assert.ok(o.html.title.includes('3 real repairs'), 'title card shows the job count');
   } finally {
     fs.rmSync(outDir, { recursive: true, force: true });
   }

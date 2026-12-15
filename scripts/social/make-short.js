@@ -10,7 +10,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { loadManifest, validateManifest, ffmpegArgs, resolveOutDir, findFfmpeg } = require('./shorts-lib.js');
+const { parseArgs } = require('node:util');
+const { loadManifest, validateManifest, ffmpegArgs, resolveOutDir, renderTargets, findFfmpeg } = require('./shorts-lib.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const MANIFEST = path.join(REPO_ROOT, 'social', 'shorts', 'manifest.json');
@@ -30,37 +31,67 @@ function check() {
 
 const USAGE = 'usage: node scripts/social/make-short.js --check | <group-id> [--music <file>] [--no-music] [--size WxH] [--out <dir>]';
 
-function option(argv, name) {
-  const i = argv.indexOf(name);
-  return i === -1 ? undefined : argv[i + 1];
+// Parse the whole command line before doing anything; unknown or incomplete options throw.
+function parseCli(argv) {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    strict: true,
+    options: {
+      check: { type: 'boolean' },
+      music: { type: 'string' },
+      'no-music': { type: 'boolean' },
+      size: { type: 'string' },
+      out: { type: 'string' },
+    },
+  });
+  if (values.check) {
+    if (positionals.length || Object.keys(values).length > 1) throw new Error('--check takes no other arguments');
+    return { check: true };
+  }
+  if (positionals.length !== 1) throw new Error(USAGE);
+  const size = values.size || '1080x1920';
+  const dims = size.match(/^(\d+)x(\d+)$/);
+  if (!dims || Number(dims[1]) % 2 || Number(dims[2]) % 2) throw new Error(`--size must be WIDTHxHEIGHT in even pixels, got "${size}"`);
+  if (values.music && values['no-music']) throw new Error('use --music or --no-music, not both');
+  return {
+    check: false,
+    id: positionals[0],
+    music: values['no-music'] ? undefined : values.music,
+    width: Number(dims[1]),
+    height: Number(dims[2]),
+    out: values.out,
+  };
 }
 
-async function render(argv) {
-  const id = argv.find((a, i) => !a.startsWith('--') && !['--music', '--size', '--out'].includes(argv[i - 1]));
-  if (!id) throw new Error(USAGE);
+async function render({ id, music, width, height, out: outOption }) {
   if (check() !== 0) return 1;
   const group = loadManifest(MANIFEST).groups.find((g) => g.id === id);
   if (!group) throw new Error(`no group "${id}" in social/shorts/manifest.json`);
-
-  const music = argv.includes('--no-music') ? undefined : option(argv, '--music');
   if (music && !fs.existsSync(music)) throw new Error(`music file not found: ${music}`);
-  const [width, height] = (option(argv, '--size') || '1080x1920').split('x').map(Number);
   const ffmpeg = findFfmpeg();
-  const outDir = resolveOutDir(option(argv, '--out'), REPO_ROOT);
+  const outDir = resolveOutDir(outOption, REPO_ROOT);
+  const { out, partial, overlayDir } = renderTargets(outDir, id, { music, width, height });
   const { renderOverlays } = require('./render-overlays.js');
-  const overlays = await renderOverlays(group, { width, height, outDir: path.join(outDir, '.overlays', id) });
-  const out = path.join(outDir, `${id}${music ? '' : '-silent'}.mp4`);
+  const count = new Set(group.photos.map((p) => p.job)).size;
+  const overlays = await renderOverlays(group, { width, height, outDir: overlayDir, count });
 
-  const run = spawnSync(ffmpeg, ffmpegArgs({ group, photoDir: PHOTO_DIR, overlays, width, height, music, out }), { stdio: 'inherit' });
-  if (run.status !== 0) throw new Error(`ffmpeg exited with ${run.status}`);
+  // Encode to a partial file and replace the final MP4 only on success, so a failed run never
+  // destroys the last good render.
+  const run = spawnSync(ffmpeg, ffmpegArgs({ group, photoDir: PHOTO_DIR, overlays, width, height, music, out: partial }), { stdio: 'inherit' });
+  if (run.status !== 0) {
+    fs.rmSync(partial, { force: true });
+    throw new Error(`ffmpeg exited with ${run.status}`);
+  }
+  fs.renameSync(partial, out);
   console.log(`shorts: wrote ${out}`);
   return 0;
 }
 
 async function main(argv) {
-  if (argv.includes('--check')) return check();
   try {
-    return await render(argv);
+    const opts = parseCli(argv);
+    return opts.check ? check() : await render(opts);
   } catch (err) {
     console.error(`shorts: ${err.message}`);
     return err.message === USAGE ? 2 : 1;
@@ -69,4 +100,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
 
-module.exports = { REPO_ROOT, MANIFEST, PHOTO_DIR };
+module.exports = { REPO_ROOT, MANIFEST, PHOTO_DIR, parseCli };

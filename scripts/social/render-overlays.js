@@ -36,13 +36,17 @@ ${extraCss}
 
 const px = (n) => `calc(${n}px * var(--s))`;
 
-function titleHtml(hook, width, height) {
+// Cards keep all text out of the right 15% of the frame, where YouTube's buttons sit.
+function titleHtml(hook, count, width, height) {
+  const countLine = count ? `<div class="count">${count} real repairs</div>` : '';
   return page(width, height, `
 <div class="card"><div class="bar"></div>
   <div class="hook">${escapeHtml(hook)}</div>
-  <div class="sub">Real repairs by<br><strong>${BRAND}</strong></div></div>`, `
+  ${countLine}
+  <div class="sub"><strong>${BRAND}</strong></div></div>`, `
 .card { position: absolute; inset: 0; background: ${COLORS.steel}; display: flex; flex-direction: column;
-  justify-content: center; padding: 0 ${px(90)} ${px(260)}; box-sizing: border-box; }
+  justify-content: center; padding: 0 ${px(170)} ${px(260)} ${px(90)}; box-sizing: border-box; }
+.count { color: ${COLORS.ember}; font-weight: 800; font-size: ${px(60)}; margin-top: ${px(32)}; }
 .bar { width: ${px(140)}; height: ${px(14)}; background: ${COLORS.ember}; margin-bottom: ${px(48)}; }
 .hook { color: ${COLORS.surface}; font-weight: 800; font-size: ${px(112)}; line-height: 1.05; letter-spacing: ${px(-3)}; }
 .sub { color: #d6d6d6; font-weight: 500; font-size: ${px(44)}; line-height: 1.3; margin-top: ${px(40)}; }
@@ -50,12 +54,13 @@ function titleHtml(hook, width, height) {
 }
 
 function captionHtml(caption, width, height) {
-  // Box sits at 64-74% of the height: clear of the bottom 20% and the right 15% (YouTube's buttons).
+  // Box starts at 64% of the height, clear of the bottom 20%; max-width keeps it out of the right
+  // 15% (YouTube's buttons). Text stays full size and may wrap to a second line, never a third.
   return page(width, height, `<div class="cap">${escapeHtml(caption)}</div>`, `
 .cap { position: absolute; left: ${px(56)}; top: 64%; max-width: 79%; box-sizing: border-box;
   background: rgba(17, 17, 17, 0.86); border-left: ${px(12)} solid ${COLORS.ember};
   color: ${COLORS.surface}; font-weight: 700; font-size: ${px(46)}; line-height: 1.2;
-  padding: ${px(22)} ${px(30)}; white-space: nowrap; overflow: hidden; }`);
+  padding: ${px(22)} ${px(30)}; }`);
 }
 
 function endHtml(width, height) {
@@ -67,14 +72,14 @@ function endHtml(width, height) {
   <div class="site">${SITE}</div>
   <div class="phone">${PHONE}</div></div>`, `
 .card { position: absolute; inset: 0; background: ${COLORS.surface}; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; padding-bottom: ${px(300)}; box-sizing: border-box; text-align: center; }
+  align-items: center; justify-content: center; padding: 0 ${px(170)} ${px(300)} ${px(10)}; box-sizing: border-box; text-align: center; }
 img { width: ${px(360)}; height: ${px(360)}; object-fit: contain; margin-bottom: ${px(40)}; }
-.name { color: ${COLORS.steel}; font-weight: 800; font-size: ${px(66)}; letter-spacing: ${px(-1.5)}; }
+.name { color: ${COLORS.steel}; font-weight: 800; font-size: ${px(60)}; letter-spacing: ${px(-1.5)}; }
 .site { color: ${COLORS.ember}; font-weight: 700; font-size: ${px(54)}; margin-top: ${px(28)}; }
 .phone { color: ${COLORS.steel}; font-weight: 700; font-size: ${px(58)}; margin-top: ${px(18)}; }`);
 }
 
-async function renderOverlays(group, { width, height, outDir }) {
+async function renderOverlays(group, { width, height, outDir, count }) {
   const { chromium } = require('@playwright/test');
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
@@ -83,32 +88,29 @@ async function renderOverlays(group, { width, height, outDir }) {
     const shoot = async (html, name) => {
       await tab.setContent(html);
       await tab.evaluate(() => document.fonts.ready);
-      // A caption stays on one line inside its box (max-width keeps the box out of the right
-      // 15%, where YouTube's buttons sit): shrink the text until it fits, never below 60% of the
-      // design size. If it still overflows, refuse rather than ship clipped text.
+      // A caption may use two lines at full size; a third line (or a word wider than the box)
+      // is refused rather than shipped small or clipped.
       const fits = await tab.evaluate(() => {
         const cap = document.querySelector('.cap');
         if (!cap) return true;
-        let size = parseFloat(getComputedStyle(cap).fontSize);
-        const floor = size * 0.6;
-        while (cap.scrollWidth > cap.clientWidth && size > floor) {
-          size -= 1;
-          cap.style.fontSize = `${size}px`;
-        }
-        return cap.scrollWidth <= cap.clientWidth;
+        const style = getComputedStyle(cap);
+        const lineHeight = parseFloat(style.lineHeight);
+        const textHeight = cap.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        return Math.round(textHeight / lineHeight) <= 2 && cap.scrollWidth <= cap.clientWidth;
       });
-      if (!fits) throw new Error(`caption does not fit on one line: ${name}`);
+      if (!fits) throw new Error(`caption does not fit in two lines: ${name}`);
       const file = path.join(outDir, name);
       await tab.screenshot({ path: file, omitBackground: true });
       return file;
     };
-    const title = await shoot(titleHtml(group.hook, width, height), 'title.png');
+    const titleMarkup = titleHtml(group.hook, count, width, height);
+    const title = await shoot(titleMarkup, 'title.png');
     const captions = [];
     for (const [i, photo] of group.photos.entries()) {
       captions.push(await shoot(captionHtml(photo.caption, width, height), `caption-${i}.png`));
     }
     const end = await shoot(endHtml(width, height), 'end.png');
-    return { title, captions, end };
+    return { title, captions, end, html: { title: titleMarkup } };
   } finally {
     await browser.close();
   }

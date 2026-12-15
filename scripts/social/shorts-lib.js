@@ -17,6 +17,22 @@ const BANNED = [
   [/—/, 'contains an em dash'],
 ];
 
+// Orange County cities and communities. A title may say "Orange County" only when every
+// caption's city (the text after its last comma) is on this list; an unknown city fails closed.
+const ORANGE_COUNTY = new Set([
+  'Aliso Viejo', 'Anaheim', 'Brea', 'Buena Park', 'Corona del Mar', 'Costa Mesa', 'Cypress', 'Dana Point',
+  'Foothill Ranch', 'Fountain Valley', 'Fullerton', 'Garden Grove', 'Huntington Beach', 'Irvine', 'La Habra',
+  'La Palma', 'Ladera Ranch', 'Laguna Beach', 'Laguna Hills', 'Laguna Niguel', 'Laguna Woods', 'Lake Forest',
+  'Los Alamitos', 'Mission Viejo', 'Newport Beach', 'Orange', 'Placentia', 'Rancho Santa Margarita',
+  'San Clemente', 'San Juan Capistrano', 'Santa Ana', 'Seal Beach', 'Silverado', 'Stanton',
+  'Trabuco Canyon', 'Tustin', 'Villa Park', 'Westminster', 'Yorba Linda',
+]);
+const PLAIN_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function captionCity(caption) {
+  return caption.slice(caption.lastIndexOf(',') + 1).trim();
+}
+
 function loadManifest(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -33,14 +49,30 @@ function validateManifest(manifest, { photoDir }) {
   for (const group of manifest.groups) {
     const at = `group "${group.id}"`;
     if (seenIds.has(group.id)) errors.push(`${at}: duplicate group id`);
+    if (!PLAIN_NAME.test(String(group.id))) errors.push(`${at}: id must be lowercase letters, digits and hyphens`);
     seenIds.add(group.id);
 
     if (group.title.length > LIMITS.maxTitle) {
       errors.push(`${at}: title is ${group.title.length} characters (max ${LIMITS.maxTitle})`);
     }
-    const jobs = new Set(group.photos.map((p) => p.job));
+    for (const photo of group.photos) {
+      if (typeof photo.job !== 'string' || !photo.job.trim()) errors.push(`${at}: ${photo.file} has no job key`);
+    }
+    const jobs = new Set(group.photos.map((p) => p.job).filter(Boolean));
     if (jobs.size < LIMITS.minJobs) {
       errors.push(`${at}: has ${jobs.size} jobs, needs at least ${LIMITS.minJobs} distinct jobs`);
+    }
+    const claimed = group.title.match(/\b(\d+)\s+(?:[a-z]+\s+)?(?:repairs|jobs)\b/i);
+    if (claimed && Number(claimed[1]) !== jobs.size) {
+      errors.push(`${at}: title says ${claimed[1]} but the group has ${jobs.size} distinct jobs`);
+    }
+    if (/orange county/i.test(group.title)) {
+      for (const photo of group.photos) {
+        const city = captionCity(photo.caption);
+        if (!ORANGE_COUNTY.has(city)) {
+          errors.push(`${at}: title says Orange County but ${photo.file} is in ${city || 'no city'}`);
+        }
+      }
     }
     const seconds = durationOf(group);
     if (seconds > LIMITS.maxSeconds) {
@@ -52,6 +84,9 @@ function validateManifest(manifest, { photoDir }) {
       texts.push([`caption of ${photo.file}`, photo.caption]);
       if (photo.caption.length > LIMITS.maxCaption) {
         errors.push(`${at}: caption of ${photo.file} is ${photo.caption.length} characters (max ${LIMITS.maxCaption})`);
+      }
+      if (!PLAIN_NAME.test(String(photo.file))) {
+        errors.push(`${at}: ${photo.file} must be a plain file name from images/real/business`);
       }
       if (OUT_OF_AREA.some((re) => re.test(photo.file))) {
         errors.push(`${at}: ${photo.file} is out of area and must not be used`);
@@ -96,11 +131,14 @@ function ffmpegArgs({ group, photoDir, overlays, width: W, height: H, music, out
   });
   still(overlays.end, TIMING.end);
   const endIndex = 1 + group.photos.length * 2;
-  if (music) args.push('-i', music);
+  if (music) args.push('-stream_loop', '-1', '-i', music); // loop a short track to fill the Short
   else args.push('-f', 'lavfi', '-t', String(total), '-i', `anullsrc=r=44100:cl=stereo`);
   const audioIndex = endIndex + 1;
 
   const frames = Math.round(TIMING.photo * FPS);
+  // Fit the photo inside the frame shrunk by the end zoom, so zooming never crops the photo itself.
+  const fitW = Math.floor(W / ZOOM_END);
+  const fitH = Math.floor(H / ZOOM_END);
   const card = (index, label) => `[${index}:v]scale=${W}:${H},setsar=1,format=yuv420p[${label}]`;
   const parts = [card(0, 'title')];
   const segments = ['[title]'];
@@ -109,7 +147,7 @@ function ffmpegArgs({ group, photoDir, overlays, width: W, height: H, music, out
     parts.push(
       `[${p}:v]split=2[bg${i}][fg${i}]`,
       `[bg${i}]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=24:2[bgb${i}]`,
-      `[fg${i}]scale=${W}:${H}:force_original_aspect_ratio=decrease:flags=lanczos[fgs${i}]`,
+      `[fg${i}]scale=${fitW}:${fitH}:force_original_aspect_ratio=decrease:flags=lanczos[fgs${i}]`,
       `[bgb${i}][fgs${i}]overlay=(W-w)/2:(H-h)/2,` +
         `zoompan=z='1+${(ZOOM_END - 1).toFixed(2)}*on/${frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'` +
         `:d=${frames}:s=${W}x${H}:fps=${FPS}[z${i}]`,
@@ -134,10 +172,22 @@ function ffmpegArgs({ group, photoDir, overlays, width: W, height: H, music, out
 function resolveOutDir(dir, repoRoot) {
   const resolved = dir ? path.resolve(dir) : path.resolve(repoRoot, '..', 'social-video');
   const rel = path.relative(path.resolve(repoRoot), resolved);
-  if (rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel))) {
+  const outside = rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel);
+  if (!outside) {
     throw new Error(`output folder ${resolved} is inside the repo; choose a folder outside it`);
   }
   return resolved;
+}
+
+// Where one render writes: overlays per group and size (so two sizes never share PNGs), and a
+// partial file that replaces the final MP4 only after ffmpeg succeeds.
+function renderTargets(outDir, id, { music, width, height }) {
+  const out = path.join(outDir, `${id}${music ? '' : '-silent'}.mp4`);
+  return {
+    out,
+    partial: out.replace(/\.mp4$/, '.partial.mp4'),
+    overlayDir: path.join(outDir, '.overlays', `${id}-${width}x${height}`),
+  };
 }
 
 function findFfmpeg(env = process.env) {
@@ -148,5 +198,5 @@ function findFfmpeg(env = process.env) {
 }
 
 module.exports = {
-  TIMING, LIMITS, loadManifest, durationOf, validateManifest, ffmpegArgs, resolveOutDir, findFfmpeg,
+  TIMING, LIMITS, loadManifest, durationOf, validateManifest, ffmpegArgs, resolveOutDir, renderTargets, findFfmpeg,
 };
