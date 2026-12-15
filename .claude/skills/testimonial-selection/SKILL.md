@@ -148,6 +148,8 @@ Acceptable spread within a row: roughly 1.5× (e.g., 25-word and 40-word OK; 25-
   **Still never permitted:** inferring a city from the reviewer's display name, surname, profile photo, or a guess about where a brand sells well.
 
   **Not retroactive.** Existing `"Orange County, CA"` labels stay as they are unless someone establishes both parts of the bar for that specific review. Do not sweep the pool relabelling records from memory.
+
+  - **Owner decision, 2026-12-14: a county label for a job outside Orange County.** A Google review the owner attests came from a specific job outside Orange County, where Exceptions 1 and 2 both fail, takes that job's county as its label (for example `"Los Angeles County, CA"`) instead of the Orange County default, which would be known-false. The label is county level only, never a city, and it applies on every surface, including non-OC hubs where the location is otherwise dropped. First case: Margaret Meloni (Long Beach Bosch dishwasher job). Record the attestation, who made it and the date in the record's `_note`.
 - Star rating: always render 5 stars (only 5-star reviews are ever displayed; step 1 excludes the rest).
 - Light typo/grammar editing is allowed for reviews flagged `bodyHasTypos: true`. No paraphrasing or substantive rewording.
 - For Yelp records with a `previousBody` field, display only `body` (the current version). `previousBody` is reference-only.

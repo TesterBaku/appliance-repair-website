@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-12-12** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-14** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -15,9 +15,9 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 143 |
+| Distinct reviews currently on >=1 hub | 144 |
 | On exactly 1 hub (1 free slot each) | 39 |
-| On exactly 2 hubs (at cap) | 100 |
+| On exactly 2 hubs (at cap) | 101 |
 | On 3 hubs (grandfathered exceptions) | 4 |
 | **Free hub-slots available now** | **39** |
 | Approx. new city hubs supportable @ 3/hub | **~13** (before appliance-match / brand-variety / row-balance filters) |
@@ -146,6 +146,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Laman Anvarli | fullerton, ge-hub |
 | LethKris B&H | eastvale, electrolux-hub |
 | Marcy Kucik | anaheim, cerritos |
+| Margaret Meloni | long-beach, bosch-hub |
 | Marie Bennett | bosch-hub, dcs-hub |
 | Mark Koss | rancho-santa-margarita, thermador-hub |
 | Mark Lauria | san-clemente, sub-zero-hub |

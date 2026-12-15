@@ -1,16 +1,20 @@
 {
   "_meta": {
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-14",
     "sources": {
       "google": {
         "name": "Google Business Profile",
         "listingId": "0x8b077922f41c72e9:0x553def80f47c770e",
         "businessName": "Universal Appliances Repair Group INC",
-        "totalReviewsOnListing": 169,
-        "publishedCount": 169,
-        "capturedCount": 169,
+        "totalReviewsOnListing": 170,
+        "publishedCount": 170,
+        "capturedCount": 170,
         "ratingAverage": 5,
         "captureHistory": [
+          {
+            "date": "2026-12-14",
+            "note": "TRACK A CAPTURE + TRACK B PUBLISH, same PR (branch content/long-beach-bosch-dishwasher-rack-review-170, owner directed 2026-12-14): one Google review read on 2026-12-14 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session, header 5.0 / 170 reviews. Record added: Margaret Meloni (5-star, '11 hours ago', NEW, 46 words, no photo; google-margaret-meloni-2026-12). It accounts exactly for the 169 to 170 move in the listing header. Evidence: the orchestrator's own browser screenshot at .audits/work/review-batch-2026-12-14/listing-newest-170-margaret-meloni.jpg (SHA-256 191f3a207367f3d63be029d8871275456cfaad39a4a0f183bd6c176d31dfdad1), which shows the 170 header and Margaret Meloni's review at the top of the Newest list (body truncated with More). GBP listing total 169 to 170. capturedCount 169 to 170. Quality floor clause (b) passes (no photo, 46 words, at least 8). Appliance and brand (dishwasher, Bosch) and the county-level location label (Los Angeles County, CA) from the owner's attestation 2026-12-14 that this review is for the Long Beach Bosch dishwasher lower-rack job. Carded on pages/testimonials.html (Dishwasher category) and placed on two hubs: pages/appliance-repair-long-beach-ca.html (first card, 3 to 4 cards) and pages/bosch-appliance-repair-orange-county.html (4th card, 3 to 4 cards). publishedCount 169 to 170 via build:review-counts --publish."
+          },
           {
             "date": "2026-12-12",
             "note": "TRACK A CAPTURE (branch content/photos-palm-springs-dacor-la-habra-frigidaire, owner placement decision 2026-12-12): one Google review read on 2026-12-12 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session, header 5.0 / 169 reviews (5-star 167, 4-star 2). Record added: Shayne Li (5-star, '15 hours ago', NEW, 25 words, no photo; google-shayne-li-2026-12). It accounts exactly for the 168 to 169 move in the listing header. Evidence: the orchestrator's own browser screenshot at .audits/work/review-batch-2026-12-12/listing-newest-169-shayne-li.png (SHA-256 f7300ca9c2ef826318e64e574795fa6c1c3f00533132baad316541120b3216aa), which shows the 169 header and Shayne Li's review at the top of the Newest list. GBP listing total 168 to 169. capturedCount 168 to 169. Quality floor clause (b) passes (no photo, 25 words, at least 8). Appliance and brand (oven, Frigidaire) from the owner's chat attestation 2026-12-12 (La Habra Frigidaire bake igniter job). Carded on pages/testimonials.html (Oven & Stove category; All 157 to 158; no uncarded review clears the quality floor, so the row is not topped up to a multiple of 3) and placed on two hubs: pages/appliance-repair-la-habra-ca.html and pages/oven-stove-repair-orange-county.html. publishedCount 168 to 169 via build:review-counts --publish."
@@ -3205,6 +3209,24 @@
       "profilePhoto": null,
       "reviewPhoto": null,
       "_note": "Source: read on 2026-12-12 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session; header read on screen as 5.0 / 169 reviews (5-star 167, 4-star 2). No owner-supplied screenshot; the orchestrator saved its own browser screenshot at .audits/work/review-batch-2026-12-12/listing-newest-169-shayne-li.png (SHA-256 f7300ca9c2ef826318e64e574795fa6c1c3f00533132baad316541120b3216aa), which shows the 169 header and Shayne Li's review at the top of the Newest list. NEW badge, 5-star, shown '15 hours ago' (read 2026-12-12, so about 2026-12-11); the reviewer's profile line reads '3 reviews' and the reply dialog showed '3 reviews • 0 photos'; no photo is attached to the review. Body copied verbatim (25 words; the original has no trailing period); no typos, so bodyHasTypos is false. The review text names the igniter but neither an appliance nor a brand nor a city; appliance recorded as oven and brand as Frigidaire from the owner's attestation in chat on 2026-12-12 that this review is for the La Habra Frigidaire gas range bake igniter job (business job photo images/real/business/completed-repair-range-frigidaire-bake-igniter-la-habra.jpg). That attestation supplies the appliance and brand only, not a city label: Exception 1 fails (the text names no city) and Exception 2 fails (there is no reviewer photo to match against the job photo), so the location uses the Orange County default. Quality floor: clause (b) passes (no photo, 25 words, at least 8). Owner placement decision 2026-12-12: card on pages/testimonials.html (Oven & Stove category) and on two hubs, as the first review card on pages/appliance-repair-la-habra-ca.html and on pages/oven-stove-repair-orange-county.html (using both hub slots). The owner's reply, posted 2026-12-12 with the owner's approval of the text ('Thank you so much for the feedback, Shayne! We're glad we could get your igniter working again.'), exists and is not rendered anywhere."
+    },
+    {
+      "id": "google-margaret-meloni-2026-12",
+      "source": "google",
+      "name": "Margaret Meloni",
+      "location": "Los Angeles County, CA",
+      "appliance": "dishwasher",
+      "brand": "Bosch",
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "11 hours ago",
+      "isNew": true,
+      "body": "AG did an amazing job; he made sure my dishwasher is in good shape to keep operating. He replaced some broken and missing parts and did a thorough cleaning. He is always on time and nice to work with. You can trust him in your home.",
+      "bodyStatus": "complete",
+      "bodyHasTypos": false,
+      "profilePhoto": null,
+      "reviewPhoto": null,
+      "_note": "Source: read on 2026-12-14 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session; header read on screen as 5.0 / 170 reviews. No owner-supplied screenshot; the orchestrator saved its own browser screenshot at .audits/work/review-batch-2026-12-14/listing-newest-170-margaret-meloni.jpg (SHA-256 191f3a207367f3d63be029d8871275456cfaad39a4a0f183bd6c176d31dfdad1), which shows the 170 header and Margaret Meloni's review at the top of the Newest list, body truncated with More. NEW badge, 5-star, shown '11 hours ago' (read 2026-12-14, so about 2026-12-13); the reviewer's profile line reads '2 reviews' and the reply dialog showed '2 reviews • 0 photos'; no photo is attached to the review. Body copied verbatim (46 words); no typos, so bodyHasTypos is false. The review text names a dishwasher but no brand and no city; Google also showed structured fields (Price assessment: Reasonable price; Price $150–200; Response time 0–1 hr; Repair wait time 0–1 hr), recorded here only and never rendered. Appliance (dishwasher) and brand (Bosch) come from the owner's attestation on 2026-12-14 (Rufat Malikov) that this review is for the Long Beach Bosch dishwasher lower-rack job (business job photo images/real/business/completed-repair-dishwasher-bosch-lower-rack-long-beach.jpg). Location label: Los Angeles County, CA, an owner decision of 2026-12-14. Long Beach is in LA County, so the Orange County default would be a known-false label; Exception 1 fails (the text names no city) and Exception 2 fails (there is no reviewer photo to match against the job photo), so no city label is used and the owner chose the county-level label, which is used on every surface including the Long Beach city page (this supersedes the non-OC drop-the-location fallback for this card). Quality floor: clause (b) passes (no photo, 46 words, at least 8). Owner placement decision 2026-12-14: card on pages/testimonials.html (Dishwasher category) and on two hubs, as the first review card on pages/appliance-repair-long-beach-ca.html (3 to 4 cards) and as a 4th card on pages/bosch-appliance-repair-orange-county.html (3 to 4 cards), using both hub slots. The owner's reply, posted 2026-12-14 with the owner's pick of the text ('Thank you so much for the kind words, Margaret! We're glad your dishwasher is back in good shape, and AG will be happy to hear it.'), exists and is not rendered anywhere."
     }
   ]
 }
