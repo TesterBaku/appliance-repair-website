@@ -106,7 +106,7 @@ The three test commands, and the owner rule (2026-11-04) to cite the green CI "V
 Any PR that touches `.html` or `.css` files **must** use the impeccable skill before creating the PR.
 
 Name the tool you actually ran: `/impeccable critique` is the gate and `detect.mjs` is only its Assessment B, never a substitute. The definitions and reporting rules are in AGENTS.md standing rule "Impeccable for UI/UX Work".
-**The full `/impeccable critique`, with its `/40` score in the PR description, on every PR that touches an `.html` or `.css` file.** No size threshold and no lighter tier (owner decision, 2026-08-20). The two owner-defined page-level exceptions (review-count sync, 2026-11-03, PR #940; scripted button-label rename, 2026-11-11, PR #967) are defined, with their re-runnable tests and sample requirements, only in AGENTS.md standing rule "Impeccable for UI/UX Work".
+**The full `/impeccable critique`, with its `/40` score in the PR description, on every PR that touches an `.html` or `.css` file.** No size threshold and no lighter tier (owner decision, 2026-08-20). The three owner-defined page-level exceptions (review-count sync, 2026-11-03, PR #940; scripted button-label rename, 2026-11-11, PR #967; `sameAs` profile URL, 2026-12-15, PR #1084) are defined, with their re-runnable tests and sample requirements, only in AGENTS.md standing rule "Impeccable for UI/UX Work".
 **One duty the critique does not discharge for you:**
 
 1. **Read the copy you changed.** Assessment A judges copy, but it judges what is on the page, not
