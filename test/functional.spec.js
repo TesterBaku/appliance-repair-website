@@ -1363,6 +1363,44 @@ for (const name of V2_MORE_PAGES) {
     expect(after.onTile, 'focus was moved onto a tile link by a mouse click').toBe(false);
   });
 
+  // The summary hides itself once open, so after a mouse click or tap focus would fall to <body> and the next Tab
+  // would restart at the top of the page. site.js parks focus on the details (no scroll), so Tab reaches the
+  // first revealed link.
+  test(`v2 gallery: after a mouse click on "Show all", Tab lands on the first revealed link on ${name}`, async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(`/pages/${name}`);
+    await page.evaluate(() => document.fonts.ready);
+    const details = page.locator('details.v2-more').first();
+    const summary = details.locator('> summary');
+    await summary.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => window.scrollY);
+    await summary.click();
+    await expect(details).toHaveJSProperty('open', true);
+    await page.waitForTimeout(150);   // let the toggle event (and the focus park) run
+    const after = await page.evaluate(() => ({
+      y: window.scrollY,
+      lost: document.activeElement === document.body || document.activeElement === document.documentElement,
+      onTile: !!(document.activeElement && document.activeElement.tagName === 'A' &&
+        document.activeElement.closest('details.v2-more')),
+    }));
+    expect(Math.abs(after.y - before), 'page scrolled after a mouse click').toBeLessThanOrEqual(4);
+    expect(after.onTile, 'focus was moved onto a tile link by a mouse click').toBe(false);
+    expect(after.lost, 'focus fell to the page after the summary hid itself').toBe(false);
+    await page.keyboard.press('Tab');
+    const next = await page.evaluate(() => {
+      const a = document.activeElement;
+      const d = document.querySelector('details.v2-more');
+      return {
+        tag: a && a.tagName,
+        inGallery: !!(a && a.closest('details.v2-more')),
+        isFirstLink: a === d.querySelector('a[href]'),
+      };
+    });
+    expect(next.tag, 'Tab did not land on a link').toBe('A');
+    expect(next.inGallery, 'Tab left the gallery').toBe(true);
+    expect(next.isFirstLink, 'Tab did not land on the first revealed link').toBe(true);
+  });
+
   // A screen reader's virtual cursor activates the summary with a bare `click`: no keydown, no pointerdown.
   // Focus must still land on the first revealed link, not be lost with the hidden summary.
   test(`v2 gallery: a bare click (screen-reader activation) moves focus into the gallery on ${name}`, async ({ page }) => {

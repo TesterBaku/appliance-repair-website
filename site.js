@@ -19,7 +19,8 @@
  *                       a reversible "Show N more reviews" button, and every quote held to five lines
  *                       with a "Read full review" toggle.
  *   8. hub v2 gallery disclosure (details.v2-more): keeps keyboard focus when the "Show all N"
- *                       summary hides itself, by moving it to the first revealed link, and adds a
+ *                       summary hides itself, by moving it to the first revealed link (or, after a mouse
+ *                       click or tap, onto the gallery itself so the next Tab reaches that link), and adds a
  *                       "Show fewer repairs" text button after the revealed tiles that closes it again.
  *   9. hub v2 job video (.v2-video-toggle): a pause/play button for an autoplaying, looping job video;
  *                       the video starts paused when the visitor prefers reduced motion.
@@ -593,6 +594,8 @@
   // pointer-initiated: a mouse click also focuses the summary, and moving focus (even with preventScroll
   // off-screen) can scroll the page under a mouse user. Everything else (Enter, Space, a screen reader's
   // virtual-cursor click, which fires a bare `click` with no keydown or pointerdown) gets the move.
+  // A pointer open instead parks focus on the details element itself (a temporary tabindex="-1", no scroll),
+  // so the next Tab lands on the first revealed link rather than restarting at the top of the page.
   function initV2More() {
     document.querySelectorAll('details.v2-more').forEach(function (d) {
       if (d.hasAttribute('data-v2-more-ready')) return;
@@ -610,9 +613,15 @@
       d.addEventListener('toggle', function () {
         var fromPointer = byPointer;
         byPointer = false;
-        if (!d.open || fromPointer) return;
+        if (!d.open) return;
         var a = document.activeElement;
         if (a && a !== document.body && a !== document.documentElement && a.tagName !== 'SUMMARY' && a.getClientRects().length) return;
+        if (fromPointer) {
+          d.setAttribute('tabindex', '-1');
+          d.addEventListener('blur', function () { d.removeAttribute('tabindex'); }, { once: true });
+          d.focus({ preventScroll: true });
+          return;
+        }
         var link = d.querySelector('a[href]');
         if (!link) return;
         var r = link.getBoundingClientRect();
