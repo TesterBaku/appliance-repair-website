@@ -1343,7 +1343,7 @@ for (const name of V2_MORE_PAGES) {
   });
 
   // A mouse click also focuses the summary, but must not move focus (or scroll) onto the first tile.
-  test(`v2 gallery: a mouse click on "Show all" does not move focus or scroll on ${name}`, async ({ page }) => {
+  test(`v2 gallery: a mouse click on "Show all" does not scroll and focuses the first revealed link on ${name}`, async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto(`/pages/${name}`);
     await page.evaluate(() => document.fonts.ready);
@@ -1356,11 +1356,50 @@ for (const name of V2_MORE_PAGES) {
     await page.waitForTimeout(150);   // let the toggle event (and any focus move) run
     const after = await page.evaluate(() => ({
       y: window.scrollY,
-      onTile: !!(document.activeElement && document.activeElement.tagName === 'A' &&
-        document.activeElement.closest('details.v2-more')),
+      onFirstLink: document.activeElement === document.querySelector('details.v2-more a[href]'),
     }));
     expect(Math.abs(after.y - before), 'page scrolled after a mouse click').toBeLessThanOrEqual(4);
-    expect(after.onTile, 'focus was moved onto a tile link by a mouse click').toBe(false);
+    expect(after.onFirstLink, 'focus is not on the first revealed link after a mouse click').toBe(true);
+  });
+
+  // Focus must not be parked on the details itself: a tabindex there would take the global focus ring around the
+  // whole gallery on the next keypress and give the group an accessible name from the "Show fewer repairs" button.
+  test(`v2 gallery: after a mouse click on "Show all", only the first revealed link holds focus on ${name}`, async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto(`/pages/${name}`);
+    await page.evaluate(() => document.fonts.ready);
+    const details = page.locator('details.v2-more').first();
+    await details.locator('> summary').scrollIntoViewIfNeeded();
+    await details.locator('> summary').click();
+    await expect(details).toHaveJSProperty('open', true);
+    await page.waitForTimeout(150);
+    const state = await page.evaluate(() => ({
+      onFirstLink: document.activeElement === document.querySelector('details.v2-more a[href]'),
+      tabindexed: document.querySelectorAll('details[tabindex]').length,
+    }));
+    expect(state.onFirstLink, 'focus is not on the first revealed link').toBe(true);
+    expect(state.tabindexed, 'a details carries a tabindex attribute').toBe(0);
+  });
+
+  // A touch tap (VoiceOver's included) fires pointerdown with pointerType "touch": focus goes to the first revealed
+  // link, not the details (which would announce the hidden summary's stale text), and the page does not scroll.
+  test(`v2 gallery: a touch open moves focus to the first revealed link without scrolling on ${name}`, async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto(`/pages/${name}`);
+    await page.evaluate(() => document.fonts.ready);
+    const details = page.locator('details.v2-more').first();
+    const summary = details.locator('> summary');
+    await summary.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => window.scrollY);
+    await summary.dispatchEvent('pointerdown', { pointerType: 'touch' });
+    await summary.evaluate(el => el.click());
+    await expect(details).toHaveJSProperty('open', true);
+    await expect.poll(() => page.evaluate(() => {
+      const a = document.activeElement;
+      return !!(a && a === document.querySelector('details.v2-more a[href]'));
+    })).toBe(true);
+    const y = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(y - before), 'page scrolled after a touch open').toBeLessThanOrEqual(4);
   });
 
   // A screen reader's virtual cursor activates the summary with a bare `click`: no keydown, no pointerdown.
