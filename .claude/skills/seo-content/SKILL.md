@@ -147,6 +147,8 @@ Adding a city hub means adding that city to `llms.txt` and `pages/service-areas.
 
 ---
 
+The shared LocalBusiness `areaServed` list comes from `pages/service-areas.html`: after adding a city there, run `npm run build:area-served` (`npm test` fails on drift).
+
 ## Required SEO Elements in Every Article
 
 Read `.claude/skills/seo-content/references/schema-templates.md` before writing or checking any page's `<head>` tags or JSON-LD. It holds the `<head>` block, the five JSON-LD templates and the LocalBusiness consistency policy (one `LocalBusiness` node per page); do not quote the templates from memory.
