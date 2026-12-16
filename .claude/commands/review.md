@@ -50,9 +50,9 @@ You cannot observe what the author ran, only whether their evidence matches thei
 - a PR naming no tool at all, since the rule requires the tool be named;
 - a diff touching any `.html` or `.css` file that reports the detector only, whatever its size.
 - a PR reporting a `⚠️ DEGRADED: single-context` critique score as though it were a clean run;
-- a PR claiming a page-level exception (review-count sync, or the scripted button-label rename) without naming its critiqued sample page(s) and score(s), or claiming it for a page that fails the exception's two tests.
+- a PR claiming a page-level exception (review-count sync, button-label rename, `sameAs` profile URL or `areaServed` sync) without naming its critiqued sample page(s) and score(s), or claiming it for a page that fails the exception's two tests.
 
-Then run the full `/impeccable critique` on every changed HTML page; there is nothing to choose between. The four owner-defined page-level exceptions (review-count sync, button-label rename, `sameAs` profile URL, `areaServed` sync) and their re-runnable tests are in AGENTS.md standing rule "Impeccable for UI/UX Work"; re-run the exception's tests yourself for every page the PR exempts, and check the PR critiqued the sample(s) the exception requires, after the last edit. Exceptions exempt pages, never a PR. Collect the structured PASS / WARN / FAIL report; any FAIL is a **blocker**.
+Then run the full `/impeccable critique` on every changed HTML page; there is nothing to choose between. The four owner-defined page-level exceptions (review-count sync, button-label rename, `sameAs` profile URL, `areaServed` sync) and their re-runnable tests are in `.claude/skills/git-workflow/references/critique-exceptions.md` (the gate rule itself stays in AGENTS.md standing rule "Impeccable for UI/UX Work"); re-run the exception's tests yourself for every page the PR exempts, and check the PR critiqued the sample(s) the exception requires, after the last edit. Exceptions exempt pages, never a PR. Collect the structured PASS / WARN / FAIL report; any FAIL is a **blocker**.
 
 WARN items from impeccable should be listed in the review output but do not block merge.
 

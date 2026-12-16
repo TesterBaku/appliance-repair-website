@@ -131,8 +131,7 @@ if (skillNames.length === 0) {
 // `/impeccable` resolve as a slash command on a developer machine is a SEPARATE user-global
 // install at `~/.claude/skills/impeccable/`, which this repo does not and cannot commit.
 // Consequence worth knowing: on a fresh clone or in a cloud run with no global install, the
-// scripts still work and the slash command does not exist. See AGENTS.md "Keeping impeccable
-// current".
+// scripts still work and the slash command does not exist. See docs/impeccable-maintenance.md.
 const EXTERNAL_SKILL_DIRS = { impeccable: path.join(repoRoot, '.agents', 'skills') };
 for (const name of skillNames) {
   const dir = EXTERNAL_SKILL_DIRS[name] || skillsDir;
