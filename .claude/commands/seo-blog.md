@@ -24,7 +24,7 @@ Follow every phase in order. Do not skip phases or combine steps.
 
 Detect scheduled mode when the prompt contains `[SCHEDULED]`.
 
-**Routine:** id, schedule and pause status are in AGENTS.md, "Scheduled Automation" (both routines are paused).
+**Routine:** ids, schedule and pause status are in AGENTS.md, "Scheduled Automation" (both routines are paused); details and re-enable steps are in `docs/scheduled-automation.md`.
 ---
 
 ## Phase 0 — RESEARCH
