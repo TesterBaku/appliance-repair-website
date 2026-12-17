@@ -2704,7 +2704,7 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
       // :not(.v2-job--row) leaves out the video row, which is an article.v2-job but not a tile.
       const tiles = page.locator('article.v2-job:not(.v2-job--row)');
       const total = await tiles.count();
-      expect(total, 'job tiles in total (the video row is not a tile)').toBe(18);
+      expect(total, 'job tiles in total (the video row is not a tile)').toBe(19);
       expect(await more.locator('article.v2-job').count()).toBe(total - 4);
       expect(await v2VisibleTiles(tiles)).toBe(4);
       await expect(page.locator('#' + NB_FRAGMENT), 'the deep-linkable card sits behind the toggle').toBeHidden();
