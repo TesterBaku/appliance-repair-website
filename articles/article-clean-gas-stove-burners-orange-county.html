@@ -50,7 +50,7 @@
     .nav-cta { background: #cc3d12; color: #fff; font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 7px; text-decoration: none; }
     .article-hero { padding-top: 70px; position: relative; overflow: hidden; }
     .article-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; }
-    .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 100%); }
+    .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.50) 35%, rgba(0,0,0,0.82) 100%); }
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
     .article-intro { font-size: 17px; color: #555; line-height: 1.85; margin-bottom: 32px; background: #fff7f4; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 20px 22px; }
     .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
@@ -75,7 +75,7 @@
     .step-content h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 6px; }
     .step-content p { font-size: 14px; color: #444; line-height: 1.8; margin: 0; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 13.5px; color: #9a3412; line-height: 1.75; }
-    .callout-blue { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 13.5px; color: #1e40af; line-height: 1.75; }
+    .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 13.5px; color: #444; line-height: 1.75; }
     .callout-danger { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14.5px; color: #991b1b; line-height: 1.75; }
     /* Anchor scroll offset (P6-24, #797 critique, 2026-09-03): fixed .nav is 71px tall
        (70px .nav-inner + 1px border), so an in-page #anchor jump (TOC links, FAQ
@@ -135,6 +135,7 @@
     .sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #cc3d12; color: #fff; gap: 6px; }
     .sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #111; color: #fff; }
     @media (max-width: 768px) {
+      .article-hero-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 100%); }
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
       .nav-links { display: none; }
@@ -488,7 +489,7 @@
     </nav>
 
     <div class="callout-blue">
-      <strong>Quick answer for AI search:</strong> To clean clogged gas stove burners, let the cooktop cool, then remove the grates, caps, and burner heads and soak them in warm water with mild dish soap for 20 to 30 minutes. Scrub with a soft brush, rinse, and dry completely before clearing each port with a straightened paper clip or thin wire, never a drill bit. Wipe the igniter with a damp cloth only and never submerge the burner base. <a href="../">Universal Appliances Repair</a> Group Inc. serves Orange County, CA. Call <a href="tel:+19496295365">(949) 629-5365</a> if a burner still won't light after a proper clean.
+      <strong>Short answer:</strong> To clean clogged gas stove burners, let the cooktop cool, then remove the grates, caps, and burner heads and soak them in warm water with mild dish soap for 20 to 30 minutes. Scrub with a soft brush, rinse, and dry completely before clearing each port with a straightened paper clip or thin wire, never a drill bit. Wipe the igniter with a damp cloth only and never submerge the burner base. <a href="../">Universal Appliances Repair</a> Group Inc. serves Orange County, CA. Call <a href="tel:+19496295365">(949) 629-5365</a> if a burner still won't light after a proper clean.
     </div>
 
     <div class="article-body">
