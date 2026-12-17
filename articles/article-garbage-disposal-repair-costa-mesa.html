@@ -261,6 +261,13 @@
        320px in a 63px box. The sticky Call/Book bar carries the call path below this
        breakpoint, so hide the wrapping copy rather than shrinking it further. */
     @media (max-width: 480px) { .nav-phone { display: none; } .nav-inner { gap: 16px; } }
+    /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
+       WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
+       variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+      color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
+    }
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
   </style>
   <script type="application/ld+json">
   {
@@ -455,7 +462,7 @@
           <span style="font-size:12px;color:#fff;">April 23, 2026</span>
           <span style="font-size:12px;color:#fff;">6 min read</span>
         </div>
-        <h1 style="font-size:38px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.15;">Garbage Disposal Repair in Costa Mesa, CA</h1>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.15;text-wrap:balance;">Garbage Disposal Repair in Costa Mesa, CA</h1>
       </div>
     </div>
   </div>
@@ -467,10 +474,10 @@
       <span style="color:#111;">Garbage Disposal Repair, Costa Mesa</span>
     </div>
 
-    <p class="article-intro">You flip the switch and get a hum, a click, or nothing at all, and now the kitchen sink is out of commission. Most garbage disposal problems are simpler than they look, and a fair number can be fixed in a few minutes with a 1/4-inch hex key and a pair of tongs.</p>
+    <p class="article-intro">You flip the switch and get a hum, a click, or nothing at all, and now the kitchen sink is out of commission. Most garbage disposal problems are simpler than they look, and a fair number take only a few minutes and basic hand tools.</p>
 
     <div class="article-body">
-      <p>We repair garbage disposals across Costa Mesa and Orange County, and disposal calls tend to be quick ones. Before booking a technician, there are a few things worth trying yourself, this guide walks through all of them, and explains when a problem genuinely needs professional attention.</p>
+      <p>We repair garbage disposals across Costa Mesa and Orange County, and disposal calls tend to be quick ones. Before booking a technician, there are a few things worth trying yourself. This guide walks through all of them and explains when a problem genuinely needs professional attention.</p>
 
       <div class="callout">
         <strong>Safety first:</strong> Before you touch the disposal, turn off the wall switch and unplug the unit or switch off its breaker. Never put your hand inside the grinding chamber, even with the power off; use tongs or pliers to pull anything out.
@@ -510,7 +517,7 @@
 
       <div class="inline-cta">
         <h3>Disposal problem in Costa Mesa?</h3>
-        <p>Serving Costa Mesa and all of Orange County, with fast turnaround on disposal repairs and replacements. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">book online</a>.</p>
+        <p>Serving Costa Mesa and all of Orange County, with fast turnaround on disposal repairs and replacements. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
         <a href="../pages/contact.html">Request a Disposal Repair</a>
       </div>
 
@@ -519,7 +526,7 @@
       <p>Try running cold water at full pressure for 30–60 seconds while running the disposal. If that doesn't help, the clog is likely in the P-trap beneath the sink. Removing and cleaning the P-trap is a straightforward plumbing job, no special tools required, just a bucket and some towels.</p>
       <p>If your dishwasher drains through the disposal, a clog here can back up the dishwasher too. Our guide to a <a href="article-dishwasher-not-draining-anaheim.html">dishwasher that won't drain</a> covers that connection.</p>
 
-      <div class="callout">
+      <div class="callout-blue">
         <strong>What not to put down a disposal:</strong> Fibrous vegetables (celery, artichokes), starchy foods (pasta, rice, potato peels), eggshells, grease, and bones are common causes of disposal jams and drain clogs. Cold water should always be running before, during, and for 15 seconds after using the disposal.
       </div>
 
@@ -559,7 +566,7 @@
 
     <div class="inline-cta">
       <h3>Disposal problem in Costa Mesa?</h3>
-      <p>Serving Costa Mesa and all of Orange County, with fast turnaround on disposal repairs and replacements. See our <a href="../pages/garbage-disposal-repair-orange-county.html">garbage disposal repair service in Orange County</a> for brand-specific coverage and pricing, or visit our <a href="../pages/appliance-repair-costa-mesa-ca.html">Costa Mesa appliance repair page</a> for the full service list.</p>
+      <p>Serving Costa Mesa and all of Orange County, with fast turnaround on disposal repairs and replacements. See our <a href="../pages/garbage-disposal-repair-orange-county.html">garbage disposal repair service in Orange County</a> for brand-specific coverage and pricing, or visit our <a href="../pages/appliance-repair-costa-mesa-ca.html">Costa Mesa appliance repair page</a> for the full service list. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
       <a href="../pages/contact.html">Request a Disposal Repair</a>
     </div>
 
