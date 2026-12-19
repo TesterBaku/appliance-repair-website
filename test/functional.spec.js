@@ -3029,7 +3029,20 @@ test.describe('Blog page', () => {
     await expect(allPill).toHaveText('All Posts (' + totalCards + ')');
   });
 
+  // Stands in for pagefind/pagefind.js so these tests control what a search returns and when.
+  // 'slowterm' matches nothing and stays pending until window.__releaseSearch() is called;
+  // 'widenterm' matches one washer article; anything else matches nothing.
+  const stubPagefind = (page) => page.route('**/pagefind/pagefind.js', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export async function search(q) {
+      if (q === 'slowterm') await new Promise(done => { window.__releaseSearch = done; });
+      const links = q === 'widenterm' ? [document.querySelector('.blog-card[data-category="washer"] .blog-link')] : [];
+      return { results: links.map(a => ({ data: async () => ({ url: a.href }) })) };
+    }`,
+  }));
+
   test('Clear search keeps the category, Search all widens it', async ({ page }) => {
+    await stubPagefind(page);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     const dryer = page.locator('.cat-pill[data-filter="dryer"]');
@@ -3043,25 +3056,32 @@ test.describe('Blog page', () => {
     await expect(page.locator('#blog-search')).toHaveValue('');
     await expect(page.locator('#grid-heading')).toHaveText('Dryer articles');
 
-    // A term with no dryer article but some article elsewhere. Pagefind searches article bodies, so
-    // a fixed word can start matching a dryer article as content grows: try candidates and use the
-    // first that leaves the Dryer view empty while 'Search all' is offered.
-    // A candidate that matches a dryer article costs its full 4s wait, so budget for all five failing
-    // plus setup; otherwise the suite's 10s timeout kills the test before the message below can fire.
-    test.setTimeout(40000);
-    let term = null;
-    for (const candidate of ['Sub-Zero', 'wine cooler', 'dishwasher detergent', 'garbage disposal', 'freezer']) {
-      await page.locator('#blog-search').fill(candidate);
-      const empty = await expect(page.locator('#search-empty')).toBeVisible({ timeout: 4000 }).then(() => true, () => false);
-      if (empty && await page.locator('#search-all').isVisible()) { term = candidate; break; }
-    }
-    expect(term, 'a search term that is empty in Dryer but matches elsewhere').not.toBeNull();
+    // No dryer article matches, but a washer article does: widening is offered.
+    await page.locator('#blog-search').fill('widenterm');
+    await expect(page.locator('#search-all')).toBeVisible();
     await expect(page.locator('#search-empty p').first()).toContainText('No dryer articles match');
     await page.locator('#search-all').click();
     await expect(page.locator('.cat-pill[data-filter="all"]')).toHaveAttribute('aria-current', 'true');
-    await expect(page.locator('#blog-search')).toHaveValue(term);
-    await expect(page.locator('.blog-card:visible').first()).toBeVisible();
+    await expect(page.locator('#blog-search')).toHaveValue('widenterm');
+    await expect(page.locator('.blog-card:visible')).toHaveCount(1);
     await expect(page).not.toHaveURL(/category=/);
+  });
+
+  // Regression (P6-77): clearing the box did not cancel a search still in flight, so its late
+  // result repainted "No results in Dryer" over the restored list.
+  test('a search that finishes after Clear search does not repaint the list', async ({ page }) => {
+    await stubPagefind(page);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.reload();
+    await page.locator('.cat-pill[data-filter="dryer"]').click();
+    await page.locator('#blog-search').fill('slowterm');
+    await page.waitForFunction(() => typeof window.__releaseSearch === 'function');
+    await page.locator('#clear-search').click();
+    await expect(page.locator('#grid-heading')).toHaveText('Dryer articles');
+    // Let the held search finish, then give its promise chain a full task to run.
+    await page.evaluate(() => new Promise(r => { window.__releaseSearch(); setTimeout(r, 50); }));
+    expect(await page.locator('#grid-heading').textContent()).toBe('Dryer articles');
+    expect(await page.locator('#search-empty').isVisible()).toBe(false);
   });
 
   test('Search all button is hidden unless a category search is empty', async ({ page }) => {
