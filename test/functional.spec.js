@@ -6037,6 +6037,173 @@ test.describe('Scrollable table cue (site.js)', () => {
   });
 });
 
+// City hubs on phones: the neighborhoods list shows 4 entries and the problems list 6, the rest behind a
+// button (site.js initCityLists, rules in shared.css). Owner decision 2026-12-19. A list one over its cap is
+// never cut, desktop and no-JavaScript visitors see everything, and the service pages' problem lists stay as is.
+const CITY_LIST_PLACES = '#neighborhoods ul.v2-places';
+const CITY_LIST_PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks';
+// Looser than site.js on purpose: any such list on a city page must be capped, whatever its section is called
+// (the Santa Monica and Manhattan Beach problem lists sit under "What Salt Air Does", salt-title).
+const CITY_LIST_CAPS = [['main ul.v2-places', 4], ['main ul.v2-checks', 6]];
+const CITY_LIST_PAGES = fs.readdirSync(path.join(__dirname, '..', 'pages'))
+  .filter(name => /^([a-z-]+-)?appliance-repair-.*-ca\.html$/.test(name)).sort(); // city, luxury and brand-by-city pages
+const visibleEntries = (page, sel) => page.evaluate(
+  s => Array.from(document.querySelectorAll(s + ' > li')).filter(li => li.getClientRects().length > 0).length, sel);
+
+test.describe('City hubs: long lists collapse on phones', () => {
+  test.describe('375px', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setViewportSize(MOBILE);
+      await page.goto('/pages/appliance-repair-brea-ca.html');
+    });
+
+    test('Brea shows 4 of 9 places and 6 of 12 problems, with a button after each list', async ({ page }) => {
+      expect(await page.locator(CITY_LIST_PLACES + ' > li').count()).toBe(9);
+      expect(await page.locator(CITY_LIST_PROBLEMS + ' > li').count()).toBe(12);
+      expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(4);
+      expect(await visibleEntries(page, CITY_LIST_PROBLEMS)).toBe(6);
+      const places = page.locator(CITY_LIST_PLACES + ' + button.v2-list-more');
+      const problems = page.locator(CITY_LIST_PROBLEMS + ' + button.v2-list-more');
+      await expect(places).toHaveText('Show all 9 neighborhoods');
+      await expect(problems).toHaveText('Show all 12 problems');
+      for (const btn of [places, problems]) {
+        await expect(btn).toHaveAttribute('type', 'button');
+        await expect(btn).toHaveAttribute('aria-expanded', 'false');
+        await expect(btn).toHaveClass(/v2-btn--ghost/);
+        const box = await btn.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.width).toBeGreaterThan(375 - 2 * 24 - 2);
+        const controls = await btn.getAttribute('aria-controls');
+        expect(controls).toBeTruthy();
+        expect(await page.locator('#' + controls).count()).toBe(1);
+      }
+    });
+
+    test('expanding shows everything, flips the button and focuses entry 5', async ({ page }) => {
+      const btn = page.locator(CITY_LIST_PLACES + ' + button.v2-list-more');
+      await btn.click();
+      expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
+      await expect(btn).toHaveAttribute('aria-expanded', 'true');
+      await expect(btn).toHaveText('Show fewer neighborhoods');
+      await expect(page.locator(CITY_LIST_PLACES + ' > li').nth(4)).toBeFocused();
+      const probs = page.locator(CITY_LIST_PROBLEMS + ' + button.v2-list-more');
+      await probs.click();
+      expect(await visibleEntries(page, CITY_LIST_PROBLEMS)).toBe(12);
+      await expect(probs).toHaveText('Show fewer problems');
+      await expect(page.locator(CITY_LIST_PROBLEMS + ' > li').nth(6)).toBeFocused();
+    });
+
+    test('collapsing hides the extras again and keeps focus on the button, in view', async ({ page }) => {
+      const btn = page.locator(CITY_LIST_PLACES + ' + button.v2-list-more');
+      await btn.click();
+      await btn.click();
+      expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(4);
+      await expect(btn).toBeFocused();
+      await expect(btn).toHaveAttribute('aria-expanded', 'false');
+      await expect(btn).toHaveText('Show all 9 neighborhoods');
+      await expect(btn).toBeInViewport();
+    });
+
+    test('the hero jump link opens the full neighborhoods list and lands on its heading below the nav', async ({ page }) => {
+      await page.locator('a[href="#neighborhoods"]').first().click();
+      expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
+      await expect(page.locator(CITY_LIST_PLACES + ' + button.v2-list-more')).toHaveAttribute('aria-expanded', 'true');
+      await expect.poll(async () => {
+        const top = await page.locator('#neighborhoods-title').evaluate(h => h.getBoundingClientRect().top);
+        const navBottom = await page.evaluate(() => document.querySelector('nav').getBoundingClientRect().bottom);
+        return top >= navBottom - 1 && top < 400;
+      }).toBe(true);
+    });
+
+    test('loading the page with #neighborhoods opens the full list', async ({ page }) => {
+      await page.goto('/pages/appliance-repair-brea-ca.html#neighborhoods');
+      expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
+    });
+
+    test('a list one entry over its cap is left whole, with no button', async ({ page }) => {
+      await page.route('**/pages/appliance-repair-brea-ca.html', async route => {
+        const res = await route.fetch();
+        let html = await res.text();
+        const keep = (block, n) => {
+          let i = 0;
+          return block.replace(/<li>[\s\S]*?<\/li>/g, m => (++i <= n ? m : ''));
+        };
+        html = html.replace(/<ul class="v2-places">[\s\S]*?<\/ul>/, b => keep(b, 5));
+        html = html.replace(/(aria-labelledby="issues-title"[\s\S]*?)(<ul class="v2-checks">[\s\S]*?<\/ul>)/, (m, a, b) => a + keep(b, 7));
+        await route.fulfill({ response: res, body: html });
+      });
+      await page.goto('/pages/appliance-repair-brea-ca.html');
+      expect(await page.locator(CITY_LIST_PLACES + ' > li').count()).toBe(5);
+      expect(await page.locator(CITY_LIST_PROBLEMS + ' > li').count()).toBe(7);
+      expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(5);
+      expect(await visibleEntries(page, CITY_LIST_PROBLEMS)).toBe(7);
+      await expect(page.locator('button.v2-list-more')).toHaveCount(0);
+    });
+
+    test('the washer service page is untouched', async ({ page }) => {
+      await page.goto('/pages/washer-repair-orange-county.html');
+      await expect(page.locator('button.v2-list-more')).toHaveCount(0);
+      const sel = 'section[aria-labelledby="problems-title"] ul.v2-checks';
+      const total = await page.locator(sel + ' > li').count();
+      expect(total).toBeGreaterThan(0);
+      expect(await visibleEntries(page, sel)).toBe(total);
+    });
+  });
+
+  // The button sits between the list and whatever follows, so a `.v2-checks + .v2-note` gap must survive it.
+  for (const width of [375, 1280]) {
+    test(`${width}px: a note after a capped list keeps the gap above it`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/pages/luxury-appliance-repair-los-angeles-ca.html');
+      const note = page.locator(CITY_LIST_PROBLEMS + ' + button.v2-list-more + .v2-note');
+      await expect(note).toHaveCount(1);
+      await expect(note).toHaveCSS('margin-top', '24px');
+    });
+  }
+
+  test('375px: the beach-city lists introduced as "Signs worth a call" say "signs" on the button', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    for (const city of ['santa-monica', 'manhattan-beach']) {
+      await page.goto(`/pages/luxury-appliance-repair-${city}-ca.html`);
+      const btn = page.locator('section[aria-labelledby="salt-title"] ul.v2-checks + button.v2-list-more');
+      await expect(btn).toHaveText('Show all 10 signs');
+      await btn.click();
+      await expect(btn).toHaveText('Show fewer signs');
+    }
+  });
+
+  test('1280px: every entry is visible and the buttons are hidden', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/appliance-repair-brea-ca.html');
+    expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
+    expect(await visibleEntries(page, CITY_LIST_PROBLEMS)).toBe(12);
+    await expect(page.locator('button.v2-list-more').first()).toBeHidden();
+    await expect(page.locator('button.v2-list-more').last()).toBeHidden();
+  });
+
+  test('every city page at 375px shows min(count, cap) entries, or all when the list is at most one over its cap', async ({ page }) => {
+    test.setTimeout(180000);
+    await page.setViewportSize(MOBILE);
+    const problems = [];
+    let capped = 0;
+    for (const file of CITY_LIST_PAGES) {
+      await page.goto('/pages/' + file);
+      for (const [sel, cap] of CITY_LIST_CAPS) {
+        const count = await page.locator(sel + ' > li').count();
+        if (!count) continue;
+        const expected = count <= cap + 1 ? count : cap;
+        const shown = await visibleEntries(page, sel);
+        if (shown !== expected) problems.push(`${file} ${sel}: ${shown} shown, expected ${expected} of ${count}`);
+        const buttons = await page.locator(sel + ' + button.v2-list-more').count();
+        if (buttons !== (count > cap + 1 ? 1 : 0)) problems.push(`${file} ${sel}: ${buttons} buttons for ${count} entries`);
+        if (count > cap + 1) capped++;
+      }
+    }
+    expect(capped, 'at least some city page lists must be capped').toBeGreaterThan(40);
+    expect(problems).toEqual([]);
+  });
+});
+
 // In-text links and hyphenated tokens on every city hub (phone width). Derived from CITY_HUBS, never a list.
 // 1. A link inside a sentence must not rely on colour alone (WCAG 1.4.1): the area-copy links used to carry
 //    `text-decoration: none` at ~13.5px/600 ember against grey body text.

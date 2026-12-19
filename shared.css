@@ -703,7 +703,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2-sec--ice .v2-note { background: #fff; }
 .v2-span { grid-column: 1 / -1; }
 /* Rhythm between stacked blocks */
-.v2-checks + .v2-note, .v2-defs + .v2-note, .v2-note + .v2-note, .v2 p + .v2-note { margin-top: 24px; }
+.v2-checks + .v2-note, .v2-checks + .v2-list-more + .v2-note, .v2-defs + .v2-note, .v2-note + .v2-note, .v2 p + .v2-note { margin-top: 24px; }
 .v2-note + p, .v2-defs + p, .v2-note + .v2-fine, .v2-defs + .v2-fine { margin-top: 16px; }
 .v2-note:not(.v2-split) > h3 + * { margin-top: 12px; }
 .v2-note > .v2-fine + .v2-prose { margin-top: 12px; }
@@ -808,6 +808,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2-reviews--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .v2-foot-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .v2-reviews-more[hidden] { display: none; }
+.v2 .v2-list-more { display: none; } /* city page list toggle: phones only, see the 768px block */
 .v2-review-more { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ember-dark); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .v2-review-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .v2-review-more[hidden] { display: none; }
@@ -868,6 +869,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2-brands .v2-brands-all { font-size: 13px; }
   .v2-brands li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
   .v2-checks li { padding: 14px 0; }
+  .v2 [data-list-cap="4"]:not(.is-open) > li:nth-child(n+5), .v2 [data-list-cap="6"]:not(.is-open) > li:nth-child(n+7) { display: none; }
+  .v2 .v2-list-more { display: flex; width: 100%; margin-top: 16px; }
   .v2-reviews, .v2-reviews--3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .v2-foot-actions { width: 100%; }
   .v2-foot-actions .v2-btn { width: 100%; }
