@@ -695,7 +695,7 @@
       if (noun === 'neighborhoods') {
         var head = list.closest('section') && list.closest('section').querySelector('h2');
         if (!head || !/neighborhood/i.test(head.textContent)) noun = 'areas';
-      }
+      } else if (list.closest('section[aria-labelledby="salt-title"]')) noun = 'signs';   // under "Signs worth a call:"
       if (!list.id) {
         var id = 'v2-list-' + cfg[2], n = 1;
         while (document.getElementById(id)) id = 'v2-list-' + cfg[2] + '-' + (++n);

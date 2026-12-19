@@ -6161,6 +6161,17 @@ test.describe('City hubs: long lists collapse on phones', () => {
     });
   }
 
+  test('375px: the beach-city lists introduced as "Signs worth a call" say "signs" on the button', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    for (const city of ['santa-monica', 'manhattan-beach']) {
+      await page.goto(`/pages/luxury-appliance-repair-${city}-ca.html`);
+      const btn = page.locator('section[aria-labelledby="salt-title"] ul.v2-checks + button.v2-list-more');
+      await expect(btn).toHaveText('Show all 10 signs');
+      await btn.click();
+      await expect(btn).toHaveText('Show fewer signs');
+    }
+  });
+
   test('1280px: every entry is visible and the buttons are hidden', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/appliance-repair-brea-ca.html');
