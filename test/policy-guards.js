@@ -523,8 +523,8 @@ function coverageCheck({ surfaces, hubs, llmsText, areasText, others, topicHubs 
     }
   }
   for (const { file, text } of topicHubs) {
-    // Scanned text has a space where each tag was, so a closing </a> leaves one before the full stop.
-    if (!text.replace(/ \./g, '.').includes(TOPIC_HUB_SENTENCE)) out.push(`${file}: missing "${TOPIC_HUB_SENTENCE}" (add it after the sentence that lists the Orange County cities)`);
+    // Scanned text has a space where each tag was, so a closing </a> leaves one before punctuation.
+    if (!text.replace(/ ([.,])/g, '$1').includes(TOPIC_HUB_SENTENCE)) out.push(`${file}: missing "${TOPIC_HUB_SENTENCE}" (add it after the sentence that lists the Orange County cities)`);
   }
   for (const { file, text } of others) {
     for (const re of RETIRED_PHRASES) {
@@ -549,7 +549,7 @@ function selfTest() {
   if (requiredFilesCheck(['robots.txt', 'sitemap.xml']).length !== 1) problems.push('required-files: missing llms.txt not flagged');
   if (requiredFilesCheck(['robots.txt', 'sitemap.xml', 'llms.txt'], (f) => f !== 'robots.txt').length !== 1) problems.push('required-files: absent-on-disk file not flagged');
   const okRegion = 'serving Orange County, plus parts of Los Angeles and Riverside Counties';
-  const cov = (o) => coverageCheck(Object.assign({ surfaces: [{ file: 's', text: okRegion }], hubs: ['la-habra', 'chino-hills'], llmsText: 'La Habra, Chino Hills and Chino', areasText: 'La Habra, Chino Hills and Chino', others: [{ file: 'p', text: 'clean' }], topicHubs: [{ file: 't', text: textOf('t.html', `<p>${TOPIC_HUB_SENTENCE.replace('parts', '<a href="x">parts').replace('.', '</a>.')}</p>`) }] }, o));
+  const cov = (o) => coverageCheck(Object.assign({ surfaces: [{ file: 's', text: okRegion }], hubs: ['la-habra', 'chino-hills'], llmsText: 'La Habra, Chino Hills and Chino', areasText: 'La Habra, Chino Hills and Chino', others: [{ file: 'p', text: 'clean' }], topicHubs: [{ file: 't', text: textOf('t.html', `<p>${TOPIC_HUB_SENTENCE.replace('Los Angeles and Riverside Counties', '<a href="x">$&</a>')}</p>`) }] }, o));
   if (cov({}).length) problems.push('coverage-claims: clean fixture flagged');
   if (!cov({ surfaces: [{ file: 's', text: 'serving Orange County' }] }).length) problems.push('coverage-claims: Orange County-only surface not flagged');
   if (!cov({ surfaces: [{ file: 's', text: 'Orange County and Los Angeles' }] }).length) problems.push('coverage-claims: missing Riverside not flagged');
