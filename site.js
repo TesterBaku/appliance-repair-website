@@ -677,7 +677,7 @@
   }
 
   // 10. City page long lists on phones. The neighborhoods list (#neighborhoods ul.v2-places) and the common
-  // problems list (the issues-title section's ul.v2-checks) show their first 4 and 6 entries at
+  // problems list (ul.v2-checks in the issues-title section, or salt-title on two beach-city pages) show their first 4 and 6 entries at
   // (max-width: 768px), the rest behind a reversible button placed right after the list. The hiding and the
   // button's visibility are CSS (shared.css), keyed on the data-list-cap attribute set here, so crossing 768px
   // needs no JS, and with JS off every entry shows. A list only one entry over its cap is left whole (a button
@@ -686,7 +686,8 @@
   // (the hero has one), or loading the page with that hash, opens the neighborhoods list first.
   function initCityLists() {
     var jump = null;
-    [['#neighborhoods ul.v2-places', 4, 'neighborhoods'], ['section[aria-labelledby="issues-title"] ul.v2-checks', 6, 'problems']].forEach(function (cfg) {
+    var PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks, section[aria-labelledby="salt-title"] ul.v2-checks';
+    [['#neighborhoods ul.v2-places', 4, 'neighborhoods'], [PROBLEMS, 6, 'problems']].forEach(function (cfg) {
       var list = document.querySelector(cfg[0]), cap = cfg[1], noun = cfg[2];
       if (!list || list.hasAttribute('data-list-cap')) return;
       var items = Array.prototype.slice.call(list.children);

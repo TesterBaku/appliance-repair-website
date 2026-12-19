@@ -6042,7 +6042,9 @@ test.describe('Scrollable table cue (site.js)', () => {
 // never cut, desktop and no-JavaScript visitors see everything, and the service pages' problem lists stay as is.
 const CITY_LIST_PLACES = '#neighborhoods ul.v2-places';
 const CITY_LIST_PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks';
-const CITY_LIST_CAPS = [[CITY_LIST_PLACES, 4], [CITY_LIST_PROBLEMS, 6]];
+// Looser than site.js on purpose: any such list on a city page must be capped, whatever its section is called
+// (the Santa Monica and Manhattan Beach problem lists sit under "What Salt Air Does", salt-title).
+const CITY_LIST_CAPS = [['main ul.v2-places', 4], ['main ul.v2-checks', 6]];
 const CITY_LIST_PAGES = fs.readdirSync(path.join(__dirname, '..', 'pages'))
   .filter(name => /^([a-z-]+-)?appliance-repair-.*-ca\.html$/.test(name)).sort(); // city, luxury and brand-by-city pages
 const visibleEntries = (page, sel) => page.evaluate(
