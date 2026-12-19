@@ -1664,7 +1664,7 @@ for (const slug of CITY_HUBS) {
         const section = page.locator(target);
         await expect(section, `jump target ${target} exists once`).toHaveCount(1);
         if (CITY_PROSE_NEIGHBORHOODS[slug]) {
-          // These neighborhoods sections are prose (no .v2-places directory, no chips); the ZIP codes sit in the text.
+          // These neighborhoods sections have no ZIP chips (most are prose; Los Alamitos lists places); the ZIP codes sit in the text.
           expect(await section.locator('.v2-zip').count()).toBe(0);
           expect(await section.textContent(), 'the neighborhoods section states its ZIP codes').toMatch(CITY_PROSE_NEIGHBORHOODS[slug]);
           return;
