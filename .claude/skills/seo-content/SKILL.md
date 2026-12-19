@@ -141,9 +141,9 @@ Include at least 2 question-format phrases that map to FAQ schema sections.
 
 ### Service-area statements
 A statement about where the company works (footer blurb, llms.txt, meta descriptions, About, Service Areas) names Orange County plus parts of Los Angeles and Riverside Counties, and Palm Springs or Chino Hills where room allows. Never write Orange County alone.
-Topic pages may still target Orange County in the title and H1.
+Topic pages may still target Orange County in the title and H1, but every `pages/*-orange-county.html` also says "We also serve parts of Los Angeles and Riverside Counties, plus Chino and Chino Hills." (linked to Service Areas) after its city list (owner, 2026-12-19). On pages about places outside Orange County, never call a linked page "our Orange County guide": write "our full guide" or "More on Viking repair".
 Adding a city hub means adding that city to `llms.txt` and `pages/service-areas.html` in the same PR.
-`coverage-claims` in `test/policy-guards.js` enforces the region wording, the city lists and two retired phrases (owner, 2026-12-15).
+`coverage-claims` in `test/policy-guards.js` enforces the region wording, the city lists, the topic-page sentence and two retired phrases (owner, 2026-12-15).
 
 ---
 

@@ -62,9 +62,10 @@
  *                      pages/service-areas.html; chino-hills requires "Chino Hills" and "Chino".
  *                      (c) No scanned page, partial or llms.txt contains the retired phrases
  *                      "serving Orange County, CA with licensed" or "regardless of your city within
- *                      Orange County". The same-day hedge "schedule is (still) open" is NOT checked
- *                      yet: it is still on live pages awaiting an owner decision. Pure function
- *                      coverageCheck, self-tested.
+ *                      Orange County". (d) Every pages/*-orange-county.html says "We also serve parts
+ *                      of Los Angeles and Riverside Counties, plus Chino and Chino Hills." (owner,
+ *                      2026-12-19). The same-day hedge "schedule is (still) open" is not checked:
+ *                      the owner keeps it (2026-12-16). Pure function coverageCheck, self-tested.
  *
  * What it deliberately does not catch: a brand/city/HVAC claim assembled by JavaScript at runtime,
  * text inside images, wording variants outside the listed patterns, and meaning (it is a text
@@ -459,6 +460,10 @@ const REGION_SURFACES = [
 
 const RETIRED_PHRASES = [/serving Orange County, CA with licensed/i, /regardless of your city within Orange County/i];
 
+// Every Orange County topic page (service, brand, cost) says where else we work.
+const TOPIC_HUB_RE = /^pages\/[a-z-]+-orange-county\.html$/;
+const TOPIC_HUB_SENTENCE = 'We also serve parts of Los Angeles and Riverside Counties, plus Chino and Chino Hills.';
+
 const NOT_CITY_HUBS = ['luxury-appliance-repair-los-angeles-ca'];
 
 function surfaceText(kind, content) {
@@ -501,8 +506,9 @@ function hubSlugs(files) {
 }
 
 // surfaces: [{file, text}] (text null = surface not found); hubs: slugs;
-// llmsText / areasText: full scanned texts; others: [{file, text}] scanned for retired phrases.
-function coverageCheck({ surfaces, hubs, llmsText, areasText, others }) {
+// llmsText / areasText: full scanned texts; others: [{file, text}] scanned for retired phrases;
+// topicHubs: [{file, text}] that must carry TOPIC_HUB_SENTENCE.
+function coverageCheck({ surfaces, hubs, llmsText, areasText, others, topicHubs }) {
   const out = [];
   for (const { file, text } of surfaces) {
     if (text == null) { out.push(`${file}: region statement not found (expected the footer blurb, llms.txt first paragraph or meta description)`); continue; }
@@ -515,6 +521,10 @@ function coverageCheck({ surfaces, hubs, llmsText, areasText, others }) {
       if (!has(llmsText, name)) out.push(`llms.txt: does not name "${name}", which has a city hub (pages/*appliance-repair-${slug}-ca.html). Add the city to llms.txt when adding a city hub.`);
       if (!has(areasText, name)) out.push(`pages/service-areas.html: does not name "${name}", which has a city hub (pages/*appliance-repair-${slug}-ca.html). Add the city to service-areas.html when adding a city hub.`);
     }
+  }
+  for (const { file, text } of topicHubs) {
+    // Scanned text has a space where each tag was, so a closing </a> leaves one before the full stop.
+    if (!text.replace(/ \./g, '.').includes(TOPIC_HUB_SENTENCE)) out.push(`${file}: missing "${TOPIC_HUB_SENTENCE}" (add it after the sentence that lists the Orange County cities)`);
   }
   for (const { file, text } of others) {
     for (const re of RETIRED_PHRASES) {
@@ -539,7 +549,7 @@ function selfTest() {
   if (requiredFilesCheck(['robots.txt', 'sitemap.xml']).length !== 1) problems.push('required-files: missing llms.txt not flagged');
   if (requiredFilesCheck(['robots.txt', 'sitemap.xml', 'llms.txt'], (f) => f !== 'robots.txt').length !== 1) problems.push('required-files: absent-on-disk file not flagged');
   const okRegion = 'serving Orange County, plus parts of Los Angeles and Riverside Counties';
-  const cov = (o) => coverageCheck(Object.assign({ surfaces: [{ file: 's', text: okRegion }], hubs: ['la-habra', 'chino-hills'], llmsText: 'La Habra, Chino Hills and Chino', areasText: 'La Habra, Chino Hills and Chino', others: [{ file: 'p', text: 'clean' }] }, o));
+  const cov = (o) => coverageCheck(Object.assign({ surfaces: [{ file: 's', text: okRegion }], hubs: ['la-habra', 'chino-hills'], llmsText: 'La Habra, Chino Hills and Chino', areasText: 'La Habra, Chino Hills and Chino', others: [{ file: 'p', text: 'clean' }], topicHubs: [{ file: 't', text: textOf('t.html', `<p>${TOPIC_HUB_SENTENCE.replace('parts', '<a href="x">parts').replace('.', '</a>.')}</p>`) }] }, o));
   if (cov({}).length) problems.push('coverage-claims: clean fixture flagged');
   if (!cov({ surfaces: [{ file: 's', text: 'serving Orange County' }] }).length) problems.push('coverage-claims: Orange County-only surface not flagged');
   if (!cov({ surfaces: [{ file: 's', text: 'Orange County and Los Angeles' }] }).length) problems.push('coverage-claims: missing Riverside not flagged');
@@ -550,6 +560,7 @@ function selfTest() {
   if (!cov({ areasText: 'Habra, Chino Hills and Chino' }).length) problems.push('coverage-claims: partial city name (La Habra) accepted');
   if (!cov({ llmsText: 'la habra, Chino Hills and Chino' }).length) problems.push('coverage-claims: city match is not case-sensitive');
   if (!cov({ others: [{ file: 'p', text: 'We are serving Orange County, CA with licensed techs' }] }).length) problems.push('coverage-claims: retired phrase 1 not flagged');
+  if (!cov({ topicHubs: [{ file: 't', text: 'We serve Irvine and surrounding cities.' }] }).length) problems.push('coverage-claims: topic hub without the coverage sentence not flagged');
   if (!cov({ others: [{ file: 'p', text: 'regardless of your city within Orange County' }] }).length) problems.push('coverage-claims: retired phrase 2 not flagged');
   if (hubSlugs(['pages/appliance-repair-la-habra-ca.html', 'pages/luxury-appliance-repair-los-angeles-ca.html', 'pages/luxury-appliance-repair-pasadena-ca.html', 'pages/appliance-repair-cost-orange-county.html']).join() !== 'la-habra,pasadena') problems.push('coverage-claims: hubSlugs wrong');
   if (surfaceText('llms', '# T\n\nFirst para line one\nline two.\n\nSecond') !== 'First para line one line two.') problems.push('coverage-claims: llms first paragraph wrong');
@@ -624,6 +635,7 @@ function main() {
     const areasFile = 'pages/service-areas.html';
     const others = all.filter((f) => (isHtml(f) && !f.startsWith('test/') && liveHtml(f)) || f === 'llms.txt')
       .map((f) => ({ file: f, text: textOf(f, read(f)) }));
+    const topicHubs = others.filter(({ file }) => TOPIC_HUB_RE.test(file));
     counts['coverage-claims'] = surfaces.length + hubs.length + others.length;
     coverageCheck({
       surfaces,
@@ -631,6 +643,7 @@ function main() {
       llmsText: exists('llms.txt') ? textOf('llms.txt', read('llms.txt')) : '',
       areasText: exists(areasFile) ? textOf(areasFile, read(areasFile)) : '',
       others,
+      topicHubs,
     }).forEach((v) => failures.push(`[coverage-claims] ${v}`));
   }
 
