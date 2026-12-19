@@ -1488,6 +1488,8 @@ const CITY_PROSE_NEIGHBORHOODS = {
   'appliance-repair-downey-ca': /(?<!\d)9024[012](?!\d)/,
   // Cerritos is ZIP 90703; its section is prose with no ZIP chips.
   'appliance-repair-cerritos-ca': /(?<!\d)90703(?!\d)/,
+  // Los Alamitos is one ZIP, 90720, stated in the section intro; six identical chips were removed.
+  'appliance-repair-los-alamitos-ca': /(?<!\d)90720(?!\d)/,
   // La Mirada is ZIP 90638 (90639 is Biola's campus ZIP); its section is prose with no ZIP chips.
   'appliance-repair-la-mirada-ca': /(?<!\d)90638(?!\d)/,
   // Riverside's ZIPs 92501-92508 are named in prose; sources disagree on per-neighborhood ZIPs, so no chips.
@@ -1662,7 +1664,7 @@ for (const slug of CITY_HUBS) {
         const section = page.locator(target);
         await expect(section, `jump target ${target} exists once`).toHaveCount(1);
         if (CITY_PROSE_NEIGHBORHOODS[slug]) {
-          // These neighborhoods sections are prose (no .v2-places directory, no chips); the ZIP codes sit in the text.
+          // These neighborhoods sections have no ZIP chips (most are prose; Los Alamitos lists places); the ZIP codes sit in the text.
           expect(await section.locator('.v2-zip').count()).toBe(0);
           expect(await section.textContent(), 'the neighborhoods section states its ZIP codes').toMatch(CITY_PROSE_NEIGHBORHOODS[slug]);
           return;
