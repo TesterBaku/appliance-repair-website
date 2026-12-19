@@ -2077,8 +2077,8 @@
       var seq = 0;
       function applyFilter() {
         var q = input.value.trim();
+        var token = ++seq;                                   // also cancels a search still running when the box is cleared
         if (!q) { render(originalOrder.slice()); return; }   // browse: original order
-        var token = ++seq;
         var ql = q.toLowerCase();
         (pagefindReady ? Promise.resolve() : initPagefind()).then(function() {
           if (token !== seq) return;                          // a newer query superseded this one
