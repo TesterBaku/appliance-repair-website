@@ -106,6 +106,8 @@ for (const rel of files) {
     const h2Text = h2 ? h2[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
     if (!text2) text2 = /neighborhood/i.test(h2Text) ? 'Neighborhoods' : 'Areas we cover';
     // A brand page whose issues section is a model breakdown ("Every Speed Queen We Repair: ...") is not about problems.
+    // A city page's fix section is "Services We Offer in ..." on most pages, which "What we fix" misdescribes.
+    if (type === 'city' && id === 'fix-title' && /^Services\b/.test(h2Text)) text2 = 'Services';
     if (type === 'brand' && id === 'issues-title' && /^Every\b/.test(h2Text) && !/wrong|break|fail|weak/i.test(h2Text)) text2 = 'Models';
     picked.push({ id, label: text2, pos: posOf(id) });
   }

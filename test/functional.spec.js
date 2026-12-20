@@ -6240,6 +6240,10 @@ test.describe('Jump menu', () => {
         const boxes = await page.locator('nav.v2-jump a').evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return { h: r.height, x: Math.round(r.left) }; }));
         for (const b of boxes) expect(b.h).toBeGreaterThanOrEqual(44);
         expect(new Set(boxes.map(b => b.x)).size, 'two columns').toBe(2);
+        if (slug === 'appliance-repair-norco-ca') {
+          // Its fix section is "Services We Offer in Norco", so the link says Services.
+          await expect(page.locator('nav.v2-jump a[href="#fix-title"]')).toHaveText('Services');
+        }
         if (slug.startsWith('speed-queen')) {
           // Its issues section is a model breakdown, so the link says Models, not Common problems.
           await expect(page.locator('nav.v2-jump a[href="#issues-title"]')).toHaveText('Models');
