@@ -939,7 +939,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 
 /* ---- City pages (Santa Ana exemplar; see DESIGN.md section 7, "City pages") ---- */
 /* Anchor targets clear the fixed nav: section ids (neighborhoods), and the jump menu's heading and cost-panel targets */
-.v2 .v2-sec[id] { scroll-margin-top: 64px; }
+.v2 .v2-sec[id] { scroll-margin-top: calc(84px - var(--pad)); }
 .v2 h2[id], .v2 .v2-disc[id] { scroll-margin-top: 84px; }
 
 /* Local jobs: a featured job carries its customer's review (a ruled block, not a nested card); a lone job after it is one wide row */

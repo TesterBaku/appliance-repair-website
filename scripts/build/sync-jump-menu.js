@@ -101,14 +101,16 @@ for (const rel of files) {
     const id = ids.find((i) => posOf(i) !== -1);
     if (!id) continue;
     let text2 = label;
-    if (!text2) {
-      const rest = body.slice(posOf(id));
-      const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(rest);
-      text2 = h2 && /neighborhood/i.test(h2[1]) ? 'Neighborhoods' : 'Areas we cover';
-    }
+    const from = body.lastIndexOf('<', posOf(id));   // the heading itself when the id sits on an h2, else the section's first h2
+    const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body.slice(body.startsWith('<h2', from) ? from : posOf(id)));
+    const h2Text = h2 ? h2[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+    if (!text2) text2 = /neighborhood/i.test(h2Text) ? 'Neighborhoods' : 'Areas we cover';
+    // A brand page whose issues section is a model breakdown ("Every Speed Queen We Repair: ...") is not about problems.
+    if (type === 'brand' && id === 'issues-title' && /^Every\b/.test(h2Text) && !/wrong|break|fail|weak/i.test(h2Text)) text2 = 'Models';
     picked.push({ id, label: text2, pos: posOf(id) });
   }
   if (picked.length < WANT) { bad(`only ${picked.length} of ${WANT} jump links have a target`); continue; }
+  if (picked.filter((p) => p.label === 'Models').length > 1) { bad('two "Models" links (models-title and a model-breakdown issues section)'); continue; }
   picked.sort((a, b) => a.pos - b.pos);
 
   const menu = [

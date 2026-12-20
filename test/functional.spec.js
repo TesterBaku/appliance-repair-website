@@ -6110,7 +6110,7 @@ test.describe('City hubs: long lists collapse on phones', () => {
       await expect.poll(async () => {
         const top = await page.locator('#neighborhoods-title').evaluate(h => h.getBoundingClientRect().top);
         const navBottom = await page.evaluate(() => document.querySelector('nav').getBoundingClientRect().bottom);
-        return top >= navBottom - 1 && top < 400;
+        return top >= navBottom - 1 && top < 100;
       }).toBe(true);
     });
 
@@ -6240,6 +6240,10 @@ test.describe('Jump menu', () => {
         const boxes = await page.locator('nav.v2-jump a').evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return { h: r.height, x: Math.round(r.left) }; }));
         for (const b of boxes) expect(b.h).toBeGreaterThanOrEqual(44);
         expect(new Set(boxes.map(b => b.x)).size, 'two columns').toBe(2);
+        if (slug.startsWith('speed-queen')) {
+          // Its issues section is a model breakdown, so the link says Models, not Common problems.
+          await expect(page.locator('nav.v2-jump a[href="#issues-title"]')).toHaveText('Models');
+        }
         const faq = page.locator('nav.v2-jump a[href="#faq-title"]');
         if (await faq.count() === 0) return;
         await faq.click();
