@@ -26,6 +26,8 @@
  *                       the video starts paused when the visitor prefers reduced motion.
  *  10. city page long lists (neighborhoods, common problems): on phones the first 4 and 6 entries show, with a
  *                       reversible "Show all N" button; hidden by CSS only once this has run.
+ *  11. hub v2 repair-cost panel (details#cost-table): opens when a link to #cost-table is clicked, when the
+ *                       hash changes to it, or when the page loads with it, so the jump menu lands on the table.
  *
  * Page-specific filters (blog search/filter, testimonials filter) stay
  * inline on their one page — they are singletons, not a drift class.
@@ -683,7 +685,7 @@
   // needs no JS, and with JS off every entry shows. A list only one entry over its cap is left whole (a button
   // for one entry adds a tap for nothing). Entries stay in the HTML. Expanding moves focus to the first
   // revealed entry; collapsing keeps it on the button and brings that into view. A link to #neighborhoods
-  // (the hero has one), or loading the page with that hash, opens the neighborhoods list first.
+  // (the jump menu has one), or loading the page with that hash, opens the neighborhoods list first.
   function initCityLists() {
     var jump = null;
     var PROBLEMS = 'section[aria-labelledby="issues-title"] ul.v2-checks, section[aria-labelledby="salt-title"] ul.v2-checks';
@@ -737,6 +739,23 @@
     fromHash();
   }
 
+  // 11. Hub v2 repair-cost panel. The jump menu's "Repair costs" link on service pages (and Speed Queen, U-Line)
+  // targets details#cost-table, which is closed by default. A click on a link to it, a hash change to it, or loading
+  // the page with it opens the panel first, so the visitor lands on the table, not a closed summary. Opening it
+  // below its own summary moves nothing above, so the landing position is unchanged. With JS off the link lands on the
+  // summary row and the visitor taps it.
+  function initCostPanel() {
+    var panel = document.getElementById('cost-table');
+    if (!panel || panel.tagName !== 'DETAILS') return;
+    function open() { panel.open = true; }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#cost-table"]');
+      if (a) open();
+    });
+    window.addEventListener('hashchange', function () { if (location.hash === '#cost-table') open(); });
+    if (location.hash === '#cost-table') open();
+  }
+
   initDropdowns();
   initDrawer();
   initFaq();
@@ -749,4 +768,5 @@
   initV2More();
   initV2Video();
   initCityLists();
+  initCostPanel();
 })();

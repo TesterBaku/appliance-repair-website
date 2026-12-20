@@ -33,6 +33,13 @@
       });
     }
 
+    if (link.closest('.v2-jump')) {
+      gtag('event', 'jump_menu_click', {
+        link_text: text,
+        page_location: window.location.href
+      });
+    }
+
     if (href.indexOf('appliance-repair-cost-orange-county') !== -1) {
       gtag('event', 'pricing_guide_visit', {
         link_text: text,
