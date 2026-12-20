@@ -1648,17 +1648,17 @@ for (const slug of CITY_HUBS) {
 
     // v2-only city facts. Each is a fact the old layout asserts elsewhere or that the redesign added.
     if (v2City) {
-      test('v2 hero: Request a Repair and a tel: button, and the neighborhoods jump link lands on ZIP chips', async ({ page }) => {
+      test('v2 hero: Request a Repair and a tel: button, and the jump menu link to the neighborhoods lands on ZIP chips', async ({ page }) => {
         const cta = page.locator('.v2-hero .v2-hero-cta');
         await expect(cta.locator('a[href^="tel:"]')).toHaveCount(1);
         const req = cta.locator('a[href="contact.html"]');
         await expect(req).toHaveCount(1);
         expect((await req.textContent()).trim()).toBe('Request a Repair');
-        const jump = page.locator('.v2-hero a.v2-hero-jump');
+        // The hero no longer carries a neighborhoods link; the jump menu under it does, labelled by what the section is.
+        await expect(page.locator('.v2-hero a.v2-hero-jump')).toHaveCount(0);
+        const jump = page.locator('nav.v2-jump a[href="#neighborhoods"]');
         await expect(jump).toHaveCount(1);
-        // Stanton's directory has no ZIP chips (the city has one ZIP), so its label is "streets and areas".
-        // Downey's target is prose about its ZIP codes and bordering cities, with no neighborhood list: "areas and ZIP codes".
-        expect((await jump.textContent()).trim()).toMatch(/^See (neighborhoods and ZIP codes|streets and areas we cover|areas and ZIP codes)/);
+        expect((await jump.textContent()).trim()).toMatch(/^(Neighborhoods|Areas we cover)$/);
         const target = (await jump.getAttribute('href')) || '';
         expect(target).toMatch(/^#[\w-]+$/);
         const section = page.locator(target);
@@ -2167,17 +2167,16 @@ for (const slug of PREMIUM_HUBS) {
       expect(href).toBe(`https://fixappliancesfast.com/pages/${slug}.html`);
     });
 
-    // v2 hero: one tel: button, "Request a Repair" to the contact page, and a jump link to the neighborhoods
-    // directory, whose target exists once and lists ZIP chips (except on the pages named in PREMIUM_NO_ZIP_CHIPS).
-    test('hero: one tel: link, Request a Repair to contact.html, and a jump link to #neighborhoods', async ({ page }) => {
+    // v2 hero: one tel: button, "Request a Repair" to the contact page, and (in the jump menu under it) a link to the
+    // neighborhoods directory, whose target exists once and lists ZIP chips (except on the pages named in PREMIUM_NO_ZIP_CHIPS).
+    test('hero: one tel: link, Request a Repair to contact.html, and a jump menu link to #neighborhoods', async ({ page }) => {
       const cta = page.locator('.v2-hero .v2-hero-cta');
       await expect(cta.locator('a[href^="tel:"]')).toHaveCount(1);
       const req = cta.locator('a[href="contact.html"]');
       await expect(req).toHaveCount(1);
       expect((await req.textContent()).trim()).toBe('Request a Repair');
-      const jump = page.locator('.v2-hero a.v2-hero-jump');
-      await expect(jump).toHaveCount(1);
-      await expect(jump).toHaveAttribute('href', '#neighborhoods');
+      await expect(page.locator('.v2-hero a.v2-hero-jump')).toHaveCount(0);
+      await expect(page.locator('nav.v2-jump a[href="#neighborhoods"]')).toHaveCount(1);
       await expect(page.locator('#neighborhoods'), 'jump target exists once').toHaveCount(1);
       expect(await page.locator('#neighborhoods ul.v2-places > li').count(), 'the directory lists places').toBeGreaterThan(0);
       const chips = await page.locator('#neighborhoods .v2-zip').count();
@@ -4694,8 +4693,8 @@ for (const { file, brandSlug, citySlug } of BRAND_CITY_HUBS) {
       expect(await strip.locator('img, .brand-chips, .brand-chips-list').count()).toBe(0);
     });
 
-    test('hero jump link lands on the neighborhoods directory', async ({ page }) => {
-      await expect(page.locator('.v2-hero a.v2-hero-jump')).toHaveAttribute('href', '#neighborhoods');
+    test('jump menu link lands on the neighborhoods directory', async ({ page }) => {
+      await expect(page.locator('nav.v2-jump a[href="#neighborhoods"]')).toHaveCount(1);
       await expect(page.locator('#neighborhoods')).toHaveCount(1);
     });
 
@@ -6104,14 +6103,14 @@ test.describe('City hubs: long lists collapse on phones', () => {
       await expect(btn).toBeInViewport();
     });
 
-    test('the hero jump link opens the full neighborhoods list and lands on its heading below the nav', async ({ page }) => {
-      await page.locator('a[href="#neighborhoods"]').first().click();
+    test('the jump menu link opens the full neighborhoods list and lands on its heading below the nav', async ({ page }) => {
+      await page.locator('nav.v2-jump a[href="#neighborhoods"]').click();
       expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
       await expect(page.locator(CITY_LIST_PLACES + ' + button.v2-list-more')).toHaveAttribute('aria-expanded', 'true');
       await expect.poll(async () => {
         const top = await page.locator('#neighborhoods-title').evaluate(h => h.getBoundingClientRect().top);
         const navBottom = await page.evaluate(() => document.querySelector('nav').getBoundingClientRect().bottom);
-        return top >= navBottom - 1 && top < 400;
+        return top >= navBottom - 1 && top < 100;
       }).toBe(true);
     });
 
@@ -6201,6 +6200,97 @@ test.describe('City hubs: long lists collapse on phones', () => {
     }
     expect(capped, 'at least some city page lists must be capped').toBeGreaterThan(40);
     expect(problems).toEqual([]);
+  });
+});
+
+// Jump menu: the six-link "On this page" nav under the hero of every v2 hub (scripts/build/sync-jump-menu.js).
+// Sampled across the four page types, plus the pages that miss sections (Speed Queen, Norco) and the cost guide.
+const JUMP_PAGES = [
+  ['refrigerator', 'refrigerator-repair-orange-county'],
+  ['Samsung', 'samsung-appliance-repair-orange-county'],
+  ['Speed Queen', 'speed-queen-appliance-repair-orange-county'],
+  ['Irvine', 'appliance-repair-irvine-ca'],
+  ['Norco', 'appliance-repair-norco-ca'],
+  ['Beverly Hills', 'luxury-appliance-repair-beverly-hills-ca'],
+  ['dishwasher-repair-cost', 'dishwasher-repair-cost-orange-county'],
+  ['Viking Pico Rivera', 'viking-appliance-repair-pico-rivera-ca'],
+];
+test.describe('Jump menu', () => {
+  for (const [name, slug] of JUMP_PAGES) {
+    test.describe(name, () => {
+      test('six links, every target exists once, links in page order', async ({ page }) => {
+        await page.goto('/pages/' + slug + '.html');
+        const links = page.locator('nav.v2-jump a');
+        await expect(links).toHaveCount(6);
+        await expect(page.locator('nav.v2-jump')).toHaveAttribute('aria-labelledby', 'jump-title');
+        const tops = [];
+        for (const href of await links.evaluateAll(as => as.map(a => a.getAttribute('href')))) {
+          expect(href).toMatch(/^#[\w-]+$/);
+          const target = page.locator(href);
+          await expect(target, href + ' exists once').toHaveCount(1);
+          tops.push(await target.evaluate(el => el.getBoundingClientRect().top + window.scrollY));
+        }
+        expect(tops, 'links follow the order of the sections').toEqual([...tops].sort((a, b) => a - b));
+      });
+
+      test('375px: every link is 44px tall or more, two columns, FAQ lands below the nav', async ({ page }) => {
+        await page.setViewportSize(MOBILE);
+        await page.goto('/pages/' + slug + '.html');
+        await page.evaluate(() => document.fonts.ready);
+        const boxes = await page.locator('nav.v2-jump a').evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return { h: r.height, x: Math.round(r.left) }; }));
+        for (const b of boxes) expect(b.h).toBeGreaterThanOrEqual(44);
+        expect(new Set(boxes.map(b => b.x)).size, 'two columns').toBe(2);
+        if (slug === 'appliance-repair-norco-ca') {
+          // Its fix section is "Services We Offer in Norco", so the link says Services.
+          await expect(page.locator('nav.v2-jump a[href="#fix-title"]')).toHaveText('Services');
+        }
+        if (slug.startsWith('speed-queen')) {
+          // Its issues section is a model breakdown, so the link says Models, not Common problems.
+          await expect(page.locator('nav.v2-jump a[href="#issues-title"]')).toHaveText('Models');
+        }
+        const faq = page.locator('nav.v2-jump a[href="#faq-title"]');
+        if (await faq.count() === 0) return;
+        await faq.click();
+        await expect.poll(async () => {
+          const top = await page.locator('#faq-title').evaluate(h => h.getBoundingClientRect().top);
+          const navBottom = await page.evaluate(() => document.querySelector('nav').getBoundingClientRect().bottom);
+          return top >= navBottom - 1 && top < 200;
+        }).toBe(true);
+      });
+
+      test('320px: no sideways scroll and no link taller than two lines', async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await page.goto('/pages/' + slug + '.html');
+        await page.evaluate(() => document.fonts.ready);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+        const tall = await page.locator('nav.v2-jump a').evaluateAll(as => as.filter(a => {
+          const lh = parseFloat(getComputedStyle(a).lineHeight);
+          return a.getBoundingClientRect().height > Math.max(44, 2 * lh) + 1;
+        }).map(a => a.textContent));
+        expect(tall).toEqual([]);
+      });
+    });
+  }
+
+  test.describe('refrigerator repair-cost panel', () => {
+    test('the Repair costs link opens the closed panel and its summary lands below the nav', async ({ page }) => {
+      await page.setViewportSize(MOBILE);
+      await page.goto('/pages/refrigerator-repair-orange-county.html');
+      const panel = page.locator('details#cost-table');
+      await expect(panel).not.toHaveAttribute('open', '');
+      await page.locator('nav.v2-jump a[href="#cost-table"]').click();
+      await expect(panel).toHaveAttribute('open', '');
+      await expect.poll(async () => {
+        const top = await panel.locator('summary').evaluate(el => el.getBoundingClientRect().top);
+        const navBottom = await page.evaluate(() => document.querySelector('nav').getBoundingClientRect().bottom);
+        return top >= navBottom - 1 && top < 200;
+      }).toBe(true);
+    });
+
+    test('loading the page with #cost-table opens the panel', async ({ page }) => {
+      await page.goto('/pages/refrigerator-repair-orange-county.html#cost-table');
+      await expect(page.locator('details#cost-table')).toHaveAttribute('open', '');
+    });
   });
 });
 
