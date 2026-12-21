@@ -4,8 +4,8 @@
 //           rows at <=640px (class price-rows + role/data-label markup + one CSS block). The two
 //           2-column price tables (Irvine Samsung, Long Beach) only get 14px phone cell text.
 //   Part B: add the "In this guide" list (.article-toc) to the articles listed in
-//           progress/article-phone/lists.json, with ids on the target headings.
-//   Part C: bump article:modified_time and JSON-LD dateModified (UTC today) on every changed file.
+//           scripts/oneoff/article-phone-lists-2026-12.json, with ids on the target headings.
+//   Part C: bump article:modified_time and JSON-LD dateModified (2026-12-21 UTC, fixed) on every changed file.
 // Idempotent: a second run changes nothing. Preserves each file's EOL; UTF-8 without BOM.
 // Usage: node scripts/oneoff/article-phone-layout-2026-12.mjs [--dry]
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ART = path.join(ROOT, 'articles');
 const DRY = process.argv.includes('--dry');
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = '2026-12-21'; // fixed: the UTC date this one-off ran
 const STAMP = `${TODAY}T00:00:00+00:00`;
 
 const ALREADY_STACKED = new Set([
@@ -327,7 +327,7 @@ function bumpDates(html, slug) {
 }
 
 // ---------- main ----------
-const lists = JSON.parse(fs.readFileSync(path.join(ROOT, 'progress/article-phone/lists.json'), 'utf8'));
+const lists = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/oneoff/article-phone-lists-2026-12.json'), 'utf8'));
 delete lists._format;
 const info = [];
 const changed = []; const tableArticles = []; const listArticles = [];
