@@ -6,6 +6,7 @@ const { chromium } = require('@playwright/test');
 const { pathToFileURL } = require('url');
 const path = require('path');
 const fs = require('fs');
+const { screenshotWithRetry } = require('../scripts/lib/screenshot-retry.js');
 
 const root = path.resolve(__dirname, '..');
 
@@ -47,7 +48,7 @@ if (!fs.existsSync(outDir)) fs.mkdirSync(outDir);
       await p.route(/^https?:\/\/[^/]*(googletagmanager\.com|google-analytics\.com)\//, (route) => route.abort());
       await p.goto(pathToFileURL(filePath).href);
       const shotName = page.replace(/[\\/]/g, '__');
-      await p.screenshot({ path: path.join(outDir, `${shotName}.png`), fullPage: true });
+      await screenshotWithRetry(p, { path: path.join(outDir, `${shotName}.png`), fullPage: true }, page);
       console.log(`OK: ${page}`);
       await p.close();
     } catch (err) {
