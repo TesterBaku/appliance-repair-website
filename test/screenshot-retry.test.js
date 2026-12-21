@@ -66,3 +66,25 @@ test('rethrows a different error that follows a capture failure', async (t) => {
 test('default delays wait at least 500 ms before the first retry', () => {
   assert.ok(RETRY_DELAYS_MS[0] >= 500);
 });
+
+test('waits the first delay before the first retry and the second before the second', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const flush = () => new Promise((resolve) => setImmediate(resolve));
+  const page = fakePage([fail(), fail(), 'ok']);
+  const done = screenshotWithRetry(page, {}, 'x', [30, 40]);
+  await flush();
+  assert.equal(page.calls.length, 1);
+  t.mock.timers.tick(29);
+  await flush();
+  assert.equal(page.calls.length, 1);
+  t.mock.timers.tick(1);
+  await flush();
+  assert.equal(page.calls.length, 2);
+  t.mock.timers.tick(39);
+  await flush();
+  assert.equal(page.calls.length, 2);
+  t.mock.timers.tick(1);
+  assert.equal(await done, 'ok');
+  assert.equal(page.calls.length, 3);
+});
