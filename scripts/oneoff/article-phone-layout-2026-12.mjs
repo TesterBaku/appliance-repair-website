@@ -35,7 +35,7 @@ const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/
 const norm = (h) => strip(h).replace(/&amp;/g, '&').replace(/&(#39|apos|rsquo|#8217|#x27);/g, "'").replace(/[\u2018\u2019]/g, "'").replace(/&ndash;/g, '\u2013');
 
 // ---------- CSS ----------
-function priceRowsCss(eol) {
+function priceRowsCss(eol, slug) {
   const L = `
     /* ${MARK} (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
        Each body row is one compact grid: name left, headline price right, every other cell full width below
@@ -79,7 +79,10 @@ function priceRowsCss(eol) {
       .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
       .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
     }`;
-  return L.split('\n').slice(1).join(eol);
+  // the price on this page is the cost of the major repair, so that line comes first under it
+  const extra = slug === 'maintenance-skip-cost-los-angeles-county'
+    ? `\n    @media (max-width: 640px) { .price-rows td[data-label="Preventive Task"] { order: 1; } }` : '';
+  return (L + extra).split('\n').slice(1).join(eol);
 }
 function tocCss(eol) {
   const L = [
@@ -349,7 +352,7 @@ for (const f of fs.readdirSync(ART).filter((x) => x.endsWith('.html')).sort()) {
       const r = transformTables(html, slug, info);
       if (r.touched) {
         html = r.html;
-        if (!html.includes(MARK)) html = insertCss(html, priceRowsCss(eol), eol, TABLE_RULE_RE, /\/\* COMPACT NAV/);
+        if (!html.includes(MARK)) html = insertCss(html, priceRowsCss(eol, slug), eol, TABLE_RULE_RE, /\/\* COMPACT NAV/);
         tableArticles.push(slug); did = true;
       }
     }
