@@ -3729,7 +3729,9 @@
       const bar = document.querySelector('.filters-bar');
       function syncBar() { if (browse && bar) browse.style.setProperty('--rr-bar', bar.offsetHeight + 'px'); }
       syncBar();
-      if (window.ResizeObserver && bar) new ResizeObserver(syncBar).observe(bar);
+      let realign = null; // set by the deep-link block below
+      function onBarResize() { syncBar(); if (realign) realign(); }
+      if (window.ResizeObserver && bar) new ResizeObserver(onBarResize).observe(bar);
       else window.addEventListener('resize', syncBar);
 
       const chips = document.querySelectorAll('.filters-bar .chip');
@@ -3911,16 +3913,30 @@
       });
 
       // Hub tiles deep-link to a card (#job-...). The browser scrolls to it at load, but Inter can
-      // swap in afterwards and reflow the hero, leaving the card under the sticky filter bar.
-      // Re-align once fonts are ready, unless the visitor has already started scrolling.
+      // swap in afterwards (fonts.ready may even resolve before the font has started loading) and
+      // reflow the hero, leaving the card under the sticky filter bar. Re-align on fonts.ready, on
+      // every font batch that finishes (loadingdone) and once the window has loaded, and stop for
+      // good as soon as the visitor scrolls, taps or presses a key.
       if (location.hash && document.fonts && document.fonts.ready) {
         let target = null;
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { target = null; }
         if (target && target.classList.contains('repair-card')) {
-          let moved = false;
-          const stop = function () { moved = true; };
-          ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, stop, { once: true, passive: true }); });
-          document.fonts.ready.then(function () { if (!moved) target.scrollIntoView({ block: 'start' }); });
+          const touch = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+          let done = false;
+          // Re-measure the bar first: its height changes when the font swaps, and the scroll margin follows it.
+          const align = function () { if (!done) { syncBar(); target.scrollIntoView({ block: 'start' }); } };
+          const finish = function () {
+            done = true;
+            touch.forEach(function (t) { window.removeEventListener(t, finish); });
+            document.fonts.removeEventListener('loadingdone', align);
+            window.removeEventListener('load', onLoad);
+          };
+          const onLoad = function () { document.fonts.ready.then(function () { align(); finish(); }); };
+          realign = align;
+          touch.forEach(function (t) { window.addEventListener(t, finish, { passive: true }); });
+          document.fonts.addEventListener('loadingdone', align);
+          document.fonts.ready.then(align);
+          if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad);
         }
       }
     })();

@@ -2785,15 +2785,23 @@ test.describe('Recent repairs gallery: scroll targets clear the sticky filter ba
     });
   }
 
-  test('desktop 1280: a #job- deep link lands with the card top below the sticky bar', async ({ page }) => {
+  // The font swap changes both the hero height and the bar height after the browser's own hash scroll; a font
+  // that arrives a little late (delayed here, so the order is deterministic) must still end with the card clear.
+  test('desktop 1280: a #job- deep link ends with the card top below the sticky bar when the font arrives late', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/pages/recent-repairs.html#job-dryer-lg-not-heating-huntington-beach');
+    await page.route('**/*.woff2', async route => { await new Promise(r => setTimeout(r, 150)); await route.continue(); });
+    await page.goto('/pages/recent-repairs.html#job-washer-frigidaire-door-huntington-beach');
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(400);
+    await expect.poll(async () => {
+      const bar = await page.locator('.filters-bar').boundingBox();
+      const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
+      return card.y - (bar.y + bar.height);
+    }, { message: 'card top minus bar bottom', timeout: 5000 }).toBeGreaterThanOrEqual(0);
+    await page.waitForTimeout(500);
     const bar = await page.locator('.filters-bar').boundingBox();
-    const card = await page.locator('#job-dryer-lg-not-heating-huntington-beach').boundingBox();
-    expect(card.y, 'card top is at or below the bar bottom').toBeGreaterThanOrEqual(bar.y + bar.height);
+    const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
+    expect(card.y, 'still clear after settling').toBeGreaterThanOrEqual(bar.y + bar.height);
   });
 });
 
