@@ -29,7 +29,7 @@
     "prepare": "husky",
     "photos:import": "node scripts/import-job-photos.js",
     "reviews:check": "node scripts/validate-review-batch.js",
-    "test:helpers": "node --test test/job-photo-import.test.js test/review-batch.test.js test/social-shorts.test.js"
+    "test:helpers": "node --test test/job-photo-import.test.js test/review-batch.test.js test/social-shorts.test.js test/screenshot-retry.test.js"
   },
   "license": "MIT",
   "type": "commonjs",

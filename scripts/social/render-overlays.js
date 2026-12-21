@@ -2,6 +2,7 @@
 // Playwright, using the site's Inter font and DESIGN.md colors. The template is a JS string on
 // purpose: an .html file in the repo would be published by build-sitemap.js and scanned by npm test.
 const fs = require('node:fs');
+const { screenshotWithRetry } = require('../lib/screenshot-retry.js');
 const path = require('node:path');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -100,7 +101,7 @@ async function renderOverlays(group, { width, height, outDir, count }) {
       });
       if (!fits) throw new Error(`caption does not fit in two lines: ${name}`);
       const file = path.join(outDir, name);
-      await tab.screenshot({ path: file, omitBackground: true });
+      await screenshotWithRetry(tab, { path: file, omitBackground: true }, name);
       return file;
     };
     const titleMarkup = titleHtml(group.hook, count, width, height);
