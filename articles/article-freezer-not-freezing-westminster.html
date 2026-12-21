@@ -70,6 +70,13 @@
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
     @media (max-width: 600px) { .article-wrap { padding: 36px 16px 60px; } }
     .article-intro { font-size: 17px; color: #555; line-height: 1.85; margin-bottom: 40px; background: #fff7f4; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 20px 22px; }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
+    .article-toc__label { font-size: 12px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .article-toc ol { margin: 0 0 0 18px; padding: 0; }
+    .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
+    .article-toc a { color: #aa3210; text-decoration: none; }
+    .article-toc a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
     @media (max-width: 600px) { .article-intro { font-size: 15px; } }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
@@ -107,6 +114,40 @@
     .cost-table th { background: #f1f5f9; padding: 10px 14px; text-align: left; font-weight: 700; color: #111; border-bottom: 2px solid #e2e8f0; }
     .cost-table td { padding: 10px 14px; color: #444; border-bottom: 1px solid #e2e8f0; }
     .cost-table tr:last-child td { border-bottom: none; }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box. */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .price-rows tbody { display: block; }
+      .price-rows tr:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:first-child:nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; white-space: nowrap; }
+      .price-rows td.pr-price[style] { color: #111 !important; }
+      .price-rows td.pr-price.pr-wide:nth-child(n) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; text-align: left; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before, .price-rows td.pr-wide::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables (mini fridges, dorm picks): spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tr:nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tr::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+      /* tables with several price columns (parts, labor, total): the hidden header comes back as a small label above the price */
+      .price-rows.pr-multi td.pr-price:nth-child(n)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; line-height: 1.3; color: #555; }
+    }
     .footer { background: #090909; padding: 56px 24px 36px; }
     .footer-grid { max-width: 1000px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; }
     .footer-brand { flex: 1; min-width: 200px; }
@@ -489,11 +530,22 @@
 
     <p class="article-intro">The ice cream is soft, the meat is thawing, and the freezer feels more like a refrigerator. A freezer not freezing in Westminster needs attention quickly: every hour of warm temps puts food safety at risk. Here's what's most likely causing it, what the repair will cost, and how to decide whether to fix it or replace it.</p>
 
+    <nav class="article-toc" aria-label="In this guide">
+      <p class="article-toc__label">In this guide</p>
+      <ol>
+        <li><a href="#save-food">Save your food first</a></li>
+        <li><a href="#causes">5 reasons it stopped freezing</a></li>
+        <li><a href="#costs">Repair costs</a></li>
+        <li><a href="#checks">What to check before calling</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
     <div class="article-body">
 
       <p>Freezers fail for predictable reasons. The same five causes account for the vast majority of "freezer not freezing" calls we see across Orange County. Understanding which one applies to your situation saves you from replacing a working compressor when a $15 thermostat was actually the problem, or from calling a technician when defrosting the unit manually would have solved it.</p>
 
-      <h2>First: Act Fast to Save Your Food</h2>
+      <h2 id="save-food">First: Act Fast to Save Your Food</h2>
       <p>Before troubleshooting, protect what's in there. A freezer holding 0°F can stay safe for about 48 hours if you keep the door closed. If the freezer is already warming up:</p>
       <ul>
         <li>Keep the door shut as much as possible; every opening accelerates the temperature rise</li>
@@ -501,7 +553,7 @@
         <li>Don't refreeze thawed meat or fish once it reaches 40°F</li>
       </ul>
 
-      <h2>5 Reasons Your Freezer Stopped Freezing</h2>
+      <h2 id="causes">5 Reasons Your Freezer Stopped Freezing</h2>
 
       <div class="cause-card">
         <h3>1. Defrost System Failure</h3>
@@ -538,52 +590,52 @@
         <span class="cause-cost">Repair cost: <span style="white-space:nowrap">$200–$450+</span> depending on leak location</span>
       </div>
 
-      <h2>Repair Costs at a Glance</h2>
+      <h2 id="costs">Repair Costs at a Glance</h2>
       <p>Here's what freezer repair typically costs in the Westminster and Orange County area. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
 
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>Problem</th>
-            <th>Typical Repair Cost</th>
-            <th>DIY Possible?</th>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Problem</th>
+            <th scope="col" role="columnheader">Typical Repair Cost</th>
+            <th scope="col" role="columnheader">DIY Possible?</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Defrost heater / thermostat</td>
-            <td>$100–$250</td>
-            <td>Sometimes</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Defrost heater / thermostat</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$100–$250</span></td>
+            <td data-label="DIY Possible?" role="cell">Sometimes</td>
           </tr>
-          <tr>
-            <td>Door seal replacement</td>
-            <td>$100–$180</td>
-            <td>Yes</td>
+          <tr role="row">
+            <td role="cell">Door seal replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$100–$180</span></td>
+            <td data-label="DIY Possible?" role="cell">Yes</td>
           </tr>
-          <tr>
-            <td>Thermostat replacement</td>
-            <td>$120–$220</td>
-            <td>No</td>
+          <tr role="row">
+            <td role="cell">Thermostat replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$120–$220</span></td>
+            <td data-label="DIY Possible?" role="cell">No</td>
           </tr>
-          <tr>
-            <td>Evaporator fan motor</td>
-            <td>$150–$300</td>
-            <td>Sometimes</td>
+          <tr role="row">
+            <td role="cell">Evaporator fan motor</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$150–$300</span></td>
+            <td data-label="DIY Possible?" role="cell">Sometimes</td>
           </tr>
-          <tr>
-            <td>Control board replacement</td>
-            <td>$200–$350</td>
-            <td>No</td>
+          <tr role="row">
+            <td role="cell">Control board replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$200–$350</span></td>
+            <td data-label="DIY Possible?" role="cell">No</td>
           </tr>
-          <tr>
-            <td>Refrigerant leak repair</td>
-            <td>$200–$450+</td>
-            <td>No</td>
+          <tr role="row">
+            <td role="cell">Refrigerant leak repair</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$200–$450+</span></td>
+            <td data-label="DIY Possible?" role="cell">No</td>
           </tr>
-          <tr>
-            <td>Service call / diagnostic: Orange County market average</td>
-            <td>$75 – $100</td>
-            <td>&ndash;</td>
+          <tr role="row">
+            <td role="cell">Service call / diagnostic: Orange County market average</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$75 – $100</span></td>
+            <td data-label="DIY Possible?" role="cell">&ndash;</td>
           </tr>
         </tbody>
       </table>
@@ -599,7 +651,7 @@
         <strong>When to consider replacement:</strong> If a compressor failure is diagnosed and the freezer is more than 12 years old, weigh the repair cost against a new unit. Most other repairs on a unit that age still make financial sense; compressor replacements are the exception.
       </div>
 
-      <h2>What to Check Before Calling a Technician in Westminster</h2>
+      <h2 id="checks">What to Check Before Calling a Technician in Westminster</h2>
       <p>Run through these quick checks first. Some will save you a service call entirely:</p>
       <ul>
         <li><strong>Temperature setting:</strong> Confirm the dial hasn't been bumped to a warmer setting. Freezers should be set to 0°F (-18°C).</li>
@@ -615,7 +667,7 @@
 
       <p>Our technicians repair Whirlpool, GE, Frigidaire, Samsung, LG, and Sub-Zero freezers in Westminster and the rest of Orange County.</p>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-item">
         <h3>How do I know if my freezer thermostat is broken?</h3>

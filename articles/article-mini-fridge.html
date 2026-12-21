@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://fixappliancesfast.com/articles/article-mini-fridge.html" />
   <meta property="og:image" content="https://fixappliancesfast.com/images/fridge-mini.jpg" />
   <meta property="article:published_time" content="2025-03-30T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Best Mini Fridges for College Students 2026: Repair-Tech Picks" />
   <meta name="twitter:description" content="Dorm refrigerator picks from the techs who repair them: 5 mini fridges under 4.5 cu ft worth buying, the models we avoid, and how to make one last 4 years." />
@@ -160,6 +160,40 @@
     .sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #cc3d12; color: #fff; gap: 6px; }
     .sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #111; color: #fff; }
     @media (max-width: 768px) { body { padding-bottom: 64px; } .sticky-mobile-bar { display: flex; } }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box. */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .price-rows tbody { display: block; }
+      .price-rows tr:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:first-child:nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; white-space: nowrap; }
+      .price-rows td.pr-price[style] { color: #111 !important; }
+      .price-rows td.pr-price.pr-wide:nth-child(n) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; text-align: left; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before, .price-rows td.pr-wide::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables (mini fridges, dorm picks): spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tr:nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tr::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+      /* tables with several price columns (parts, labor, total): the hidden header comes back as a small label above the price */
+      .price-rows.pr-multi td.pr-price:nth-child(n)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; line-height: 1.3; color: #555; }
+    }
     /* COMPACT NAV: 769px to 1099px. Below 1100px the row (~1016px of content) no
        longer fits, so the wordmark gives way first and spacing tightens, which keeps
        every nav link visible down to the mobile breakpoint instead of hiding them all
@@ -214,7 +248,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2025-03-30T00:00:00+00:00",
-    "dateModified": "2026-12-18T00:00:00+00:00"
+    "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -625,58 +659,58 @@
 
       <h2 id="comparison">Quick Comparison: All 5 Picks at a Glance</h2>
       <p>Not sure which section to jump to? Here's the short version.</p>
-      <div style="overflow-x:auto;margin:0 0 8px;">
-        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);font-size:13px;">
-          <thead>
-            <tr style="background:#f8f9fa;">
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Model</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Size</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Freezer</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">ENERGY STAR</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Noise</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Price</th>
+      <div style="overflow-x:auto;margin:0 0 8px;" class="pr-wrap">
+        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);font-size:13px;" class="price-rows pr-inline" role="table">
+          <thead role="rowgroup">
+            <tr style="background:#f8f9fa;" role="row">
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Model</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Size</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Freezer</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">ENERGY STAR</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Noise</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Price</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Whirlpool 3.1</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Best Overall</span></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">3.1 cu ft</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Inner compartment</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#047857;font-weight:700;">&#10003;</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">~40 dB</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$200&ndash;260</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" role="cell"><strong>Whirlpool 3.1</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Best Overall</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Size" role="cell">3.1 cu ft</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Freezer" role="cell">Inner compartment</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#047857;font-weight:700;" data-label="ENERGY STAR" role="cell">&#10003;</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Noise" role="cell">~40 dB</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$200&ndash;260</span></td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Midea 3.1</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Most Reliable</span></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">3.1 cu ft</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">None</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#047857;font-weight:700;">&#10003;</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">~38 dB</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$160&ndash;210</td>
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" role="cell"><strong>Midea 3.1</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Most Reliable</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Size" role="cell">3.1 cu ft</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Freezer" role="cell">None</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#047857;font-weight:700;" data-label="ENERGY STAR" role="cell">&#10003;</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Noise" role="cell">~38 dB</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$160&ndash;210</span></td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Upstreman 3.2</strong><br><span style="font-size:12px;color:#aa3210;font-weight:600;">Budget Pick</span></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">3.2 cu ft</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">None</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#666666;">&mdash;</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">&lt;38 dB</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$130&ndash;170</td>
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" role="cell"><strong>Upstreman 3.2</strong><br><span style="font-size:12px;color:#aa3210;font-weight:600;">Budget Pick</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Size" role="cell">3.2 cu ft</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Freezer" role="cell">None</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#666666;" data-label="ENERGY STAR" role="cell">&mdash;</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Noise" role="cell">&lt;38 dB</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$130&ndash;170</span></td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Frigidaire FFPE3322UM</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Name-Brand Single-Door</span></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">3.2 cu ft</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">None</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#047857;font-weight:700;">&#10003;</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">~39 dB</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$170&ndash;220</td>
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" role="cell"><strong>Frigidaire FFPE3322UM</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Name-Brand Single-Door</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Size" role="cell">3.2 cu ft</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Freezer" role="cell">None</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#047857;font-weight:700;" data-label="ENERGY STAR" role="cell">&#10003;</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Noise" role="cell">~39 dB</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$170&ndash;220</span></td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;"><strong>hOmelabs 4.0</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Best for Suites</span></td>
-              <td style="padding:12px 14px;color:#444;">4.0 cu ft</td>
-              <td style="padding:12px 14px;color:#444;">Separate drawer</td>
-              <td style="padding:12px 14px;color:#047857;font-weight:700;">&#10003;</td>
-              <td style="padding:12px 14px;color:#444;">~42 dB</td>
-              <td style="padding:12px 14px;color:#444;">$220&ndash;280</td>
+            <tr role="row">
+              <td style="padding:12px 14px;" role="cell"><strong>hOmelabs 4.0</strong><br><span style="font-size:12px;color:#047857;font-weight:600;">Best for Suites</span></td>
+              <td style="padding:12px 14px;color:#444;" data-label="Size" role="cell">4.0 cu ft</td>
+              <td style="padding:12px 14px;color:#444;" data-label="Freezer" role="cell">Separate drawer</td>
+              <td style="padding:12px 14px;color:#047857;font-weight:700;" data-label="ENERGY STAR" role="cell">&#10003;</td>
+              <td style="padding:12px 14px;color:#444;" data-label="Noise" role="cell">~42 dB</td>
+              <td style="padding:12px 14px;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$220&ndash;280</span></td>
             </tr>
           </tbody>
         </table>

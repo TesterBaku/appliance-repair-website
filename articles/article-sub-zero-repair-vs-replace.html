@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Repair or replace your Sub-Zero? Compressor work runs $1,200–$2,400 and common fixes $250–$900 against an $8,000–$18,000 replacement. Apply the 50% rule." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-refrigerator-ice-dispenser.jpg" />
   <meta property="article:published_time" content="2026-05-15T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
@@ -128,9 +128,50 @@
       .decision-table { font-size: 12px; }
       .decision-table th, .decision-table td { padding: 9px 10px; }
     }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box. */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .price-rows tbody { display: block; }
+      .price-rows tr:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:first-child:nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; white-space: nowrap; }
+      .price-rows td.pr-price[style] { color: #111 !important; }
+      .price-rows td.pr-price.pr-wide:nth-child(n) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; text-align: left; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before, .price-rows td.pr-wide::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables (mini fridges, dorm picks): spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tr:nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tr::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+      /* tables with several price columns (parts, labor, total): the hidden header comes back as a small label above the price */
+      .price-rows.pr-multi td.pr-price:nth-child(n)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; line-height: 1.3; color: #555; }
+    }
     @media (max-width: 480px) {
       .article-intro { font-size: 15px; }
     }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
+    .article-toc__label { font-size: 12px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .article-toc ol { margin: 0 0 0 18px; padding: 0; }
+    .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
+    .article-toc a { color: #aa3210; text-decoration: none; }
+    .article-toc a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
   
     @media (max-width: 768px) {
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
@@ -194,7 +235,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-05-15T00:00:00+00:00",
-    "dateModified": "2026-12-18T00:00:00+00:00"
+    "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -486,13 +527,25 @@
 
     <p class="article-intro">You've got a quote in hand, and the question is suddenly serious: do you spend $1,200–$2,400 on this Sub-Zero, or put that money toward a new unit? It's a real question that deserves a real answer, not a sales pitch. The right call depends on the specific failure, the age of the unit, and whether you're looking at a one-time event or a pattern. This guide walks through how to decide, with the math, the edge cases, and the rare situations where replacement actually wins.</p>
 
+    <nav class="article-toc" aria-label="In this guide">
+      <p class="article-toc__label">In this guide</p>
+      <ol>
+        <li><a href="#50-percent-rule">The 50% rule</a></li>
+        <li><a href="#repair">When to repair</a></li>
+        <li><a href="#replace">When to replace</a></li>
+        <li><a href="#lifespan">How long a Sub-Zero lasts</a></li>
+        <li><a href="#visit">What a diagnostic visit looks like</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
     <div class="callout-blue">
       <strong>Short answer:</strong> For many Sub-Zero refrigerators, repair can be a practical option. Compare the written repair estimate with a current replacement-and-installation quote for a comparable model. Structural condition, repeat failures, age, and cabinet fit can change the decision. Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.
     </div>
 
     <div class="article-body">
 
-      <h2>The 50% Rule, Applied to Sub-Zero</h2>
+      <h2 id="50-percent-rule">The 50% Rule, Applied to Sub-Zero</h2>
 
       <p>The appliance industry's go-to guidance is the 50% rule: if a repair costs more than half the current replacement value, replace instead of repair. For most commodity appliances, that math gets tight quickly. A 12-year-old chest freezer where the compressor quote runs more than half the replacement cost? Replace. A countertop microwave with a magnetron quote in the same range as a new unit? Replace. The replacement value sets the ceiling, and modest repairs blow through it.</p>
 
@@ -506,58 +559,58 @@
         <strong>Disclaimer:</strong> <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em> Ranges in this article reflect typical Orange County market pricing as of 2026 and are intended to inform the repair-vs-replace decision, not to substitute for an actual diagnostic visit.
       </div>
 
-      <h2>When Repair Is the Clear Winner</h2>
+      <h2 id="repair">When Repair Is the Clear Winner</h2>
 
       <p>The list of "repair, don't even hesitate" Sub-Zero failures is long. These are common repair scenarios our technicians see in Newport Beach, Laguna Beach, and across Orange County.</p>
 
-      <table class="decision-table">
-        <thead>
-          <tr>
-            <th>Failure</th>
-            <th>Typical Repair Range</th>
-            <th>Verdict</th>
+      <table class="decision-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Failure</th>
+            <th scope="col" role="columnheader">Typical Repair Range</th>
+            <th scope="col" role="columnheader">Verdict</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Door gasket worn or cracked</td>
-            <td>$250–$450</td>
-            <td><span class="verdict-repair">Repair</span></td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Door gasket worn or cracked</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$250–$450</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Condenser fan motor failure</td>
-            <td>$350–$650</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Condenser fan motor failure</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$350–$650</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Evaporator fan motor failure</td>
-            <td>$400–$750</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Evaporator fan motor failure</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$400–$750</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Defrost heater or thermostat</td>
-            <td>$400–$900</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Defrost heater or thermostat</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$400–$900</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Air damper stuck or failed</td>
-            <td>$250–$450</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Air damper stuck or failed</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$250–$450</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Control board replacement</td>
-            <td>$600–$1,400</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Control board replacement</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$600–$1,400</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Single compressor failure (one side of dual system)</td>
-            <td>$1,200–$2,000</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Single compressor failure (one side of dual system)</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$1,200–$2,000</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
-          <tr>
-            <td>Refrigerant leak (small, isolated, first occurrence)</td>
-            <td>$400–$900</td>
-            <td><span class="verdict-repair">Repair</span></td>
+          <tr role="row">
+            <td role="cell">Refrigerant leak (small, isolated, first occurrence)</td>
+            <td data-label="Typical Repair Range" class="pr-price" role="cell"><span class="pr-nw">$400–$900</span></td>
+            <td data-label="Verdict" role="cell"><span class="verdict-repair">Repair</span></td>
           </tr>
         </tbody>
       </table>
@@ -566,7 +619,7 @@
 
       <p>If the failure on your unit is an isolated, repairable problem and the cabinet is structurally sound, request a written estimate and compare it with a current replacement-and-installation quote. Our <a href="../pages/sub-zero-appliance-repair-orange-county.html">Sub-Zero appliance repair team in Orange County</a> can assess the diagnosis and parts availability.</p>
 
-      <h2>When Replacement Is the Clear Winner</h2>
+      <h2 id="replace">When Replacement Is the Clear Winner</h2>
 
       <p>Three scenarios genuinely favor replacement over repair. They're rare. Most homeowners who think they're in one of them actually aren't, which is why getting a diagnostic visit before deciding matters.</p>
 
@@ -578,7 +631,7 @@
 
       <p>Outside these three patterns, replacement rarely makes economic sense. If a contractor or sales rep tells you a 14-year-old Sub-Zero with a single failing component should be replaced, that's a sales recommendation, not a repair recommendation. Get a second opinion before signing anything.</p>
 
-      <h2>Sub-Zero Lifespan in Real-World Orange County Homes</h2>
+      <h2 id="lifespan">Sub-Zero Lifespan in Real-World Orange County Homes</h2>
 
       <p>We service Sub-Zero units across Orange County that span four decades of production. Here's the rough breakdown of what we typically see by age, drawn from the calls our technicians dispatch each week.</p>
 
@@ -595,7 +648,7 @@
 
       <p>If your unit is exhibiting symptoms that haven't been diagnosed yet, our guide on <a href="article-sub-zero-not-cooling-orange-county.html">why a Sub-Zero refrigerator stops cooling</a> walks through the five most common failure points and how each is typically diagnosed.</p>
 
-      <h2>What an Honest Diagnostic Visit Looks Like</h2>
+      <h2 id="visit">What an Honest Diagnostic Visit Looks Like</h2>
 
       <p>A useful repair-or-replace conversation starts with an accurate diagnosis, not a guess. When our technician arrives, the sequence is consistent: pull the grille, check sealed-system pressures with a manifold gauge set, inspect the evaporator and condenser, test fan motors and the defrost system, read any stored error codes, and physically inspect the cabinet and refrigerant lines for corrosion. The whole assessment takes 20–40 minutes.</p>
 
@@ -603,7 +656,7 @@
 
       <p>Our diagnostic fee is $99. It applies toward the repair if you proceed, and it's the same flat fee whether you ultimately repair, get a second opinion, or decide to replace. There is no incentive on our end to push you toward one outcome or the other. A repair is straightforward work. A replacement is somebody else's sale.</p>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-item">
         <h3>Is it worth repairing a Sub-Zero refrigerator?</h3>

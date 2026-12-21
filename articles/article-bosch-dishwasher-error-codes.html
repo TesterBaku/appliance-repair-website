@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Bosch dishwasher error codes explained: E15, E24, E22, E25, E09 and more. What each fault means, DIY fixes to try, and repair costs in Orange County, CA." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-dishwasher-bosch-drain-pump-laguna-beach.jpg" />
   <meta property="article:published_time" content="2026-06-29T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
@@ -192,6 +192,40 @@
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 360px) { .price-pill { font-size: 12px; padding: 3px 6px; } .cost-table th, .cost-table td { padding-left: 6px; padding-right: 6px; } }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box. */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .price-rows tbody { display: block; }
+      .price-rows tr:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:first-child:nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; white-space: nowrap; }
+      .price-rows td.pr-price[style] { color: #111 !important; }
+      .price-rows td.pr-price.pr-wide:nth-child(n) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; text-align: left; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before, .price-rows td.pr-wide::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables (mini fridges, dorm picks): spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tr:nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tr::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+      /* tables with several price columns (parts, labor, total): the hidden header comes back as a small label above the price */
+      .price-rows.pr-multi td.pr-price:nth-child(n)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; line-height: 1.3; color: #555; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -206,7 +240,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-06-29T00:00:00+00:00",
-    "dateModified": "2026-12-18T00:00:00+00:00"
+    "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -631,44 +665,44 @@
 
       <p><em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
 
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>Repair</th>
-            <th>Typical Cost Range</th>
-            <th>Associated Codes</th>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Repair</th>
+            <th scope="col" role="columnheader">Typical Cost Range</th>
+            <th scope="col" role="columnheader">Associated Codes</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Service call / diagnostic: Orange County market average (often credited toward repair)</td>
-            <td><span class="price-pill">$75 &ndash; $100</span></td>
-            <td>All codes</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Service call / diagnostic: Orange County market average (often credited toward repair)</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$75 &ndash; $100</span></td>
+            <td data-label="Associated Codes" role="cell">All codes</td>
           </tr>
-          <tr>
-            <td>Door seal / internal hose-leak repair</td>
-            <td><span class="price-pill">$150 &ndash; $400</span></td>
-            <td>E15</td>
+          <tr role="row">
+            <td role="cell">Door seal / internal hose-leak repair</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$150 &ndash; $400</span></td>
+            <td data-label="Associated Codes" role="cell">E15</td>
           </tr>
-          <tr>
-            <td>Drain pump replacement</td>
-            <td><span class="price-pill">$200 &ndash; $400</span></td>
-            <td>E24, E25</td>
+          <tr role="row">
+            <td role="cell">Drain pump replacement</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$200 &ndash; $400</span></td>
+            <td data-label="Associated Codes" role="cell">E24, E25</td>
           </tr>
-          <tr>
-            <td>Heating element / flow-through heater</td>
-            <td><span class="price-pill">$250 &ndash; $500</span></td>
-            <td>E09</td>
+          <tr role="row">
+            <td role="cell">Heating element / flow-through heater</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$250 &ndash; $500</span></td>
+            <td data-label="Associated Codes" role="cell">E09</td>
           </tr>
-          <tr>
-            <td>Water inlet valve</td>
-            <td><span class="price-pill">$150 &ndash; $350</span></td>
-            <td>Fill faults</td>
+          <tr role="row">
+            <td role="cell">Water inlet valve</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$150 &ndash; $350</span></td>
+            <td data-label="Associated Codes" role="cell">Fill faults</td>
           </tr>
-          <tr>
-            <td>Control board (PCB)</td>
-            <td><span class="price-pill">$300 &ndash; $600</span></td>
-            <td>Recurring / multiple</td>
+          <tr role="row">
+            <td role="cell">Control board (PCB)</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$300 &ndash; $600</span></td>
+            <td data-label="Associated Codes" role="cell">Recurring / multiple</td>
           </tr>
         </tbody>
       </table>

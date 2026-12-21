@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://fixappliancesfast.com/articles/article-dorm-appliances.html" />
   <meta property="og:image" content="https://fixappliancesfast.com/images/dorm-appliances.jpg" />
   <meta property="article:published_time" content="2025-04-02T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="5 Essential Dorm Room Appliances 2026 (Buy &amp; Skip)" />
   <meta name="twitter:description" content="5 essential dorm appliances picked by repair techs for 2026: mini fridge, kettle, toaster oven, air purifier, vacuum, with a comparison table and what to avoid." />
@@ -163,6 +163,40 @@
     .sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #cc3d12; color: #fff; gap: 6px; }
     .sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #111; color: #fff; }
     @media (max-width: 768px) { body { padding-bottom: 64px; } .sticky-mobile-bar { display: flex; } }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box. */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .price-rows tbody { display: block; }
+      .price-rows tr:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:first-child:nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; white-space: nowrap; }
+      .price-rows td.pr-price[style] { color: #111 !important; }
+      .price-rows td.pr-price.pr-wide:nth-child(n) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; text-align: left; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before, .price-rows td.pr-wide::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables (mini fridges, dorm picks): spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tr:nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tr::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+      /* tables with several price columns (parts, labor, total): the hidden header comes back as a small label above the price */
+      .price-rows.pr-multi td.pr-price:nth-child(n)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; line-height: 1.3; color: #555; }
+    }
     /* COMPACT NAV: 769px to 1099px. Below 1100px the row (~1016px of content) no
        longer fits, so the wordmark gives way first and spacing tightens, which keeps
        every nav link visible down to the mobile breakpoint instead of hiding them all
@@ -208,7 +242,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2025-04-02T00:00:00+00:00",
-    "dateModified": "2026-12-18T00:00:00+00:00"
+    "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -564,58 +598,58 @@
       <h2 id="comparison">Quick Comparison: All 5 Picks at a Glance</h2>
       <p>Not sure which section to read first? Here's the overview.</p>
       <p class="table-scroll-hint">Swipe the table sideways to see all columns.</p>
-      <div style="overflow-x:auto;margin:0 0 8px;" role="region" aria-label="Quick comparison table" tabindex="0">
-        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);font-size:13px;">
-          <thead>
-            <tr style="background:#f8f9fa;">
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">#</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Appliance</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Our Pick</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Price</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Power Draw</th>
-              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;">Key Rule</th>
+      <div style="overflow-x:auto;margin:0 0 8px;" role="region" aria-label="Quick comparison table" tabindex="0" class="pr-wrap">
+        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);font-size:13px;" class="price-rows pr-inline" role="table">
+          <thead role="rowgroup">
+            <tr style="background:#f8f9fa;" role="row">
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">#</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Appliance</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Our Pick</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Price</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Power Draw</th>
+              <th style="padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid #f0f0f0;" scope="col" role="columnheader">Key Rule</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;">1</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Mini Fridge</strong></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Whirlpool 3.1 / Midea 3.1</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$160&ndash;260</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">90&ndash;150W</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">2+ in. clearance behind unit</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;" class="pr-num" role="cell">1</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" class="pr-name" role="cell"><strong>Mini Fridge</strong></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Our Pick" role="cell">Whirlpool 3.1 / Midea 3.1</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$160&ndash;260</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Power Draw" role="cell">90&ndash;150W</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Key Rule" role="cell">2+ in. clearance behind unit</td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;">2</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Electric Kettle</strong></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Chefman 1.8L Cordless</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$25&ndash;35</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">1,500W (only while heating)</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Never run empty; descale monthly</td>
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;" class="pr-num" role="cell">2</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" class="pr-name" role="cell"><strong>Electric Kettle</strong></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Our Pick" role="cell">Chefman 1.8L Cordless</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$25&ndash;35</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Power Draw" role="cell">1,500W (only while heating)</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Key Rule" role="cell">Never run empty; descale monthly</td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;">3</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Toaster Oven</strong></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">BLACK+DECKER or Panasonic NB-G110P</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$40&ndash;60</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">1,200&ndash;1,500W</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Wall outlet only; check dorm policy</td>
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;" class="pr-num" role="cell">3</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" class="pr-name" role="cell"><strong>Toaster Oven</strong></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Our Pick" role="cell">BLACK+DECKER or Panasonic NB-G110P</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$40&ndash;60</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Power Draw" role="cell">1,200&ndash;1,500W</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Key Rule" role="cell">Wall outlet only; check dorm policy</td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;">4</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;"><strong>Air Purifier</strong></td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Levoit Vital 100S</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">$80&ndash;100</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">15&ndash;30W (continuous)</td>
-              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;">Replace HEPA filter every 6 months</td>
+            <tr role="row">
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;font-weight:700;" class="pr-num" role="cell">4</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;" class="pr-name" role="cell"><strong>Air Purifier</strong></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Our Pick" role="cell">Levoit Vital 100S</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$80&ndash;100</span></td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Power Draw" role="cell">15&ndash;30W (continuous)</td>
+              <td style="padding:12px 14px;border-bottom:1px solid #f8f8f8;color:#444;" data-label="Key Rule" role="cell">Replace HEPA filter every 6 months</td>
             </tr>
-            <tr>
-              <td style="padding:12px 14px;color:#444;font-weight:700;">5</td>
-              <td style="padding:12px 14px;"><strong>Handheld Vacuum</strong></td>
-              <td style="padding:12px 14px;color:#444;">BLACK+DECKER DustBuster HHVK515J00</td>
-              <td style="padding:12px 14px;color:#444;">$70&ndash;90</td>
-              <td style="padding:12px 14px;color:#444;">Cordless (23-min runtime)</td>
-              <td style="padding:12px 14px;color:#444;">Empty after every use</td>
+            <tr role="row">
+              <td style="padding:12px 14px;color:#444;font-weight:700;" class="pr-num" role="cell">5</td>
+              <td style="padding:12px 14px;" class="pr-name" role="cell"><strong>Handheld Vacuum</strong></td>
+              <td style="padding:12px 14px;color:#444;" data-label="Our Pick" role="cell">BLACK+DECKER DustBuster HHVK515J00</td>
+              <td style="padding:12px 14px;color:#444;" data-label="Price" class="pr-price" role="cell"><span class="pr-nw">$70&ndash;90</span></td>
+              <td style="padding:12px 14px;color:#444;" data-label="Power Draw" role="cell">Cordless (23-min runtime)</td>
+              <td style="padding:12px 14px;color:#444;" data-label="Key Rule" role="cell">Empty after every use</td>
             </tr>
           </tbody>
         </table>

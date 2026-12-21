@@ -22,6 +22,7 @@ so the active set is obvious.
 | `fix-blog-emdashes-2026-06-08.py` | P1-5 residual: removed banned em dashes from the 4 blog category pages (headings/card-titles → colon, prose → comma) |
 | `city-parity-2026-06-08.py` | P2-2: brings a thin-tier city hub to rich-tier parity (Common Issues prose, Service Area Details + CSS locator, Repair Resources, hasMap). Run per city: `python city-parity-2026-06-08.py <slug>` |
 | `convert-ladera-newport-job-photos.js` | converted the 3 owner-supplied Ladera Ranch LG washer + Newport Beach Bosch dishwasher photos into the `.jpg`/`.webp`/`-480w.webp` trio convention (2026-08-08) |
+| `article-phone-layout-2026-12.mjs` | phone layout of long articles (2026-12): compact price-row tables at <=640px on 29 articles, 14px cell text on the two 2-column price tables, the "In this guide" list on 26 articles, dates bumped on the 50 changed files; idempotent |
 
 **Active scripts** live in `scripts/` (root): build-sitemap, clean-images,
 optimize-logo, build-favicons, apply-favicon-metadata, sync-testimonials-count,
