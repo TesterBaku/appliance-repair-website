@@ -217,6 +217,12 @@ test('longest caption stays out of the right 15% of the frame', { skip: !chromiu
   }
 });
 
+test('a city name is never split across two lines', () => {
+  const { captionHtml } = require('../scripts/social/render-overlays.js');
+  const html = captionHtml('Samsung dryer, new board, San Juan Capistrano', 1080, 1920);
+  assert.ok(html.includes('Samsung dryer, new board, San\u00a0Juan\u00a0Capistrano'));
+});
+
 test('a caption that cannot fit on one line is refused, not clipped', { skip: !chromiumReady && 'Playwright Chromium not installed' }, async () => {
   const { renderOverlays } = require('../scripts/social/render-overlays.js');
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'shorts-overlays-'));

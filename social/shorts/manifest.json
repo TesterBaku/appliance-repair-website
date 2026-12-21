@@ -1,5 +1,5 @@
 {
-  "_comment": "Problem-group YouTube Shorts. Spec: tasks/youtube-channel-plan-2026-12-15.md. Each caption, title and hook claims only what every included photo's published ImageObject name/description on pages/recent-repairs.html attests (first four groups checked 2026-12-15, reviewed by Codex and Fable; the next four checked 2026-12-21). Validate: node scripts/social/make-short.js --check",
+  "_comment": "Problem-group YouTube Shorts. Spec: tasks/youtube-channel-plan-2026-12-15.md. Each caption, title and hook claims only what every included photo's published ImageObject name/description on pages/recent-repairs.html attests (first four groups checked 2026-12-15, reviewed by Codex and Fable; the next eight checked 2026-12-21). Validate: node scripts/social/make-short.js --check",
   "groups": [
     {
       "id": "dryer-not-heating",
@@ -104,6 +104,53 @@
         { "file": "completed-repair-refrigerator-lg-ice-maker-orange", "job": "lg-orange", "caption": "LG refrigerator, new ice maker, Orange" },
         { "file": "completed-repair-refrigerator-lg-ice-maker-freezer-orange", "job": "lg-orange", "caption": "Same LG, freezer drawer out, Orange" },
         { "file": "completed-repair-refrigerator-lg-ice-maker-mission-viejo", "job": "lg-mission-viejo", "caption": "LG refrigerator, new ice maker, Mission Viejo" }
+      ]
+    },
+    {
+      "id": "fridge-freezer-fan",
+      "title": "Refrigerator and Freezer Fan Repairs: 6 Jobs in Southern California",
+      "hook": "Refrigerator and freezer fan repairs",
+      "photos": [
+        { "file": "completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda", "job": "frigidaire-yorba-linda", "caption": "Frigidaire freezer, new fan, Yorba Linda" },
+        { "file": "completed-repair-refrigerator-kitchenaid-condenser-fan-motor-palm-springs", "job": "kitchenaid-palm-springs", "caption": "KitchenAid, new condenser fan, Palm Springs" },
+        { "file": "completed-repair-refrigerator-viking-evaporator-fan-costa-mesa", "job": "viking-costa-mesa", "caption": "Viking, new evaporator fan, Costa Mesa" },
+        { "file": "completed-repair-refrigerator-ge-monogram-condenser-fan-irvine", "job": "ge-monogram-irvine", "caption": "GE Monogram, new condenser fan motor, Irvine" },
+        { "file": "completed-repair-refrigerator-amana-evaporator-fan-motor-laguna-beach", "job": "amana-laguna-beach", "caption": "Amana, new evaporator fan motor, Laguna Beach" },
+        { "file": "completed-repair-refrigerator-kitchenaid-condenser-fan-motor-chino-hills", "job": "kitchenaid-chino-hills", "caption": "KitchenAid, new condenser fan, Chino Hills" }
+      ]
+    },
+    {
+      "id": "oven-temperature",
+      "title": "Oven Sensor and Thermostat Repairs: 4 Real Jobs in Orange County",
+      "hook": "Oven sensor and thermostat repairs",
+      "photos": [
+        { "file": "completed-repair-oven-kitchenaid-temperature-sensor-irvine", "job": "kitchenaid-irvine", "caption": "KitchenAid oven, new temperature sensor, Irvine" },
+        { "file": "completed-repair-oven-dcs-convection-fan-motor-irvine", "job": "dcs-irvine", "caption": "DCS oven, new sensor and fan motor, Irvine" },
+        { "file": "completed-repair-oven-dacor-thermostat-seal-beach", "job": "dacor-seal-beach", "caption": "Dacor oven, new thermostat, Seal Beach" },
+        { "file": "completed-repair-range-viking-mission-viejo", "job": "viking-mission-viejo", "caption": "Viking range, new oven thermostat, Mission Viejo" }
+      ]
+    },
+    {
+      "id": "dryer-timer-board",
+      "title": "Dryer Timer and Control Board Repairs: 4 Jobs in Orange County",
+      "hook": "Dryer timer and control board repairs",
+      "photos": [
+        { "file": "completed-repair-dryer-whirlpool-timer-irvine", "job": "whirlpool-irvine", "caption": "Whirlpool dryer, new timer, Irvine" },
+        { "file": "completed-repair-dryer-samsung-control-board-san-juan-capistrano", "job": "samsung-san-juan-capistrano", "caption": "Samsung dryer, new board, San Juan Capistrano" },
+        { "file": "completed-repair-dryer-maytag-timer-cypress", "job": "maytag-cypress", "caption": "Maytag dryer, new timer and button, Cypress" },
+        { "file": "completed-repair-dryer-ge-timer-costa-mesa", "job": "ge-costa-mesa", "caption": "GE dryer, new timer, Costa Mesa" }
+      ]
+    },
+    {
+      "id": "kitchen-leaks",
+      "title": "Fridge and Dishwasher Leak Repairs: 5 Jobs in Southern California",
+      "hook": "Fridge and dishwasher leak repairs",
+      "photos": [
+        { "file": "completed-repair-dishwasher-whirlpool-leak-san-clemente", "job": "whirlpool-san-clemente", "caption": "Whirlpool dishwasher, leak fixed, San Clemente" },
+        { "file": "completed-repair-refrigerator-kitchenaid-water-leak-brea", "job": "kitchenaid-brea", "caption": "KitchenAid fridge, water leak repair, Brea" },
+        { "file": "completed-repair-dishwasher-cove-water-leak-san-clemente", "job": "cove-san-clemente", "caption": "Cove dishwasher, leak, new hose, San Clemente" },
+        { "file": "completed-repair-refrigerator-jennair-door-water-line-palm-desert", "job": "jennair-palm-desert", "caption": "JennAir, leak, new door water line, Palm Desert" },
+        { "file": "completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente", "job": "sub-zero-san-clemente", "caption": "Sub-Zero, leak, drain line cleaned, San Clemente" }
       ]
     }
   ]
