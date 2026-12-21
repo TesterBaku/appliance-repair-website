@@ -1,5 +1,5 @@
 {
-  "_comment": "Problem-group YouTube Shorts. Spec: tasks/youtube-channel-plan-2026-12-15.md. Each caption, title and hook claims only what every included photo's published ImageObject name/description on pages/recent-repairs.html attests (checked 2026-12-15; reviewed by Codex and Fable). Validate: node scripts/social/make-short.js --check",
+  "_comment": "Problem-group YouTube Shorts. Spec: tasks/youtube-channel-plan-2026-12-15.md. Each caption, title and hook claims only what every included photo's published ImageObject name/description on pages/recent-repairs.html attests (first four groups checked 2026-12-15, reviewed by Codex and Fable; the next four checked 2026-12-21). Validate: node scripts/social/make-short.js --check",
   "groups": [
     {
       "id": "dryer-not-heating",
@@ -56,6 +56,54 @@
         { "file": "completed-repair-cooktop-viking-spark-module-laguna-niguel", "job": "viking-laguna-niguel", "caption": "Viking cooktop, new spark module, Laguna Niguel" },
         { "file": "completed-repair-range-dcs-spark-module-panel-off-orange", "job": "dcs-orange", "caption": "DCS range, new spark module, Orange" },
         { "file": "completed-repair-range-dcs-spark-module-reassembled-orange", "job": "dcs-orange", "caption": "Same DCS range, back together, Orange" }
+      ]
+    },
+    {
+      "id": "oven-igniter",
+      "title": "Gas Oven Igniter Replacements: 5 Real Repairs in Southern California",
+      "hook": "Gas oven igniter repairs",
+      "photos": [
+        { "file": "completed-repair-wall-oven-ge-bake-igniter-la-mirada", "job": "ge-la-mirada", "caption": "GE wall oven, no heat, new igniter, La Mirada" },
+        { "file": "completed-repair-range-frigidaire-bake-igniter-la-habra", "job": "frigidaire-la-habra", "caption": "Frigidaire oven, new bake igniter, La Habra" },
+        { "file": "completed-repair-range-wolf-bake-igniter-newport-beach", "job": "wolf-newport-beach", "caption": "Wolf oven, no heat, new igniter, Newport Beach" },
+        { "file": "completed-repair-range-bertazzoni-bake-igniter-laguna-beach", "job": "bertazzoni-laguna-beach", "caption": "Bertazzoni, new bake igniter, Laguna Beach" },
+        { "file": "completed-repair-range-thor-kitchen-oven-igniter-laguna-beach", "job": "thor-kitchen-laguna-beach", "caption": "Thor Kitchen, new oven igniter, Laguna Beach" }
+      ]
+    },
+    {
+      "id": "washer-door",
+      "title": "Washer Door Gasket and Lock Repairs: 5 Jobs in Southern California",
+      "hook": "Washer door gasket and lock repairs",
+      "photos": [
+        { "file": "completed-repair-washer-lg-door-gasket-beverly-hills", "job": "lg-beverly-hills", "caption": "LG washer, new door gasket, Beverly Hills" },
+        { "file": "completed-repair-washer-lg-door-gasket-san-juan-capistrano", "job": "lg-san-juan-capistrano", "caption": "LG washer, new gasket, San Juan Capistrano" },
+        { "file": "completed-repair-washer-whirlpool-door-gasket-aliso-viejo", "job": "whirlpool-aliso-viejo", "caption": "Whirlpool washer, door leak fixed, Aliso Viejo" },
+        { "file": "completed-repair-washer-lg-door-lock-cypress", "job": "lg-cypress", "caption": "LG washer, new door lock and hook, Cypress" },
+        { "file": "completed-repair-washer-lg-door-lock-parts-cypress", "job": "lg-cypress", "caption": "Same LG washer, the old parts, Cypress" },
+        { "file": "completed-repair-washer-maytag-lid-lock-stanton", "job": "maytag-stanton", "caption": "Maytag washer, new lid lock, Stanton" }
+      ]
+    },
+    {
+      "id": "refrigerator-compressor",
+      "title": "Refrigerator Compressor Replacements: 3 Jobs in Southern California",
+      "hook": "Refrigerator compressor replacements",
+      "photos": [
+        { "file": "completed-repair-refrigerator-lg-compressor-orange", "job": "lg-orange", "caption": "LG refrigerator, failed compressor, Orange" },
+        { "file": "completed-repair-refrigerator-lg-compressor-new-part-orange", "job": "lg-orange", "caption": "Same LG, old and new compressor, Orange" },
+        { "file": "completed-repair-refrigerator-ge-monogram-compressor-laguna-beach", "job": "ge-monogram-laguna-beach", "caption": "GE Monogram, new compressor, Laguna Beach" },
+        { "file": "completed-repair-refrigerator-dacor-compressor-palm-springs-base-compartment", "job": "dacor-palm-springs", "caption": "Dacor, compressor replacement, Palm Springs" },
+        { "file": "completed-repair-refrigerator-dacor-compressor-palm-springs-gauges", "job": "dacor-palm-springs", "caption": "Same Dacor, gauge set and tools, Palm Springs" }
+      ]
+    },
+    {
+      "id": "ice-maker",
+      "title": "Ice Maker Replacements: 3 Real Repairs in Orange County",
+      "hook": "Ice maker replacements",
+      "photos": [
+        { "file": "completed-repair-refrigerator-frigidaire-ice-maker-mission-viejo", "job": "frigidaire-mission-viejo", "caption": "Frigidaire fridge, new ice maker, Mission Viejo" },
+        { "file": "completed-repair-refrigerator-lg-ice-maker-orange", "job": "lg-orange", "caption": "LG refrigerator, new ice maker, Orange" },
+        { "file": "completed-repair-refrigerator-lg-ice-maker-freezer-orange", "job": "lg-orange", "caption": "Same LG, freezer drawer out, Orange" },
+        { "file": "completed-repair-refrigerator-lg-ice-maker-mission-viejo", "job": "lg-mission-viejo", "caption": "LG refrigerator, new ice maker, Mission Viejo" }
       ]
     }
   ]
