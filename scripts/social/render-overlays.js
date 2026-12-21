@@ -2,8 +2,8 @@
 // Playwright, using the site's Inter font and DESIGN.md colors. The template is a JS string on
 // purpose: an .html file in the repo would be published by build-sitemap.js and scanned by npm test.
 const fs = require('node:fs');
-const { screenshotWithRetry } = require('../lib/screenshot-retry.js');
 const path = require('node:path');
+const { screenshotWithRetry } = require('../lib/screenshot-retry.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const COLORS = { ember: '#e84c1e', steel: '#111111', surface: '#ffffff', mist: '#f7fafc' };
