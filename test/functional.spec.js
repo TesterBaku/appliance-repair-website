@@ -2733,6 +2733,39 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
   }
 });
 
+// The filter bar sticks only while the gallery is on screen (it and the gallery share a wrapper), and a chip tap
+// leaves a visible count of what is shown. Both were defects: the bar stayed stuck over the closing CTA heading, and
+// the count was screen-reader-only, so a sighted phone visitor got no confirmation after a tap.
+test.describe('Recent repairs gallery: sticky bar and visible result count', () => {
+  test('desktop: the sticky filter bar does not overlap the closing CTA heading', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.rr-cta h2').evaluate(el => el.scrollIntoView({ block: 'start' }));
+    const bar = await page.locator('.filters-bar').boundingBox();
+    const h2 = await page.locator('.rr-cta h2').boundingBox();
+    expect(bar.y + bar.height, 'filter bar bottom is above the CTA heading').toBeLessThanOrEqual(h2.y);
+  });
+
+  test('phone: tapping a brand chip leaves a visible count that matches the cards, above the sticky bar', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
+    const shown = await page.locator('#gallery-grid .repair-card:not([hidden])').count();
+    expect(shown).toBeGreaterThan(1);
+    const count = page.locator('#filter-result-status');
+    await expect(count).toHaveText(shown + ' repairs shown');
+    const box = await count.boundingBox();
+    expect(box.height, 'the count is a readable line, not a 1px screen-reader box').toBeGreaterThanOrEqual(14);
+    const sticky = (await page.locator('.sticky-mobile-bar').boundingBox()).y;
+    expect(box.y, 'count top inside the viewport').toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height, 'count bottom above the sticky phone bar').toBeLessThanOrEqual(sticky);
+  });
+});
+
 test.describe('Recent repairs gallery: ?city= filter', () => {
   test('city set narrows the gallery and Show all cities restores it', async ({ page }) => {
     await page.setViewportSize(MOBILE);

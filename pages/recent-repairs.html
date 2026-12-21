@@ -51,7 +51,6 @@
     /* Filters */
     .filters-bar { background: var(--surface); border-bottom: 1px solid var(--border-subtle); padding: 16px 24px; position: sticky; top: 53px; z-index: 50; }   /* 53px = the fixed .nav (52px .nav-inner + 1px border, shared.css); at 70px a 17px strip of scrolled content showed between nav and bar */
     .filters-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .rr-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .filter-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
     .chip { background: transparent; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 5px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; color: var(--text-sub); cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
@@ -61,6 +60,12 @@
     /* City status line: shown only when ?city= is active (see the script at the bottom). */
     .city-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 16px 24px; font-size: 14px; font-weight: 600; color: var(--text-primary); background: var(--surface); border-bottom: 1px solid var(--border-subtle); }
     .city-status[hidden] { display: none; }
+    /* Visible result count after a chip tap ("N repairs shown"), the page's one chip-result live region. It sits
+       above the grid and takes no space while empty. The scroll margins are for scrollIntoView after a tap: the top
+       clears the fixed nav and the sticky bar (same values as .repair-card[id]), the bottom clears the 56px phone
+       bar and leaves the top of the first card visible. */
+    .rr-result-count { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-primary); scroll-margin-top: 255px; scroll-margin-bottom: 200px; }
+    .rr-result-count:not(:empty) { margin-bottom: 16px; }
     .text-action { background: transparent; border: 0; color: var(--brand-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; min-height: 44px; padding: 0 12px; cursor: pointer; }
     .text-action[hidden] { display: none; }
     .text-action:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -107,7 +112,7 @@
     .gallery-empty { scroll-margin-top: 255px; scroll-margin-bottom: 16px; }
     /* Between 769px and 1149px the chips wrap and the sticky bar ends near y=340. */
     @media (min-width: 769px) and (max-width: 1149px) {
-      .repair-card[id], .gallery-empty { scroll-margin-top: 355px; }
+      .repair-card[id], .gallery-empty, .rr-result-count { scroll-margin-top: 355px; }
     }
     .gallery-empty-text { margin: 0; }
     .gallery-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 12px; }
@@ -135,7 +140,7 @@
       .rr-hero { padding: 88px 16px 40px; }
       .gallery-section { padding: 32px 16px 64px; }
       .filters-bar { position: static; }
-      .repair-card[id] { scroll-margin-top: 76px; }
+      .repair-card[id], .rr-result-count { scroll-margin-top: 76px; }
     }
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: 1fr; }
@@ -1580,6 +1585,8 @@
       <button type="button" class="text-action" id="city-clear">Show all cities</button>
     </div>
 
+    <!-- FILTERS + GALLERY share one wrapper so the sticky filter bar stops sticking when the gallery ends -->
+    <div class="rr-browse">
     <!-- FILTERS -->
     <div class="filters-bar" role="search" aria-label="Filter repairs by type or brand">
       <div class="filters-inner">
@@ -1627,11 +1634,11 @@
           <button class="chip" data-filter="brand" data-value="magic-chef">Magic Chef</button>
         </div>
       </div>
-      <p class="rr-sr-only" id="filter-result-status" role="status"></p>
     </div>
 
     <!-- GALLERY -->
     <section class="gallery-section" aria-label="Completed repairs gallery">
+      <p class="rr-result-count" id="filter-result-status" role="status"></p>
       <div class="gallery-grid" id="gallery-grid">
 
         <!-- Card: Frigidaire Washer Door Replacement (Huntington Beach) -->
@@ -3645,6 +3652,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- CTA -->
     <section class="rr-cta">
@@ -3823,6 +3831,13 @@
         const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         empty.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
       }
+      // After a chip tap that leaves results, bring the count line on screen if it is not already
+      // (clear of the nav, the sticky bar and the phone bar via scroll-margin), as revealEmpty() does.
+      function revealCount() {
+        if (!resultStatus || !resultStatus.textContent) return;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        resultStatus.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+      }
       function settleFocus() {
         const stillEmpty = empty && empty.classList.contains('visible');
         const next = stillEmpty && [emptyClearFilters, emptyClearCities].filter(function (b) { return !b.hidden; })[0];
@@ -3883,6 +3898,7 @@
           announce = true;
           apply();
           revealEmpty();
+          revealCount();
         });
       });
 
