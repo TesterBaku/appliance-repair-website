@@ -38,38 +38,46 @@ const norm = (h) => strip(h).replace(/&amp;/g, '&').replace(/&(#39|apos|rsquo|#8
 function priceRowsCss(eol) {
   const L = `
     /* ${MARK} (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
-       Each row is one compact grid: name left, headline price right, every other cell full width below
-       with its header as an inline label, all in a single bordered box. */
+       Each body row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box under one slim header line
+       (first and price column headers visible; the other headers stay readable by assistive tech). */
     @media (max-width: 640px) {
       .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
       .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
       .price-rows[style] { box-shadow: none !important; }
-      .price-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .price-rows thead { display: block; }
+      .price-rows tr.pr-head:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 8px 14px; background: #f1f5f9; border: 0; border-bottom: 1px solid #e2e8f0; }
+      .price-rows tr.pr-head[style] { background: #f1f5f9 !important; }
+      .price-rows th:nth-child(n) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n), .price-rows th.pr-price:nth-child(n) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-row: 1; font-size: 12px; font-weight: 700; line-height: 1.3; color: #444; text-transform: none; letter-spacing: 0; text-align: left; background: none; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n) { grid-column: 1; }
+      .price-rows th.pr-price:nth-child(n) { grid-column: 2; justify-self: end; text-align: right; max-width: 13em; }
+      .price-rows th[style]:first-child:not(.pr-num), .price-rows th[style].pr-name, .price-rows th[style].pr-price { padding: 0 !important; border: 0 !important; background: none !important; color: #444 !important; font-size: 12px !important; text-transform: none !important; letter-spacing: 0 !important; }
       .price-rows tbody { display: block; }
-      .price-rows tr:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
-      .price-rows tbody tr:first-child:nth-child(n) { border-top: 0; }
-      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; overflow-wrap: break-word; }
+      .price-rows tbody tr:not(.pr-head):nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:not(.pr-head):first-child:nth-child(n), .price-rows tbody tr.pr-head + tr:not(.pr-head):nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; white-space: normal; overflow-wrap: break-word; }
       .price-rows td[style] { padding: 0 !important; border: 0 !important; }
       .price-rows td span[style] { font-size: 13px !important; }
       .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
-      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; white-space: nowrap; }
-      .price-rows td.pr-price[style] { color: #111 !important; }
-      .price-rows td.pr-price.pr-wide:nth-child(n) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; text-align: left; font-size: 14px; font-weight: 400; line-height: 1.5; color: #444; white-space: normal; }
-      .price-rows td[data-label]:not(.pr-price)::before, .price-rows td.pr-wide::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      /* low specificity on purpose: near-black price, but the cost guides keep their green total */
+      :where(.price-rows) td.pr-price { color: #111; }
+      :where(.price-rows) td.pr-price[style] { color: #111 !important; }
+      .price-rows .pr-note { display: block; width: max-content; max-width: 11em; margin-left: auto; font-size: 13px; font-weight: 400; line-height: 1.4; text-align: right; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
       .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
       .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
       .price-rows .pr-nw { white-space: nowrap; }
-      /* short spec tables (mini fridges, dorm picks): spec cells flow inline and wrap so a row stays compact */
-      .price-rows.pr-inline tr:nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
-      .price-rows.pr-inline tr::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      /* short spec tables and parts/labor/total guides: spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tbody tr:not(.pr-head):nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tbody tr:not(.pr-head)::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
       .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
       .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
       .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
       .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
       .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
       .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
-      /* tables with several price columns (parts, labor, total): the hidden header comes back as a small label above the price */
-      .price-rows.pr-multi td.pr-price:nth-child(n)::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-size: 12px; font-weight: 700; line-height: 1.3; color: #555; }
     }`;
   return L.split('\n').slice(1).join(eol);
 }
@@ -171,7 +179,7 @@ function transformTable(table, slug, info) {
   if (multi) info.push(`${slug}: MULTI price columns`);
   info.push(`${slug}: ${ncol} cols, price col = "${headers[priceCol]}"`);
   let out = table.replace(/^<table\b([^>]*)>/, (m, a) => {
-    let at = withAttr(a, 'class', 'price-rows' + (inline ? ' pr-inline' : '') + (multi ? ' pr-multi' : ''));
+    let at = withAttr(a, 'class', 'price-rows' + (inline ? ' pr-inline' : ''));
     at = withAttr(at, 'role', 'table');
     return `<table${at}>`;
   });
@@ -182,7 +190,11 @@ function transformTable(table, slug, info) {
     const cells = inner.replace(/<(th|td)\b([^>]*)>([\s\S]*?)<\/\1>/g, (cm, tag, a, body) => {
       const idx = i++;
       if (tag === 'th') {
-        return `<th${withAttr(withAttr(a, 'scope', 'col'), 'role', 'columnheader')}>${body}</th>`;
+        let tat = withAttr(withAttr(a, 'scope', 'col'), 'role', 'columnheader');
+        if (numCol && idx === 0) tat = withAttr(tat, 'class', 'pr-num');
+        if (numCol && idx === 1) tat = withAttr(tat, 'class', 'pr-name');
+        if (idx === priceCol) tat = withAttr(tat, 'class', 'pr-price');
+        return `<th${tat}>${body}</th>`;
       }
       n++;
       let at = a;
@@ -195,13 +207,19 @@ function transformTable(table, slug, info) {
       }
       if (idx === priceCol) {
         at = withAttr(at, 'class', 'pr-price');
-        if (strip(body).length > 24) { at = withAttr(at, 'class', 'pr-wide'); info.push(`${slug}: wide price cell "${strip(body)}"`); }
       }
       at = withAttr(at, 'role', 'cell');
-      return `<td${at}>${wrapRanges(body)}</td>`;
+      let nb = wrapRanges(body);
+      if (idx === priceCol && strip(body).length > 24) {
+        if (!/<\/span>\s*[^<]+?\s*$/.test(nb)) fail(`${slug}: price cell note not found: ${strip(body)}`);
+        nb = nb.replace(/(<\/span>)\s*([^<]+?)\s*$/, '$1 <span class="pr-note">$2</span>');
+        info.push(`${slug}: price cell with note "${strip(body)}"`);
+      }
+      return `<td${at}>${nb}</td>`;
     });
     if (n && n !== ncol) fail(`${slug}: row has ${n} cells, header ${ncol}`);
-    return `<tr${withAttr(ra, 'role', 'row')}>${cells}</tr>`;
+    const ra2 = /<th\b/.test(inner) ? withAttr(ra, 'class', 'pr-head') : ra;
+    return `<tr${withAttr(ra2, 'role', 'row')}>${cells}</tr>`;
   });
   return out;
 }
@@ -279,6 +297,22 @@ function addLists(html, slug, spec, eol, info) {
   return out;
 }
 
+// An article already changed by Part A/B that carries an older list: make sure it has the list CSS and the 44px phone rule.
+const TOC_RULE_RE = /^\s*\.article-toc(__label| ol| li| a(:hover)?)?\s*\{/;
+function ensureTocCss(html, eol, info, slug) {
+  if (!/<nav class="article-toc"/.test(html)) return html;
+  if (!/\.article-toc\s*\{/.test(html)) {
+    info.push(`${slug}: list CSS was missing, added`);
+    return insertCss(html, tocCss(eol), eol, /^\s*\.article-intro\s*\{/, null);
+  }
+  if (!/\.article-toc a\s*\{[^}]*min-height:\s*44px/.test(html)) {
+    info.push(`${slug}: list 44px phone rule was missing, added`);
+    const line = '    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }';
+    return insertCss(html, line, eol, TOC_RULE_RE, null);
+  }
+  return html;
+}
+
 // ---------- Part C ----------
 function bumpDates(html, slug) {
   const mt = html.match(/<meta property="article:modified_time" content="([^"]+)"/g) || [];
@@ -325,6 +359,7 @@ for (const f of fs.readdirSync(ART).filter((x) => x.endsWith('.html')).sort()) {
     html = addLists(html, slug, lists[slug], eol, info);
     if (html !== n) { listArticles.push(slug); did = true; }
   }
+  if (did) html = ensureTocCss(html, eol, info, slug);
   if (did && html !== orig) {
     html = bumpDates(html, slug);
     changed.push(slug);
