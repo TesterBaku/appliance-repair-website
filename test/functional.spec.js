@@ -2766,6 +2766,37 @@ test.describe('Recent repairs gallery: sticky bar and visible result count', () 
   });
 });
 
+// The sticky bar is 235 to 339px tall depending on the chip wrap; scroll targets must clear its real height.
+test.describe('Recent repairs gallery: scroll targets clear the sticky filter bar', () => {
+  for (const width of [900, 1150, 1440]) {
+    test('desktop ' + width + ': a chip tap after scrolling leaves the count below the bar', async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => window.scrollTo(0, 1500));
+      await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
+      await expect(page.locator('#filter-result-status')).toContainText('repairs shown');
+      await page.waitForTimeout(150);
+      const bar = await page.locator('.filters-bar').boundingBox();
+      const count = await page.locator('#filter-result-status').boundingBox();
+      expect(count.y, 'count top is at or below the bar bottom').toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(count.y + count.height, 'count is inside the viewport').toBeLessThanOrEqual(900);
+    });
+  }
+
+  test('desktop 1280: a #job- deep link lands with the card top below the sticky bar', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/recent-repairs.html#job-dryer-lg-not-heating-huntington-beach');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(400);
+    const bar = await page.locator('.filters-bar').boundingBox();
+    const card = await page.locator('#job-dryer-lg-not-heating-huntington-beach').boundingBox();
+    expect(card.y, 'card top is at or below the bar bottom').toBeGreaterThanOrEqual(bar.y + bar.height);
+  });
+});
+
 test.describe('Recent repairs gallery: ?city= filter', () => {
   test('city set narrows the gallery and Show all cities restores it', async ({ page }) => {
     await page.setViewportSize(MOBILE);
