@@ -57,7 +57,9 @@ function titleHtml(hook, count, width, height) {
 function captionHtml(caption, width, height) {
   // Box starts at 64% of the height, clear of the bottom 20%; max-width keeps it out of the right
   // 15% (YouTube's buttons). Text stays full size and may wrap to a second line, never a third.
-  return page(width, height, `<div class="cap">${escapeHtml(caption)}</div>`, `
+  // Non-breaking spaces keep the city (the text after the last comma) on one line.
+  const text = caption.replace(/, [^,]+$/, (tail) => `, ${tail.slice(2).replace(/ /g, '\u00a0')}`);
+  return page(width, height, `<div class="cap">${escapeHtml(text)}</div>`, `
 .cap { position: absolute; left: ${px(56)}; top: 64%; max-width: 79%; box-sizing: border-box;
   background: rgba(17, 17, 17, 0.86); border-left: ${px(12)} solid ${COLORS.ember};
   color: ${COLORS.surface}; font-weight: 700; font-size: ${px(46)}; line-height: 1.2;
@@ -117,4 +119,4 @@ async function renderOverlays(group, { width, height, outDir, count }) {
   }
 }
 
-module.exports = { escapeHtml, renderOverlays };
+module.exports = { escapeHtml, captionHtml, renderOverlays };
