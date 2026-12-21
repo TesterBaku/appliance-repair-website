@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Compare gas and electric stove repair costs in Orange County: igniters, heating elements and other repairs, with estimate ranges and repair-or-replace guidance." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-range-viking-mission-viejo.jpg" />
   <meta property="article:published_time" content="2026-05-25T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
@@ -67,6 +67,7 @@
     .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
     .article-toc a { color: #aa3210; text-decoration: none; }
     .article-toc a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body h3 { font-size: 17px; font-weight: 700; color: #111; margin: 28px 0 10px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
@@ -189,6 +190,48 @@
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 360px) { .price-pill { font-size: 12px; padding: 3px 6px; } .cost-table th, .cost-table td { padding-left: 6px; padding-right: 6px; } }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each body row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box under one slim header line
+       (first and price column headers visible; the other headers stay readable by assistive tech). */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { display: block; }
+      .price-rows tr.pr-head:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 8px 14px; background: #f1f5f9; border: 0; border-bottom: 1px solid #e2e8f0; }
+      .price-rows tr.pr-head[style] { background: #f1f5f9 !important; }
+      .price-rows th:nth-child(n) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n), .price-rows th.pr-price:nth-child(n) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-row: 1; font-size: 12px; font-weight: 700; line-height: 1.3; color: #444; text-transform: none; letter-spacing: 0; text-align: left; background: none; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n) { grid-column: 1; }
+      .price-rows th.pr-price:nth-child(n) { grid-column: 2; justify-self: end; text-align: right; max-width: 13em; }
+      .price-rows th[style]:first-child:not(.pr-num), .price-rows th[style].pr-name, .price-rows th[style].pr-price { padding: 0 !important; border: 0 !important; background: none !important; color: #444 !important; font-size: 12px !important; text-transform: none !important; letter-spacing: 0 !important; }
+      .price-rows tbody { display: block; }
+      .price-rows tbody tr:not(.pr-head):nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:not(.pr-head):first-child:nth-child(n), .price-rows tbody tr.pr-head + tr:not(.pr-head):nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      /* low specificity on purpose: near-black price, but the cost guides keep their green total */
+      :where(.price-rows) td.pr-price { color: #111; }
+      :where(.price-rows) td.pr-price[style] { color: #111 !important; }
+      .price-rows .pr-note { display: block; width: max-content; max-width: 11em; margin-left: auto; font-size: 13px; font-weight: 400; line-height: 1.4; text-align: right; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables and parts/labor/total guides: spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tbody tr:not(.pr-head):nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tbody tr:not(.pr-head)::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -203,7 +246,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-05-25T00:00:00+00:00",
-   "dateModified": "2026-12-18T00:00:00+00:00"
+   "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -551,25 +594,25 @@
       <h3>Ignition system repairs</h3>
       <p>When a burner clicks but won't light, or one burner goes silent while others work, the cause is usually an igniter switch or spark module. These are the most common gas range service calls in Orange County.</p>
 
-      <table class="cost-table">
-        <thead>
-          <tr><th>Repair</th><th>Cost Range</th><th>Notes</th></tr>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr class="pr-head" role="row"><th scope="col" role="columnheader">Repair</th><th scope="col" role="columnheader" class="pr-price">Cost Range</th><th scope="col" role="columnheader">Notes</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Igniter cleaning (service visit)</td>
-            <td><span class="price-pill">$95 &ndash; $175</span></td>
-            <td>Often resolved during the diagnostic visit</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Igniter cleaning (service visit)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$95 &ndash; $175</span></td>
+            <td data-label="Notes" role="cell">Often resolved during the diagnostic visit</td>
           </tr>
-          <tr>
-            <td>Igniter switch (single burner)</td>
-            <td><span class="price-pill">$100 &ndash; $250</span></td>
-            <td>One burner silent; others work normally</td>
+          <tr role="row">
+            <td role="cell">Igniter switch (single burner)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$100 &ndash; $250</span></td>
+            <td data-label="Notes" role="cell">One burner silent; others work normally</td>
           </tr>
-          <tr>
-            <td>Spark module (all burners)</td>
-            <td><span class="price-pill">$150 &ndash; $350</span></td>
-            <td>All burners silent or clicking continuously</td>
+          <tr role="row">
+            <td role="cell">Spark module (all burners)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$150 &ndash; $350</span></td>
+            <td data-label="Notes" role="cell">All burners silent or clicking continuously</td>
           </tr>
         </tbody>
       </table>
@@ -578,35 +621,35 @@
 
       <h3>Gas supply and oven repairs</h3>
 
-      <table class="cost-table">
-        <thead>
-          <tr><th>Repair</th><th>Cost Range</th><th>Notes</th></tr>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr class="pr-head" role="row"><th scope="col" role="columnheader">Repair</th><th scope="col" role="columnheader" class="pr-price">Cost Range</th><th scope="col" role="columnheader">Notes</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Gas valve replacement</td>
-            <td><span class="price-pill">$300 &ndash; $600</span></td>
-            <td>Burner gets no gas; igniter sparks but nothing catches</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Gas valve replacement</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$300 &ndash; $600</span></td>
+            <td data-label="Notes" role="cell">Burner gets no gas; igniter sparks but nothing catches</td>
           </tr>
-          <tr>
-            <td>Oven bake burner assembly</td>
-            <td><span class="price-pill">$200 &ndash; $450</span></td>
-            <td>Oven not heating; gas burner assembly cracked or clogged</td>
+          <tr role="row">
+            <td role="cell">Oven bake burner assembly</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$200 &ndash; $450</span></td>
+            <td data-label="Notes" role="cell">Oven not heating; gas burner assembly cracked or clogged</td>
           </tr>
-          <tr>
-            <td>Temperature sensor (oven)</td>
-            <td><span class="price-pill">$100 &ndash; $250</span></td>
-            <td>Oven runs too hot or too cold; sensor sends wrong reading</td>
+          <tr role="row">
+            <td role="cell">Temperature sensor (oven)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$100 &ndash; $250</span></td>
+            <td data-label="Notes" role="cell">Oven runs too hot or too cold; sensor sends wrong reading</td>
           </tr>
-          <tr>
-            <td>Control board</td>
-            <td><span class="price-pill">$350 &ndash; $750</span></td>
-            <td>Multiple functions erratic; display errors</td>
+          <tr role="row">
+            <td role="cell">Control board</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$350 &ndash; $750</span></td>
+            <td data-label="Notes" role="cell">Multiple functions erratic; display errors</td>
           </tr>
-          <tr>
-            <td>Door gasket</td>
-            <td><span class="price-pill">$100 &ndash; $220</span></td>
-            <td>Oven loses heat; gasket cracked or stiff</td>
+          <tr role="row">
+            <td role="cell">Door gasket</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$100 &ndash; $220</span></td>
+            <td data-label="Notes" role="cell">Oven loses heat; gasket cracked or stiff</td>
           </tr>
         </tbody>
       </table>
@@ -619,60 +662,60 @@
 
       <h3>Cooktop repairs</h3>
 
-      <table class="cost-table">
-        <thead>
-          <tr><th>Repair</th><th>Cost Range</th><th>Notes</th></tr>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr class="pr-head" role="row"><th scope="col" role="columnheader">Repair</th><th scope="col" role="columnheader" class="pr-price">Cost Range</th><th scope="col" role="columnheader">Notes</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Surface element (coil range)</td>
-            <td><span class="price-pill">$75 &ndash; $200</span></td>
-            <td>Plug-in coil element; relatively simple swap</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Surface element (coil range)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$75 &ndash; $200</span></td>
+            <td data-label="Notes" role="cell">Plug-in coil element; relatively simple swap</td>
           </tr>
-          <tr>
-            <td>Radiant heating element (glass-top)</td>
-            <td><span class="price-pill">$150 &ndash; $400</span></td>
-            <td>Beneath glass surface; requires cooktop removal</td>
+          <tr role="row">
+            <td role="cell">Radiant heating element (glass-top)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$150 &ndash; $400</span></td>
+            <td data-label="Notes" role="cell">Beneath glass surface; requires cooktop removal</td>
           </tr>
-          <tr>
-            <td>Glass-ceramic cooktop surface</td>
-            <td><span class="price-pill">$300 &ndash; $700</span></td>
-            <td>Cracked or shattered surface; parts cost is the driver</td>
+          <tr role="row">
+            <td role="cell">Glass-ceramic cooktop surface</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$300 &ndash; $700</span></td>
+            <td data-label="Notes" role="cell">Cracked or shattered surface; parts cost is the driver</td>
           </tr>
-          <tr>
-            <td>Burner switch (infinite switch)</td>
-            <td><span class="price-pill">$100 &ndash; $250</span></td>
-            <td>One burner stuck on high or not responding</td>
+          <tr role="row">
+            <td role="cell">Burner switch (infinite switch)</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$100 &ndash; $250</span></td>
+            <td data-label="Notes" role="cell">One burner stuck on high or not responding</td>
           </tr>
         </tbody>
       </table>
 
       <h3>Oven cavity repairs (same as gas)</h3>
 
-      <table class="cost-table">
-        <thead>
-          <tr><th>Repair</th><th>Cost Range</th><th>Notes</th></tr>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr class="pr-head" role="row"><th scope="col" role="columnheader">Repair</th><th scope="col" role="columnheader" class="pr-price">Cost Range</th><th scope="col" role="columnheader">Notes</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Bake element</td>
-            <td><span class="price-pill">$150 &ndash; $400</span></td>
-            <td>Oven not heating; element visibly burnt or broken</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Bake element</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$150 &ndash; $400</span></td>
+            <td data-label="Notes" role="cell">Oven not heating; element visibly burnt or broken</td>
           </tr>
-          <tr>
-            <td>Broil element</td>
-            <td><span class="price-pill">$150 &ndash; $350</span></td>
-            <td>Broil function not working</td>
+          <tr role="row">
+            <td role="cell">Broil element</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$150 &ndash; $350</span></td>
+            <td data-label="Notes" role="cell">Broil function not working</td>
           </tr>
-          <tr>
-            <td>Temperature sensor</td>
-            <td><span class="price-pill">$100 &ndash; $250</span></td>
-            <td>Oven temperature inaccurate</td>
+          <tr role="row">
+            <td role="cell">Temperature sensor</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$100 &ndash; $250</span></td>
+            <td data-label="Notes" role="cell">Oven temperature inaccurate</td>
           </tr>
-          <tr>
-            <td>Control board</td>
-            <td><span class="price-pill">$350 &ndash; $750</span></td>
-            <td>Multiple functions affected; error codes</td>
+          <tr role="row">
+            <td role="cell">Control board</td>
+            <td data-label="Cost Range" class="pr-price" role="cell"><span class="price-pill">$350 &ndash; $750</span></td>
+            <td data-label="Notes" role="cell">Multiple functions affected; error codes</td>
           </tr>
         </tbody>
       </table>

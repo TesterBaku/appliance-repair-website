@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="What does refrigerator repair cost in Orange County in 2026? Real price ranges by failure type, from a gasket to a compressor, plus repair-or-replace math." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/technician-working-builtin-refrigerator.jpg" />
   <meta property="article:published_time" content="2026-07-16T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
 
@@ -46,7 +46,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-07-16T00:00:00+00:00",
-    "dateModified": "2026-12-18T00:00:00+00:00"
+    "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
 
@@ -189,6 +189,48 @@
     .cost-table td:first-child { font-weight: 600; color: #111; }
     .cost-table td:nth-child(4) { font-weight: 700; color: #166534; }
     .cost-table-note { font-size: 11px; color: #555; line-height: 1.6; margin: 8px 0 28px; }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each body row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box under one slim header line
+       (first and price column headers visible; the other headers stay readable by assistive tech). */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { display: block; }
+      .price-rows tr.pr-head:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 8px 14px; background: #f1f5f9; border: 0; border-bottom: 1px solid #e2e8f0; }
+      .price-rows tr.pr-head[style] { background: #f1f5f9 !important; }
+      .price-rows th:nth-child(n) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n), .price-rows th.pr-price:nth-child(n) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-row: 1; font-size: 12px; font-weight: 700; line-height: 1.3; color: #444; text-transform: none; letter-spacing: 0; text-align: left; background: none; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n) { grid-column: 1; }
+      .price-rows th.pr-price:nth-child(n) { grid-column: 2; justify-self: end; text-align: right; max-width: 13em; }
+      .price-rows th[style]:first-child:not(.pr-num), .price-rows th[style].pr-name, .price-rows th[style].pr-price { padding: 0 !important; border: 0 !important; background: none !important; color: #444 !important; font-size: 12px !important; text-transform: none !important; letter-spacing: 0 !important; }
+      .price-rows tbody { display: block; }
+      .price-rows tbody tr:not(.pr-head):nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:not(.pr-head):first-child:nth-child(n), .price-rows tbody tr.pr-head + tr:not(.pr-head):nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      /* low specificity on purpose: near-black price, but the cost guides keep their green total */
+      :where(.price-rows) td.pr-price { color: #111; }
+      :where(.price-rows) td.pr-price[style] { color: #111 !important; }
+      .price-rows .pr-note { display: block; width: max-content; max-width: 11em; margin-left: auto; font-size: 13px; font-weight: 400; line-height: 1.4; text-align: right; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables and parts/labor/total guides: spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tbody tr:not(.pr-head):nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tbody tr:not(.pr-head)::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+    }
     .tip-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 28px 32px; margin: 24px 0; display: flex; gap: 20px; align-items: flex-start; }
     .tip-num { width: 44px; height: 44px; background: linear-gradient(135deg,#cc3d12,#aa3210); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; flex-shrink: 0; }
     .tip-content h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 8px; }
@@ -255,6 +297,13 @@
       .article-hero h1 { font-size: 26px !important; }
       .article-intro { font-size: 15px; padding: 18px; }
     }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
+    .article-toc__label { font-size: 12px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .article-toc ol { margin: 0 0 0 18px; padding: 0; }
+    .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
+    .article-toc a { color: #aa3210; text-decoration: none; }
+    .article-toc a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
 
     /* HAMBURGER NAV (mobile) */
     .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0; width: 48px; height: 48px; align-items: center; justify-content: center; flex-direction: column; gap: 5px; flex-shrink: 0; }
@@ -514,6 +563,19 @@
 
     <p class="article-intro">Your fridge is acting up, and before you call anyone you want to know one thing: what is this going to cost? Fair question. The honest answer is that most refrigerator repairs in Orange County land somewhere between $120 and $500, but the spread is wide because a $40 door gasket and a $700 compressor are both technically "fridge repair." This guide breaks the real 2026 numbers down by what actually failed, so you can walk into the decision knowing what is reasonable.</p>
 
+    <nav class="article-toc" aria-label="In this guide">
+      <p class="article-toc__label">In this guide</p>
+      <ol>
+        <li><a href="#costs">Cost by failure type</a></li>
+        <li><a href="#cheap">The cheap repairs</a></li>
+        <li><a href="#expensive">The two expensive repairs</a></li>
+        <li><a href="#replace">Repair or replace?</a></li>
+        <li><a href="#price-factors">What moves the price</a></li>
+        <li><a href="#our-pricing">How our pricing works</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
     <div class="article-body">
 
       <p>Before the table, one ground rule that saves people money: the price is driven by the part that failed, not by the brand's badge or how scary the symptom looks. A fridge that has stopped cooling entirely might just need a $150 fan motor, while a fridge that looks fine but cycles oddly could need a $400 board. That is exactly why a proper diagnosis comes first. Here is what the common repairs run across Orange County, from Irvine and Anaheim to Huntington Beach and Mission Viejo.</p>
@@ -522,87 +584,87 @@
         <strong>&#9888;&#65039; A note on estimates:</strong> <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em> The ranges below reflect standard-brand OEM parts and Orange County labor for 2026. Premium and built-in brands (Sub-Zero, Viking, Thermador, Miele) run higher because the parts are specialized and the units take longer to service.
       </div>
 
-      <h2>Refrigerator repair cost by failure type (Orange County, 2026)</h2>
+      <h2 id="costs">Refrigerator repair cost by failure type (Orange County, 2026)</h2>
 
       <p>The table shows the typical parts cost, labor, and all-in total for the refrigerator repairs we perform most often. Parts pricing reflects current 2026 OEM costs for standard brands including Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, and Kenmore.</p>
 
-      <div class="cost-table-wrap">
-        <table class="cost-table">
-          <thead>
-            <tr>
-              <th>Repair type</th>
-              <th>Parts cost</th>
-              <th>Labor</th>
-              <th>Total range</th>
+      <div class="cost-table-wrap pr-wrap">
+        <table class="cost-table price-rows pr-inline" role="table">
+          <thead role="rowgroup">
+            <tr class="pr-head" role="row">
+              <th scope="col" role="columnheader">Repair type</th>
+              <th scope="col" role="columnheader">Parts cost</th>
+              <th scope="col" role="columnheader">Labor</th>
+              <th scope="col" role="columnheader" class="pr-price">Total range</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Service call / diagnostic: Orange County market average</td>
-              <td>N/A</td>
-              <td>$75&ndash;$100</td>
-              <td>$75&ndash;$100</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="cell">Service call / diagnostic: Orange County market average</td>
+              <td data-label="Parts cost" role="cell">N/A</td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$75&ndash;$100</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$75&ndash;$100</span></td>
             </tr>
-            <tr>
-              <td>Door gasket / seal replacement</td>
-              <td>$30&ndash;$90</td>
-              <td>$90&ndash;$140</td>
-              <td>$120&ndash;$230</td>
+            <tr role="row">
+              <td role="cell">Door gasket / seal replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$30&ndash;$90</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$90&ndash;$140</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$120&ndash;$230</span></td>
             </tr>
-            <tr>
-              <td>Thermistor (temperature sensor) replacement</td>
-              <td>$10&ndash;$40</td>
-              <td>$100&ndash;$140</td>
-              <td>$110&ndash;$180</td>
+            <tr role="row">
+              <td role="cell">Thermistor (temperature sensor) replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$10&ndash;$40</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$100&ndash;$140</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$110&ndash;$180</span></td>
             </tr>
-            <tr>
-              <td>Water inlet valve replacement</td>
-              <td>$20&ndash;$60</td>
-              <td>$100&ndash;$150</td>
-              <td>$120&ndash;$260</td>
+            <tr role="row">
+              <td role="cell">Water inlet valve replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$20&ndash;$60</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$100&ndash;$150</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$120&ndash;$260</span></td>
             </tr>
-            <tr>
-              <td>Start relay / overload replacement</td>
-              <td>$15&ndash;$60</td>
-              <td>$100&ndash;$150</td>
-              <td>$120&ndash;$220</td>
+            <tr role="row">
+              <td role="cell">Start relay / overload replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$15&ndash;$60</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$100&ndash;$150</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$120&ndash;$220</span></td>
             </tr>
-            <tr>
-              <td>Defrost heater / thermostat replacement</td>
-              <td>$30&ndash;$90</td>
-              <td>$110&ndash;$160</td>
-              <td>$140&ndash;$280</td>
+            <tr role="row">
+              <td role="cell">Defrost heater / thermostat replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$30&ndash;$90</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$110&ndash;$160</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$140&ndash;$280</span></td>
             </tr>
-            <tr>
-              <td>Evaporator fan motor replacement</td>
-              <td>$40&ndash;$120</td>
-              <td>$110&ndash;$160</td>
-              <td>$150&ndash;$280</td>
+            <tr role="row">
+              <td role="cell">Evaporator fan motor replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$40&ndash;$120</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$110&ndash;$160</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$150&ndash;$280</span></td>
             </tr>
-            <tr>
-              <td>Ice maker assembly replacement</td>
-              <td>$80&ndash;$250</td>
-              <td>$110&ndash;$160</td>
-              <td>$190&ndash;$400</td>
+            <tr role="row">
+              <td role="cell">Ice maker assembly replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$80&ndash;$250</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$110&ndash;$160</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$190&ndash;$400</span></td>
             </tr>
-            <tr>
-              <td>Main control board replacement</td>
-              <td>$100&ndash;$300</td>
-              <td>$130&ndash;$190</td>
-              <td>$230&ndash;$490</td>
+            <tr role="row">
+              <td role="cell">Main control board replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$100&ndash;$300</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$130&ndash;$190</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$230&ndash;$490</span></td>
             </tr>
-            <tr>
-              <td>Compressor replacement</td>
-              <td>$150&ndash;$450</td>
-              <td>$250&ndash;$450</td>
-              <td>$400&ndash;$900</td>
+            <tr role="row">
+              <td role="cell">Compressor replacement</td>
+              <td data-label="Parts cost" role="cell"><span class="pr-nw">$150&ndash;$450</span></td>
+              <td data-label="Labor" role="cell"><span class="pr-nw">$250&ndash;$450</span></td>
+              <td data-label="Total range" class="pr-price" role="cell"><span class="pr-nw">$400&ndash;$900</span></td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="cost-table-note"><em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em> Our diagnostic fee is $99 in Orange County, applied toward the repair if you proceed. Ranges reflect standard OEM parts for common brands; premium or hard-to-source parts may cost more.</p>
 
-      <h2>What the cheap repairs are (and why most fixes are affordable)</h2>
+      <h2 id="cheap">What the cheap repairs are (and why most fixes are affordable)</h2>
       <p>The good news is that the majority of refrigerator problems fall in the bottom two-thirds of that table. A worn door gasket, a bad thermistor, a stuck defrost heater, or a failed evaporator fan are all common, all under about $280, and all finish in one visit because the parts ride in the van. When a fridge stops cooling, these are usually the first suspects, not the compressor. So the reflex to assume a broken fridge means a four-figure bill is, more often than not, wrong.</p>
       <p>If your fridge is showing symptoms and you have not pinned down the cause yet, our <a href="../pages/refrigerator-repair-orange-county.html">refrigerator repair service in Orange County</a> starts with a full diagnosis so you get a firm number before any parts go in.</p>
 
@@ -612,17 +674,17 @@
         <a href="../pages/contact.html">Request a Diagnostic</a>
       </div>
 
-      <h2>The two repairs that get expensive</h2>
+      <h2 id="expensive">The two repairs that get expensive</h2>
       <p>Two failures push a refrigerator repair toward the top of the range. The first is the main control board, at $230 to $490. Boards are pricey parts, and because they manage every function, a technician confirms the cheaper causes first, since a bad thermistor and a bad board can look identical from the front. The second is the compressor, the heart of the cooling system, at $400 to $900 installed. That job involves the sealed refrigerant system and refrigerant certification, which is why it costs what it does. These two are the reason the repair-or-replace question comes up at all.</p>
 
-      <h2>Repair or replace? The 50 percent rule</h2>
+      <h2 id="replace">Repair or replace? The 50 percent rule</h2>
       <p>Here is the simple math homeowners use. If a repair costs more than half the price of a comparable new refrigerator, and your unit is more than about 11 years old, replacement usually makes more sense. A new standard fridge runs roughly $800 to $2,000, so a $300 fan-and-board repair on an 8-year-old unit is an easy yes, while a $850 compressor on a 14-year-old basic fridge leans toward replacement. The calculation flips entirely for built-in and premium units: a Sub-Zero or Viking replacement runs into the thousands, so repairing them almost always wins, even at the top of the range.</p>
 
       <div class="callout-blue">
         <strong>&#128161; Quick gut check:</strong> Under 8 years old and the repair is under $400? Repair, almost every time. Over 11 years old and looking at a compressor or a board? Get the diagnosis, then weigh it against a new unit. Built-in or luxury brand? Repair is nearly always the value play. A technician can give you the honest call once the real fault is known.
       </div>
 
-      <h2>What moves the price within a range</h2>
+      <h2 id="price-factors">What moves the price within a range</h2>
       <p>Two identical symptoms can land at different points in a range for a few concrete reasons:</p>
       <ul>
         <li><strong>Brand and parts availability.</strong> Standard-brand parts are stocked and cheap. Premium, discontinued, or hard-to-source parts cost more and can add a day if they must be ordered.</li>
@@ -631,13 +693,13 @@
         <li><strong>Age and condition.</strong> An older unit with corroded connectors or brittle tubing takes more care, and more time, to work on safely.</li>
       </ul>
 
-      <h2>How our pricing works, plainly</h2>
+      <h2 id="our-pricing">How our pricing works, plainly</h2>
       <p>No surprises is the whole point. A diagnostic visit is $99 anywhere in Orange County, and that fee is credited toward the repair if you decide to go ahead. After the technician tests the fridge and finds the fault, you get a written, itemized quote before any work starts. If you approve it, most repairs finish the same visit. If you would rather not proceed, you have paid only the $99 and you walk away with a clear diagnosis you can use. You can see the full refrigerator pricing breakdown on our <a href="../pages/refrigerator-repair-cost-orange-county.html">Orange County refrigerator repair cost page</a>, which sits inside our wider <a href="../pages/appliance-repair-cost-orange-county.html">appliance repair pricing guide</a>.</p>
 
       <h2>We service every refrigerator brand</h2>
       <p>We repair Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, Kenmore, Bosch, <a href="../pages/kitchenaid-appliance-repair-orange-county.html">KitchenAid</a>, Sub-Zero, Viking, Thermador, and Miele refrigerators across Orange County, from top-freezers and side-by-sides to French-door and built-in columns. The diagnosis is the same regardless of the badge; the parts price and the access are what set the final number. Whatever you own, you get the same written quote before we start.</p>
 
-      <h2>Frequently Asked Questions: Refrigerator Repair Cost</h2>
+      <h2 id="faq">Frequently Asked Questions: Refrigerator Repair Cost</h2>
 
       <div class="faq-item">
         <h3>How much does refrigerator repair cost in Orange County?</h3>

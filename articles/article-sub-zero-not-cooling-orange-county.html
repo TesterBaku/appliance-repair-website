@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Sub-Zero refrigerator or freezer not cooling? See the likely causes, safe checks to try first, and typical Orange County repair costs before you call." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-refrigerator-subzero-700bfi.jpg" />
   <meta property="article:published_time" content="2026-05-11T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
@@ -72,6 +72,7 @@
     .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
     .article-toc a { color: #aa3210; text-decoration: none; }
     .article-toc a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
     .cause-card { background: #fff; border-radius: 14px; padding: 24px 26px; margin: 20px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
     .cause-num { display: inline-block; font-size: 11px; font-weight: 700; color: #cc3d12; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
     .cause-card h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
@@ -191,6 +192,48 @@
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 360px) { .price-pill { font-size: 12px; padding: 3px 6px; } .cost-table th, .cost-table td { padding-left: 6px; padding-right: 6px; } }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each body row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box under one slim header line
+       (first and price column headers visible; the other headers stay readable by assistive tech). */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { display: block; }
+      .price-rows tr.pr-head:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 8px 14px; background: #f1f5f9; border: 0; border-bottom: 1px solid #e2e8f0; }
+      .price-rows tr.pr-head[style] { background: #f1f5f9 !important; }
+      .price-rows th:nth-child(n) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n), .price-rows th.pr-price:nth-child(n) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-row: 1; font-size: 12px; font-weight: 700; line-height: 1.3; color: #444; text-transform: none; letter-spacing: 0; text-align: left; background: none; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n) { grid-column: 1; }
+      .price-rows th.pr-price:nth-child(n) { grid-column: 2; justify-self: end; text-align: right; max-width: 13em; }
+      .price-rows th[style]:first-child:not(.pr-num), .price-rows th[style].pr-name, .price-rows th[style].pr-price { padding: 0 !important; border: 0 !important; background: none !important; color: #444 !important; font-size: 12px !important; text-transform: none !important; letter-spacing: 0 !important; }
+      .price-rows tbody { display: block; }
+      .price-rows tbody tr:not(.pr-head):nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:not(.pr-head):first-child:nth-child(n), .price-rows tbody tr.pr-head + tr:not(.pr-head):nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      /* low specificity on purpose: near-black price, but the cost guides keep their green total */
+      :where(.price-rows) td.pr-price { color: #111; }
+      :where(.price-rows) td.pr-price[style] { color: #111 !important; }
+      .price-rows .pr-note { display: block; width: max-content; max-width: 11em; margin-left: auto; font-size: 13px; font-weight: 400; line-height: 1.4; text-align: right; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables and parts/labor/total guides: spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tbody tr:not(.pr-head):nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tbody tr:not(.pr-head)::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -205,7 +248,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-05-11T00:00:00+00:00",
-   "dateModified": "2026-12-18T00:00:00+00:00"
+   "dateModified": "2026-12-21T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -646,64 +689,64 @@
       <p><em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
       <p>These figures match the ranges in our <a href="article-sub-zero-repair-cost-orange-county.html">Sub-Zero repair cost guide</a>, which breaks down what drives them. They are ranges, not flat rates; your model, access and parts decide where in the range a job lands.</p>
 
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>Repair</th>
-            <th>Typical Cost Range</th>
-            <th>When It Applies</th>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr class="pr-head" role="row">
+            <th scope="col" role="columnheader">Repair</th>
+            <th scope="col" role="columnheader" class="pr-price">Typical Cost Range</th>
+            <th scope="col" role="columnheader">When It Applies</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Service call / diagnostic: Orange County market average</td>
-            <td><span class="price-pill">$95 &ndash; $150</span></td>
-            <td>Any cooling problem</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Service call / diagnostic: Orange County market average</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$95 &ndash; $150</span></td>
+            <td data-label="When It Applies" role="cell">Any cooling problem</td>
           </tr>
-          <tr>
-            <td>Condenser coil cleaning (by technician)</td>
-            <td><span class="price-pill">$95 &ndash; $175</span></td>
-            <td>Both sections drifting warm, cleaning overdue</td>
+          <tr role="row">
+            <td role="cell">Condenser coil cleaning (by technician)</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$95 &ndash; $175</span></td>
+            <td data-label="When It Applies" role="cell">Both sections drifting warm, cleaning overdue</td>
           </tr>
-          <tr>
-            <td>Door gasket replacement</td>
-            <td><span class="price-pill">$250 &ndash; $450</span></td>
-            <td>Torn or loose seal, frost near the door</td>
+          <tr role="row">
+            <td role="cell">Door gasket replacement</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$250 &ndash; $450</span></td>
+            <td data-label="When It Applies" role="cell">Torn or loose seal, frost near the door</td>
           </tr>
-          <tr>
-            <td>Air damper replacement</td>
-            <td><span class="price-pill">$250 &ndash; $450</span></td>
-            <td>Cold air not reaching one section</td>
+          <tr role="row">
+            <td role="cell">Air damper replacement</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$250 &ndash; $450</span></td>
+            <td data-label="When It Applies" role="cell">Cold air not reaching one section</td>
           </tr>
-          <tr>
-            <td>Condenser fan motor</td>
-            <td><span class="price-pill">$350 &ndash; $650</span></td>
-            <td>Whole unit warm, compressor area hot</td>
+          <tr role="row">
+            <td role="cell">Condenser fan motor</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$350 &ndash; $650</span></td>
+            <td data-label="When It Applies" role="cell">Whole unit warm, compressor area hot</td>
           </tr>
-          <tr>
-            <td>Evaporator fan motor</td>
-            <td><span class="price-pill">$400 &ndash; $750</span></td>
-            <td>One section warm, the other cold</td>
+          <tr role="row">
+            <td role="cell">Evaporator fan motor</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$400 &ndash; $750</span></td>
+            <td data-label="When It Applies" role="cell">One section warm, the other cold</td>
           </tr>
-          <tr>
-            <td>Defrost heater / thermostat</td>
-            <td><span class="price-pill">$400 &ndash; $900</span></td>
-            <td>Frost or ice blocking airflow</td>
+          <tr role="row">
+            <td role="cell">Defrost heater / thermostat</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$400 &ndash; $900</span></td>
+            <td data-label="When It Applies" role="cell">Frost or ice blocking airflow</td>
           </tr>
-          <tr>
-            <td>Control board replacement</td>
-            <td><span class="price-pill">$600 &ndash; $1,400</span></td>
-            <td>No call for cooling, repeated errors</td>
+          <tr role="row">
+            <td role="cell">Control board replacement</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$600 &ndash; $1,400</span></td>
+            <td data-label="When It Applies" role="cell">No call for cooling, repeated errors</td>
           </tr>
-          <tr>
-            <td>Refrigerant recharge</td>
-            <td><span class="price-pill">$400 &ndash; $900</span></td>
-            <td>Only after leak detection</td>
+          <tr role="row">
+            <td role="cell">Refrigerant recharge</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$400 &ndash; $900</span></td>
+            <td data-label="When It Applies" role="cell">Only after leak detection</td>
           </tr>
-          <tr>
-            <td>Sealed-system / compressor replacement</td>
-            <td><span class="price-pill">$1,200 &ndash; $2,400</span></td>
-            <td>No cooling and no other cause found</td>
+          <tr role="row">
+            <td role="cell">Sealed-system / compressor replacement</td>
+            <td data-label="Typical Cost Range" class="pr-price" role="cell"><span class="price-pill">$1,200 &ndash; $2,400</span></td>
+            <td data-label="When It Applies" role="cell">No cooling and no other cause found</td>
           </tr>
         </tbody>
       </table>

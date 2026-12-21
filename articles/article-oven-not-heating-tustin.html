@@ -73,6 +73,13 @@
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
     @media (max-width: 600px) { .article-wrap { padding: 36px 16px 60px; } }
     .article-intro { font-size: 17px; color: #555; line-height: 1.85; margin-bottom: 40px; background: #fff7f4; border: 1px solid rgba(232,76,30,0.18); border-radius: 12px; padding: 20px 22px; }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
+    .article-toc__label { font-size: 12px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .article-toc ol { margin: 0 0 0 18px; padding: 0; }
+    .article-toc li { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 4px; }
+    .article-toc a { color: #aa3210; text-decoration: none; }
+    .article-toc a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
     @media (max-width: 600px) { .article-intro { font-size: 15px; } }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
@@ -110,6 +117,48 @@
     .cost-table th { background: #f1f5f9; padding: 10px 14px; text-align: left; font-weight: 700; color: #111; border-bottom: 2px solid #e2e8f0; }
     .cost-table td { padding: 10px 14px; color: #444; border-bottom: 1px solid #e2e8f0; }
     .cost-table tr:last-child td { border-bottom: none; }
+    /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
+       Each body row is one compact grid: name left, headline price right, every other cell full width below
+       with its header as an inline label, all in a single bordered box under one slim header line
+       (first and price column headers visible; the other headers stay readable by assistive tech). */
+    @media (max-width: 640px) {
+      .pr-wrap { overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
+      .price-rows { display: block; width: 100%; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 14px; }
+      .price-rows[style] { box-shadow: none !important; }
+      .price-rows thead { display: block; }
+      .price-rows tr.pr-head:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 8px 14px; background: #f1f5f9; border: 0; border-bottom: 1px solid #e2e8f0; }
+      .price-rows tr.pr-head[style] { background: #f1f5f9 !important; }
+      .price-rows th:nth-child(n) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n), .price-rows th.pr-price:nth-child(n) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-row: 1; font-size: 12px; font-weight: 700; line-height: 1.3; color: #444; text-transform: none; letter-spacing: 0; text-align: left; background: none; }
+      .price-rows th:first-child:not(.pr-num), .price-rows th.pr-name:nth-child(n) { grid-column: 1; }
+      .price-rows th.pr-price:nth-child(n) { grid-column: 2; justify-self: end; text-align: right; max-width: 13em; }
+      .price-rows th[style]:first-child:not(.pr-num), .price-rows th[style].pr-name, .price-rows th[style].pr-price { padding: 0 !important; border: 0 !important; background: none !important; color: #444 !important; font-size: 12px !important; text-transform: none !important; letter-spacing: 0 !important; }
+      .price-rows tbody { display: block; }
+      .price-rows tbody tr:not(.pr-head):nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid #e2e8f0; }
+      .price-rows tbody tr:not(.pr-head):first-child:nth-child(n), .price-rows tbody tr.pr-head + tr:not(.pr-head):nth-child(n) { border-top: 0; }
+      .price-rows td:nth-child(n) { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.5; white-space: normal; overflow-wrap: break-word; }
+      .price-rows td[style] { padding: 0 !important; border: 0 !important; }
+      .price-rows td span[style] { font-size: 13px !important; }
+      .price-rows td:first-child { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows td.pr-price:nth-child(n) { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      /* low specificity on purpose: near-black price, but the cost guides keep their green total */
+      :where(.price-rows) td.pr-price { color: #111; }
+      :where(.price-rows) td.pr-price[style] { color: #111 !important; }
+      .price-rows .pr-note { display: block; width: max-content; max-width: 11em; margin-left: auto; font-size: 13px; font-weight: 400; line-height: 1.4; text-align: right; white-space: normal; }
+      .price-rows td[data-label]:not(.pr-price)::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 700; color: #555; }
+      .price-rows td[data-label$="?"]:not(.pr-price)::before { content: attr(data-label) " "; content: attr(data-label) " " / ""; }
+      .price-rows .price-pill, .price-rows [class^="verdict-"] { font-size: 13px; padding: 3px 10px; }
+      .price-rows .pr-nw { white-space: nowrap; }
+      /* short spec tables and parts/labor/total guides: spec cells flow inline and wrap so a row stays compact */
+      .price-rows.pr-inline tbody tr:not(.pr-head):nth-child(n) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; }
+      .price-rows.pr-inline tbody tr:not(.pr-head)::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+      .price-rows.pr-inline td:nth-child(n) { flex: 0 1 auto; order: 2; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n), .price-rows.pr-inline td.pr-price:nth-child(n) { order: 0; }
+      .price-rows.pr-inline td:first-child, .price-rows.pr-inline td.pr-name:nth-child(n) { flex: 1 1 0; }
+      .price-rows.pr-inline td.pr-num:nth-child(n) { flex: 0 0 auto; margin-right: -6px; }
+      .price-rows.pr-inline td.pr-name:nth-child(n) { font-size: 15px; font-weight: 700; line-height: 1.4; color: #111; }
+      .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
+    }
     .footer { background: #090909; padding: 56px 24px 36px; }
     .footer-grid { max-width: 1000px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; }
     .footer-brand { flex: 1; min-width: 200px; }
@@ -499,11 +548,23 @@
 
     <p class="article-intro">Dinner's preheated, the pan is ready, and the oven is cold. An oven not heating in Tustin almost always comes down to one of a handful of components, and several of them are easy to spot before a technician even walks through the door. Here's how to narrow it down, what it'll cost, and when to pick up the phone.</p>
 
+    <nav class="article-toc" aria-label="In this guide">
+      <p class="article-toc__label">In this guide</p>
+      <ol>
+        <li><a href="#electric">Electric oven causes</a></li>
+        <li><a href="#gas">Gas oven causes</a></li>
+        <li><a href="#checks">What you can check yourself</a></li>
+        <li><a href="#costs">Repair costs</a></li>
+        <li><a href="#when-to-call">When to call a technician</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
     <div class="article-body">
 
       <p>The good news about a non-heating oven is that the cause is usually mechanical, not electrical, meaning it's fixable without replacing the whole appliance. Whether you have a gas range or an electric oven, the failure points are well-known and the parts are widely available. The real question is which component failed, and that depends on whether you have gas or electric.</p>
 
-      <h2>Electric Oven Not Heating: What's Most Likely Wrong</h2>
+      <h2 id="electric">Electric Oven Not Heating: What's Most Likely Wrong</h2>
 
       <div class="cause-card">
         <h3>Failed Bake Element</h3>
@@ -526,7 +587,7 @@
         <span class="cause-cost">Repair cost: <span style="white-space:nowrap">$200–$400+</span> parts and labor</span>
       </div>
 
-      <h2>Gas Oven Not Heating: The Two Main Culprits</h2>
+      <h2 id="gas">Gas Oven Not Heating: The Two Main Culprits</h2>
 
       <div class="cause-card">
         <h3>Weak or Failed Igniter</h3>
@@ -542,7 +603,7 @@
         <span class="cause-cost">Repair cost: <span style="white-space:nowrap">$150–$280</span> parts and labor</span>
       </div>
 
-      <h2>What You Can Check Yourself Before Calling</h2>
+      <h2 id="checks">What You Can Check Yourself Before Calling</h2>
       <p>Before scheduling a repair visit, run through these quick checks, some will save you a service call entirely:</p>
       <ul>
         <li><strong>Circuit breaker:</strong> Electric ovens run on a dedicated 240V circuit. If the breaker tripped, the oven gets no power. Check the panel and reset any tripped breakers.</li>
@@ -556,47 +617,47 @@
         <strong>Good to know:</strong> If your stovetop burners work but the oven won't heat, the problem is almost always isolated to the oven's bake circuit, either the element, igniter, or temperature sensor. The stovetop and oven use entirely separate heating systems on most ranges.
       </div>
 
-      <h2>Repair Costs for Oven Problems in Tustin</h2>
+      <h2 id="costs">Repair Costs for Oven Problems in Tustin</h2>
       <p>Here's what oven repair typically costs in the Tustin and Orange County area. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
 
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>Problem</th>
-            <th>Typical Repair Cost</th>
-            <th>Oven Type</th>
+      <table class="cost-table price-rows" role="table">
+        <thead role="rowgroup">
+          <tr class="pr-head" role="row">
+            <th scope="col" role="columnheader">Problem</th>
+            <th scope="col" role="columnheader" class="pr-price">Typical Repair Cost</th>
+            <th scope="col" role="columnheader">Oven Type</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Bake element replacement</td>
-            <td>$100–$200</td>
-            <td>Electric</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell">Bake element replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$100–$200</span></td>
+            <td data-label="Oven Type" role="cell">Electric</td>
           </tr>
-          <tr>
-            <td>Temperature sensor replacement</td>
-            <td>$100–$180</td>
-            <td>Electric / Gas</td>
+          <tr role="row">
+            <td role="cell">Temperature sensor replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$100–$180</span></td>
+            <td data-label="Oven Type" role="cell">Electric / Gas</td>
           </tr>
-          <tr>
-            <td>Igniter replacement</td>
-            <td>$120–$220</td>
-            <td>Gas</td>
+          <tr role="row">
+            <td role="cell">Igniter replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$120–$220</span></td>
+            <td data-label="Oven Type" role="cell">Gas</td>
           </tr>
-          <tr>
-            <td>Gas safety valve replacement</td>
-            <td>$150–$280</td>
-            <td>Gas</td>
+          <tr role="row">
+            <td role="cell">Gas safety valve replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$150–$280</span></td>
+            <td data-label="Oven Type" role="cell">Gas</td>
           </tr>
-          <tr>
-            <td>Control board replacement</td>
-            <td>$200–$400+</td>
-            <td>Electric / Gas</td>
+          <tr role="row">
+            <td role="cell">Control board replacement</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$200–$400+</span></td>
+            <td data-label="Oven Type" role="cell">Electric / Gas</td>
           </tr>
-          <tr>
-            <td>Service call / diagnostic: Orange County market average</td>
-            <td>$75 – $100</td>
-            <td>All</td>
+          <tr role="row">
+            <td role="cell">Service call / diagnostic: Orange County market average</td>
+            <td data-label="Typical Repair Cost" class="pr-price" role="cell"><span class="pr-nw">$75 – $100</span></td>
+            <td data-label="Oven Type" role="cell">All</td>
           </tr>
         </tbody>
       </table>
@@ -608,11 +669,11 @@
         <strong>Repair vs. replace threshold:</strong> If the repair cost exceeds 50% of what a comparable new range costs, replacement often makes more financial sense, especially on an oven that's more than 12 years old. For most element and sensor repairs, the math almost always favors repair.
       </div>
 
-      <h2>When to Call a Technician in Tustin</h2>
+      <h2 id="when-to-call">When to Call a Technician in Tustin</h2>
       <p>Once you've ruled out the breaker, control lock, and any visible element damage, it's time for a professional diagnosis. The remaining causes, sensor resistance testing, igniter amperage measurement, valve testing, require equipment that most homeowners don't have. A Tustin-area appliance technician can typically diagnose a non-heating oven in under an hour and complete most repairs in the same visit if the part is on the truck.</p>
       <p>Gas oven repairs should always be handled by a licensed technician. Even a gas valve swap involves working with the fuel line, and it's not worth the safety risk to DIY. We service gas and electric ovens from GE, Whirlpool, Samsung, LG, Wolf, and Viking in Tustin.</p>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-item">
         <h3>Why did my oven stop heating but the stovetop still works?</h3>
