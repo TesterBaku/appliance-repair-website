@@ -5950,8 +5950,9 @@ test('mobile 375px: hero text clears the fixed nav, tables fit, callout paragrap
 // ─── site.js scrollable tables: a hint appears only while a table overflows its wrapper ───
 // Most articles load only site.js (not shared.css), so the cue must style and hide itself.
 test.describe('Scrollable table cue (site.js)', () => {
-  const ARTICLE = '/articles/article-dorm-appliances.html';
-  const COST = '/articles/article-refrigerator-repair-cost-orange-county.html';
+  // Both pages must keep a table that really scrolls sideways at 375px (price tables became rows in #1105).
+  const ARTICLE = '/articles/article-appliance-lifespan-data-2026.html';
+  const COST = '/articles/article-rental-appliance-law-los-angeles-county.html';
   const settle = async (page) => { await page.evaluate(() => document.fonts && document.fonts.ready); await page.waitForTimeout(250); };
 
   test('375px: overflowing table gets a visible hint, tabindex 0, region label', async ({ page }) => {
@@ -5966,7 +5967,7 @@ test.describe('Scrollable table cue (site.js)', () => {
     expect(await page.locator('.table-scroll-hint').count()).toBe(await page.locator('.table-scrollable').count());
   });
 
-  test('375px: a cost article without shared.css gets a styled, right-aligned hint and a focusable wrapper', async ({ page }) => {
+  test('375px: an article without shared.css gets a styled, right-aligned hint and a focusable wrapper', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(COST);
     await settle(page);
@@ -5992,7 +5993,7 @@ test.describe('Scrollable table cue (site.js)', () => {
     await settle(page);
     await expect(page.locator('.table-scroll-hint:visible')).toHaveCount(0);
     await expect(page.locator('.table-scrollable')).toHaveCount(0);
-    await expect(page.locator('.cost-table-wrap')).not.toHaveAttribute('tabindex', /.*/);
+    await expect(page.locator('.stat-table-wrap')).not.toHaveAttribute('tabindex', /.*/);
   });
 
   test('375px: a table that fits gets no visible hint', async ({ page }) => {
@@ -6003,9 +6004,18 @@ test.describe('Scrollable table cue (site.js)', () => {
   });
 
   test('a static author hint is hidden when the table no longer overflows, even under its own @media display:block', async ({ page }) => {
+    // No page ships a hand-written hint any more, so one is written into the served HTML here.
+    await page.route('**' + COST, async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace('<div class="stat-table-wrap"',
+        '<style>.table-scroll-hint { display: none; } @media (max-width: 560px) { .table-scroll-hint { display: block; } }</style>' +
+        '<p class="table-scroll-hint">Author hint</p><div class="stat-table-wrap" role="region" aria-label="Author label" tabindex="0"');
+      await route.fulfill({ response: res, body: html });
+    });
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(ARTICLE);
+    await page.goto(COST);
     await settle(page);
+    await expect(page.locator('.table-scroll-hint')).toHaveText('Author hint');
     await expect(page.locator('.table-scroll-hint')).toBeVisible();
     // Make the table fit without changing the viewport (the page's own hint rule keys off width <= 560px).
     await page.evaluate(() => {
@@ -6016,7 +6026,7 @@ test.describe('Scrollable table cue (site.js)', () => {
     await expect(page.locator('.table-scroll-hint')).toBeHidden();
     await expect(page.locator('.table-scrollable')).toHaveCount(0);
     // The authored attributes on that wrapper are left alone.
-    await expect(page.locator('div[aria-label="Quick comparison table"]')).toHaveAttribute('tabindex', '0');
+    await expect(page.locator('div[aria-label="Author label"]')).toHaveAttribute('tabindex', '0');
   });
 
   test('resizing from phone to desktop removes the cue without duplicating the hint', async ({ page }) => {
@@ -6026,13 +6036,32 @@ test.describe('Scrollable table cue (site.js)', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.waitForTimeout(500);
     await expect(page.locator('.table-scroll-hint:visible')).toHaveCount(0);
-    await expect(page.locator('.cost-table-wrap')).not.toHaveAttribute('tabindex', /.*/);
+    await expect(page.locator('.stat-table-wrap')).not.toHaveAttribute('tabindex', /.*/);
     await page.setViewportSize({ width: 375, height: 812 });
     await page.waitForTimeout(500);
     const n = await page.locator('.table-scrollable').count();
     expect(n).toBeGreaterThan(0);
     expect(await page.locator('.table-scroll-hint').count()).toBe(n);
     await expect(page.locator('.table-scroll-hint:visible')).toHaveCount(n);
+  });
+
+  test('375px: articles whose price table became rows show no swipe hint and do not scroll it', async ({ page }) => {
+    const dir = path.join(__dirname, '..', 'articles');
+    const slugs = fs.readdirSync(dir).filter(f => f.endsWith('.html') && /<table[^>]*class="[^"]*\bprice-rows\b/.test(fs.readFileSync(path.join(dir, f), 'utf8')));
+    expect(slugs.length).toBeGreaterThan(0);
+    test.setTimeout(20000 + slugs.length * 3000);
+    await page.setViewportSize({ width: 375, height: 812 });
+    const fails = [];
+    for (const f of slugs) {
+      await page.goto('/articles/' + f);
+      await settle(page);
+      const r = await page.evaluate(() => ({
+        hints: Array.from(document.querySelectorAll('.table-scroll-hint')).filter(h => h.getClientRects().length && !(h.nextElementSibling && h.nextElementSibling.classList.contains('table-scrollable'))).length,
+        scrolls: Array.from(document.querySelectorAll('.price-rows')).filter(t => t.parentElement.scrollWidth > t.parentElement.clientWidth + 1).length,
+      }));
+      if (r.hints || r.scrolls) fails.push(`${f}: ${r.hints} stale hint(s), ${r.scrolls} scrolling price table(s)`);
+    }
+    expect(fails).toEqual([]);
   });
 });
 

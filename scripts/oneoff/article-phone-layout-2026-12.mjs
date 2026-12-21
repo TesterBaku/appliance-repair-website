@@ -349,6 +349,11 @@ for (const f of fs.readdirSync(ART).filter((x) => x.endsWith('.html')).sort()) {
         did = true;
       }
     } else {
+      if (slug === 'dorm-appliances') { // its table no longer scrolls: drop the static swipe hint and the keyboard stop
+        html = html.replace(/ *<p class="table-scroll-hint">[^<]*<\/p>\r?\n/, '')
+          .replace(/ *\.table-scroll-hint \{[^}]*\}\r?\n *@media \(max-width: 560px\) \{ \.table-scroll-hint \{[^}]*\} \}\r?\n/, '')
+          .replace(' role="region" aria-label="Quick comparison table" tabindex="0"', '');
+      }
       const r = transformTables(html, slug, info);
       if (r.touched) {
         html = r.html;
