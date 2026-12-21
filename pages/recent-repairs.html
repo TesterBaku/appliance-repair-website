@@ -51,7 +51,6 @@
     /* Filters */
     .filters-bar { background: var(--surface); border-bottom: 1px solid var(--border-subtle); padding: 16px 24px; position: sticky; top: 53px; z-index: 50; }   /* 53px = the fixed .nav (52px .nav-inner + 1px border, shared.css); at 70px a 17px strip of scrolled content showed between nav and bar */
     .filters-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .rr-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .filter-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
     .chip { background: transparent; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 5px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; color: var(--text-sub); cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
@@ -61,6 +60,11 @@
     /* City status line: shown only when ?city= is active (see the script at the bottom). */
     .city-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 16px 24px; font-size: 14px; font-weight: 600; color: var(--text-primary); background: var(--surface); border-bottom: 1px solid var(--border-subtle); }
     .city-status[hidden] { display: none; }
+    /* Visible result count after a chip tap ("N repairs shown"), the page's one chip-result live region. It sits
+       above the grid and takes no space while empty. For scrollIntoView after a tap, the top margin is the shared
+       rule below and the bottom one clears the 56px phone bar and leaves the top of the first card visible. */
+    .rr-result-count { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-primary); scroll-margin-bottom: 200px; }
+    .rr-result-count:not(:empty) { margin-bottom: 16px; }
     .text-action { background: transparent; border: 0; color: var(--brand-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; min-height: 44px; padding: 0 12px; cursor: pointer; }
     .text-action[hidden] { display: none; }
     .text-action:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -72,9 +76,13 @@
     .repair-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.11); }
     .repair-card[hidden] { display: none; }
     .repair-card:target { outline: 3px solid var(--brand-dark); outline-offset: 3px; }
-    /* Deep links from the hub tiles land here: clear the fixed nav plus the sticky filter bar
-       (it ends at y=236 at 1150px and wider) with room for the 3px :target ring. */
-    .repair-card[id] { scroll-margin-top: 255px; }
+    /* Every scroll target (a #job- deep link, the result count, the empty state) must clear the fixed nav (53px)
+       plus the sticky filter bar plus 16px of room (the 3px :target ring fits). The bar's height changes with the
+       chip wrap, so the page script writes its measured height to --rr-bar on .rr-browse; the values below are
+       measured fallbacks for before the script runs (235px at 1024px and wider ... 1149px up to 339px at 769px). */
+    .rr-browse { --rr-bar: 235px; }
+    @media (min-width: 769px) and (max-width: 1149px) { .rr-browse { --rr-bar: 339px; } }
+    .repair-card[id], .gallery-empty, .rr-result-count { scroll-margin-top: calc(53px + var(--rr-bar) + 16px); }
     /* Orphan centering: the grid is 3-col at desktop and the visible count changes with the
        filter chips, so a static nth-child rule can't target "last visible card". The filter
        script below computes it and toggles this class on whichever card is currently alone on
@@ -102,13 +110,8 @@
     .gallery-empty { display: none; text-align: center; padding: 64px 24px; color: var(--text-sub); font-size: 15px; }
     .gallery-empty.visible { display: block; }
     /* scrollIntoView margins: the box's own 64px bottom padding already clears the 56px sticky
-       mobile bar, so only a little extra is needed; the top margin clears the fixed nav and the
-       sticky filter bar. */
-    .gallery-empty { scroll-margin-top: 255px; scroll-margin-bottom: 16px; }
-    /* Between 769px and 1149px the chips wrap and the sticky bar ends near y=340. */
-    @media (min-width: 769px) and (max-width: 1149px) {
-      .repair-card[id], .gallery-empty { scroll-margin-top: 355px; }
-    }
+       mobile bar, so only a little extra is needed (the top margin is the shared rule above). */
+    .gallery-empty { scroll-margin-bottom: 16px; }
     .gallery-empty-text { margin: 0; }
     .gallery-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 12px; }
 
@@ -135,7 +138,7 @@
       .rr-hero { padding: 88px 16px 40px; }
       .gallery-section { padding: 32px 16px 64px; }
       .filters-bar { position: static; }
-      .repair-card[id] { scroll-margin-top: 76px; }
+      .repair-card[id], .gallery-empty, .rr-result-count { scroll-margin-top: 76px; }
     }
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: 1fr; }
@@ -152,6 +155,13 @@
     "description": "Real appliance repairs and maintenance completed by Universal Appliances Repair in Orange County and nearby communities.",
     "url": "https://fixappliancesfast.com/pages/recent-repairs.html",
     "image": [
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://fixappliancesfast.com/images/real/business/completed-repair-washer-frigidaire-door-huntington-beach.jpg",
+        "name": "Frigidaire Washer Door Replacement, Huntington Beach, CA",
+        "description": "From the washer door replacement on a Frigidaire washer in Huntington Beach. The photo shows the stacked pair in a laundry closet with the front-load washer's black door closed, a gray mat and laundry bottles on the floor in front.",
+        "contentLocation": "Huntington Beach, CA"
+      },
       {
         "@type": "ImageObject",
         "contentUrl": "https://fixappliancesfast.com/images/real/business/completed-repair-wall-oven-ge-bake-igniter-la-mirada.jpg",
@@ -1573,6 +1583,8 @@
       <button type="button" class="text-action" id="city-clear">Show all cities</button>
     </div>
 
+    <!-- FILTERS + GALLERY share one wrapper so the sticky filter bar stops sticking when the gallery ends -->
+    <div class="rr-browse">
     <!-- FILTERS -->
     <div class="filters-bar" role="search" aria-label="Filter repairs by type or brand">
       <div class="filters-inner">
@@ -1620,18 +1632,31 @@
           <button class="chip" data-filter="brand" data-value="magic-chef">Magic Chef</button>
         </div>
       </div>
-      <p class="rr-sr-only" id="filter-result-status" role="status"></p>
     </div>
 
     <!-- GALLERY -->
     <section class="gallery-section" aria-label="Completed repairs gallery">
+      <p class="rr-result-count" id="filter-result-status" role="status"></p>
       <div class="gallery-grid" id="gallery-grid">
+
+        <!-- Card: Frigidaire Washer Door Replacement (Huntington Beach) -->
+        <div class="repair-card" id="job-washer-frigidaire-door-huntington-beach" data-appliance="washer" data-brand="frigidaire" data-city="huntington-beach">
+          <picture>
+            <source srcset="../images/real/business/completed-repair-washer-frigidaire-door-huntington-beach-480w.webp 480w, ../images/real/business/completed-repair-washer-frigidaire-door-huntington-beach.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
+            <img class="card-photo" style="object-fit:contain;" src="../images/real/business/completed-repair-washer-frigidaire-door-huntington-beach.jpg" alt="A stacked washer and dryer in a Huntington Beach laundry closet: a front-load washer with a black door closed below a dryer with a silver door, on a gray mat with laundry bottles in front" width="768" height="1024" loading="eager" fetchpriority="high">
+          </picture>
+          <div class="card-body">
+            <div class="card-pill">Huntington Beach, CA</div>
+            <h2 class="card-title">Frigidaire Washer Door Replacement</h2>
+            <p class="card-caption">From the washer door replacement on a Frigidaire washer in Huntington Beach. The photo shows the stacked pair in a laundry closet with the front-load washer's black door closed, a gray mat and laundry bottles on the floor in front.</p>
+          </div>
+        </div>
 
         <!-- Card: GE Wall Oven Bake Igniter Replacement (La Mirada) -->
         <div class="repair-card" id="job-wall-oven-ge-bake-igniter-la-mirada" data-appliance="oven" data-brand="ge" data-city="la-mirada">
           <picture>
             <source srcset="../images/real/business/completed-repair-wall-oven-ge-bake-igniter-la-mirada-480w.webp 480w, ../images/real/business/completed-repair-wall-oven-ge-bake-igniter-la-mirada.webp 768w" type="image/webp" sizes="(max-width:480px) 100vw, (max-width:900px) 50vw, 360px">
-            <img class="card-photo" style="object-fit:contain;" src="../images/real/business/completed-repair-wall-oven-ge-bake-igniter-la-mirada.jpg" alt="A stainless wall oven set into wood cabinetry in La Mirada with its door closed and display lit, beside a countertop with a knife block" width="768" height="1024" loading="eager" fetchpriority="high">
+            <img class="card-photo" style="object-fit:contain;" src="../images/real/business/completed-repair-wall-oven-ge-bake-igniter-la-mirada.jpg" alt="A stainless wall oven set into wood cabinetry in La Mirada with its door closed and display lit, beside a countertop with a knife block" width="768" height="1024" loading="lazy">
           </picture>
           <div class="card-body">
             <div class="card-pill">La Mirada, CA</div>
@@ -3625,6 +3650,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- CTA -->
     <section class="rr-cta">
@@ -3696,6 +3722,18 @@
        no chip row by design). Kept inline per the site.js page-filter convention. -->
   <script>
     (function () {
+      // Keep --rr-bar equal to the sticky filter bar's real height (it changes with the chip wrap), so the scroll
+      // margins of the deep-link cards, the result count and the empty state always clear it. On a phone the
+      // bar is static and CSS uses a fixed margin instead. Runs before apply() and the deep-link re-alignment.
+      const browse = document.querySelector('.rr-browse');
+      const bar = document.querySelector('.filters-bar');
+      function syncBar() { if (browse && bar) browse.style.setProperty('--rr-bar', bar.offsetHeight + 'px'); }
+      syncBar();
+      let realign = null; // set by the deep-link block below
+      function onBarResize() { syncBar(); if (realign) realign(); }
+      if (window.ResizeObserver && bar) new ResizeObserver(onBarResize).observe(bar);
+      else window.addEventListener('resize', syncBar);
+
       const chips = document.querySelectorAll('.filters-bar .chip');
       const grid = document.getElementById('gallery-grid');
       const cards = document.querySelectorAll('#gallery-grid .repair-card');
@@ -3803,6 +3841,13 @@
         const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         empty.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
       }
+      // After a chip tap that leaves results, bring the count line on screen if it is not already
+      // (clear of the nav, the sticky bar and the phone bar via scroll-margin), as revealEmpty() does.
+      function revealCount() {
+        if (!resultStatus || !resultStatus.textContent) return;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        resultStatus.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+      }
       function settleFocus() {
         const stillEmpty = empty && empty.classList.contains('visible');
         const next = stillEmpty && [emptyClearFilters, emptyClearCities].filter(function (b) { return !b.hidden; })[0];
@@ -3863,20 +3908,35 @@
           announce = true;
           apply();
           revealEmpty();
+          revealCount();
         });
       });
 
       // Hub tiles deep-link to a card (#job-...). The browser scrolls to it at load, but Inter can
-      // swap in afterwards and reflow the hero, leaving the card under the sticky filter bar.
-      // Re-align once fonts are ready, unless the visitor has already started scrolling.
+      // swap in afterwards (fonts.ready may even resolve before the font has started loading) and
+      // reflow the hero, leaving the card under the sticky filter bar. Re-align on fonts.ready, on
+      // every font batch that finishes (loadingdone) and once the window has loaded, and stop for
+      // good as soon as the visitor scrolls, taps or presses a key.
       if (location.hash && document.fonts && document.fonts.ready) {
         let target = null;
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { target = null; }
         if (target && target.classList.contains('repair-card')) {
-          let moved = false;
-          const stop = function () { moved = true; };
-          ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, stop, { once: true, passive: true }); });
-          document.fonts.ready.then(function () { if (!moved) target.scrollIntoView({ block: 'start' }); });
+          const touch = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+          let done = false;
+          // Re-measure the bar first: its height changes when the font swaps, and the scroll margin follows it.
+          const align = function () { if (!done) { syncBar(); target.scrollIntoView({ block: 'start' }); } };
+          const finish = function () {
+            done = true;
+            touch.forEach(function (t) { window.removeEventListener(t, finish); });
+            document.fonts.removeEventListener('loadingdone', align);
+            window.removeEventListener('load', onLoad);
+          };
+          const onLoad = function () { document.fonts.ready.then(function () { align(); finish(); }); };
+          realign = align;
+          touch.forEach(function (t) { window.addEventListener(t, finish, { passive: true }); });
+          document.fonts.addEventListener('loadingdone', align);
+          document.fonts.ready.then(align);
+          if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad);
         }
       }
     })();

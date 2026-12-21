@@ -2733,6 +2733,78 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
   }
 });
 
+// The filter bar sticks only while the gallery is on screen (it and the gallery share a wrapper), and a chip tap
+// leaves a visible count of what is shown. Both were defects: the bar stayed stuck over the closing CTA heading, and
+// the count was screen-reader-only, so a sighted phone visitor got no confirmation after a tap.
+test.describe('Recent repairs gallery: sticky bar and visible result count', () => {
+  test('desktop: the sticky filter bar does not overlap the closing CTA heading', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.rr-cta h2').evaluate(el => el.scrollIntoView({ block: 'start' }));
+    const bar = await page.locator('.filters-bar').boundingBox();
+    const h2 = await page.locator('.rr-cta h2').boundingBox();
+    expect(bar.y + bar.height, 'filter bar bottom is above the CTA heading').toBeLessThanOrEqual(h2.y);
+  });
+
+  test('phone: tapping a brand chip leaves a visible count that matches the cards, above the sticky bar', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
+    const shown = await page.locator('#gallery-grid .repair-card:not([hidden])').count();
+    expect(shown).toBeGreaterThan(1);
+    const count = page.locator('#filter-result-status');
+    await expect(count).toHaveText(shown + ' repairs shown');
+    const box = await count.boundingBox();
+    expect(box.height, 'the count is a readable line, not a 1px screen-reader box').toBeGreaterThanOrEqual(14);
+    const sticky = (await page.locator('.sticky-mobile-bar').boundingBox()).y;
+    expect(box.y, 'count top inside the viewport').toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height, 'count bottom above the sticky phone bar').toBeLessThanOrEqual(sticky);
+  });
+});
+
+// The sticky bar is 235 to 339px tall depending on the chip wrap; scroll targets must clear its real height.
+test.describe('Recent repairs gallery: scroll targets clear the sticky filter bar', () => {
+  for (const width of [900, 1150, 1440]) {
+    test('desktop ' + width + ': a chip tap after scrolling leaves the count below the bar', async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => window.scrollTo(0, 1500));
+      await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
+      await expect(page.locator('#filter-result-status')).toContainText('repairs shown');
+      await page.waitForTimeout(150);
+      const bar = await page.locator('.filters-bar').boundingBox();
+      const count = await page.locator('#filter-result-status').boundingBox();
+      expect(count.y, 'count top is at or below the bar bottom').toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(count.y + count.height, 'count is inside the viewport').toBeLessThanOrEqual(900);
+    });
+  }
+
+  // The font swap changes both the hero height and the bar height after the browser's own hash scroll; a font
+  // that arrives a little late (delayed here, so the order is deterministic) must still end with the card clear.
+  test('desktop 1280: a #job- deep link ends with the card top below the sticky bar when the font arrives late', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route('**/*.woff2', async route => { await new Promise(r => setTimeout(r, 150)); await route.continue(); });
+    await page.goto('/pages/recent-repairs.html#job-washer-frigidaire-door-huntington-beach');
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(async () => {
+      const bar = await page.locator('.filters-bar').boundingBox();
+      const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
+      return card.y - (bar.y + bar.height);
+    }, { message: 'card top minus bar bottom', timeout: 5000 }).toBeGreaterThanOrEqual(0);
+    await page.waitForTimeout(500);
+    const bar = await page.locator('.filters-bar').boundingBox();
+    const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
+    expect(card.y, 'still clear after settling').toBeGreaterThanOrEqual(bar.y + bar.height);
+  });
+});
+
 test.describe('Recent repairs gallery: ?city= filter', () => {
   test('city set narrows the gallery and Show all cities restores it', async ({ page }) => {
     await page.setViewportSize(MOBILE);
