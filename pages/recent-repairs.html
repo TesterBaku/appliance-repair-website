@@ -45,7 +45,7 @@
 
     /* One focus ring for every control on the page: 4px ember-deeper. Chips and links draw it 2px outside; the photo button draws it
        inside the photo (the card clips an outer outline) with a white band under it so it reads on any picture. */
-    .rr-browse { --rr-ring: 4px solid var(--brand-deeper); --rr-top: calc(53px + 56px + 16px); }
+    .rr-browse { --rr-ring: 4px solid var(--brand-deeper); --rr-bar: 68px; --rr-top: calc(53px + var(--rr-bar) + 16px); --rr-used: 420px; --rr-cols: 2; }
 
     /* Page hero. The eyebrow is #e84c1e on #111: 4.93:1 (measured), above the 4.5:1 floor for 12px text. */
     .rr-hero { background: var(--pressed-steel); padding: 100px 24px 56px; text-align: center; }
@@ -53,44 +53,73 @@
     .rr-hero-eyebrow { font-size: 12px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
     .rr-hero p { font-size: 15px; color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 auto; line-height: 1.65; }
 
-    /* Filters: a plain block that scrolls with the page. The slim summary bar below it is the sticky part. */
-    .filters-bar { background: var(--surface); border-bottom: 1px solid var(--border-subtle); padding: 16px 24px; scroll-margin-top: 60px; }
-    .filters-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .filter-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
-    .chip { background: transparent; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 5px 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-sub); cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
-    .chip:hover { border-color: var(--brand-text); color: var(--brand-text); }
-    .chip.active { background: var(--brand-dark); border-color: var(--brand-dark); color: var(--surface); }
-    .chip-count { font-size: 11px; font-weight: 700; color: var(--text-sub); }
-    .chip.active .chip-count { color: var(--surface); }
-    /* A chip with no match under the other group's choice: still shown, dimmed, and it does nothing. */
-    .chip[aria-disabled="true"] { opacity: 0.5; border-style: dashed; cursor: not-allowed; }
-    .chip[aria-disabled="true"]:hover { border-color: var(--border-subtle); color: var(--text-sub); }
-    .chip:focus-visible { outline: var(--rr-ring); outline-offset: 2px; position: relative; z-index: 1; }
-    .chip, .rr-skip { scroll-margin-top: var(--rr-top); }
+    /* Filters: one sticky line, "Filter:" and three buttons. Each opens a dialog of radios (.rr-panel). The inner width and
+       padding match .gallery-section, so the line starts on the first card's left edge. */
+    .rr-filter { position: sticky; top: 53px; z-index: 60; background: var(--surface); border-bottom: 1px solid var(--border-subtle); }
+    .rr-filter-in, .rr-results-in { max-width: 1100px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; }
+    .rr-filter-in { position: relative; gap: 10px; height: calc(var(--rr-bar) - 1px); }
+    .rr-filter-label { flex: none; margin-right: 2px; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .rr-trigger { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; min-height: 44px; padding: 0 12px; background: var(--surface); border: 1.5px solid #8a8f98; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+    .rr-trigger[data-group="city"] { flex: 0 1 auto; min-width: 56px; }
+    .rr-trigger-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rr-trigger svg { flex: none; }
+    .rr-trigger.is-chosen { background: #fff4f0; border-color: var(--brand-dark); color: var(--brand-text); }
+    .rr-trigger[aria-expanded="true"] { border-color: var(--text-primary); box-shadow: 0 0 0 1px var(--text-primary); }
+    .rr-trigger:focus-visible { outline: var(--rr-ring); outline-offset: 2px; }
 
-    /* Skip link: always visible on phones; on a desktop bar it appears on focus so it does not add height. */
-    .rr-skip { position: absolute; left: -9999px; top: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; background: var(--surface); }
-    .rr-skip:focus-visible { left: 24px; top: 8px; z-index: 2; outline: var(--rr-ring); outline-offset: 2px; }
-    @media (max-width: 768px), (max-height: 500px) {
-      .rr-skip { position: static; left: auto; padding: 0; align-self: flex-start; }
+    /* Results line: the page's one polite live region, plus Clear. Its own row under the filter line; from 1000px it is
+       pulled up into the right end of the line (and sticks with it). */
+    .rr-results-in { justify-content: space-between; gap: 8px; min-height: 44px; }
+    #filter-result-status { margin: 0; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+    .rr-clear { flex: none; min-width: 44px; }
+    /* With no match the sentence is shown once, in the empty state below; the live region still announces it. */
+    .rr-results.is-empty #filter-result-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .rr-results.is-empty .rr-results-in { justify-content: flex-end; }
+    @media (min-width: 1000px) {
+      .rr-results { position: sticky; top: 53px; z-index: 61; height: var(--rr-bar); margin-top: calc(-1 * var(--rr-bar)); pointer-events: none; }
+      .rr-results-in { height: 100%; justify-content: flex-end; padding-left: var(--rr-used); text-align: right; }
+      .rr-clear { pointer-events: auto; }
     }
 
-    /* City status line: shown only when ?city= is active (see the script at the bottom). */
-    .city-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 16px 24px; font-size: 14px; font-weight: 600; color: var(--text-primary); background: var(--surface); border-bottom: 1px solid var(--border-subtle); }
-    .city-status[hidden] { display: none; }
-    .text-action { background: transparent; border: 0; color: var(--brand-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; min-height: 44px; padding: 0 12px; cursor: pointer; }
+    /* Options (.chip, a radio each). In the desktop drop-down they are a grid of rows. */
+    .chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; min-width: 0; min-height: 44px; padding: 4px 12px; background: transparent; border: 1.5px solid transparent; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.2; text-align: left; color: var(--text-primary); cursor: pointer; }
+    .chip[hidden] { display: none; }
+    .chip:hover { border-color: var(--brand-text); }
+    .chip.active { background: var(--brand-dark); border-color: var(--brand-dark); color: var(--surface); }
+    .chip-count { flex: none; font-size: 12px; font-weight: 600; color: var(--text-sub); }
+    .chip.active .chip-count { color: var(--surface); }
+    .chip:focus-visible { outline: var(--rr-ring); outline-offset: 2px; position: relative; z-index: 1; }
+    .chip[data-value*=","] { grid-column: 1 / -1; }
+
+    /* Panel: non-modal drop-down under its button (top and left are set by the script), or .is-sheet, a modal bottom sheet. */
+    .rr-panel { box-sizing: border-box; margin: 0; padding: 0; color: var(--text-primary); background: var(--surface); }
+    .rr-panel[open] { display: flex; flex-direction: column; }
+    /* shared.css shortens every transition to 0.01ms under reduced motion, which leaves a just-placed panel one frame behind. */
+    .rr-panel, .rr-results-in { transition: none !important; }
+    .rr-panel:not(.is-sheet) { position: absolute; top: calc(var(--rr-bar) - 6px); right: auto; bottom: auto; width: min(calc(var(--rr-cols) * 178px + 28px), calc(100% - 48px)); border: 1px solid var(--border-medium); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.18); overflow: hidden; }
+    .rr-panel[data-group="brand"] { --rr-cols: 4; }
+    .rr-panel[data-group="city"] { --rr-cols: 5; }
+    .rr-options { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - (var(--rr-cols) - 1) * 4px) / var(--rr-cols))), 1fr)); align-content: start; gap: 4px; padding: 14px; }
+    .rr-panel-head, .rr-panel-foot { display: none; }
+    .rr-panel.is-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 85vh; max-height: 85dvh; border: 0; border-radius: 18px 18px 0 0; overflow: hidden; }
+    .rr-panel.is-sheet::backdrop { background: rgba(0,0,0,0.55); }
+    body:has(.rr-panel.is-sheet[open]) { overflow: hidden; }
+    .is-sheet .rr-panel-head { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 10px 8px 4px 16px; }
+    .rr-panel-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .rr-panel-x { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: transparent; border: 0; border-radius: 50%; color: #111; cursor: pointer; }
+    .is-sheet .rr-options { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 14px; }
+    .is-sheet .chip { justify-content: flex-start; gap: 7px; padding: 4px 13px; border-color: var(--border-medium); border-radius: 22px; font-weight: 600; }
+    .is-sheet .chip.active { border-color: var(--brand-dark); }
+    .is-sheet[data-group="city"] .rr-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .is-sheet[data-group="city"] .chip { justify-content: space-between; padding: 4px 8px; border-color: transparent transparent var(--border-subtle); border-radius: 0; font-weight: 500; }
+    .is-sheet[data-group="city"] .chip.active { border-color: var(--brand-dark); border-radius: 8px; }
+    .is-sheet .rr-panel-foot { display: flex; flex: none; align-items: center; gap: 10px; border-top: 1px solid var(--border-subtle); padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .rr-panel-show { flex: 1 1 auto; min-height: 48px; background: var(--brand-dark); color: var(--surface); border: 0; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .rr-panel-x:focus-visible, .rr-panel-show:focus-visible { outline: var(--rr-ring); outline-offset: 2px; }
+
+    .text-action { background: transparent; border: 0; color: var(--brand-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 12px; cursor: pointer; }
     .text-action[hidden] { display: none; }
     .text-action:focus-visible { outline: var(--rr-ring); outline-offset: 2px; }
-
-    /* Summary bar: "Showing N of M ..." (the page's one polite live region) plus Change filters and Clear filters. It sits in the flow
-       under the chips and sticks under the 53px nav once they scroll away. Fixed 56px tall so the scroll margins below can rely on it. */
-    .rr-summary { position: sticky; top: 53px; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; height: 56px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--border-subtle); scroll-margin-top: 53px; }
-    .rr-summary-text { margin: 0; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .rr-summary-actions { display: flex; flex: none; align-items: center; gap: 2px; }
-    .rr-sum-btn { background: transparent; border: 0; color: var(--brand-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 10px; cursor: pointer; white-space: nowrap; }
-    .rr-sum-btn[hidden] { display: none; }
-    .rr-sum-btn:focus-visible { outline: var(--rr-ring); outline-offset: -2px; }
 
     /* Gallery grid */
     .gallery-section { padding: 24px 24px 80px; max-width: 1100px; margin: 0 auto; }
@@ -100,7 +129,7 @@
     .repair-card { display: flex; flex-direction: column; background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
     .repair-card[hidden] { display: none; }
     .repair-card:target { outline: 3px solid var(--brand-dark); outline-offset: 3px; }
-    /* Every scroll target (a #job- deep link, the empty state, a focused control) must clear the 53px nav, the 56px summary bar and 16px of room. */
+    /* Every scroll target (a #job- deep link, the empty state, a focused control) must clear the 53px nav, the filter line and 16px of room. */
     .repair-card[id], .gallery-empty { scroll-margin-top: var(--rr-top); }
     /* Orphan centering: the grid is 3-col at desktop and the visible count changes with the
        filter chips, so a static nth-child rule can't target "last visible card". The filter
@@ -149,7 +178,7 @@
     /* margin-top:auto pins the link to the bottom of the card body, so the links line up across a row of unequal captions. */
     .card-city-link { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; min-height: 44px; margin-top: auto; font-size: 14px; font-weight: 600; color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
     .card-city-link:focus-visible { outline: var(--rr-ring); outline-offset: 2px; border-radius: 2px; }
-    /* A focused control must scroll clear of the nav and the summary bar (WCAG 2.4.11), and of the phone bar and its own ring at the bottom. */
+    /* A focused control must scroll clear of the nav and the filter line (WCAG 2.4.11), and of the phone bar and its own ring at the bottom. */
     .card-zoom, .card-city-link, .rr-more-btn, .rr-alt { scroll-margin-top: var(--rr-top); scroll-margin-bottom: 24px; }
 
     /* Photo viewer: one shared native dialog (opened by .card-zoom, filled by the page script below). */
@@ -228,13 +257,12 @@
       .rr-hero-eyebrow { margin-bottom: 8px; }
       .rr-hero p { font-size: 14px; line-height: 1.5; }
       .rr-hero-extra { display: none; }
-      .filters-bar { padding: 8px 16px 10px; }
-      .filters-inner { gap: 2px; }
-      .filter-row { gap: 2px 5px; }
-      .chip { padding: 5px 9px; gap: 4px; }
-      .rr-summary { padding: 0 12px 0 16px; }
-      .rr-sum-btn { padding: 0 8px; }
-      .gallery-section { padding: 16px 16px 64px; }
+      .rr-browse { --rr-bar: 60px; }
+      .rr-filter-in, .rr-results-in { padding: 0 16px; }
+      .rr-filter-in { gap: 6px; }
+      .rr-filter.has-choice .rr-filter-label, .rr-trigger-key { display: none; }
+      .rr-trigger { gap: 5px; padding: 0 9px; }
+      .gallery-section { padding: 8px 16px 64px; }
       .card-zoom, .card-city-link, .rr-more-btn, .rr-alt, .gallery-empty { scroll-margin-bottom: 80px; }
     }
     @media (max-width: 480px) {
@@ -242,9 +270,6 @@
       .rr-hero { padding: 68px 16px 16px; }
       .rr-hero h1 { margin-bottom: 0; font-size: 20px; }
       .gallery-grid { grid-template-columns: 1fr; }
-      /* With a filter on there is little room beside two 44px buttons, so the word "Showing" is dropped on a phone. */
-      .rr-summary.is-filtered .rr-sum-lead { display: none; }
-      .rr-summary.is-filtered .rr-summary-text { font-size: 13px; }
       /* Full-bleed viewer: edge to edge and top to bottom, inside the safe-area insets. The UA caps a dialog at 100% minus 3em, so max-* are reset. */
       .rr-lightbox { inset: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
       .rr-lightbox-head { flex-basis: 92px; height: 92px; }
@@ -256,6 +281,10 @@
     }
     /* At 320px the longest titles need a fourth line (a taller head, a slightly shorter photo area). */
     @media (max-width: 360px) {
+      /* Two long values and a city must still fit one line. */
+      .rr-filter-in, .rr-results-in { padding: 0 12px; }
+      .rr-trigger { gap: 4px; padding: 0 7px; font-size: 13px; }
+      .rr-trigger svg { width: 10px; }
       .rr-lightbox-head { flex-basis: 110px; height: 110px; }
       .rr-lightbox-title { font-size: 14px; -webkit-line-clamp: 4; }
       .rr-lightbox-figure { height: min(42vh, 400px, calc(100vh - 350px)); height: min(42dvh, 400px, calc(100dvh - 350px)); }
@@ -280,6 +309,7 @@
       .card-photo { aspect-ratio: 4 / 3; }
     }
   </style>
+  <noscript><style>.rr-filter, .rr-results { display: none; }</style></noscript>
 
   <!-- Schema: CollectionPage + ImageGallery -->
   <script type="application/ld+json">
@@ -1722,75 +1752,82 @@
       <div style="max-width:680px;margin:0 auto;">
         <div class="rr-hero-eyebrow">Real Work, Real Photos</div>
         <h1>Recent Repairs in Orange County <br class="rr-br">and Nearby Communities</h1>
-        <p class="rr-hero-lede"><span class="rr-hero-extra">Photos from our technician's repair and maintenance visits. </span>Browse by appliance or brand to see work in Orange County and nearby communities.</p>
+        <p class="rr-hero-lede"><span class="rr-hero-extra">Photos from our technician's repair and maintenance visits. </span>Browse by appliance, brand or city to see work in Orange County and nearby communities.</p>
       </div>
     </section>
 
-    <!-- CITY STATUS (only when ?city= is active; scrolls away, not part of the sticky bar) -->
-    <div class="city-status" id="city-status" hidden>
-      <span class="city-status-text" id="city-status-text"></span>
-      <button type="button" class="text-action" id="city-clear">Show all cities</button>
-    </div>
-
-    <!-- FILTERS + GALLERY share one wrapper so the sticky filter bar stops sticking when the gallery ends -->
+    <!-- FILTERS + GALLERY share one wrapper so the sticky filter line stops sticking when the gallery ends -->
     <div class="rr-browse">
-    <!-- FILTERS -->
-    <div class="filters-bar" role="search" aria-label="Filter repairs by type or brand">
-      <div class="filters-inner">
-        <a class="rr-skip" id="rr-skip" href="#gallery-grid">Skip to photos</a>
-        <div class="filter-row" role="radiogroup" aria-labelledby="filter-label-appliance">
-          <span class="filter-label" id="filter-label-appliance">Appliance:</span>
-          <button type="button" class="chip active" role="radio" aria-checked="true" tabindex="0" data-filter="appliance" data-value="all" aria-label="All appliances, 157 repairs"><span class="chip-label">All appliances</span><span class="chip-count">157</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="refrigerator" aria-label="Refrigerator, 42 repairs"><span class="chip-label">Refrigerator</span><span class="chip-count">42</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="washer" aria-label="Washer, 24 repairs"><span class="chip-label">Washer</span><span class="chip-count">24</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="range" aria-label="Range, 22 repairs"><span class="chip-label">Range</span><span class="chip-count">22</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="oven" aria-label="Oven, 20 repairs"><span class="chip-label">Oven</span><span class="chip-count">20</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="dryer" aria-label="Dryer, 19 repairs"><span class="chip-label">Dryer</span><span class="chip-count">19</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="dishwasher" aria-label="Dishwasher, 16 repairs"><span class="chip-label">Dishwasher</span><span class="chip-count">16</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="cooktop" aria-label="Cooktop, 9 repairs"><span class="chip-label">Cooktop</span><span class="chip-count">9</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="wine-cooler" aria-label="Wine Cooler, 4 repairs"><span class="chip-label">Wine Cooler</span><span class="chip-count">4</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="freezer" aria-label="Freezer, 3 repairs"><span class="chip-label">Freezer</span><span class="chip-count">3</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="vent-hood" aria-label="Vent Hood, 1 repair"><span class="chip-label">Vent Hood</span><span class="chip-count">1</span></button>
-        </div>
-        <div class="filter-row" role="radiogroup" aria-labelledby="filter-label-brand">
-          <span class="filter-label" id="filter-label-brand">Brand:</span>
-          <button type="button" class="chip active" role="radio" aria-checked="true" tabindex="0" data-filter="brand" data-value="all" aria-label="All brands, 157 repairs"><span class="chip-label">All brands</span><span class="chip-count">157</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="lg" aria-label="LG, 31 repairs"><span class="chip-label">LG</span><span class="chip-count">31</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="kitchenaid" aria-label="KitchenAid, 14 repairs"><span class="chip-label">KitchenAid</span><span class="chip-count">14</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="bosch" aria-label="Bosch, 13 repairs"><span class="chip-label">Bosch</span><span class="chip-count">13</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="viking" aria-label="Viking, 12 repairs"><span class="chip-label">Viking</span><span class="chip-count">12</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="whirlpool" aria-label="Whirlpool, 9 repairs"><span class="chip-label">Whirlpool</span><span class="chip-count">9</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="dacor" aria-label="Dacor, 8 repairs"><span class="chip-label">Dacor</span><span class="chip-count">8</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="frigidaire" aria-label="Frigidaire, 8 repairs"><span class="chip-label">Frigidaire</span><span class="chip-count">8</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="ge" aria-label="GE, 7 repairs"><span class="chip-label">GE</span><span class="chip-count">7</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="monogram" aria-label="Monogram, 7 repairs"><span class="chip-label">Monogram</span><span class="chip-count">7</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="samsung" aria-label="Samsung, 7 repairs"><span class="chip-label">Samsung</span><span class="chip-count">7</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="wolf" aria-label="Wolf, 6 repairs"><span class="chip-label">Wolf</span><span class="chip-count">6</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="sub-zero" aria-label="Sub-Zero, 6 repairs"><span class="chip-label">Sub-Zero</span><span class="chip-count">6</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="thermador" aria-label="Thermador, 5 repairs"><span class="chip-label">Thermador</span><span class="chip-count">5</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="maytag" aria-label="Maytag, 4 repairs"><span class="chip-label">Maytag</span><span class="chip-count">4</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="dcs" aria-label="DCS, 4 repairs"><span class="chip-label">DCS</span><span class="chip-count">4</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="empava" aria-label="Empava, 3 repairs"><span class="chip-label">Empava</span><span class="chip-count">3</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="jennair" aria-label="JennAir, 2 repairs"><span class="chip-label">JennAir</span><span class="chip-count">2</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="miele" aria-label="Miele, 2 repairs"><span class="chip-label">Miele</span><span class="chip-count">2</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="amana" aria-label="Amana, 2 repairs"><span class="chip-label">Amana</span><span class="chip-count">2</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="zephyr" aria-label="Zephyr, 1 repair"><span class="chip-label">Zephyr</span><span class="chip-count">1</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="eurocave" aria-label="EuroCave, 1 repair"><span class="chip-label">EuroCave</span><span class="chip-count">1</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="cove" aria-label="Cove, 1 repair"><span class="chip-label">Cove</span><span class="chip-count">1</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="bertazzoni" aria-label="Bertazzoni, 1 repair"><span class="chip-label">Bertazzoni</span><span class="chip-count">1</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="thor-kitchen" aria-label="Thor Kitchen, 1 repair"><span class="chip-label">Thor Kitchen</span><span class="chip-count">1</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="magic-chef" aria-label="Magic Chef, 1 repair"><span class="chip-label">Magic Chef</span><span class="chip-count">1</span></button>
-          <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="arctic-air" aria-label="Arctic Air, 1 repair"><span class="chip-label">Arctic Air</span><span class="chip-count">1</span></button>
-        </div>
+    <!-- FILTERS: City options are built from the cards by the script at the bottom -->
+    <div class="rr-filter" role="search" aria-label="Filter repairs by appliance, brand or city">
+      <div class="rr-filter-in">
+        <span class="rr-filter-label" aria-hidden="true">Filter:</span>
+        <button type="button" class="rr-trigger" id="rr-t-appliance" data-group="appliance" aria-haspopup="dialog" aria-expanded="false" aria-controls="rr-panel-appliance"><span class="rr-trigger-text">Appliance</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></button>
+        <dialog class="rr-panel" id="rr-panel-appliance" data-group="appliance" aria-labelledby="rr-title-appliance">
+          <div class="rr-panel-head"><p class="rr-panel-title" id="rr-title-appliance">Appliance</p><button type="button" class="rr-panel-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+          <div class="rr-options" role="radiogroup" aria-labelledby="rr-title-appliance">
+              <button type="button" class="chip active" role="radio" aria-checked="true" tabindex="0" data-filter="appliance" data-value="all" aria-label="All appliances, 157 repairs"><span class="chip-label">All appliances</span><span class="chip-count">157</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="refrigerator" aria-label="Refrigerator, 42 repairs"><span class="chip-label">Refrigerator</span><span class="chip-count">42</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="washer" aria-label="Washer, 24 repairs"><span class="chip-label">Washer</span><span class="chip-count">24</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="range" aria-label="Range, 22 repairs"><span class="chip-label">Range</span><span class="chip-count">22</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="oven" aria-label="Oven, 20 repairs"><span class="chip-label">Oven</span><span class="chip-count">20</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="dryer" aria-label="Dryer, 19 repairs"><span class="chip-label">Dryer</span><span class="chip-count">19</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="dishwasher" aria-label="Dishwasher, 16 repairs"><span class="chip-label">Dishwasher</span><span class="chip-count">16</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="cooktop" aria-label="Cooktop, 9 repairs"><span class="chip-label">Cooktop</span><span class="chip-count">9</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="wine-cooler" aria-label="Wine Cooler, 4 repairs"><span class="chip-label">Wine Cooler</span><span class="chip-count">4</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="freezer" aria-label="Freezer, 3 repairs"><span class="chip-label">Freezer</span><span class="chip-count">3</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="appliance" data-value="vent-hood" aria-label="Vent Hood, 1 repair"><span class="chip-label">Vent Hood</span><span class="chip-count">1</span></button>
+          </div>
+          <div class="rr-panel-foot"><button type="button" class="text-action rr-panel-clear" hidden>Clear</button><button type="button" class="rr-panel-show"></button></div>
+        </dialog>
+        <button type="button" class="rr-trigger" id="rr-t-brand" data-group="brand" aria-haspopup="dialog" aria-expanded="false" aria-controls="rr-panel-brand"><span class="rr-trigger-text">Brand</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></button>
+        <dialog class="rr-panel" id="rr-panel-brand" data-group="brand" aria-labelledby="rr-title-brand">
+          <div class="rr-panel-head"><p class="rr-panel-title" id="rr-title-brand">Brand</p><button type="button" class="rr-panel-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+          <div class="rr-options" role="radiogroup" aria-labelledby="rr-title-brand">
+              <button type="button" class="chip active" role="radio" aria-checked="true" tabindex="0" data-filter="brand" data-value="all" aria-label="All brands, 157 repairs"><span class="chip-label">All brands</span><span class="chip-count">157</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="lg" aria-label="LG, 31 repairs"><span class="chip-label">LG</span><span class="chip-count">31</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="kitchenaid" aria-label="KitchenAid, 14 repairs"><span class="chip-label">KitchenAid</span><span class="chip-count">14</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="bosch" aria-label="Bosch, 13 repairs"><span class="chip-label">Bosch</span><span class="chip-count">13</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="viking" aria-label="Viking, 12 repairs"><span class="chip-label">Viking</span><span class="chip-count">12</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="whirlpool" aria-label="Whirlpool, 9 repairs"><span class="chip-label">Whirlpool</span><span class="chip-count">9</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="dacor" aria-label="Dacor, 8 repairs"><span class="chip-label">Dacor</span><span class="chip-count">8</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="frigidaire" aria-label="Frigidaire, 8 repairs"><span class="chip-label">Frigidaire</span><span class="chip-count">8</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="ge" aria-label="GE, 7 repairs"><span class="chip-label">GE</span><span class="chip-count">7</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="monogram" aria-label="Monogram, 7 repairs"><span class="chip-label">Monogram</span><span class="chip-count">7</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="samsung" aria-label="Samsung, 7 repairs"><span class="chip-label">Samsung</span><span class="chip-count">7</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="wolf" aria-label="Wolf, 6 repairs"><span class="chip-label">Wolf</span><span class="chip-count">6</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="sub-zero" aria-label="Sub-Zero, 6 repairs"><span class="chip-label">Sub-Zero</span><span class="chip-count">6</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="thermador" aria-label="Thermador, 5 repairs"><span class="chip-label">Thermador</span><span class="chip-count">5</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="maytag" aria-label="Maytag, 4 repairs"><span class="chip-label">Maytag</span><span class="chip-count">4</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="dcs" aria-label="DCS, 4 repairs"><span class="chip-label">DCS</span><span class="chip-count">4</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="empava" aria-label="Empava, 3 repairs"><span class="chip-label">Empava</span><span class="chip-count">3</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="jennair" aria-label="JennAir, 2 repairs"><span class="chip-label">JennAir</span><span class="chip-count">2</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="miele" aria-label="Miele, 2 repairs"><span class="chip-label">Miele</span><span class="chip-count">2</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="amana" aria-label="Amana, 2 repairs"><span class="chip-label">Amana</span><span class="chip-count">2</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="zephyr" aria-label="Zephyr, 1 repair"><span class="chip-label">Zephyr</span><span class="chip-count">1</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="eurocave" aria-label="EuroCave, 1 repair"><span class="chip-label">EuroCave</span><span class="chip-count">1</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="cove" aria-label="Cove, 1 repair"><span class="chip-label">Cove</span><span class="chip-count">1</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="bertazzoni" aria-label="Bertazzoni, 1 repair"><span class="chip-label">Bertazzoni</span><span class="chip-count">1</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="thor-kitchen" aria-label="Thor Kitchen, 1 repair"><span class="chip-label">Thor Kitchen</span><span class="chip-count">1</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="magic-chef" aria-label="Magic Chef, 1 repair"><span class="chip-label">Magic Chef</span><span class="chip-count">1</span></button>
+              <button type="button" class="chip" role="radio" aria-checked="false" tabindex="-1" data-filter="brand" data-value="arctic-air" aria-label="Arctic Air, 1 repair"><span class="chip-label">Arctic Air</span><span class="chip-count">1</span></button>
+          </div>
+          <div class="rr-panel-foot"><button type="button" class="text-action rr-panel-clear" hidden>Clear</button><button type="button" class="rr-panel-show"></button></div>
+        </dialog>
+        <button type="button" class="rr-trigger" id="rr-t-city" data-group="city" aria-haspopup="dialog" aria-expanded="false" aria-controls="rr-panel-city"><span class="rr-trigger-text">City</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></button>
+        <dialog class="rr-panel" id="rr-panel-city" data-group="city" aria-labelledby="rr-title-city">
+          <div class="rr-panel-head"><p class="rr-panel-title" id="rr-title-city">City</p><button type="button" class="rr-panel-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+          <div class="rr-options" role="radiogroup" aria-labelledby="rr-title-city"></div>
+          <div class="rr-panel-foot"><button type="button" class="text-action rr-panel-clear" hidden>Clear</button><button type="button" class="rr-panel-show"></button></div>
+        </dialog>
       </div>
     </div>
 
-    <!-- SUMMARY BAR: the one live region for results; sticks under the nav once the chips scroll away -->
-    <div class="rr-summary" id="rr-summary">
-      <p class="rr-summary-text" id="filter-result-status" role="status"><span class="rr-sum-lead">Showing </span><span id="rr-sum-rest">24 of 157 repairs</span></p>
-      <div class="rr-summary-actions">
-        <button type="button" class="rr-sum-btn" id="rr-change" hidden>Change filters</button>
-        <button type="button" class="rr-sum-btn" id="rr-clear" hidden>Clear filters</button>
+    <!-- RESULTS: the one live region. Its own row below 1000px, the right end of the filter line from 1000px. -->
+    <div class="rr-results" id="rr-results">
+      <div class="rr-results-in">
+        <p id="filter-result-status" role="status">Showing 24 of 157 repairs</p>
+        <button type="button" class="text-action rr-clear" id="rr-clear" hidden>Clear</button>
       </div>
     </div>
 
@@ -4491,16 +4528,15 @@
     <a href="contact.html" class="sticky-book">Request Repair</a>
   </div>
 
-  <!-- Page-specific gallery filter (appliance + brand chips, plus an optional ?city=a,b URL parameter with
-       no chip row by design). Kept inline per the site.js page-filter convention. -->
+  <!-- Page-specific gallery filter (appliance, brand and city; ?city= may name several). Kept inline per the site.js
+       page-filter convention. -->
   <script>
     (function () {
-      const bar = document.querySelector('.filters-bar');
-      const summary = document.getElementById('rr-summary');
-      const sumRest = document.getElementById('rr-sum-rest');
-      const changeBtn = document.getElementById('rr-change');
+      const browse = document.querySelector('.rr-browse');
+      const filterBar = document.querySelector('.rr-filter');
+      const results = document.getElementById('rr-results');
+      const line = document.getElementById('filter-result-status');
       const clearBtn = document.getElementById('rr-clear');
-      const chips = Array.prototype.slice.call(document.querySelectorAll('.filters-bar .chip'));
       const grid = document.getElementById('gallery-grid');
       const cards = Array.prototype.slice.call(grid.querySelectorAll('.repair-card'));
       const empty = document.getElementById('gallery-empty');
@@ -4509,69 +4545,98 @@
       const emptyClearCities = document.getElementById('empty-clear-cities');
       const alts = document.getElementById('rr-alts');
       const midcta = document.getElementById('rr-midcta');
-      const cityStatus = document.getElementById('city-status');
-      const cityText = document.getElementById('city-status-text');
-      const cityClear = document.getElementById('city-clear');
       const KEYS = ['appliance', 'brand'];
+      const GROUPS = ['appliance', 'brand', 'city'];
+      const TITLES = { appliance: 'Appliance', brand: 'Brand', city: 'City' };
       const active = { appliance: 'all', brand: 'all' };
-      const known = new Set();
+      let cities = [];
+      // City slug -> name, read from the cards. A Map, so `constructor` and other Object.prototype keys are never "known".
+      const cityNames = new Map();
       cards.forEach(function (card) {
         card._a = (card.dataset.appliance || '').split(/\s+/);
         card._b = card.dataset.brand || '';
         card._c = card.dataset.city || '';
-        known.add(card._c);
+        if (card._c) cityNames.set(card._c, card.querySelector('.card-pill').textContent.trim().replace(/, CA$/, ''));
       });
+      const trigger = {}, panel = {}, list = {};
+      GROUPS.forEach(function (g) {
+        trigger[g] = document.getElementById('rr-t-' + g);
+        panel[g] = document.getElementById('rr-panel-' + g);
+        list[g] = panel[g].querySelector('.rr-options');
+      });
+      function makeChip(group, value, name) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.setAttribute('role', 'radio');
+        b.dataset.filter = group;
+        b.dataset.value = value;
+        b.innerHTML = '<span class="chip-label"></span><span class="chip-count"></span>';
+        b.firstChild.textContent = name;
+        return b;
+      }
+      list.city.appendChild(makeChip('city', 'all', 'All cities'));
+      Array.from(cityNames).sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (e) {
+        list.city.appendChild(makeChip('city', e[0], e[1]));
+      });
+      const chipsOf = function (g) { return Array.prototype.slice.call(list[g].querySelectorAll('.chip')); };
+
       const calm = function () { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
       const behavior = function () { return calm() ? 'auto' : 'smooth'; };
 
       // State comes from the URL: ?appliance=oven&brand=wolf&city=a,b. Unknown values fall back to "all" / no city.
-      let cities = [];
       function readUrl() {
         const p = new URLSearchParams(location.search);
         KEYS.forEach(function (k) {
           const v = p.get(k) || 'all';
-          active[k] = chips.some(function (c) { return c.dataset.filter === k && c.dataset.value === v; }) ? v : 'all';
+          active[k] = chipsOf(k).some(function (c) { return c.dataset.value === v; }) ? v : 'all';
         });
         const cp = p.get('city');
-        // `known` is a Set, not a plain object: `constructor` and other Object.prototype keys would otherwise look "known".
-        cities = cp ? cp.split(',').filter(function (slug, i, all) {
-          return /^[a-z-]+$/.test(slug) && known.has(slug) && all.indexOf(slug) === i;
-        }) : [];
+        cities = cp ? cp.split(',').filter(function (slug, i, all) { return cityNames.has(slug) && all.indexOf(slug) === i; }) : [];
       }
       function writeUrl() {
         const p = new URLSearchParams(location.search);
-        KEYS.forEach(function (k) { p.delete(k); });
+        GROUPS.forEach(function (k) { p.delete(k); });
         KEYS.forEach(function (k) { if (active[k] !== 'all') p.set(k, active[k]); });
-        if (!cities.length) p.delete('city');
-        const qs = p.toString();
+        if (cities.length) p.set('city', cities.join(','));
+        const qs = p.toString().replace(/%2C/g, ',');
         history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
       }
       readUrl();
 
-      function cityName(slug) {
-        return slug.split('-').map(function (w) {
-          return w === 'del' ? w : w.charAt(0).toUpperCase() + w.slice(1);
-        }).join(' ');
-      }
+      const nameOfCity = function (slug) { return cityNames.get(slug); };
       function cityList() {
-        const names = cities.map(cityName);
+        const names = cities.map(nameOfCity);
         if (names.length < 2) return names.join('');
         return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
       }
-      function chipFor(group, value) {
-        return chips.filter(function (c) { return c.dataset.filter === group && c.dataset.value === value; })[0] || null;
+      function chosen(group) {
+        if (group !== 'city') return active[group];
+        return cities.length ? cities.join(',') : 'all';
       }
       function labelOf(group, value) {
-        const c = chipFor(group, value);
-        const l = c && c.querySelector('.chip-label');
-        return l ? l.textContent.trim() : value;
+        const c = chipsOf(group).filter(function (x) { return x.dataset.value === value; })[0];
+        return c ? c.querySelector('.chip-label').textContent.trim() : value;
       }
-      function fits(card, app, brand) {
+      // Does a card pass the current choices? `group` and `value` override one of them, to count an option.
+      function fits(card, group, value) {
+        const app = group === 'appliance' ? value : active.appliance;
+        const brand = group === 'brand' ? value : active.brand;
+        const towns = group === 'city' ? (value === 'all' ? [] : value.split(',')) : cities;
         return (app === 'all' || card._a.indexOf(app) !== -1)
             && (brand === 'all' || card._b === brand)
-            && (cities.length === 0 || cities.indexOf(card._c) !== -1);
+            && (towns.length === 0 || towns.indexOf(card._c) !== -1);
       }
       const plural = function (n) { return n + (n === 1 ? ' repair' : ' repairs'); };
+      const anyChosen = function () { return GROUPS.some(function (g) { return chosen(g) !== 'all'; }); };
+      // The sentence for no match; only a shared link can get there.
+      function emptySentence() {
+        const parts = [];
+        if (active.brand !== 'all') parts.push(labelOf('brand', active.brand));
+        if (active.appliance !== 'all') parts.push(labelOf('appliance', active.appliance).toLowerCase());
+        parts.push('repairs');
+        return anyChosen() ? 'No ' + parts.join(' ') + (cities.length ? ' in ' + cityList() : '') + ' yet.' : 'No repairs match the selected filters.';
+      }
 
       // Paging: the first PAGE matches show; "Show more" reveals PAGE more. Cards past the page get .is-later, never [hidden]
       // (the filter owns [hidden]), so the viewer, the counts and ?city= all work on the full set of matches.
@@ -4581,17 +4646,22 @@
       const moreWrap = document.getElementById('rr-more');
       const moreBtn = document.getElementById('rr-more-btn');
 
-      // "Showing 6 of 6 Wolf range repairs in Newport Beach": the page's one polite live region, always true.
+      // "Showing 24 of 157 repairs", "Showing 2 LG repairs in Huntington Beach": the page's one polite live region.
       function updateSummary() {
         const total = matches.length, n = Math.min(limit, total);
         const words = [];
         if (active.brand !== 'all') words.push(labelOf('brand', active.brand));
         if (active.appliance !== 'all') words.push(labelOf('appliance', active.appliance).toLowerCase());
-        const t = n + ' of ' + total + ' ' + (words.length ? words.join(' ') + ' ' : '') + (total === 1 ? 'repair' : 'repairs') + (cities.length ? ' in ' + cityList() : '');
-        if (sumRest.textContent !== t) sumRest.textContent = t;
-        const filtered = active.appliance !== 'all' || active.brand !== 'all';
-        summary.classList.toggle('is-filtered', filtered);
-        clearBtn.hidden = !filtered;
+        const t = total === 0 ? emptySentence()
+          : 'Showing ' + (n < total ? n + ' of ' + total : total) + ' ' + (words.length ? words.join(' ') + ' ' : '') + (total === 1 ? 'repair' : 'repairs') + (cities.length ? ' in ' + cityList() : '');
+        if (line.textContent !== t) line.textContent = t;
+        results.classList.toggle('is-empty', total === 0);
+        clearBtn.hidden = !anyChosen();
+        fitResults();
+      }
+      // From 1000px the results line sits right of the buttons: keep it off them.
+      function fitResults() {
+        browse.style.setProperty('--rr-used', Math.ceil(trigger.city.getBoundingClientRect().right - filterBar.firstElementChild.getBoundingClientRect().left + 16) + 'px');
       }
       function layout() {
         const shown = matches.slice(0, limit);
@@ -4631,23 +4701,47 @@
       }
       grid.addEventListener('rr-reveal', function (e) { reveal(e.detail); });
 
-      // Every chip shows how many repairs it would give with the other group's current choice (and the city set); a chip that
-      // would give none stays visible, dimmed and aria-disabled, so a tap can never lead to an empty page.
-      function updateChips() {
-        chips.forEach(function (chip) {
-          const g = chip.dataset.filter, v = chip.dataset.value;
-          let n = 0;
-          cards.forEach(function (card) {
-            if (g === 'appliance' ? fits(card, v, active.brand) : fits(card, active.appliance, v)) n++;
+      // Each option shows how many repairs it would give with the other two choices. Options with none are hidden
+      // (except the chosen one and "All"), so a choice never leads to an empty page.
+      function updateOptions() {
+        // A link naming several cities is one extra checked option at the top; another choice replaces it.
+        const several = cities.length > 1 ? cities.join(',') : '';
+        const extra = list.city.querySelector('.chip[data-value*=","]');
+        if (extra && extra.dataset.value !== several) extra.remove();
+        if (several && !list.city.querySelector('.chip[data-value="' + several + '"]')) {
+          list.city.prepend(makeChip('city', several, cities.map(nameOfCity).join(', ')));
+        }
+        GROUPS.forEach(function (g) {
+          const value = chosen(g);
+          chipsOf(g).forEach(function (chip) {
+            const v = chip.dataset.value;
+            const n = cards.filter(function (card) { return fits(card, g, v); }).length;
+            const checked = value === v;
+            chip.classList.toggle('active', checked);
+            chip.setAttribute('aria-checked', checked ? 'true' : 'false');
+            chip.tabIndex = checked ? 0 : -1;
+            chip.hidden = n === 0 && !checked && v !== 'all';
+            chip.querySelector('.chip-count').textContent = n;
+            chip.setAttribute('aria-label', chip.querySelector('.chip-label').textContent + ', ' + plural(n));
           });
-          const checked = active[g] === v;
-          chip.classList.toggle('active', checked);
-          chip.setAttribute('aria-checked', checked ? 'true' : 'false');
-          chip.tabIndex = checked ? 0 : -1;
-          chip.querySelector('.chip-count').textContent = n;
-          chip.setAttribute('aria-label', labelOf(g, v) + ', ' + plural(n));
-          if (n === 0 && !checked) chip.setAttribute('aria-disabled', 'true'); else chip.removeAttribute('aria-disabled');
+          const t = trigger[g], text = t.querySelector('.rr-trigger-text');
+          t.classList.toggle('is-chosen', value !== 'all');
+          if (value === 'all') {
+            text.textContent = TITLES[g];
+            t.removeAttribute('aria-label');
+          } else {
+            const shown = g !== 'city' ? labelOf(g, value) : cities.length > 1 ? cities.length + ' cities' : nameOfCity(cities[0]);
+            const key = document.createElement('span');
+            key.className = 'rr-trigger-key';
+            key.textContent = TITLES[g] + ': ';
+            text.textContent = '';
+            text.append(key, shown);
+            t.setAttribute('aria-label', TITLES[g] + ': ' + shown);
+          }
+          panel[g].querySelector('.rr-panel-clear').hidden = value === 'all';
+          panel[g].querySelector('.rr-panel-show').textContent = matches.length ? 'Show ' + plural(matches.length) : 'Close';
         });
+        filterBar.classList.toggle('has-choice', anyChosen());
       }
       // Empty state: real alternatives from the data, as buttons with their counts.
       function renderAlts() {
@@ -4698,40 +4792,25 @@
       function apply() {
         matches = [];
         cards.forEach(function (card) {
-          const show = fits(card, active.appliance, active.brand);
+          const show = fits(card);
           card.toggleAttribute('hidden', !show);
           if (show) matches.push(card);
         });
-        const visible = matches.length;
+        updateOptions();
         layout();
-        updateChips();
-        if (empty) empty.classList.toggle('visible', visible === 0);
-        if (cityStatus && cityText) {
-          cityStatus.hidden = cities.length === 0;
-          if (cities.length) cityText.textContent = visible + (visible === 1 ? ' repair in ' : ' repairs in ') + cityList();
-        }
         if (empty) {
-          const filtered = active.appliance !== 'all' || active.brand !== 'all';
-          emptyClearFilters.hidden = !filtered;
+          empty.classList.toggle('visible', matches.length === 0);
+          emptyClearFilters.hidden = active.appliance === 'all' && active.brand === 'all';
           emptyClearCities.hidden = cities.length === 0;
           renderAlts();
-          if (visible === 0) {
-            // "No <brand> <appliance> repairs in <cities> yet.", labels read from the chips.
-            const parts = [];
-            if (active.brand !== 'all') parts.push(labelOf('brand', active.brand));
-            if (active.appliance !== 'all') parts.push(labelOf('appliance', active.appliance).toLowerCase());
-            parts.push('repairs');
-            emptyText.textContent = (filtered || cities.length)
-              ? 'No ' + parts.join(' ') + (cities.length ? ' in ' + cityList() : '') + ' yet.'
-              : 'No repairs match the selected filters.';
-          }
+          if (!matches.length) emptyText.textContent = emptySentence();
         }
       }
       apply();
 
       // Hash links to a card (#job-...). The browser cannot scroll to a card that is display:none, so a card past the first page
       // (or hidden by a filter) is revealed first and, for a hash change after load, scrolled to once the layout has settled.
-      // The card's scroll-margin keeps it clear of the nav and the summary bar, as for a cold deep link.
+      // The card's scroll-margin keeps it clear of the nav and the filter line, as for a cold deep link.
       function hashTarget() {
         let t = null;
         try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { t = null; }
@@ -4763,125 +4842,150 @@
         if (btn) btn.focus();
       });
 
-      // Skip link: past the chips, to the summary bar and the first photo.
-      const skip = document.getElementById('rr-skip');
-      if (skip) skip.addEventListener('click', function (e) {
-        e.preventDefault();
-        summary.scrollIntoView({ block: 'start', behavior: behavior() });
-        const first = matches[0] && matches[0].querySelector('.card-zoom');
-        if (first) first.focus({ preventScroll: true });
-      });
-
-      // "Change filters" appears in the summary bar only once the chip block has scrolled away.
-      let queued = false;
-      function updateChange() { queued = false; changeBtn.hidden = !(bar.getBoundingClientRect().bottom <= 53); }
-      function queueChange() { if (!queued) { queued = true; requestAnimationFrame(updateChange); } }
-      window.addEventListener('scroll', queueChange, { passive: true });
-      window.addEventListener('resize', queueChange);
-      updateChange();
-      changeBtn.addEventListener('click', function () {
-        bar.scrollIntoView({ block: 'start', behavior: behavior() });
-        const chip = chips[0];
-        if (chip) chip.focus({ preventScroll: true });
-      });
-
-      // Keep the focused element clear of the nav, the summary bar (when it is stuck) and the phone bar.
-      function keepClear(el) {
-        const nav = document.querySelector('.nav');
-        const mob = document.querySelector('.sticky-mobile-bar');
-        const sb = summary.getBoundingClientRect();
-        const navB = nav ? nav.getBoundingClientRect().bottom : 0;
-        const top = Math.max(navB, sb.top <= navB + 1 ? sb.bottom : 0) + 16;
-        const barTop = mob && getComputedStyle(mob).display !== 'none' ? mob.getBoundingClientRect().top : window.innerHeight;
-        const r = el.getBoundingClientRect();
-        let dy = 0;
-        if (r.top < top) dy = r.top - top;
-        else if (r.bottom > barTop - 16) dy = r.bottom - (barTop - 16);
-        if (dy) window.scrollBy({ top: dy, behavior: behavior() });
-      }
       // A user action that leaves nothing to show must not look like a dead tap: bring the empty state on screen.
       function revealEmpty() {
         if (!empty || !empty.classList.contains('visible')) return;
         empty.scrollIntoView({ block: 'nearest', behavior: behavior() });
       }
-      // After a chip tap: the summary line and the top of the first card must both be on screen (clear of the nav, the summary
-      // bar and the phone bar); otherwise scroll so the first card sits just under the summary bar.
+      // After an alternative is tapped: the first card must be on screen, clear of the nav, the filter line and the phone bar.
       function revealResults() {
         if (!matches.length) { revealEmpty(); return; }
         const mob = document.querySelector('.sticky-mobile-bar');
         const bottom = mob && getComputedStyle(mob).display !== 'none' ? mob.getBoundingClientRect().top : window.innerHeight;
-        const fr = matches[0].getBoundingClientRect();
-        if (fr.top < 109 || fr.top + 120 > bottom) window.scrollBy({ top: fr.top - 125, behavior: behavior() });
+        const under = 53 + filterBar.offsetHeight;
+        const top = matches[0].getBoundingClientRect().top;
+        if (top < under || top + 120 > bottom) window.scrollBy({ top: top - under - 16, behavior: behavior() });
       }
-      // After a reset: back to the filters if there is something to look at, otherwise stay on the first button the empty state offers.
+      // The page position where the filter line has just become stuck: the results line and first card sit right under it.
+      const stuckAt = function () { return browse.getBoundingClientRect().top + window.scrollY - 53; };
+      // After a reset: back to the Appliance button if there is something to look at, otherwise stay on the first button the empty state offers.
       function settleFocus() {
         const stillEmpty = empty && empty.classList.contains('visible');
         const next = stillEmpty && [emptyClearFilters, emptyClearCities].filter(function (b) { return !b.hidden; })[0];
-        const target = next || chips[0];
-        if (target) {
-          // Focusing scrolls to the element's top edge, which lands a chip under the fixed nav.
-          // Focus without scrolling, then place it clear of the nav and the sticky bar ourselves.
-          target.focus({ preventScroll: true });
-          if (!next) keepClear(target);
+        (next || trigger.appliance).focus({ preventScroll: true });
+        if (!next) {
+          const r = trigger.appliance.getBoundingClientRect();
+          if (r.top < 53 || r.bottom > window.innerHeight) window.scrollTo({ top: stuckAt(), behavior: behavior() });
         }
         revealEmpty();
       }
-      function resetFilters() {
-        active.appliance = active.brand = 'all';
+      function reset(groups) {
+        groups.forEach(function (g) { if (g === 'city') cities = []; else active[g] = 'all'; });
         limit = PAGE;
         apply();
         writeUrl();
         settleFocus();
       }
-      function clearCities() {
-        cities = [];
-        limit = PAGE;
-        apply();
-        const params = new URLSearchParams(location.search);
-        params.delete('city');
-        const qs = params.toString();
-        history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
-        settleFocus();
-      }
-      if (cityClear) cityClear.addEventListener('click', clearCities);
-      if (emptyClearCities) emptyClearCities.addEventListener('click', clearCities);
-      if (emptyClearFilters) emptyClearFilters.addEventListener('click', resetFilters);
-      clearBtn.addEventListener('click', resetFilters);
+      if (emptyClearCities) emptyClearCities.addEventListener('click', function () { reset(['city']); });
+      if (emptyClearFilters) emptyClearFilters.addEventListener('click', function () { reset(KEYS); });
+      clearBtn.addEventListener('click', function () { reset(GROUPS); });
+
+      // ---- Panels ----
+      // A bottom sheet (modal) on phones and short windows, a drop-down (non-modal) otherwise. One is open at a time.
+      const sheetQuery = window.matchMedia('(max-width: 768px), (max-height: 500px)');
+      let open = null;       // the open group
+      let wasStuck = false;  // the filter line was stuck when the panel opened
+      let changed = false;   // a choice was applied while it was open
 
       function select(group, value) {
-        active[group] = value;
+        if (value === chosen(group)) return;
+        if (group === 'city') cities = value === 'all' ? [] : value.split(',');
+        else active[group] = value;
+        changed = true;
         limit = PAGE;
         apply();
         writeUrl();
       }
-      // Chips are a radio group per row: one Tab stop (the checked chip), arrows move and select, Home and End jump.
-      chips.forEach(function (chip) {
-        const group = chip.dataset.filter;
-        chip.addEventListener('click', function (e) {
-          if (chip.getAttribute('aria-disabled') === 'true') return;
-          select(group, chip.dataset.value);
-          if (e.detail > 0) revealResults(); // a pointer tap; a keyboard press keeps the page where it is
+      function place(group) {
+        const p = panel[group], inner = filterBar.firstElementChild;
+        // Too little room under the line to choose from: bring the line up under the nav first.
+        if (window.innerHeight - filterBar.getBoundingClientRect().bottom < 260) window.scrollTo(0, stuckAt());
+        p.style.maxHeight = Math.max(200, window.innerHeight - filterBar.getBoundingClientRect().bottom - 8) + 'px';
+        p.style.left = Math.max(24, Math.min(trigger[group].offsetLeft, inner.clientWidth - 24 - p.offsetWidth)) + 'px';
+      }
+      function openPanel(group) {
+        closePanel(false);
+        const p = panel[group], sheet = sheetQuery.matches;
+        wasStuck = filterBar.getBoundingClientRect().top <= 53.5;
+        changed = false;
+        open = group;
+        p.classList.toggle('is-sheet', sheet);
+        p.style.left = p.style.maxHeight = '';
+        if (sheet && p.showModal) p.showModal(); else p.show();
+        trigger[group].setAttribute('aria-expanded', 'true');
+        if (!sheet) place(group);
+        // Focus the chosen option and bring it into the list's view without moving the page.
+        const chip = list[group].querySelector('.chip[aria-checked="true"]');
+        chip.focus({ preventScroll: true });
+        const c = chip.getBoundingClientRect(), l = list[group].getBoundingClientRect();
+        list[group].scrollTop = c.bottom > l.bottom ? c.bottom - l.bottom + 8 : 0;
+      }
+      function closePanel(returnFocus) {
+        if (!open) return;
+        const group = open;
+        open = null;
+        if (panel[group].open) panel[group].close();
+        trigger[group].setAttribute('aria-expanded', 'false');
+        if (!returnFocus) return;
+        trigger[group].focus({ preventScroll: true });
+        if (changed && wasStuck) window.scrollTo({ top: stuckAt(), behavior: behavior() });
+        if (changed) revealEmpty();
+      }
+      GROUPS.forEach(function (group) {
+        const p = panel[group];
+        trigger[group].addEventListener('click', function () { if (open === group) closePanel(true); else openPanel(group); });
+        p.addEventListener('cancel', function (e) { e.preventDefault(); closePanel(true); });
+        p.addEventListener('close', function () { if (open === group && !p.open) closePanel(true); });
+        // A tap on the backdrop arrives as a click on the dialog itself.
+        p.addEventListener('click', function (e) { if (e.target === p && p.classList.contains('is-sheet')) closePanel(true); });
+        p.querySelector('.rr-panel-x').addEventListener('click', function () { closePanel(true); });
+        p.querySelector('.rr-panel-show').addEventListener('click', function () { closePanel(true); });
+        p.querySelector('.rr-panel-clear').addEventListener('click', function () {
+          select(group, 'all');
+          list[group].querySelector('.chip[data-value="all"]').focus();
         });
-        chip.addEventListener('keydown', function (e) {
+        // Each list is a radio group: one Tab stop (the checked option), arrows move and select, Home and End jump.
+        // A click (mouse, Enter or Space) applies; in the drop-down it also closes.
+        list[group].addEventListener('click', function (e) {
+          const chip = e.target.closest('.chip');
+          if (!chip) return;
+          const sheet = p.classList.contains('is-sheet');
+          select(group, chip.dataset.value);
+          if (!sheet) closePanel(true);
+        });
+        list[group].addEventListener('keydown', function (e) {
           const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
           if (!dir && e.key !== 'Home' && e.key !== 'End') return;
-          const row = chips.filter(function (c) { return c.dataset.filter === group; });
-          const ok = row.filter(function (c) { return c.getAttribute('aria-disabled') !== 'true'; });
-          if (!ok.length) return;
+          const row = chipsOf(group).filter(function (c) { return !c.hidden; });
           e.preventDefault();
-          let to;
-          if (e.key === 'Home') to = ok[0];
-          else if (e.key === 'End') to = ok[ok.length - 1];
-          else {
-            // Step through the whole row from the focused chip, skipping dimmed ones.
-            let i = row.indexOf(chip);
-            do { i = (i + dir + row.length) % row.length; } while (row[i].getAttribute('aria-disabled') === 'true');
-            to = row[i];
-          }
-          select(group, to.dataset.value);
-          to.focus();
+          const i = row.indexOf(e.target.closest('.chip'));
+          const to = e.key === 'Home' ? row[0] : e.key === 'End' ? row[row.length - 1] : row[(i + dir + row.length) % row.length];
+          const value = to.dataset.value;
+          select(group, value);
+          list[group].querySelector('.chip[data-value="' + value + '"]').focus();
+        });
+        // Tabbing out of the drop-down closes it and lands on its button.
+        p.addEventListener('keydown', function (e) {
+          if (e.key === 'Tab' && !p.classList.contains('is-sheet')) { e.preventDefault(); closePanel(true); }
         });
       });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && open && !panel[open].classList.contains('is-sheet')) { e.preventDefault(); closePanel(true); }
+      });
+      // A click outside the drop-down closes it. Focus goes back to its button unless another control was clicked.
+      document.addEventListener('click', function (e) {
+        if (!open || panel[open].classList.contains('is-sheet')) return;
+        if (panel[open].contains(e.target) || e.target.closest('.rr-trigger')) return;
+        closePanel(!e.target.closest('a[href], button, input, select, textarea'));
+      }, true);
+      // Crossing between the sheet and drop-down layouts closes the panel.
+      sheetQuery.addEventListener('change', function () { closePanel(true); });
+      window.addEventListener('resize', function () {
+        fitResults();
+        if (open && !panel[open].classList.contains('is-sheet')) place(open);
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitResults);
+
       // Empty-state alternatives: set one filter, keep the other.
       alts.addEventListener('click', function (e) {
         const b = e.target.closest ? e.target.closest('.rr-alt') : null;

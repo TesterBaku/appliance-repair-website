@@ -2733,152 +2733,540 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
   }
 });
 
-// The summary bar ("Showing N of M ...") sticks under the nav only while the gallery is on screen (it and the gallery share a wrapper), and a
-// chip tap leaves the line and the top of the first card in view. The big chip block no longer sticks.
-test.describe('Recent repairs gallery: sticky summary bar and visible result line', () => {
-  test('desktop: the sticky summary bar does not overlap the closing CTA heading, and the chip block scrolls away', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    expect(await page.locator('.filters-bar').evaluate(el => getComputedStyle(el).position), 'the chip block is static').toBe('static');
-    await page.locator('.rr-cta h2').evaluate(el => el.scrollIntoView({ block: 'start' }));
-    const bar = await page.locator('#rr-summary').boundingBox();
-    const h2 = await page.locator('.rr-cta h2').boundingBox();
-    expect(bar.y + bar.height, 'summary bar bottom is above the CTA heading').toBeLessThanOrEqual(h2.y);
+// The recent repairs filter is one line: "Filter:" and three buttons (Appliance, Brand, City), sticky under the 53px nav. Each button opens one
+// dialog of radios: a bottom sheet on a phone (width <= 768 or height <= 500), a non-modal drop-down otherwise. The results line is one
+// element: at the right end of the filter line from 1000px, in its own row below that (it scrolls away).
+const RR = '/pages/recent-repairs.html';
+const RR_GROUPS = ['appliance', 'brand', 'city'];
+const rrTrigger = (page, g) => page.locator('#rr-t-' + g);
+const rrPanel = (page, g) => page.locator('#rr-panel-' + g);
+const rrOpt = (page, g, v) => page.locator('#rr-panel-' + g + ' .chip[data-value="' + v + '"]');
+async function rrPick(page, g, v) {
+  await rrTrigger(page, g).click();
+  await rrOpt(page, g, v).click();
+  const done = rrPanel(page, g).locator('.rr-panel-show');
+  if (await done.isVisible()) await done.click();
+  await expect(rrPanel(page, g)).toBeHidden();
+}
+const rrLoad = async (page, w, h, query) => {
+  await page.setViewportSize({ width: w, height: h });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(RR + (query || ''));
+  await page.evaluate(() => document.fonts.ready);
+};
+const rrShown = (page) => page.locator('#gallery-grid .repair-card:not([hidden])');
+const rrTop = (loc) => loc.first().evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+
+test.describe('Recent repairs gallery: the one-line filter', () => {
+  test('phone 375x812: one filter line, and the first card starts at or above 260px', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await expect(page.locator('.rr-filter')).toHaveCount(1);
+    const boxes = [];
+    for (const g of RR_GROUPS) {
+      const b = await rrTrigger(page, g).boundingBox();
+      expect(b.height, g + ' trigger height').toBeGreaterThanOrEqual(44);
+      await expect(rrTrigger(page, g)).toHaveAttribute('aria-haspopup', 'dialog');
+      await expect(rrTrigger(page, g)).toHaveAttribute('aria-expanded', 'false');
+      await expect(rrTrigger(page, g)).toHaveAttribute('aria-controls', 'rr-panel-' + g);
+      boxes.push(b);
+    }
+    expect(new Set(boxes.map(b => Math.round(b.y))).size, 'one line').toBe(1);
+    await expect(page.locator('.rr-filter-label')).toBeVisible();
+    expect((await page.locator('.rr-filter').boundingBox()).height).toBeLessThanOrEqual(61);
+    expect(await rrTop(page.locator('#gallery-grid .repair-card'))).toBeLessThanOrEqual(260);
+    await expect(page.locator('#filter-result-status')).toHaveCount(1);
+    await expect(page.locator('#rr-clear')).toHaveCount(1);
   });
 
-  test('phone: tapping a brand chip leaves a visible line that matches the cards, with the first card in view above the phone bar', async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
-    const shown = await page.locator('#gallery-grid .repair-card:not([hidden])').count();
-    expect(shown).toBeGreaterThan(1);
-    const count = page.locator('#filter-result-status');
-    await expect(count).toHaveText('Showing ' + shown + ' of ' + shown + ' Frigidaire repairs');
-    await page.waitForTimeout(150);
-    const box = await count.boundingBox();
-    expect(box.height, 'the line is readable, not a 1px screen-reader box').toBeGreaterThanOrEqual(14);
-    const sticky = (await page.locator('.sticky-mobile-bar').boundingBox()).y;
-    expect(box.y, 'line top inside the viewport').toBeGreaterThanOrEqual(0);
-    expect(box.y + box.height, 'line bottom above the sticky phone bar').toBeLessThanOrEqual(sticky);
-    const first = await page.locator('#gallery-grid .repair-card:not([hidden])').first().boundingBox();
-    expect(first.y, 'first card top below the summary bar').toBeGreaterThanOrEqual(box.y + box.height);
-    expect(first.y + 120, 'top of the first card in view above the phone bar').toBeLessThanOrEqual(sticky);
+  for (const query of ['?appliance=refrigerator&brand=sub-zero&city=newport-beach', '?appliance=refrigerator&brand=kitchenaid&city=rancho-santa-margarita', '?appliance=dishwasher&brand=frigidaire&city=newport-beach,corona-del-mar']) {
+    test('320px: no page or row overflow and every button stays usable with ' + query, async ({ page }) => {
+      await rrLoad(page, 320, 700, query);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      const row = await page.locator('.rr-filter-in').evaluate(el => ({ sw: el.scrollWidth, cw: el.clientWidth }));
+      expect(row.sw, 'row overflow').toBeLessThanOrEqual(row.cw);
+      for (const g of RR_GROUPS) {
+        const b = await rrTrigger(page, g).boundingBox();
+        expect(b.width, g + ' width').toBeGreaterThanOrEqual(44);
+        expect(b.x + b.width, g + ' right edge').toBeLessThanOrEqual(320);
+        if (g !== 'city') expect(await rrTrigger(page, g).locator('.rr-trigger-text').evaluate(el => el.scrollWidth - el.clientWidth), g + ' is not cut').toBeLessThanOrEqual(0);
+      }
+      await expect(page.locator('.rr-filter-label'), 'the label goes once something is chosen').toBeHidden();
+    });
+  }
+
+  test('a chosen button shows the value, keeps "Group: value" as its name, and is tinted', async ({ page }) => {
+    for (const [w, h, text] of [[375, 812, 'LG'], [1280, 900, 'Brand: LG']]) {
+      await rrLoad(page, w, h);
+      await expect(rrTrigger(page, 'brand')).toHaveText('Brand', { useInnerText: true });
+      const plain = await rrTrigger(page, 'brand').evaluate(el => getComputedStyle(el).backgroundColor);
+      await rrPick(page, 'brand', 'lg');
+      await expect(rrTrigger(page, 'brand')).toHaveText(text, { useInnerText: true });
+      await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: LG');
+      await expect(rrTrigger(page, 'brand')).not.toHaveCSS('background-color', plain);
+    }
   });
+
+  for (const w of [1280, 1440]) {
+    test('desktop ' + w + ': the filter line shares the first card\'s left edge and holds the results line', async ({ page }) => {
+      await rrLoad(page, w, 900);
+      const card = await page.locator('#gallery-grid .repair-card').first().boundingBox();
+      const label = await page.locator('.rr-filter-label').boundingBox();
+      expect(Math.abs(label.x - card.x)).toBeLessThanOrEqual(1);
+      const bar = await page.locator('.rr-filter').boundingBox();
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y).toBeGreaterThanOrEqual(bar.y);
+      expect(line.y + line.height).toBeLessThanOrEqual(bar.y + bar.height);
+      expect(line.x + line.width).toBeLessThanOrEqual(card.x + 1052 + 1);
+      expect(Math.round(bar.height)).toBe(68);
+    });
+  }
+
+  test('desktop 1000: with three long values the results line never runs into the buttons', async ({ page }) => {
+    await rrLoad(page, 1000, 800, '?appliance=refrigerator&brand=sub-zero&city=newport-beach,corona-del-mar');
+    const city = await rrTrigger(page, 'city').boundingBox();
+    const bar = await page.locator('.rr-filter').boundingBox();
+    for (const sel of ['#filter-result-status', '#rr-clear']) {
+      const b = await page.locator(sel).boundingBox();
+      expect(b.x, sel).toBeGreaterThanOrEqual(city.x + city.width);
+      expect(b.y, sel).toBeGreaterThanOrEqual(bar.y - 1);
+      expect(b.y + b.height, sel).toBeLessThanOrEqual(bar.y + bar.height + 1);
+    }
+  });
+
+  for (const [w, h, barH] of [[375, 812, 60], [320, 700, 60], [1280, 900, 68]]) {
+    test(w + 'x' + h + ': the filter line sticks under the nav while the gallery is on screen and never covers the closing CTA', async ({ page }) => {
+      await rrLoad(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 5000));
+      const b = await page.locator('.rr-filter').boundingBox();
+      expect(Math.round(b.y)).toBe(53);
+      expect(Math.round(b.height)).toBe(barH);
+      for (const g of RR_GROUPS) await expect(rrTrigger(page, g)).toBeInViewport();
+      const results = await page.locator('#filter-result-status').boundingBox();
+      if (w >= 1000) expect(results.y + results.height, 'results stay on the line').toBeLessThanOrEqual(b.y + b.height);
+      else expect(results.y, 'the results row scrolls away').toBeLessThan(0);
+      await page.locator('.rr-cta h2').evaluate(el => el.scrollIntoView({ block: 'start' }));
+      const h2 = await page.locator('.rr-cta h2').boundingBox();
+      for (const sel of ['.rr-filter', '#filter-result-status']) {
+        const c = await page.locator(sel).boundingBox();
+        expect(c.y + c.height, sel + ' is above the CTA heading').toBeLessThanOrEqual(h2.y);
+      }
+    });
+  }
+
+  test('phone: the sheet opens modal, keeps the page still, updates behind, and Show returns focus to the button', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await rrTrigger(page, 'brand').click();
+    const sheet = rrPanel(page, 'brand');
+    await expect(sheet).toBeVisible();
+    await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'true');
+    expect(await sheet.evaluate(el => el.matches(':modal'))).toBe(true);
+    const box = await sheet.boundingBox();
+    expect(box.height).toBeLessThanOrEqual(812 * 0.85 + 1);
+    expect(Math.round(box.y + box.height), 'at the bottom').toBe(812);
+    expect(box.width).toBe(375);
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+    await page.mouse.move(187, 40);
+    await page.mouse.wheel(0, 800);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => scrollY), 'the page behind does not scroll').toBe(0);
+    for (const el of await sheet.locator('button:visible').all()) expect((await el.boundingBox()).height, 'tap target in the sheet').toBeGreaterThanOrEqual(44);
+    await expect(sheet.locator('.rr-panel-title')).toHaveText('Brand');
+    await expect(sheet.locator('.rr-panel-clear'), 'nothing to clear yet').toBeHidden();
+    await expect(sheet.locator('.rr-panel-show')).toHaveText('Show 157 repairs');
+    const n = await page.locator('#gallery-grid .repair-card[data-brand="lg"]').count();
+    await rrOpt(page, 'brand', 'lg').click();
+    await expect(sheet, 'a tap leaves the sheet open').toBeVisible();
+    expect(await rrShown(page).count()).toBe(n);
+    await expect(sheet.locator('.rr-panel-show')).toHaveText('Show ' + n + ' repairs');
+    await expect(sheet.locator('.rr-panel-clear')).toBeVisible();
+    for (const el of await sheet.locator('button:visible').all()) expect((await el.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await sheet.locator('.rr-panel-show').click();
+    await expect(sheet).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).toBeFocused();
+    await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+  });
+
+  test('phone: close button, Escape and a backdrop tap each close the sheet and return focus; the group Clear stays in the sheet', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    const sheet = rrPanel(page, 'appliance');
+    for (const close of [() => sheet.locator('.rr-panel-x').click(), () => page.keyboard.press('Escape'), () => page.mouse.click(187, 30)]) {
+      await rrTrigger(page, 'appliance').click();
+      await expect(sheet).toBeVisible();
+      await close();
+      await expect(sheet).toBeHidden();
+      await expect(rrTrigger(page, 'appliance')).toBeFocused();
+    }
+    await rrTrigger(page, 'appliance').click();
+    await rrOpt(page, 'appliance', 'washer').click();
+    await sheet.locator('.rr-panel-clear').click();
+    await expect(sheet).toBeVisible();
+    await expect(rrOpt(page, 'appliance', 'all')).toHaveAttribute('aria-checked', 'true');
+    await expect(rrOpt(page, 'appliance', 'all')).toBeFocused();
+    expect(await rrShown(page).count()).toBe(157);
+  });
+
+  test('phone: the City sheet is two columns and scrolls inside itself, on a landscape phone too', async ({ page }) => {
+    for (const [w, h] of [[375, 812], [844, 390]]) {
+      await rrLoad(page, w, h);
+      await rrTrigger(page, 'city').click();
+      const sheet = rrPanel(page, 'city');
+      expect(await sheet.evaluate(el => el.matches(':modal')), w + 'x' + h + ' is a sheet').toBe(true);
+      const xs = await sheet.locator('.chip:visible').evaluateAll(els => [...new Set(els.map(e => Math.round(e.getBoundingClientRect().x)))]);
+      expect(xs, 'two columns').toHaveLength(2);
+      const sc = await sheet.locator('.rr-options').evaluate(el => ({ sh: el.scrollHeight, ch: el.clientHeight }));
+      expect(sc.sh).toBeGreaterThan(sc.ch);
+      const done = await sheet.locator('.rr-panel-show').boundingBox();
+      expect(done.y + done.height, 'the footer stays on screen').toBeLessThanOrEqual(h);
+      await page.keyboard.press('Escape');
+    }
+  });
+
+  test('desktop: a click applies and closes; Escape, a second click, an outside click and another group close', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const brand = rrPanel(page, 'brand');
+    await rrTrigger(page, 'brand').click();
+    await expect(brand).toBeVisible();
+    expect(await brand.evaluate(el => el.matches(':modal'))).toBe(false);
+    await expect(rrOpt(page, 'brand', 'all')).toBeFocused();
+    await rrOpt(page, 'brand', 'lg').click();
+    await expect(brand).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).toBeFocused();
+    await expect(page.locator('#filter-result-status')).toContainText('LG repairs');
+    for (const close of [() => page.keyboard.press('Escape'), () => rrTrigger(page, 'brand').click(), () => page.mouse.click(40, 250), () => page.keyboard.press('Enter'), () => page.keyboard.press('Space'), () => page.keyboard.press('Tab'), () => page.keyboard.press('Shift+Tab')]) {
+      await rrTrigger(page, 'brand').click();
+      await expect(brand).toBeVisible();
+      await close();
+      await expect(brand).toBeHidden();
+      await expect(rrTrigger(page, 'brand')).toBeFocused();
+      await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'false');
+    }
+    await rrTrigger(page, 'brand').click();
+    await rrTrigger(page, 'city').click();
+    await expect(brand).toBeHidden();
+    await expect(rrPanel(page, 'city')).toBeVisible();
+    await expect(page.locator('.rr-panel[open]')).toHaveCount(1);
+    // An outside click on another control keeps the focus there.
+    await rrTrigger(page, 'city').click();
+    await rrTrigger(page, 'brand').click();
+    await page.locator('.nav a.logo').evaluate(a => a.addEventListener('click', e => e.preventDefault()));
+    await page.locator('.nav a.logo').click();
+    await expect(brand).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).not.toBeFocused();
+  });
+
+  test('desktop: each group is a radio group with one Tab stop; arrows, Home and End apply and keep the panel open', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    for (const g of RR_GROUPS) {
+      await rrTrigger(page, g).click();
+      const group = rrPanel(page, g).locator('[role="radiogroup"]');
+      await expect(group).toHaveCount(1);
+      expect(await group.getAttribute('aria-labelledby')).toBeTruthy();
+      expect(await group.locator('[role="radio"]').count()).toBe(await group.locator('.chip').count());
+      expect(await group.locator('.chip[tabindex="0"]').count(), 'one Tab stop').toBe(1);
+      const opts = group.locator('.chip:visible');
+      await page.keyboard.press('ArrowRight');
+      await expect(rrPanel(page, g)).toBeVisible();
+      await expect(opts.nth(1)).toBeFocused();
+      await expect(opts.nth(1)).toHaveAttribute('aria-checked', 'true');
+      expect(page.url()).toContain(g + '=' + await opts.nth(1).getAttribute('data-value'));
+      await page.keyboard.press('ArrowLeft');
+      await expect(opts.first()).toHaveAttribute('aria-checked', 'true');
+      await page.keyboard.press('End');
+      await expect(opts.last()).toBeFocused();
+      await expect(opts.last()).toHaveAttribute('aria-checked', 'true');
+      await page.keyboard.press('Home');
+      await expect(opts.first()).toHaveAttribute('aria-checked', 'true');
+      await page.keyboard.press('Escape');
+      await expect(rrPanel(page, g)).toBeHidden();
+    }
+    expect(await page.locator('.chip[aria-pressed], .chip[aria-disabled]').count()).toBe(0);
+  });
+
+  for (const [w, h, cols] of [[1280, 900, [2, 4, 5]], [1024, 600, [2, 4, 5]], [800, 900, [2, 4, 4]]]) {
+    test('desktop ' + w + 'x' + h + ': each panel sits under its button, inside the container and the screen, in ' + cols.join('/') + ' columns', async ({ page }) => {
+      await rrLoad(page, w, h);
+      const card = await page.locator('#gallery-grid .repair-card').first().boundingBox();
+      const right = w - card.x;
+      for (let i = 0; i < 3; i++) {
+        const g = RR_GROUPS[i];
+        await rrTrigger(page, g).click();
+        const p = await rrPanel(page, g).boundingBox();
+        const t = await rrTrigger(page, g).boundingBox();
+        expect(p.y, g + ' is under its button').toBeGreaterThanOrEqual(t.y + t.height);
+        expect(p.x, g).toBeGreaterThanOrEqual(card.x - 1);
+        expect(p.x + p.width, g).toBeLessThanOrEqual(Math.max(right, card.x + 1052) + 1);
+        expect(p.y + p.height, g + ' fits the screen').toBeLessThanOrEqual(h);
+        const xs = await rrPanel(page, g).locator('.chip:visible').evaluateAll(els => [...new Set(els.map(e => Math.round(e.getBoundingClientRect().x)))]);
+        expect(xs.length, g + ' columns').toBe(cols[i]);
+        await page.keyboard.press('Escape');
+      }
+    });
+  }
+
+  test('crossing the phone breakpoint while a panel is open closes it', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    await rrTrigger(page, 'brand').click();
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(rrPanel(page, 'brand')).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'false');
+    await rrTrigger(page, 'brand').click();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(rrPanel(page, 'brand')).toBeHidden();
+  });
+
+  for (const [w, h] of [[375, 812], [900, 900], [1280, 900]]) {
+    test(w + 'x' + h + ': after a choice from a stuck filter line the results line and first card sit just under it', async ({ page }) => {
+      await rrLoad(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 3000));
+      await rrPick(page, 'brand', 'lg');
+      const bar = await page.locator('.rr-filter').boundingBox();
+      const first = await rrShown(page).first().boundingBox();
+      expect(Math.round(bar.y)).toBe(53);
+      expect(first.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(first.y, 'just under it').toBeLessThanOrEqual(bar.y + bar.height + 80);
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y).toBeGreaterThanOrEqual(53);
+      expect(line.y + line.height).toBeLessThanOrEqual(first.y);
+    });
+  }
+
+  test('a choice made at the top of the page does not scroll it', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await rrPick(page, 'brand', 'lg');
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+
+  test('every visible option has the right count for the other two choices, and none is 0', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const check = () => page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
+      const has = (c, g, v) => v === 'all' || (g === 'appliance' ? c.dataset.appliance.split(/\s+/).includes(v) : g === 'brand' ? c.dataset.brand === v : v.split(',').includes(c.dataset.city));
+      const sel = {};
+      for (const g of ['appliance', 'brand', 'city']) sel[g] = document.querySelector('#rr-panel-' + g + ' .chip[aria-checked="true"]').dataset.value;
+      const bad = [];
+      let visible = 0;
+      for (const g of ['appliance', 'brand', 'city']) {
+        const others = cards.filter(c => Object.keys(sel).every(k => k === g || has(c, k, sel[k])));
+        for (const chip of document.querySelectorAll('#rr-panel-' + g + ' .chip')) {
+          const v = chip.dataset.value, n = others.filter(c => has(c, g, v)).length;
+          if (chip.hidden) { if (n) bad.push(g + ' ' + v + ' hidden but has ' + n); continue; }
+          visible++;
+          if (+chip.querySelector('.chip-count').textContent !== n || !n) bad.push(g + ' ' + v + ' shows ' + chip.querySelector('.chip-count').textContent + ' real ' + n);
+        }
+      }
+      return { bad, visible };
+    });
+    expect((await check()).bad).toEqual([]);
+    await expect(rrOpt(page, 'brand', 'wolf')).toHaveAttribute('aria-label', 'Wolf, 6 repairs');
+    await expect(rrOpt(page, 'brand', 'arctic-air')).toHaveAttribute('aria-label', 'Arctic Air, 1 repair');
+    const before = (await check()).visible;
+    await rrPick(page, 'brand', 'wolf');
+    const wolf = await check();
+    expect(wolf.bad).toEqual([]);
+    expect(wolf.visible, 'options with no match are gone').toBeLessThan(before);
+    await rrPick(page, 'appliance', 'range');
+    await rrPick(page, 'city', await page.locator('#rr-panel-city .chip:not([hidden]):not([data-value="all"])').first().getAttribute('data-value'));
+    expect((await check()).bad).toEqual([]);
+  });
+
+  test('City options are the distinct data-city values, named from the card pills, alphabetical, "All cities" first', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const want = await page.evaluate(() => {
+      const m = new Map();
+      document.querySelectorAll('#gallery-grid .repair-card[data-city]').forEach(c => m.set(c.dataset.city, c.querySelector('.card-pill').textContent.trim().replace(/, CA$/, '')));
+      return [...m].sort((a, b) => a[1].localeCompare(b[1]));
+    });
+    const got = await page.locator('#rr-panel-city .chip').evaluateAll(els => els.map(c => [c.dataset.value, c.querySelector('.chip-label').textContent]));
+    expect(got[0]).toEqual(['all', 'All cities']);
+    expect(got.slice(1)).toEqual(want);
+    expect(want.length).toBeGreaterThan(30);
+  });
+
+  test('three filters combine, the results line names them, the URL holds them, and Clear resets all three', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const line = page.locator('#filter-result-status');
+    await rrPick(page, 'brand', 'lg');
+    await rrPick(page, 'city', 'huntington-beach');
+    const n = await page.locator('#gallery-grid .repair-card[data-brand="lg"][data-city="huntington-beach"]').count();
+    await expect(line).toHaveText('Showing ' + n + ' LG repairs in Huntington Beach');
+    await rrPick(page, 'appliance', 'washer');
+    const m = await page.locator('#gallery-grid .repair-card[data-brand="lg"][data-city="huntington-beach"][data-appliance~="washer"]').count();
+    expect(await rrShown(page).count()).toBe(m);
+    await expect(line).toHaveText('Showing ' + m + ' LG washer ' + (m === 1 ? 'repair' : 'repairs') + ' in Huntington Beach');
+    for (const part of ['appliance=washer', 'brand=lg', 'city=huntington-beach']) expect(page.url()).toContain(part);
+    await page.reload();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: Huntington Beach');
+    await expect(rrOpt(page, 'appliance', 'washer')).toHaveAttribute('aria-checked', 'true');
+    await page.locator('#rr-clear').click();
+    await expect(line).toHaveText('Showing 24 of 157 repairs');
+    await expect(page.locator('#rr-clear')).toBeHidden();
+    expect(page.url()).not.toMatch(/appliance=|brand=|city=/);
+    await expect(page.locator('.rr-panel .chip[aria-checked="true"][data-value="all"]')).toHaveCount(3);
+    await expect(rrTrigger(page, 'appliance')).toBeFocused();
+    expect(await rrShown(page).count()).toBe(157);
+  });
+
+  // Links that are live on other pages today.
+  for (const [query, name, words] of [
+    ['?city=newport-beach,corona-del-mar', 'City: 2 cities', 'repairs in Newport Beach and Corona del Mar'],
+    ['?city=la-mirada', 'City: La Mirada', 'repairs in La Mirada'],
+    ['?city=irvine', 'City: Irvine', 'repairs in Irvine'],
+    ['?city=chino,chino-hills', 'City: 2 cities', 'repairs in Chino and Chino Hills'],
+    ['?brand=wolf', 'Brand: Wolf', 'Wolf repairs'],
+  ]) {
+    test('inbound link ' + query + ' filters the gallery and shows the choice', async ({ page }) => {
+      await rrLoad(page, 375, 812, query);
+      const params = new URLSearchParams(query);
+      const g = params.has('city') ? 'city' : 'brand';
+      const vals = params.get(g).split(',');
+      const want = await page.locator('#gallery-grid .repair-card').evaluateAll((els, a) => els.filter(c => a.vals.includes(c.dataset[a.g])).length, { g, vals });
+      expect(want).toBeGreaterThan(0);
+      expect(await rrShown(page).count()).toBe(want);
+      await expect(rrTrigger(page, g)).toHaveAccessibleName(name);
+      await expect(page.locator('#filter-result-status')).toContainText(words);
+    });
+  }
+
+  test('a multi-city link is one extra checked option at the top; picking another city replaces it', async ({ page }) => {
+    await rrLoad(page, 1280, 900, '?city=newport-beach,corona-del-mar');
+    await rrTrigger(page, 'city').click();
+    const first = rrPanel(page, 'city').locator('.chip').first();
+    await expect(first).toHaveAttribute('aria-checked', 'true');
+    await expect(first.locator('.chip-label')).toHaveText('Newport Beach, Corona del Mar');
+    await expect(first).toBeFocused();
+    expect(+(await first.locator('.chip-count').textContent())).toBe(await rrShown(page).count());
+    await first.click();
+    expect(page.url()).toContain('newport-beach');
+    expect(page.url()).toContain('corona-del-mar');
+    await rrPick(page, 'city', 'irvine');
+    expect(page.url()).toContain('city=irvine');
+    await expect(rrPanel(page, 'city').locator('.chip[data-value*=","]')).toHaveCount(0);
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: Irvine');
+  });
+
+  test('back and forward restore all three filters', async ({ page }) => {
+    await rrLoad(page, 1280, 900, '?brand=wolf');
+    const line = page.locator('#filter-result-status');
+    await expect(line).toHaveText('Showing 6 Wolf repairs');
+    await page.evaluate(() => { history.pushState(null, '', '?x=1'); });
+    // A city that has a Wolf repair, taken from the cards.
+    const town = await page.locator('#gallery-grid .repair-card[data-brand="wolf"][data-city]').first().evaluate(c => ({ slug: c.dataset.city, name: c.querySelector('.card-pill').textContent.trim().replace(/, CA$/, '') }));
+    await rrPick(page, 'city', town.slug);
+    await expect(line).toContainText('in ' + town.name);
+    expect(page.url()).toContain('x=1');
+    await page.goBack();
+    await expect(line).toHaveText('Showing 6 Wolf repairs');
+    await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: Wolf');
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
+    await page.goForward();
+    await expect(line).toContainText('in ' + town.name);
+    await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: Wolf');
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: ' + town.name);
+  });
+
+  test('without JavaScript there is no filter line and every card shows', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+    const page = await ctx.newPage();
+    await page.goto(RR);
+    await expect(page.locator('.rr-filter')).toBeHidden();
+    await expect(page.locator('#filter-result-status')).toBeHidden();
+    await expect(page.locator('#gallery-grid .repair-card').nth(156)).toBeVisible();
+    await ctx.close();
+  });
+
+  for (const [w, h] of [[375, 812], [1280, 900]]) {
+    test('axe: no serious or critical violation with each panel open and a choice made at ' + w + 'x' + h, async ({ page }) => {
+      test.setTimeout(90000);
+      await rrLoad(page, w, h, '?brand=lg');
+      for (const g of RR_GROUPS) {
+        await rrTrigger(page, g).click();
+        const r = await new AxeBuilder({ page }).analyze();
+        expect(r.violations.filter(v => AXE_FAIL_IMPACTS.has(v.impact)).map(v => v.id + ' ' + v.nodes[0].target), g).toEqual([]);
+        await page.keyboard.press('Escape');
+      }
+    });
+  }
 });
 
-// On a window under 500px tall (a landscape phone) the 235px-plus filter bar would cover most of the screen, so it scrolls
-// with the page, as on a phone, and the scroll targets clear only the nav.
+// On a window under 500px tall (a landscape phone) the panels are sheets, and scroll targets clear the nav and the filter line.
 test.describe('Recent repairs gallery: short windows', () => {
   for (const [w, h] of [[844, 390], [740, 360]]) {
-    test(w + 'x' + h + ': a deep link and the result line land just below the nav and the 56px summary bar', async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/pages/recent-repairs.html#job-washer-frigidaire-door-huntington-beach');
-      await page.evaluate(() => document.fonts.ready);
+    test(w + 'x' + h + ': a deep link lands below the filter line, and so does the first card after a choice', async ({ page }) => {
+      await rrLoad(page, w, h, '#job-washer-frigidaire-door-huntington-beach');
       await page.waitForTimeout(600);
-      const nav = await page.locator('.nav').boundingBox();
+      const bar = await page.locator('.rr-filter').boundingBox();
       const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
-      expect(card.y, 'card top below the nav and the summary bar').toBeGreaterThanOrEqual(nav.y + nav.height + 56);
-      expect(card.y, 'card top near the top of the screen').toBeLessThan(160);
-      await page.goto('/pages/recent-repairs.html');
+      expect(card.y, 'card top below the nav and the filter line').toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(card.y, 'card top near the top of the screen').toBeLessThan(170);
+      await page.goto(RR);
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => window.scrollTo(0, 1500));
-      await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').evaluate(c => c.click());
+      await rrPick(page, 'brand', 'frigidaire');
       await expect(page.locator('#filter-result-status')).toContainText('Frigidaire repairs');
-      await page.waitForTimeout(300);
-      const count = await page.locator('#filter-result-status').boundingBox();
-      expect(count.y).toBeGreaterThanOrEqual(nav.y + nav.height);
-      expect(count.y + count.height).toBeLessThanOrEqual(h);
-      expect(count.y, 'line sits just under the nav').toBeLessThan(120);
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y).toBeGreaterThanOrEqual(53);
+      expect(line.y + line.height).toBeLessThanOrEqual(h);
+      const first = await rrShown(page).first().boundingBox();
+      expect(first.y).toBeGreaterThanOrEqual((await page.locator('.rr-filter').boundingBox()).y + 60);
     });
   }
 });
 
-// Scroll targets must clear the 53px nav and the 56px summary bar.
-test.describe('Recent repairs gallery: scroll targets clear the sticky summary bar', () => {
-  for (const width of [900, 1150, 1440]) {
-    test('desktop ' + width + ': a chip tap after scrolling leaves the first card below the summary bar', async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/pages/recent-repairs.html');
-      await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(() => window.scrollTo(0, 1500));
-      await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click({ force: true });
-      await expect(page.locator('#filter-result-status')).toContainText('Frigidaire repairs');
-      await page.waitForTimeout(150);
-      const bar = await page.locator('#rr-summary').boundingBox();
-      const first = await page.locator('#gallery-grid .repair-card:not([hidden])').first().boundingBox();
-      expect(first.y, 'first card top is at or below the summary bar bottom').toBeGreaterThanOrEqual(bar.y + bar.height);
-      expect(first.y + 120, 'first card top is inside the viewport').toBeLessThanOrEqual(900);
-    });
-  }
-
+// Scroll targets must clear the 53px nav and the filter line.
+test.describe('Recent repairs gallery: scroll targets clear the sticky filter line', () => {
   // The font swap changes the hero height after the browser's own hash scroll; a font that arrives a little late
   // (delayed here, so the order is deterministic) must still end with the card clear.
-  test('desktop 1280: a #job- deep link ends with the card top below the summary bar when the font arrives late', async ({ page }) => {
+  test('desktop 1280: a #job- deep link ends with the card top below the filter line when the font arrives late', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.route('**/*.woff2', async route => { await new Promise(r => setTimeout(r, 150)); await route.continue(); });
-    await page.goto('/pages/recent-repairs.html#job-washer-frigidaire-door-huntington-beach');
+    await page.goto(RR + '#job-washer-frigidaire-door-huntington-beach');
     await page.evaluate(() => document.fonts.ready);
     await expect.poll(async () => {
-      const bar = await page.locator('#rr-summary').boundingBox();
+      const bar = await page.locator('.rr-filter').boundingBox();
       const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
       return card.y - (bar.y + bar.height);
-    }, { message: 'card top minus summary bar bottom', timeout: 5000 }).toBeGreaterThanOrEqual(0);
+    }, { message: 'card top minus filter line bottom', timeout: 5000 }).toBeGreaterThanOrEqual(0);
     await page.waitForTimeout(500);
-    const bar = await page.locator('#rr-summary').boundingBox();
+    const bar = await page.locator('.rr-filter').boundingBox();
     const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
     expect(card.y, 'still clear after settling').toBeGreaterThanOrEqual(bar.y + bar.height);
   });
 
   // A same-document hash change after load: the card may be past the first page, so it is revealed and then scrolled to.
-  for (const [w, h] of [[320, 700], [844, 390]]) {
-    test('a hash change after load reveals card 44 and scrolls it clear of the nav and summary bar at ' + w + 'x' + h, async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/pages/recent-repairs.html');
-      await page.evaluate(() => document.fonts.ready);
+  for (const [w, h, min] of [[320, 700, 113], [844, 390, 121]]) {
+    test('a hash change after load reveals card 44 and scrolls it clear of the nav and filter line at ' + w + 'x' + h, async ({ page }) => {
+      await rrLoad(page, w, h);
       const id = 'job-refrigerator-kitchenaid-control-board-palm-springs';
       expect(await page.evaluate(id => [...document.querySelectorAll('#gallery-grid .repair-card')].findIndex(c => c.id === id), id), 'the card is past the first page').toBeGreaterThan(24);
       expect(await page.evaluate(() => scrollY)).toBe(0);
       await page.evaluate(id => { location.hash = '#' + id; }, id);
       const card = page.locator('#' + id);
       await expect(card).toBeVisible();
-      await expect.poll(async () => Math.round((await card.boundingBox()).y), { timeout: 5000 }).toBeGreaterThanOrEqual(109);
+      await expect.poll(async () => Math.round((await card.boundingBox()).y), { timeout: 5000 }).toBeGreaterThanOrEqual(min);
       await page.waitForTimeout(400);
       const y = (await card.boundingBox()).y;
-      expect(y, 'card top clears the nav (53) and the summary bar (56)').toBeGreaterThanOrEqual(109);
-      expect(y, 'and is near the top').toBeLessThan(160);
+      expect(y, 'card top clears the nav and the filter line').toBeGreaterThanOrEqual(min);
+      expect(y, 'and is near the top').toBeLessThan(170);
       expect(await page.evaluate(() => scrollY)).toBeGreaterThan(500);
     });
   }
 });
 
 test.describe('Recent repairs gallery: ?city= filter', () => {
-  test('city set narrows the gallery and Show all cities restores it', async ({ page }) => {
+  test('city set narrows the gallery and Clear restores it', async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto('/pages/recent-repairs.html?city=newport-beach,corona-del-mar');
     const cards = page.locator('#gallery-grid .repair-card');
     const shown = await cards.evaluateAll(els => els.filter(e => !e.hidden).map(e => e.dataset.city));
     expect(shown.length).toBeGreaterThan(0);
     expect(shown.every(c => c === 'newport-beach' || c === 'corona-del-mar')).toBe(true);
-    const status = page.locator('#city-status');
-    await expect(status).toBeVisible();
-    await expect(status).toContainText('Newport Beach and Corona del Mar');
-    await expect(status).toContainText(shown.length + ' repairs in');
-    // The line must sit above the filter bar so a phone visitor sees it first.
-    const statusTop = (await status.boundingBox()).y;
-    const barTop = (await page.locator('.filters-bar').boundingBox()).y;
-    expect(statusTop).toBeLessThan(barTop);
+    await expect(page.locator('#filter-result-status')).toHaveText((shown.length > 24 ? 'Showing 24 of ' : 'Showing ') + shown.length + ' repairs in Newport Beach and Corona del Mar');
 
-    await page.locator('#city-clear').click();
+    await page.locator('#rr-clear').click();
     expect(await cards.evaluateAll(els => els.filter(e => e.hidden).length)).toBe(0);
-    await expect(status).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
     expect(page.url()).not.toContain('city=');
   });
 
@@ -2886,7 +3274,7 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
   // `needSiteWide`, the pair must also have at least one card site-wide.
   const findEmptyPair = (page, cities, needSiteWide) => page.evaluate(({ cities, needSiteWide }) => {
     const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
-    const vals = (g) => [...document.querySelectorAll('.filters-bar .chip[data-filter="' + g + '"]')].map(c => c.dataset.value).filter(v => v !== 'all');
+    const vals = (g) => [...document.querySelectorAll('.rr-panel .chip[data-filter="' + g + '"]')].map(c => c.dataset.value).filter(v => v !== 'all');
     const has = (a, b, pool) => pool.some(c => (c.dataset.appliance || '').split(/\s+/).includes(a) && c.dataset.brand === b);
     const scoped = cities ? cards.filter(c => cities.includes(c.dataset.city)) : cards;
     for (const a of vals('appliance')) for (const b of vals('brand')) {
@@ -2894,20 +3282,20 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     }
     return null;
   }, { cities, needSiteWide });
-  // A chip with no match is dimmed and does nothing, so an empty pair is reached the way a shared link reaches it: through the URL.
+  // An option with no match is not offered, so an empty pair is reached the way a shared link reaches it: through the URL.
   const pickPair = async (page, pair, cities) => {
     await page.goto('/pages/recent-repairs.html?' + (cities ? 'city=' + cities.join(',') + '&' : '') + 'appliance=' + pair.a + '&brand=' + pair.b);
     await page.evaluate(() => document.fonts.ready);
-    // A load from a link shows the chips first; scroll the empty state in the way the page does after a tap (its scroll margin clears the bars).
+    // A load from a link shows the filter line first; scroll the empty state in the way the page does after a tap (its scroll margin clears the bars).
     await page.locator('#gallery-empty').evaluate(el => el.scrollIntoView({ block: 'nearest' }));
   };
   const NB = ['newport-beach', 'corona-del-mar'];
   // On a phone the empty state must end up fully on screen and clear of the sticky bar.
-  // After a reset, focus lands on the first appliance chip, which must not sit under the fixed nav.
+  // After a reset, focus lands on the Appliance button, which must not sit under the fixed nav or the phone bar.
   const expectFocusedChipClear = async (page) => {
     const info = await page.evaluate(() => {
       const a = document.activeElement, r = a.getBoundingClientRect();
-      return { isFirstChip: a === document.querySelector('.filters-bar .chip'), top: r.top, bottom: r.bottom,
+      return { isFirstChip: a === document.getElementById('rr-t-appliance'), top: r.top, bottom: r.bottom,
         navBottom: document.querySelector('.nav').getBoundingClientRect().bottom,
         stickyTop: document.querySelector('.sticky-mobile-bar').getBoundingClientRect().top };
     });
@@ -2933,7 +3321,7 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     expect(pair, 'no appliance+brand pair is empty in these cities but present site-wide').not.toBeNull();
     const cards = page.locator('#gallery-grid .repair-card');
     const cityCount = await cards.evaluateAll((els, c) => els.filter(e => c.includes(e.dataset.city)).length, NB);
-    const brandLabel = (await page.locator('.filters-bar .chip[data-filter="brand"][data-value="' + pair.b + '"] .chip-label').textContent()).trim();
+    const brandLabel = (await page.locator('#rr-panel-brand .chip[data-value="' + pair.b + '"] .chip-label').textContent()).trim();
     await pickPair(page, pair, NB);
     expect(await cards.evaluateAll(els => els.filter(e => !e.hidden).length)).toBe(0);
     const msg = page.locator('#gallery-empty-text');
@@ -2947,7 +3335,8 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await page.locator('#empty-clear-filters').click();
     await expectFocusedChipClear(page);
     expect(await cards.evaluateAll(els => els.filter(e => !e.hidden).length)).toBe(cityCount);
-    await expect(page.locator('.filters-bar .chip.active[data-value="all"]')).toHaveCount(2);
+    await expect(page.locator('.rr-panel .chip[aria-checked="true"][data-value="all"]')).toHaveCount(2);
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: 2 cities');
     await expect(page.locator('#gallery-empty')).toBeHidden();
   });
 
@@ -2960,7 +3349,7 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await pickPair(page, pair, NB);
     await page.locator('#empty-clear-cities').click();
     await expectFocusedChipClear(page);
-    await expect(page.locator('#city-status')).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
     expect(page.url()).not.toContain('city=');
     expect(await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.filter(e => !e.hidden).length)).toBeGreaterThan(0);
     await expect(page.locator('#gallery-empty')).toBeHidden();
@@ -2985,20 +3374,20 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await page.goto('/pages/recent-repairs.html?city=%3Cscript%3E,not-a-city');
     const cards = page.locator('#gallery-grid .repair-card');
     expect(await cards.evaluateAll(els => els.filter(e => e.hidden).length)).toBe(0);
-    await expect(page.locator('#city-status')).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
   });
 
   test('Object.prototype keys are ignored, valid slugs beside them still filter', async ({ page }) => {
     const cards = page.locator('#gallery-grid .repair-card');
     await page.goto('/pages/recent-repairs.html?city=constructor');
     expect(await cards.evaluateAll(els => els.filter(e => e.hidden).length)).toBe(0);
-    await expect(page.locator('#city-status')).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
 
     await page.goto('/pages/recent-repairs.html?city=constructor,newport-beach');
     const shown = await cards.evaluateAll(els => els.filter(e => !e.hidden).map(e => e.dataset.city));
     expect(shown.length).toBeGreaterThan(0);
     expect(shown.every(c => c === 'newport-beach')).toBe(true);
-    const text = await page.locator('#city-status-text').textContent();
+    const text = await page.locator('#filter-result-status').textContent();
     expect(text).toContain('Newport Beach');
     expect(text).not.toMatch(/Constructor|Corona/);
   });
@@ -3119,7 +3508,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="ge"]').click();
+    await rrPick(page, 'brand', 'ge');
     const visible = page.locator('#gallery-grid .repair-card:not([hidden])');
     const n = await visible.count();
     expect(n).toBeGreaterThan(2);
@@ -3234,34 +3623,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     });
   }
 
-  // ---- First screen, paging and Back to filters (owner rule 2026-11-20: every chip stays visible on a phone) ----
-  // Target: the first photo starts within about one screen (375x812: 860px; 320x700: 1000px). The 37 chips at the 44px minimum
-  // wrap to about thirteen rows, so below that a chip would have to be hidden, which the owner rule forbids.
-  for (const [w, h, max] of [[375, 812, 830], [320, 700, 1000]]) {
-    test('phone ' + w + 'x' + h + ': the first card starts at or above ' + max + 'px, all chips visible and 44px', async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await page.goto('/pages/recent-repairs.html');
-      await page.evaluate(() => document.fonts.ready);
-      const top = await page.locator('#gallery-grid .repair-card').first().evaluate(el => el.getBoundingClientRect().top + window.scrollY);
-      expect(top).toBeLessThanOrEqual(max);
-      const chips = await page.locator('.filters-bar .chip').evaluateAll(els => els.map(c => { const r = c.getBoundingClientRect(); return { h: r.height, w: r.width, right: r.right }; }));
-      expect(chips).toHaveLength(38);
-      for (const c of chips) { expect(c.h).toBeGreaterThanOrEqual(44); expect(c.w).toBeGreaterThan(0); expect(c.right).toBeLessThanOrEqual(w); }
-    });
-  }
-
-  test('phone: the Skip to photos link is visible, 44px tall, and moves focus to the first photo', async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    const skip = page.locator('#rr-skip');
-    await expect(skip).toBeVisible();
-    expect((await skip.boundingBox()).height).toBeGreaterThanOrEqual(44);
-    expect(await page.evaluate(() => { const s = document.getElementById('rr-skip'), c = document.querySelector('.filters-bar .chip'); return !!(s.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'before the chips').toBe(true);
-    await skip.click();
-    await expect(page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom')).toBeFocused();
-  });
-
+  // ---- Paging ----
   test('paging: 24 cards on load, Show more reveals 24 and updates the remaining count, a filter starts over at 24 of all matches', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
@@ -3279,15 +3641,15 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(more).toHaveText('Show 24 more of 109');
     await expect(page.locator('#gallery-grid .repair-card').nth(24).locator('button.card-zoom'), 'focus goes to the first new card').toBeFocused();
     // A brand with more than 24 matches: starts over at 24, the line reports all matches.
-    const best = await page.locator('.filters-bar .chip[data-filter="brand"]').evaluateAll(chips => chips.filter(c => c.dataset.value !== 'all').map(c => c.dataset.value));
+    const best = await page.locator('#rr-panel-brand .chip').evaluateAll(chips => chips.filter(c => c.dataset.value !== 'all').map(c => c.dataset.value));
     let pick = null, n = 0;
     for (const v of best) {
       const k = await page.locator('#gallery-grid .repair-card[data-brand="' + v + '"]').count();
       if (k > n) { n = k; pick = v; }
     }
     expect(n, 'some brand has more than 24 cards').toBeGreaterThan(24);
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="' + pick + '"]').click();
-    const pickLabel = (await page.locator('.filters-bar .chip[data-filter="brand"][data-value="' + pick + '"] .chip-label').textContent()).trim();
+    await rrPick(page, 'brand', pick);
+    const pickLabel = (await page.locator('#rr-panel-brand .chip[data-value="' + pick + '"] .chip-label').textContent()).trim();
     await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of ' + n + ' ' + pickLabel + ' repairs');
     expect(await shown()).toBe(24);
     await expect(more).toHaveText('Show ' + Math.min(24, n - 24) + ' more of ' + (n - 24));
@@ -3332,7 +3694,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(page.locator('#rr-more-btn')).toHaveText('Show 24 more of 109');
   });
 
-  // The floating "Back to filters" pill is gone: nothing floats over the card badges. The summary bar carries "Change filters" instead.
+  // The floating "Back to filters" pill is gone: nothing floats over the card badges. The sticky filter line is the way back.
   test('there is no floating Back to filters button at any width', async ({ page }) => {
     for (const vp of [MOBILE, { width: 320, height: 700 }, { width: 1280, height: 900 }, { width: 844, height: 390 }]) {
       await page.setViewportSize(vp);
@@ -3344,167 +3706,46 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     }
   });
 
-  for (const [w, h] of [[375, 812], [320, 700], [1280, 900]]) {
-    test(w + 'x' + h + ': the summary bar sticks under the nav, is 56px or less, shows Change filters only once the chips are gone, and Change filters returns to the first chip', async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/pages/recent-repairs.html');
-      await page.evaluate(() => document.fonts.ready);
-      const sum = page.locator('#rr-summary');
-      const change = page.locator('#rr-change');
-      await expect(change, 'chips in view: no Change filters').toBeHidden();
-      await page.evaluate(() => window.scrollTo(0, 5000));
-      await expect(change).toBeVisible();
-      const b = await sum.boundingBox();
-      expect(b.height).toBeLessThanOrEqual(56);
-      expect(Math.round(b.y), 'stuck right under the 53px nav').toBe(53);
-      expect((await change.boundingBox()).height).toBeGreaterThanOrEqual(44);
-      await change.click();
-      await expect(page.locator('.filters-bar .chip').first()).toBeFocused();
-      const bar = await page.locator('.filters-bar').boundingBox();
-      expect(bar.y).toBeGreaterThanOrEqual(0);
-      expect(bar.y).toBeLessThan(120);
-      await expect(change).toBeHidden();
-    });
-  }
-
-  test('a filtered summary bar names the filters, offers a 44px Clear filters, and Clear restores all repairs and the URL', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 700 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/pages/recent-repairs.html?appliance=range&brand=wolf');
-    await page.evaluate(() => document.fonts.ready);
+  test('a filtered results line names the filters, offers a 44px Clear, and Clear restores all repairs and the URL', async ({ page }) => {
+    await rrLoad(page, 320, 700, '?appliance=range&brand=wolf');
     const n = await page.locator('#gallery-grid .repair-card[data-brand="wolf"][data-appliance~="range"]').count();
     expect(n).toBeGreaterThan(0);
     const line = page.locator('#filter-result-status');
-    await expect(line).toHaveText('Showing ' + n + ' of ' + n + ' Wolf range repairs');
+    await expect(line).toHaveText('Showing ' + n + ' Wolf range repairs');
     const clear = page.locator('#rr-clear');
     await expect(clear).toBeVisible();
-    await page.evaluate(() => window.scrollTo(0, 400));
     const cb = await clear.boundingBox();
     expect(cb.height).toBeGreaterThanOrEqual(44);
-    const sb = await page.locator('#rr-summary').boundingBox();
-    expect(sb.height).toBeLessThanOrEqual(56);
-    expect(cb.x + cb.width, 'Clear filters inside the screen').toBeLessThanOrEqual(320);
+    expect(cb.x + cb.width, 'Clear inside the screen').toBeLessThanOrEqual(320);
     await clear.click();
     await expect(line).toHaveText('Showing 24 of 157 repairs');
     await expect(clear).toBeHidden();
     expect(page.url()).not.toMatch(/appliance=|brand=/);
-    await expect(page.locator('.filters-bar .chip.active')).toHaveCount(2);
   });
 
-  test('the results line follows chips, Show more, Clear and ?city= with the filters named, and stays the page\'s only polite live region outside the viewer', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
+  test('the results line follows choices and ?city= with the filters named, and stays the page\'s only polite live region outside the viewer', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
     const line = page.locator('#filter-result-status');
     await expect(line).toHaveText('Showing 24 of 157 repairs');
     await expect(line).toHaveAttribute('role', 'status');
     expect(await page.evaluate(() => [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')].filter(e => !e.closest('dialog')).map(e => e.id))).toEqual(['filter-result-status']);
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="wolf"]').click();
-    await expect(line).toHaveText('Showing 6 of 6 Wolf repairs');
-    await page.locator('.filters-bar .chip[data-filter="appliance"][data-value="range"]').click();
-    const n = await page.locator('#gallery-grid .repair-card:not([hidden])').count();
-    await expect(line).toHaveText('Showing ' + n + ' of ' + n + ' Wolf range repairs');
-    await page.goto('/pages/recent-repairs.html?city=newport-beach,corona-del-mar');
-    const m = await page.locator('#gallery-grid .repair-card:not([hidden])').count();
-    await expect(line).toHaveText('Showing ' + m + ' of ' + m + ' repairs in Newport Beach and Corona del Mar');
+    await rrPick(page, 'brand', 'wolf');
+    await expect(line).toHaveText('Showing 6 Wolf repairs');
+    await rrPick(page, 'appliance', 'range');
+    const n = await rrShown(page).count();
+    await expect(line).toHaveText('Showing ' + n + ' Wolf range repairs');
+    await page.goto(RR + '?city=newport-beach,corona-del-mar');
+    const m = await rrShown(page).count();
+    await expect(line).toHaveText((m > 24 ? 'Showing 24 of ' : 'Showing ') + m + ' repairs in Newport Beach and Corona del Mar');
   });
 
-  test('every chip shows its count for the other group\'s choice; chips with none are dimmed, aria-disabled and do nothing', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    // On load the counts are the totals, the rows are ordered by them, and the labels are "All appliances" / "All brands".
-    const read = () => page.locator('.filters-bar .chip').evaluateAll(els => els.map(c => ({ g: c.dataset.filter, v: c.dataset.value, label: c.querySelector('.chip-label').textContent, n: +c.querySelector('.chip-count').textContent, name: c.getAttribute('aria-label'), dis: c.getAttribute('aria-disabled'), on: c.getAttribute('aria-checked') })));
-    let chips = await read();
-    expect(chips.filter(c => c.v === 'all').map(c => c.label)).toEqual(['All appliances', 'All brands']);
-    expect(chips.find(c => c.v === 'wolf')).toMatchObject({ n: 6, name: 'Wolf, 6 repairs' });
-    expect(chips.find(c => c.v === 'arctic-air'), 'the Arctic Air chip exists').toMatchObject({ n: 1, name: 'Arctic Air, 1 repair' });
-    for (const g of ['appliance', 'brand']) {
-      const counts = chips.filter(c => c.g === g && c.v !== 'all').map(c => c.n);
-      expect(counts, g + ' row ordered by count, high to low').toEqual([...counts].sort((a, b) => b - a));
-      expect(chips.filter(c => c.g === g)[0].v, 'All first').toBe('all');
-    }
-    // Pick Wolf: appliance chips now count Wolf repairs only; those with none are dimmed.
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="wolf"]').click();
-    chips = await read();
-    const dead = chips.filter(c => c.g === 'appliance' && c.v !== 'all' && c.n === 0);
-    expect(dead.length, 'some appliance has no Wolf repair').toBeGreaterThan(0);
-    for (const c of dead) { expect(c.dis, c.v).toBe('true'); expect(c.name).toBe(c.label + ', 0 repairs'); }
-    expect(chips.filter(c => c.g === 'appliance' && c.n > 0 && c.dis).length, 'live chips are not disabled').toBe(0);
-    const line = page.locator('#filter-result-status');
-    const before = await line.textContent();
-    await page.locator('.filters-bar .chip[data-filter="appliance"][data-value="' + dead[0].v + '"]').click({ force: true });
-    expect(await line.textContent(), 'a dimmed chip does nothing').toBe(before);
-    expect((await read()).find(c => c.g === 'appliance' && c.v === dead[0].v).on).toBe('false');
-    expect(Number(await page.locator('.chip[aria-disabled="true"]').first().evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(0.8);
-  });
-
-  test('each chip row is a radio group with one Tab stop, and arrows, Home and End move and select', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    const rows = page.locator('.filter-row');
-    await expect(rows).toHaveCount(2);
-    for (let i = 0; i < 2; i++) {
-      await expect(rows.nth(i)).toHaveAttribute('role', 'radiogroup');
-      expect(await rows.nth(i).getAttribute('aria-labelledby')).toBeTruthy();
-      expect(await rows.nth(i).locator('[role="radio"]').count()).toBe(await rows.nth(i).locator('.chip').count());
-      expect(await rows.nth(i).locator('.chip[tabindex="0"]').count(), 'one Tab stop per group').toBe(1);
-    }
-    expect(await page.locator('.chip[aria-pressed]').count()).toBe(0);
-    const appl = page.locator('.chip[data-filter="appliance"]');
-    await appl.first().focus();
-    await page.keyboard.press('ArrowRight');
-    const second = await appl.nth(1).getAttribute('data-value');
-    await expect(appl.nth(1)).toBeFocused();
-    await expect(appl.nth(1)).toHaveAttribute('aria-checked', 'true');
-    await expect(appl.first()).toHaveAttribute('aria-checked', 'false');
-    expect(await appl.nth(1).getAttribute('tabindex')).toBe('0');
-    expect(await appl.first().getAttribute('tabindex')).toBe('-1');
-    expect(page.url()).toContain('appliance=' + second);
-    await page.keyboard.press('ArrowLeft');
-    await expect(appl.first()).toHaveAttribute('aria-checked', 'true');
-    await page.keyboard.press('ArrowLeft'); // wraps to the last live chip
-    await page.keyboard.press('Home');
-    await expect(appl.first()).toBeFocused();
-    await page.keyboard.press('End');
-    const last = await page.locator('.chip[data-filter="appliance"]:focus').getAttribute('aria-checked');
-    expect(last).toBe('true');
-    await page.keyboard.press('Home');
-    await expect(appl.first()).toHaveAttribute('aria-checked', 'true');
-  });
-
-  test('filters are written to the URL, restored on load, and followed on back and forward; ?city= still combines', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/pages/recent-repairs.html?city=newport-beach,corona-del-mar');
-    await page.evaluate(() => document.fonts.ready);
-    const nbCount = async (extra) => page.locator('#gallery-grid .repair-card:not([hidden])').count();
-    const all = await nbCount();
-    await page.locator('.filters-bar .chip[data-filter="appliance"]:not([aria-disabled]):not([data-value="all"])').first().click();
-    const val = await page.locator('.filters-bar .chip[data-filter="appliance"][aria-checked="true"]').getAttribute('data-value');
-    expect(page.url()).toContain('appliance=' + val);
-    expect(page.url()).toContain('city=');
-    expect(await nbCount()).toBeLessThanOrEqual(all);
-    await page.goto('/pages/recent-repairs.html?appliance=oven&brand=wolf');
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('.filters-bar .chip[data-filter="appliance"][data-value="oven"]')).toHaveAttribute('aria-checked', 'true');
-    await expect(page.locator('.filters-bar .chip[data-filter="brand"][data-value="wolf"]')).toHaveAttribute('aria-checked', 'true');
-    await page.goto('/pages/recent-repairs.html?brand=wolf');
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('#filter-result-status')).toHaveText('Showing 6 of 6 Wolf repairs');
-    await page.evaluate(() => { history.pushState(null, '', '?x=1'); });
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="all"]').click();
+  test('unknown appliance and brand values are ignored, and no-match links never read "Showing 0"', async ({ page }) => {
+    await rrLoad(page, 375, 812, '?appliance=nonsense&brand=%3Cb%3E');
     await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of 157 repairs');
-    expect(page.url()).toContain('x=1');
-    expect(page.url()).not.toContain('brand=');
-    await page.goBack();
-    await expect(page.locator('#filter-result-status')).toHaveText('Showing 6 of 6 Wolf repairs');
-    await expect(page.locator('.filters-bar .chip[data-filter="brand"][data-value="wolf"]')).toHaveAttribute('aria-checked', 'true');
-    await page.goForward();
-    await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of 157 repairs');
-    await page.goto('/pages/recent-repairs.html?appliance=nonsense&brand=%3Cb%3E');
-    await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of 157 repairs');
+    await page.goto(RR + '?appliance=vent-hood&brand=wolf&city=irvine');
+    await expect(page.locator('#gallery-empty')).toBeVisible();
+    await expect(page.locator('#filter-result-status')).toHaveText('No Wolf vent hood repairs in Irvine yet.');
+    await expect(page.locator('#gallery-empty-text')).toHaveText('No Wolf vent hood repairs in Irvine yet.');
   });
 
   test('the mid-page request band sits after the 12th shown card, spans the row, and hides under 12 cards', async ({ page }) => {
@@ -3586,23 +3827,28 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect(await page.evaluate(() => { const h2 = document.querySelector('h2.rr-sr-only'), g = document.getElementById('gallery-grid'); return !!(h2.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING); })).toBe(true);
   });
 
-  test('type sizes and contrast: caption 14px, chips 13px, filter labels 12px, eyebrow at least 4.5:1 on the hero, one ring style', async ({ page }) => {
+  test('type sizes and contrast: caption 14px, filter controls 14px, eyebrow at least 4.5:1 on the hero, one ring style', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
     await page.evaluate(() => document.fonts.ready);
     const fs = (sel) => page.locator(sel).first().evaluate(el => getComputedStyle(el).fontSize);
     expect(await fs('.card-caption')).toBe('14px');
-    expect(await fs('.chip')).toBe('13px');
-    expect(await fs('.filter-label')).toBe('12px');
+    expect(await fs('.chip')).toBe('14px');
+    expect(await fs('.rr-trigger')).toBe('14px');
+    expect(await fs('.rr-filter-label')).toBe('14px');
     const ratio = await page.evaluate(() => {
       const lum = (rgb) => { const c = rgb.match(/\d+/g).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
       const fg = lum(getComputedStyle(document.querySelector('.rr-hero-eyebrow')).color), bg = lum(getComputedStyle(document.querySelector('.rr-hero')).backgroundColor);
       return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
     });
     expect(ratio).toBeGreaterThanOrEqual(4.5);
-    // One ring: the focused chip, city link and photo button all use a 4px ember-deeper outline.
+    // One ring: the focused filter button, option, city link and photo button all use a 4px ember-deeper outline.
     const ring = async (sel) => { await page.locator(sel).first().focus(); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); return page.locator(sel).first().evaluate(el => { const s = getComputedStyle(el); return s.outlineWidth + ' ' + s.outlineColor; }); };
-    const chip = await ring('.chip[data-filter="appliance"][aria-checked="true"]');
+    const trigger = await ring('#rr-t-appliance');
+    await page.keyboard.press('Enter');
+    const chip = await page.locator('#rr-panel-appliance .chip[aria-checked="true"]').evaluate(el => { const s = getComputedStyle(el); return s.outlineWidth + ' ' + s.outlineColor; });
+    await page.keyboard.press('Escape');
+    expect(trigger).toBe(chip);
     const photo = await ring('.card-zoom');
     const link = await ring('.card-city-link');
     expect(chip).toBe('4px rgb(170, 50, 16)');
@@ -3850,7 +4096,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
 
   // Landscape phones and short desktop windows: every control stays inside the dialog and the screen, 44px, hittable,
   // the caption keeps a scroll area of at least 60px, and nothing moves between photos. The photo button is opened
-  // with a DOM click: on a 360px-tall window the sticky filter bar covers the cards, which is outside this test.
+  // with a DOM click: on a 360px-tall window the sticky bars cover the cards, which is outside this test.
   for (const [w, h] of [[667, 375], [740, 360], [844, 390], [568, 320], [1024, 600], [1280, 600], [375, 812], [375, 667], [320, 700], [1280, 900]]) {
     test('viewer controls and caption fit and stay put at ' + w + 'x' + h, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
@@ -3938,7 +4184,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
   });
 
   for (const [w, h] of [[1280, 900], [1024, 768]]) {
-    test('keyboard focus in the gallery is never behind the nav or the sticky filter bar at ' + w + 'x' + h, async ({ page }) => {
+    test('keyboard focus in the gallery is never behind the nav or the sticky filter line at ' + w + 'x' + h, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/pages/recent-repairs.html');
       await page.evaluate(() => document.fonts.ready);
@@ -3948,7 +4194,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         await page.waitForTimeout(60);
         const r = await page.evaluate(() => {
           const a = document.activeElement, e = a.getBoundingClientRect();
-          return { inBar: !!a.closest('.filters-bar'), top: e.top, barBottom: document.querySelector('.filters-bar').getBoundingClientRect().bottom, id: a.className };
+          return { inBar: !!a.closest('.rr-filter, .rr-results'), top: e.top, barBottom: document.querySelector('.rr-filter').getBoundingClientRect().bottom, id: a.className };
         });
         if (!r.inBar) expect(r.top, label + ' (' + r.id + ') top must be below the nav and the bar').toBeGreaterThanOrEqual(r.barBottom - 0.5);
       };
