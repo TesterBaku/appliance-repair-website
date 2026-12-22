@@ -3092,6 +3092,99 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect(visibleSrc).toContain(shown);
   });
 
+  test('a step announces the repair in one live region, and opening announces nothing extra', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const second = (await cards.nth(1).locator('.card-title').textContent()).trim();
+    await cards.first().locator('button.card-zoom').click();
+    const live = page.locator('#rr-lightbox-live');
+    await expect(live).toHaveAttribute('aria-live', 'polite');
+    await expect(live).toHaveText('');
+    expect(await page.locator('#rr-lightbox [aria-live]').count(), 'exactly one live region in the viewer').toBe(1);
+    await page.locator('#rr-lightbox-next').click();
+    await expect(live).toContainText(second);
+    await expect(live).toContainText('2 of 157');
+  });
+
+  test('the viewer shows the card caption under the photo, and follows a step', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const cap = async n => (await cards.nth(n).locator('.card-caption').textContent()).trim();
+    await cards.first().locator('button.card-zoom').click();
+    const viewerCap = page.locator('#rr-lightbox-caption');
+    await expect(viewerCap).toHaveText(await cap(0));
+    expect(await viewerCap.evaluate(el => getComputedStyle(el).fontSize)).toBe('14px');
+    await page.locator('#rr-lightbox-next').click();
+    await expect(viewerCap).toHaveText(await cap(1));
+  });
+
+  test('swiping the photo steps previous and next; a short or mostly vertical drag does not', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    const count = page.locator('#rr-lightbox-count');
+    await expect(count).toHaveText('1 of 157');
+    const drag = (dx, dy) => page.locator('#rr-lightbox-figure').evaluate((el, d) => {
+      const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const ev = (type, px, py) => el.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'touch', clientX: px, clientY: py, bubbles: true }));
+      ev('pointerdown', x, y); ev('pointerup', x + d[0], y + d[1]);
+    }, [dx, dy]);
+    await drag(-80, 5);
+    await expect(count).toHaveText('2 of 157');
+    await drag(80, 5);
+    await expect(count).toHaveText('1 of 157');
+    await drag(-30, 0);
+    await drag(-80, 120);
+    await expect(count).toHaveText('1 of 157');
+  });
+
+  test('card titles are 17px and the city links line up along the bottom of a row', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    expect(await cards.first().locator('.card-title').evaluate(el => getComputedStyle(el).fontSize)).toBe('17px');
+    const ys = [];
+    for (const i of [3, 4, 5]) ys.push(Math.round((await cards.nth(i).locator('a.card-city-link').boundingBox()).y));
+    expect(new Set(ys).size, 'links in one row share a top edge: ' + ys).toBe(1);
+    const tops = [];
+    for (const i of [3, 4, 5]) tops.push(Math.round((await cards.nth(i).boundingBox()).y));
+    expect(new Set(tops).size, 'the three cards share a row: ' + tops).toBe(1);
+  });
+
+  test('the viewer, caption and controls fit a 375x812 and a 320x700 screen', async ({ page }) => {
+    for (const vp of [{ width: 375, height: 812 }, { width: 320, height: 700 }]) {
+      await page.setViewportSize(vp);
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      // The longest caption on the page, on the tallest portrait photo.
+      const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+        let best = 0, len = 0;
+        els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+        return best;
+      });
+      const btn = page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom');
+      await btn.scrollIntoViewIfNeeded();
+      await btn.click();
+      await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+      const d = await page.locator('#rr-lightbox').boundingBox();
+      expect(d.y, vp.width + ' dialog top').toBeGreaterThanOrEqual(0);
+      expect(d.y + d.height, vp.width + ' dialog bottom').toBeLessThanOrEqual(vp.height);
+      expect(d.x + d.width, vp.width + ' dialog right').toBeLessThanOrEqual(vp.width);
+      for (const id of ['#rr-lightbox-close', '#rr-lightbox-prev', '#rr-lightbox-next', '#rr-lightbox-caption']) {
+        const b = await page.locator(id).boundingBox();
+        expect(b.y, id).toBeGreaterThanOrEqual(d.y);
+        expect(b.y + b.height, id).toBeLessThanOrEqual(d.y + d.height + 1);
+      }
+      await page.keyboard.press('Escape');
+    }
+  });
+
   test('phone: the viewer fits the screen and its controls are at least 44px', async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto('/pages/recent-repairs.html');
