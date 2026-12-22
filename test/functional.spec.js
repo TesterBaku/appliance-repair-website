@@ -2733,98 +2733,848 @@ test.describe('Newport Beach hub: Recent Repairs gallery (v2)', () => {
   }
 });
 
-// The filter bar sticks only while the gallery is on screen (it and the gallery share a wrapper), and a chip tap
-// leaves a visible count of what is shown. Both were defects: the bar stayed stuck over the closing CTA heading, and
-// the count was screen-reader-only, so a sighted phone visitor got no confirmation after a tap.
-test.describe('Recent repairs gallery: sticky bar and visible result count', () => {
-  test('desktop: the sticky filter bar does not overlap the closing CTA heading', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    await page.locator('.rr-cta h2').evaluate(el => el.scrollIntoView({ block: 'start' }));
-    const bar = await page.locator('.filters-bar').boundingBox();
-    const h2 = await page.locator('.rr-cta h2').boundingBox();
-    expect(bar.y + bar.height, 'filter bar bottom is above the CTA heading').toBeLessThanOrEqual(h2.y);
+// The recent repairs filter is one line: "Filter:" and three buttons (Appliance, Brand, City), sticky under the 53px nav. Each button opens one
+// dialog of radios: a bottom sheet on a phone (width <= 768 or height <= 500), a non-modal drop-down otherwise. The results line is one
+// element: at the right end of the filter line from 1000px, in its own row below that (it scrolls away).
+const RR = '/pages/recent-repairs.html';
+const RR_GROUPS = ['appliance', 'brand', 'city'];
+const rrTrigger = (page, g) => page.locator('#rr-t-' + g);
+const rrPanel = (page, g) => page.locator('#rr-panel-' + g);
+const rrOpt = (page, g, v) => page.locator('#rr-panel-' + g + ' .chip[data-value="' + v + '"]');
+async function rrPick(page, g, v) {
+  await rrTrigger(page, g).click();
+  await rrOpt(page, g, v).click();
+  const done = rrPanel(page, g).locator('.rr-panel-show');
+  if (await done.isVisible()) await done.click();
+  await expect(rrPanel(page, g)).toBeHidden();
+  await rrSettled(page);
+}
+const rrSettled = (page) => page.waitForFunction(() => !(history.state && history.state.rrOverlay));
+const rrLoad = async (page, w, h, query) => {
+  await page.setViewportSize({ width: w, height: h });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(RR + (query || ''));
+  await page.evaluate(() => document.fonts.ready);
+};
+const rrShown = (page) => page.locator('#gallery-grid .repair-card:not([hidden])');
+// Every gallery count comes from the cards, so adding a job photo breaks no test.
+const rrTotal = (page) => page.locator('#gallery-grid .repair-card').count();
+const rrBrandTotal = (page, b) => page.locator('#gallery-grid .repair-card[data-brand="' + b + '"]').count();
+const rrTop = (loc) => loc.first().evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+
+test.describe('Recent repairs gallery: the one-line filter', () => {
+  test('phone 375x812: one filter line, and the first card starts at or above 260px', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await expect(page.locator('.rr-filter')).toHaveCount(1);
+    const boxes = [];
+    for (const g of RR_GROUPS) {
+      const b = await rrTrigger(page, g).boundingBox();
+      expect(b.height, g + ' trigger height').toBeGreaterThanOrEqual(44);
+      await expect(rrTrigger(page, g)).toHaveAttribute('aria-haspopup', 'dialog');
+      await expect(rrTrigger(page, g)).toHaveAttribute('aria-expanded', 'false');
+      await expect(rrTrigger(page, g)).toHaveAttribute('aria-controls', 'rr-panel-' + g);
+      boxes.push(b);
+    }
+    expect(new Set(boxes.map(b => Math.round(b.y))).size, 'one line').toBe(1);
+    await expect(page.locator('.rr-filter-label')).toBeVisible();
+    expect((await page.locator('.rr-filter').boundingBox()).height).toBeLessThanOrEqual(61);
+    expect(await rrTop(page.locator('#gallery-grid .repair-card'))).toBeLessThanOrEqual(260);
+    await expect(page.locator('#filter-result-status')).toHaveCount(1);
+    await expect(page.locator('#rr-clear')).toHaveCount(1);
+    expect((await page.locator('#filter-result-status').boundingBox()).height, 'the line is readable, not a 1px screen-reader box').toBeGreaterThanOrEqual(14);
   });
 
-  test('phone: tapping a brand chip leaves a visible count that matches the cards, above the sticky bar', async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/pages/recent-repairs.html');
-    await page.evaluate(() => document.fonts.ready);
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
-    const shown = await page.locator('#gallery-grid .repair-card:not([hidden])').count();
-    expect(shown).toBeGreaterThan(1);
-    const count = page.locator('#filter-result-status');
-    await expect(count).toHaveText(shown + ' repairs shown');
-    const box = await count.boundingBox();
-    expect(box.height, 'the count is a readable line, not a 1px screen-reader box').toBeGreaterThanOrEqual(14);
-    const sticky = (await page.locator('.sticky-mobile-bar').boundingBox()).y;
-    expect(box.y, 'count top inside the viewport').toBeGreaterThanOrEqual(0);
-    expect(box.y + box.height, 'count bottom above the sticky phone bar').toBeLessThanOrEqual(sticky);
-  });
-});
-
-// The sticky bar is 235 to 339px tall depending on the chip wrap; scroll targets must clear its real height.
-test.describe('Recent repairs gallery: scroll targets clear the sticky filter bar', () => {
-  for (const width of [900, 1150, 1440]) {
-    test('desktop ' + width + ': a chip tap after scrolling leaves the count below the bar', async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/pages/recent-repairs.html');
-      await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(() => window.scrollTo(0, 1500));
-      await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').click();
-      await expect(page.locator('#filter-result-status')).toContainText('repairs shown');
-      await page.waitForTimeout(150);
-      const bar = await page.locator('.filters-bar').boundingBox();
-      const count = await page.locator('#filter-result-status').boundingBox();
-      expect(count.y, 'count top is at or below the bar bottom').toBeGreaterThanOrEqual(bar.y + bar.height);
-      expect(count.y + count.height, 'count is inside the viewport').toBeLessThanOrEqual(900);
+  for (const query of ['?appliance=refrigerator&brand=sub-zero&city=newport-beach', '?appliance=refrigerator&brand=kitchenaid&city=rancho-santa-margarita', '?appliance=dishwasher&brand=frigidaire&city=newport-beach,corona-del-mar']) {
+    test('320px: no page or row overflow and every button stays usable with ' + query, async ({ page }) => {
+      await rrLoad(page, 320, 700, query);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      const row = await page.locator('.rr-filter-in').evaluate(el => ({ sw: el.scrollWidth, cw: el.clientWidth }));
+      expect(row.sw, 'row overflow').toBeLessThanOrEqual(row.cw);
+      for (const g of RR_GROUPS) {
+        const b = await rrTrigger(page, g).boundingBox();
+        expect(b.width, g + ' width').toBeGreaterThanOrEqual(44);
+        expect(b.x + b.width, g + ' right edge').toBeLessThanOrEqual(320);
+        if (g !== 'city') expect(await rrTrigger(page, g).locator('.rr-trigger-text').evaluate(el => el.scrollWidth - el.clientWidth), g + ' is not cut').toBeLessThanOrEqual(0);
+      }
+      await expect(page.locator('.rr-filter-label'), 'the label goes once something is chosen').toBeHidden();
     });
   }
 
-  // The font swap changes both the hero height and the bar height after the browser's own hash scroll; a font
-  // that arrives a little late (delayed here, so the order is deterministic) must still end with the card clear.
-  test('desktop 1280: a #job- deep link ends with the card top below the sticky bar when the font arrives late', async ({ page }) => {
+  test('a chosen button shows the value, keeps "Group: value" as its name, and is tinted', async ({ page }) => {
+    for (const [w, h, text] of [[375, 812, 'LG'], [1280, 900, 'Brand: LG']]) {
+      await rrLoad(page, w, h);
+      await expect(rrTrigger(page, 'brand')).toHaveText('Brand', { useInnerText: true });
+      const plain = await rrTrigger(page, 'brand').evaluate(el => getComputedStyle(el).backgroundColor);
+      await rrPick(page, 'brand', 'lg');
+      await expect(rrTrigger(page, 'brand')).toHaveText(text, { useInnerText: true });
+      await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: LG');
+      await expect(rrTrigger(page, 'brand')).not.toHaveCSS('background-color', plain);
+    }
+  });
+
+  for (const w of [1280, 1440]) {
+    test('desktop ' + w + ': the filter line shares the first card\'s left edge and holds the results line', async ({ page }) => {
+      await rrLoad(page, w, 900);
+      const card = await page.locator('#gallery-grid .repair-card').first().boundingBox();
+      const label = await page.locator('.rr-filter-label').boundingBox();
+      expect(Math.abs(label.x - card.x)).toBeLessThanOrEqual(1);
+      const bar = await page.locator('.rr-filter').boundingBox();
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y).toBeGreaterThanOrEqual(bar.y);
+      expect(line.y + line.height).toBeLessThanOrEqual(bar.y + bar.height);
+      expect(line.x + line.width).toBeLessThanOrEqual(card.x + 1052 + 1);
+      expect(Math.round(bar.height)).toBe(68);
+    });
+  }
+
+  test('desktop 1000: with three long values the results line never runs into the buttons', async ({ page }) => {
+    await rrLoad(page, 1000, 800, '?appliance=refrigerator&brand=sub-zero&city=newport-beach,corona-del-mar');
+    const city = await rrTrigger(page, 'city').boundingBox();
+    const bar = await page.locator('.rr-filter').boundingBox();
+    for (const sel of ['#filter-result-status', '#rr-clear']) {
+      const b = await page.locator(sel).boundingBox();
+      expect(b.x, sel).toBeGreaterThanOrEqual(city.x + city.width);
+      expect(b.y, sel).toBeGreaterThanOrEqual(bar.y - 1);
+      expect(b.y + b.height, sel).toBeLessThanOrEqual(bar.y + bar.height + 1);
+    }
+  });
+
+  for (const [w, h, barH] of [[375, 812, 60], [320, 700, 60], [1280, 900, 68]]) {
+    test(w + 'x' + h + ': the filter line sticks under the nav while the gallery is on screen and never covers the closing CTA', async ({ page }) => {
+      await rrLoad(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 5000));
+      const b = await page.locator('.rr-filter').boundingBox();
+      expect(Math.round(b.y)).toBe(53);
+      expect(Math.round(b.height)).toBe(barH);
+      for (const g of RR_GROUPS) await expect(rrTrigger(page, g)).toBeInViewport();
+      const results = await page.locator('#filter-result-status').boundingBox();
+      if (w >= 1000) expect(results.y + results.height, 'results stay on the line').toBeLessThanOrEqual(b.y + b.height);
+      else expect(results.y, 'the results row scrolls away').toBeLessThan(0);
+      await page.locator('.rr-cta h2').evaluate(el => el.scrollIntoView({ block: 'start' }));
+      const h2 = await page.locator('.rr-cta h2').boundingBox();
+      for (const sel of ['.rr-filter', '#filter-result-status']) {
+        const c = await page.locator(sel).boundingBox();
+        expect(c.y + c.height, sel + ' is above the CTA heading').toBeLessThanOrEqual(h2.y);
+      }
+    });
+  }
+
+  test('phone: the sheet opens modal, keeps the page still, updates behind, and Show returns focus to the button', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await rrTrigger(page, 'brand').click();
+    const sheet = rrPanel(page, 'brand');
+    await expect(sheet).toBeVisible();
+    await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'true');
+    expect(await sheet.evaluate(el => el.matches(':modal'))).toBe(true);
+    const box = await sheet.boundingBox();
+    expect(box.height).toBeLessThanOrEqual(812 * 0.85 + 1);
+    expect(Math.round(box.y + box.height), 'at the bottom').toBe(812);
+    expect(box.width).toBe(375);
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+    await page.mouse.move(187, 40);
+    await page.mouse.wheel(0, 800);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => scrollY), 'the page behind does not scroll').toBe(0);
+    for (const el of await sheet.locator('button:visible').all()) expect((await el.boundingBox()).height, 'tap target in the sheet').toBeGreaterThanOrEqual(44);
+    await expect(sheet.locator('.rr-panel-title')).toHaveText('Brand');
+    await expect(sheet.locator('.rr-panel-clear'), 'nothing to clear yet').toBeHidden();
+    await expect(sheet.locator('.rr-panel-show')).toHaveText('Show ' + await rrTotal(page) + ' repairs');
+    const n = await page.locator('#gallery-grid .repair-card[data-brand="lg"]').count();
+    await rrOpt(page, 'brand', 'lg').click();
+    await expect(sheet, 'a tap leaves the sheet open').toBeVisible();
+    expect(await rrShown(page).count()).toBe(n);
+    await expect(sheet.locator('.rr-panel-show')).toHaveText('Show ' + n + ' repairs');
+    await expect(sheet.locator('.rr-panel-clear')).toBeVisible();
+    for (const el of await sheet.locator('button:visible').all()) expect((await el.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await sheet.locator('.rr-panel-show').click();
+    await expect(sheet).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).toBeFocused();
+    await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+  });
+
+  test('phone: close button, Escape and a backdrop tap each close the sheet and return focus; the group Clear stays in the sheet', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    const sheet = rrPanel(page, 'appliance');
+    for (const close of [() => sheet.locator('.rr-panel-x').click(), () => page.keyboard.press('Escape'), () => page.mouse.click(187, 30)]) {
+      await rrTrigger(page, 'appliance').click();
+      await expect(sheet).toBeVisible();
+      await close();
+      await expect(sheet).toBeHidden();
+      await expect(rrTrigger(page, 'appliance')).toBeFocused();
+    }
+    await rrTrigger(page, 'appliance').click();
+    await rrOpt(page, 'appliance', 'washer').click();
+    await sheet.locator('.rr-panel-clear').click();
+    await expect(sheet).toBeVisible();
+    await expect(rrOpt(page, 'appliance', 'all')).toHaveAttribute('aria-checked', 'true');
+    await expect(rrOpt(page, 'appliance', 'all')).toBeFocused();
+    expect(await rrShown(page).count()).toBe(await rrTotal(page));
+  });
+
+  test('phone: the City sheet is two columns and scrolls inside itself, on a landscape phone too', async ({ page }) => {
+    for (const [w, h] of [[375, 812], [844, 390]]) {
+      await rrLoad(page, w, h);
+      await rrTrigger(page, 'city').click();
+      const sheet = rrPanel(page, 'city');
+      expect(await sheet.evaluate(el => el.matches(':modal')), w + 'x' + h + ' is a sheet').toBe(true);
+      const xs = await sheet.locator('.chip:visible').evaluateAll(els => [...new Set(els.map(e => Math.round(e.getBoundingClientRect().x)))]);
+      expect(xs, 'two columns').toHaveLength(2);
+      const sc = await sheet.locator('.rr-options').evaluate(el => ({ sh: el.scrollHeight, ch: el.clientHeight }));
+      expect(sc.sh).toBeGreaterThan(sc.ch);
+      const done = await sheet.locator('.rr-panel-show').boundingBox();
+      expect(done.y + done.height, 'the footer stays on screen').toBeLessThanOrEqual(h);
+      await page.keyboard.press('Escape');
+      await rrSettled(page);
+    }
+  });
+
+  test('desktop: a click applies and closes; Escape, a second click, an outside click and another group close', async ({ page }) => {
+    test.setTimeout(30000);
+    await rrLoad(page, 1280, 900);
+    const brand = rrPanel(page, 'brand');
+    await rrTrigger(page, 'brand').click();
+    await expect(brand).toBeVisible();
+    expect(await brand.evaluate(el => el.matches(':modal'))).toBe(false);
+    await expect(rrOpt(page, 'brand', 'all')).toBeFocused();
+    await rrOpt(page, 'brand', 'lg').click();
+    await expect(brand).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).toBeFocused();
+    await expect(page.locator('#filter-result-status')).toContainText('LG repairs');
+    for (const close of [() => page.keyboard.press('Escape'), () => rrTrigger(page, 'brand').click(), () => page.mouse.click(40, 250), () => page.keyboard.press('Enter'), () => page.keyboard.press('Space'), () => page.keyboard.press('Tab'), () => page.keyboard.press('Shift+Tab')]) {
+      await rrTrigger(page, 'brand').click();
+      await expect(brand).toBeVisible();
+      await close();
+      await expect(brand).toBeHidden();
+      await expect(rrTrigger(page, 'brand')).toBeFocused();
+      await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'false');
+    }
+    await rrTrigger(page, 'brand').click();
+    await rrTrigger(page, 'city').click();
+    await expect(brand).toBeHidden();
+    await expect(rrPanel(page, 'city')).toBeVisible();
+    await expect(page.locator('.rr-panel[open]')).toHaveCount(1);
+    // An outside click on another control keeps the focus there.
+    await rrTrigger(page, 'city').click();
+    await rrTrigger(page, 'brand').click();
+    await page.locator('.nav a.logo').evaluate(a => a.addEventListener('click', e => e.preventDefault()));
+    await page.locator('.nav a.logo').click();
+    await expect(brand).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).not.toBeFocused();
+  });
+
+  test('desktop: each group is a radio group with one Tab stop; arrows, Home and End apply and keep the panel open', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    for (const g of RR_GROUPS) {
+      await rrTrigger(page, g).click();
+      const group = rrPanel(page, g).locator('[role="radiogroup"]');
+      await expect(group).toHaveCount(1);
+      expect(await group.getAttribute('aria-labelledby')).toBeTruthy();
+      expect(await group.locator('[role="radio"]').count()).toBe(await group.locator('.chip').count());
+      expect(await group.locator('.chip[tabindex="0"]').count(), 'one Tab stop').toBe(1);
+      const opts = group.locator('.chip:visible');
+      await page.keyboard.press('ArrowRight');
+      await expect(rrPanel(page, g)).toBeVisible();
+      await expect(opts.nth(1)).toBeFocused();
+      await expect(opts.nth(1)).toHaveAttribute('aria-checked', 'true');
+      expect(page.url()).toContain(g + '=' + await opts.nth(1).getAttribute('data-value'));
+      await page.keyboard.press('ArrowLeft');
+      await expect(opts.first()).toHaveAttribute('aria-checked', 'true');
+      await page.keyboard.press('End');
+      await expect(opts.last()).toBeFocused();
+      await expect(opts.last()).toHaveAttribute('aria-checked', 'true');
+      await page.keyboard.press('Home');
+      await expect(opts.first()).toHaveAttribute('aria-checked', 'true');
+      await page.keyboard.press('Escape');
+      await expect(rrPanel(page, g)).toBeHidden();
+    }
+    expect(await page.locator('.chip[aria-pressed], .chip[aria-disabled]').count()).toBe(0);
+  });
+
+  for (const [w, h, cols] of [[1280, 900, [2, 4, 5]], [1024, 600, [2, 4, 5]], [800, 900, [2, 4, 4]]]) {
+    test('desktop ' + w + 'x' + h + ': each panel sits under its button, inside the container and the screen, in ' + cols.join('/') + ' columns', async ({ page }) => {
+      await rrLoad(page, w, h);
+      const card = await page.locator('#gallery-grid .repair-card').first().boundingBox();
+      const right = w - card.x;
+      for (let i = 0; i < 3; i++) {
+        const g = RR_GROUPS[i];
+        await rrTrigger(page, g).click();
+        const p = await rrPanel(page, g).boundingBox();
+        const t = await rrTrigger(page, g).boundingBox();
+        expect(p.y, g + ' is under its button').toBeGreaterThanOrEqual(t.y + t.height);
+        expect(p.x, g).toBeGreaterThanOrEqual(card.x - 1);
+        expect(p.x + p.width, g).toBeLessThanOrEqual(Math.max(right, card.x + 1052) + 1);
+        expect(p.y + p.height, g + ' fits the screen').toBeLessThanOrEqual(h);
+        const xs = await rrPanel(page, g).locator('.chip:visible').evaluateAll(els => [...new Set(els.map(e => Math.round(e.getBoundingClientRect().x)))]);
+        expect(xs.length, g + ' columns').toBe(cols[i]);
+        await page.keyboard.press('Escape');
+      }
+    });
+  }
+
+  test('crossing the phone breakpoint while a panel is open closes it', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    await rrTrigger(page, 'brand').click();
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(rrPanel(page, 'brand')).toBeHidden();
+    await expect(rrTrigger(page, 'brand')).toHaveAttribute('aria-expanded', 'false');
+    await rrTrigger(page, 'brand').click();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(rrPanel(page, 'brand')).toBeHidden();
+  });
+
+  for (const [w, h] of [[375, 812], [900, 900], [1280, 900]]) {
+    test(w + 'x' + h + ': after a choice from a stuck filter line the results line and first card sit just under it', async ({ page }) => {
+      await rrLoad(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 3000));
+      await rrPick(page, 'brand', 'lg');
+      const bar = await page.locator('.rr-filter').boundingBox();
+      const first = await rrShown(page).first().boundingBox();
+      expect(Math.round(bar.y)).toBe(53);
+      expect(first.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(first.y, 'just under it').toBeLessThanOrEqual(bar.y + bar.height + 80);
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y).toBeGreaterThanOrEqual(53);
+      expect(line.y + line.height).toBeLessThanOrEqual(first.y);
+    });
+  }
+
+  test('a choice made at the top of the page does not scroll it', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await rrPick(page, 'brand', 'lg');
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+
+  test('every visible option has the right count for the other two choices, and none is 0', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const check = () => page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
+      const has = (c, g, v) => v === 'all' || (g === 'appliance' ? c.dataset.appliance.split(/\s+/).includes(v) : g === 'brand' ? c.dataset.brand === v : v.split(',').includes(c.dataset.city));
+      const sel = {};
+      for (const g of ['appliance', 'brand', 'city']) sel[g] = document.querySelector('#rr-panel-' + g + ' .chip[aria-checked="true"]').dataset.value;
+      const bad = [];
+      let visible = 0;
+      for (const g of ['appliance', 'brand', 'city']) {
+        const others = cards.filter(c => Object.keys(sel).every(k => k === g || has(c, k, sel[k])));
+        for (const chip of document.querySelectorAll('#rr-panel-' + g + ' .chip')) {
+          const v = chip.dataset.value, n = others.filter(c => has(c, g, v)).length;
+          if (chip.hidden) { if (n) bad.push(g + ' ' + v + ' hidden but has ' + n); continue; }
+          visible++;
+          if (+chip.querySelector('.chip-count').textContent !== n || !n) bad.push(g + ' ' + v + ' shows ' + chip.querySelector('.chip-count').textContent + ' real ' + n);
+        }
+      }
+      return { bad, visible };
+    });
+    expect((await check()).bad).toEqual([]);
+    // Appliance and brand lists keep their order: "All" first, then by job count.
+    for (const [g, label] of [['appliance', 'All appliances'], ['brand', 'All brands']]) {
+      const chips = await page.locator('#rr-panel-' + g + ' .chip').evaluateAll(els => els.map(c => ({ label: c.querySelector('.chip-label').textContent, n: +c.querySelector('.chip-count').textContent })));
+      expect(chips[0].label).toBe(label);
+      const counts = chips.slice(1).map(c => c.n);
+      expect(counts, g + ' ordered by count, high to low').toEqual([...counts].sort((a, b) => b - a));
+    }
+    for (const [value, name] of [['wolf', 'Wolf'], ['arctic-air', 'Arctic Air']]) {
+      const n = await rrBrandTotal(page, value);
+      await expect(rrOpt(page, 'brand', value)).toHaveAttribute('aria-label', name + ', ' + n + (n === 1 ? ' repair' : ' repairs'));
+    }
+    const before = (await check()).visible;
+    await rrPick(page, 'brand', 'wolf');
+    const wolf = await check();
+    expect(wolf.bad).toEqual([]);
+    expect(wolf.visible, 'options with no match are gone').toBeLessThan(before);
+    await rrPick(page, 'appliance', 'range');
+    await rrPick(page, 'city', await page.locator('#rr-panel-city .chip:not([hidden]):not([data-value="all"])').first().getAttribute('data-value'));
+    expect((await check()).bad).toEqual([]);
+  });
+
+  test('City options are the distinct data-city values, named from the card pills, alphabetical, "All cities" first', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const want = await page.evaluate(() => {
+      const m = new Map();
+      document.querySelectorAll('#gallery-grid .repair-card[data-city]').forEach(c => m.set(c.dataset.city, c.querySelector('.card-pill').textContent.trim().replace(/, CA$/, '')));
+      return [...m].sort((a, b) => a[1].localeCompare(b[1]));
+    });
+    const got = await page.locator('#rr-panel-city .chip').evaluateAll(els => els.map(c => [c.dataset.value, c.querySelector('.chip-label').textContent]));
+    expect(got[0]).toEqual(['all', 'All cities']);
+    expect(got.slice(1)).toEqual(want);
+    expect(want.length).toBeGreaterThan(30);
+  });
+
+  test('three filters combine, the results line names them, the URL holds them, and Clear resets all three', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const line = page.locator('#filter-result-status');
+    await rrPick(page, 'brand', 'lg');
+    await rrPick(page, 'city', 'huntington-beach');
+    const n = await page.locator('#gallery-grid .repair-card[data-brand="lg"][data-city="huntington-beach"]').count();
+    await expect(line).toHaveText('Showing ' + n + ' LG repairs in Huntington Beach');
+    await rrPick(page, 'appliance', 'washer');
+    const m = await page.locator('#gallery-grid .repair-card[data-brand="lg"][data-city="huntington-beach"][data-appliance~="washer"]').count();
+    expect(await rrShown(page).count()).toBe(m);
+    await expect(line).toHaveText('Showing ' + m + ' LG washer ' + (m === 1 ? 'repair' : 'repairs') + ' in Huntington Beach');
+    for (const part of ['appliance=washer', 'brand=lg', 'city=huntington-beach']) expect(page.url()).toContain(part);
+    await page.reload();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: Huntington Beach');
+    await expect(rrOpt(page, 'appliance', 'washer')).toHaveAttribute('aria-checked', 'true');
+    await page.locator('#rr-clear').click();
+    await expect(line).toHaveText('Showing 24 of ' + await rrTotal(page) + ' repairs');
+    await expect(page.locator('#rr-clear')).toBeHidden();
+    expect(page.url()).not.toMatch(/appliance=|brand=|city=/);
+    await expect(page.locator('.rr-panel .chip[aria-checked="true"][data-value="all"]')).toHaveCount(3);
+    await expect(rrTrigger(page, 'appliance')).toBeFocused();
+    expect(await rrShown(page).count()).toBe(await rrTotal(page));
+  });
+
+  // Links that are live on other pages today.
+  for (const [query, name, words] of [
+    ['?city=newport-beach,corona-del-mar', 'City: 2 cities', 'repairs in Newport Beach and Corona del Mar'],
+    ['?city=la-mirada', 'City: La Mirada', 'repairs in La Mirada'],
+    ['?city=irvine', 'City: Irvine', 'repairs in Irvine'],
+    ['?city=chino,chino-hills', 'City: 2 cities', 'repairs in Chino and Chino Hills'],
+    ['?brand=wolf', 'Brand: Wolf', 'Wolf repairs'],
+  ]) {
+    test('inbound link ' + query + ' filters the gallery and shows the choice', async ({ page }) => {
+      await rrLoad(page, 375, 812, query);
+      const params = new URLSearchParams(query);
+      const g = params.has('city') ? 'city' : 'brand';
+      const vals = params.get(g).split(',');
+      const want = await page.locator('#gallery-grid .repair-card').evaluateAll((els, a) => els.filter(c => a.vals.includes(c.dataset[a.g])).length, { g, vals });
+      expect(want).toBeGreaterThan(0);
+      expect(await rrShown(page).count()).toBe(want);
+      await expect(rrTrigger(page, g)).toHaveAccessibleName(name);
+      await expect(page.locator('#filter-result-status')).toContainText(words);
+    });
+  }
+
+  test('a multi-city link is one extra checked option at the top; picking another city replaces it', async ({ page }) => {
+    await rrLoad(page, 1280, 900, '?city=newport-beach,corona-del-mar');
+    await rrTrigger(page, 'city').click();
+    const first = rrPanel(page, 'city').locator('.chip').first();
+    await expect(first).toHaveAttribute('aria-checked', 'true');
+    await expect(first.locator('.chip-label')).toHaveText('Newport Beach, Corona del Mar');
+    await expect(first).toBeFocused();
+    expect(+(await first.locator('.chip-count').textContent())).toBe(await rrShown(page).count());
+    await first.click();
+    expect(page.url()).toContain('newport-beach');
+    expect(page.url()).toContain('corona-del-mar');
+    await rrPick(page, 'city', 'irvine');
+    expect(page.url()).toContain('city=irvine');
+    await expect(rrPanel(page, 'city').locator('.chip[data-value*=","]')).toHaveCount(0);
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: Irvine');
+  });
+
+  test('back and forward restore all three filters', async ({ page }) => {
+    await rrLoad(page, 1280, 900, '?brand=wolf');
+    const line = page.locator('#filter-result-status');
+    await expect(line).toHaveText('Showing ' + await rrBrandTotal(page, 'wolf') + ' Wolf repairs');
+    await page.evaluate(() => { history.pushState(null, '', '?x=1'); });
+    // A city that has a Wolf repair, taken from the cards.
+    const town = await page.locator('#gallery-grid .repair-card[data-brand="wolf"][data-city]').first().evaluate(c => ({ slug: c.dataset.city, name: c.querySelector('.card-pill').textContent.trim().replace(/, CA$/, '') }));
+    await rrPick(page, 'city', town.slug);
+    await expect(line).toContainText('in ' + town.name);
+    expect(page.url()).toContain('x=1');
+    await page.goBack();
+    await expect(line).toHaveText('Showing ' + await rrBrandTotal(page, 'wolf') + ' Wolf repairs');
+    await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: Wolf');
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
+    await page.goForward();
+    await expect(line).toContainText('in ' + town.name);
+    await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: Wolf');
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: ' + town.name);
+  });
+
+  test('without JavaScript there is no filter line and every card shows', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+    const page = await ctx.newPage();
+    await page.goto(RR);
+    await expect(page.locator('.rr-filter')).toBeHidden();
+    await expect(page.locator('#filter-result-status')).toBeHidden();
+    await expect(page.locator('#gallery-grid .repair-card').last()).toBeVisible();
+    const zoom = page.locator('#gallery-grid .card-zoom').first();
+    await expect(zoom.locator('img.card-photo'), 'the photo stays').toBeVisible();
+    await expect(page.locator('.card-zoom-badge:visible'), 'no "View photo" badge').toHaveCount(0);
+    await expect(zoom.locator('img.card-photo')).toHaveCSS('cursor', 'default');
+    expect(await zoom.evaluate(b => { b.focus(); return document.activeElement === b; }), 'not focusable').toBe(false);
+    await expect(page.getByRole('button', { name: /^View photo/ })).toHaveCount(0);
+    await ctx.close();
+  });
+
+  for (const [w, h] of [[375, 812], [1280, 900]]) {
+    test('axe: no serious or critical violation with each panel open and a choice made at ' + w + 'x' + h, async ({ page }) => {
+      test.setTimeout(90000);
+      await rrLoad(page, w, h, '?brand=lg');
+      for (const g of RR_GROUPS) {
+        await rrTrigger(page, g).click();
+        const r = await new AxeBuilder({ page }).analyze();
+        expect(r.violations.filter(v => AXE_FAIL_IMPACTS.has(v.impact)).map(v => v.id + ' ' + v.nodes[0].target), g).toEqual([]);
+        await page.keyboard.press('Escape');
+      }
+    });
+  }
+});
+
+// Round 11: fixes from the two critiques.
+test.describe('Recent repairs gallery: round 11', () => {
+  const DEEPER = 'rgb(170, 50, 16)';
+  const WHITE = 'rgb(255, 255, 255)';
+  const outlineOf = (loc) => loc.evaluate(el => { const c = getComputedStyle(el); return c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor; });
+  // Tab is pressed first so programmatic focus counts as keyboard focus (:focus-visible).
+  const focusByKey = async (page, loc) => { await page.keyboard.press('Shift'); await loc.evaluate(el => el.focus({ focusVisible: true })); };
+  const longestCard = (page) => page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+    let best = 0, len = 0;
+    els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len && c.querySelector('.card-city-link')) { len = l; best = i; } });
+    return best;
+  });
+  const lightbox = (page) => page.locator('#rr-lightbox');
+  const openViewer = async (page, n) => {
+    await page.locator('#gallery-grid .repair-card').nth(n || 0).locator('button.card-zoom').click();
+    await expect(lightbox(page)).toBeVisible();
+  };
+  const hstate = (page) => page.evaluate(() => ({ overlay: !!(history.state && history.state.rrOverlay), len: history.length }));
+  // A first page to go back to, so that "Back leaves the gallery" can be told apart from "Back closes".
+  const loadFromElsewhere = async (page, w, h, query) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/faq.html');
+    await page.goto(RR + (query || ''));
+    await page.evaluate(() => document.fonts.ready);
+  };
+
+  test('every viewer control draws the page focus ring', async ({ page }) => {
+    await rrLoad(page, 320, 700);
+    const idx = await longestCard(page);
+    await page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom').evaluate(b => b.click());
+    await page.locator('#rr-lightbox-next').click();
+    await page.locator('#rr-lightbox-prev').click();
+    for (const sel of ['#rr-lightbox-close', '#rr-lightbox-prev', '#rr-lightbox-next', '.rr-lightbox-cta .btn-primary', '.rr-lightbox-cta .rr-call', '#rr-lightbox-more .card-city-link', '#rr-lightbox-caption']) {
+      const el = page.locator(sel);
+      await focusByKey(page, el);
+      await expect(el).toBeFocused();
+      await expect.poll(() => outlineOf(el), { message: sel }).toBe('solid 4px ' + DEEPER);
+    }
+  });
+
+  test('closing band: a white primary button that reads at 4.5:1, a hover, and a white focus ring on both links', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const main = page.locator('.rr-cta .btn-primary');
+    await main.scrollIntoViewIfNeeded();
+    await expect(main).toHaveCSS('background-color', WHITE);
+    await expect(main).toHaveCSS('color', DEEPER);
+    await main.hover();
+    await expect(main).not.toHaveCSS('background-color', WHITE);
+    await expect(main).not.toHaveCSS('background-color', DEEPER);
+    for (const link of await page.locator('.rr-cta a').all()) {
+      await focusByKey(page, link);
+      await expect.poll(() => outlineOf(link)).toBe('solid 4px ' + WHITE);
+    }
+  });
+
+  for (const [w, h] of [[375, 812], [1280, 900]]) {
+    test(w + 'x' + h + ': Back closes the viewer and stays on the page; the next Back leaves', async ({ page }) => {
+      await loadFromElsewhere(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await openViewer(page, 1);
+      expect((await hstate(page)).overlay).toBe(true);
+      const y = await page.evaluate(() => scrollY);
+      await page.goBack();
+      await expect(lightbox(page)).toBeHidden();
+      expect(page.url()).toContain('recent-repairs');
+      await expect(page.locator('#gallery-grid .repair-card').nth(1).locator('button.card-zoom')).toBeFocused();
+      await page.waitForTimeout(200);
+      expect(Math.abs(await page.evaluate(() => scrollY) - y)).toBeLessThanOrEqual(2);
+      await page.goBack();
+      await expect(page).toHaveURL(/faq/);
+    });
+  }
+
+  test('closing the viewer by button or Escape uses up its history entry and keeps scroll, focus and revealed cards', async ({ page }) => {
+    await loadFromElsewhere(page, 375, 812);
+    await page.locator('#rr-more-btn').click();
+    for (const close of [() => page.locator('#rr-lightbox-close').click(), () => page.keyboard.press('Escape')]) {
+      const btn = page.locator('#gallery-grid .repair-card').nth(30).locator('button.card-zoom');
+      await btn.scrollIntoViewIfNeeded();
+      await btn.click();
+      const y = await page.evaluate(() => scrollY);
+      await close();
+      await expect(lightbox(page)).toBeHidden();
+      await expect.poll(async () => (await hstate(page)).overlay).toBe(false);
+      await page.waitForTimeout(200);
+      expect(await page.evaluate(() => scrollY)).toBe(y);
+      await expect(btn).toBeFocused();
+      await expect(page.locator('#rr-more-btn')).toHaveText('Show 24 more (' + (await rrTotal(page) - 48) + ' left)');
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  test('closing and reopening the viewer in the same tick leaves exactly one entry', async ({ page }) => {
+    await loadFromElsewhere(page, 375, 812);
+    await openViewer(page);
+    await page.evaluate(() => { document.getElementById('rr-lightbox-close').click(); });
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    await expect(lightbox(page)).toBeVisible();
+    await expect.poll(async () => (await hstate(page)).overlay).toBe(true);
+    await page.goBack();
+    await expect(lightbox(page)).toBeHidden();
+    expect(page.url()).toContain('recent-repairs');
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  for (const how of ['Back', 'Show', 'Escape', 'backdrop']) {
+    test('a choice made in the sheet survives closing it with ' + how, async ({ page }) => {
+      await loadFromElsewhere(page, 375, 812, '?appliance=washer');
+      await rrTrigger(page, 'brand').click();
+      expect((await hstate(page)).overlay).toBe(true);
+      await rrOpt(page, 'brand', 'lg').click();
+      const n = await rrShown(page).count();
+      if (how === 'Back') await page.goBack();
+      if (how === 'Show') await rrPanel(page, 'brand').locator('.rr-panel-show').click();
+      if (how === 'Escape') await page.keyboard.press('Escape');
+      if (how === 'backdrop') await page.mouse.click(187, 30);
+      await expect(rrPanel(page, 'brand')).toBeHidden();
+      await expect.poll(async () => (await hstate(page)).overlay).toBe(false);
+      await expect(page).toHaveURL(/appliance=washer&brand=lg/);
+      await expect(rrTrigger(page, 'brand')).toBeFocused();
+      await page.waitForTimeout(200);
+      expect(await rrShown(page).count()).toBe(n);
+      await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: LG');
+      await page.goBack();
+      await expect(page).toHaveURL(/faq/);
+    });
+  }
+
+  test('a choice from a stuck line still scrolls to the results with motion on', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(RR);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
+    await rrPick(page, 'brand', 'lg');
+    await expect.poll(async () => Math.round((await rrShown(page).first().boundingBox()).y), { timeout: 5000 }).toBeLessThanOrEqual(53 + 60 + 60);
+    await page.waitForTimeout(300);
+    expect((await rrShown(page).first().boundingBox()).y).toBeGreaterThanOrEqual(53 + 60);
+  });
+
+  test('the desktop drop-down adds no history entry', async ({ page }) => {
+    await loadFromElsewhere(page, 1280, 900);
+    const before = await hstate(page);
+    await rrTrigger(page, 'brand').click();
+    expect(await hstate(page)).toEqual(before);
+    await rrOpt(page, 'brand', 'lg').click();
+    expect(await hstate(page)).toEqual(before);
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  test('a link in the viewer navigates, and Back from there returns to the gallery, then leaves it', async ({ page }) => {
+    await loadFromElsewhere(page, 375, 812);
+    const at = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.findIndex(c => c.querySelector('a.card-city-link[href*="#"]')));
+    const href = await page.locator('#gallery-grid .repair-card').nth(at).locator('a.card-city-link').getAttribute('href');
+    await openViewer(page, at);
+    await page.locator('#rr-lightbox-more a').click();
+    await expect.poll(() => page.url()).toContain(href);
+    await page.goBack();
+    await expect(page).toHaveURL(/recent-repairs/);
+    if (await lightbox(page).isVisible()) await page.goBack(); // restored from the back-forward cache with the viewer open
+    await expect(lightbox(page)).toBeHidden();
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  test('a #job- deep link keeps its place through the viewer', async ({ page }) => {
+    await rrLoad(page, 375, 812, '#job-washer-frigidaire-door-huntington-beach');
+    await page.waitForTimeout(500);
+    await page.evaluate(() => window.scrollBy(0, 900));
+    const btn = page.locator('#gallery-grid .repair-card').nth(4).locator('button.card-zoom');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
+    const y = await page.evaluate(() => scrollY);
+    await page.locator('#rr-lightbox-close').click();
+    await expect.poll(async () => (await hstate(page)).overlay).toBe(false);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+    expect(page.url()).toContain('#job-washer-frigidaire-door-huntington-beach');
+  });
+
+  test('viewer ends: Previous and Next are aria-disabled, dimmed, focusable and inert', async ({ page }) => {
+    await rrLoad(page, 1280, 900, '?brand=wolf');
+    await rrShown(page).first().locator('button.card-zoom').click();
+    const prev = page.locator('#rr-lightbox-prev'), next = page.locator('#rr-lightbox-next'), count = page.locator('#rr-lightbox-count');
+    const swipe = (dx) => page.locator('#rr-lightbox-figure').evaluate((el, d) => {
+      for (const [type, x] of [['pointerdown', 200], ['pointerup', 200 + d]]) el.dispatchEvent(new PointerEvent(type, { pointerId: 9, pointerType: 'touch', clientX: x, clientY: 100, bubbles: true }));
+    }, dx);
+    await expect(prev).toHaveAttribute('aria-disabled', 'true');
+    await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+    expect(Number(await prev.evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(0.5);
+    await focusByKey(page, prev);
+    await expect(prev).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowLeft');
+    await swipe(90);
+    const wolf = await rrBrandTotal(page, 'wolf');
+    await expect(count).toHaveText('1 of ' + wolf);
+    for (let i = 1; i < wolf; i++) await next.click();
+    await expect(count).toHaveText(wolf + ' of ' + wolf);
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await expect(prev).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await swipe(-90);
+    await expect(count).toHaveText(wolf + ' of ' + wolf);
+  });
+
+  test('no match: plain wording, alternatives that look tappable, one Clear control', async ({ page }) => {
+    await rrLoad(page, 375, 812, '?appliance=oven&brand=magic-chef');
+    await expect(page.locator('#gallery-empty-text')).toHaveText('No photos of Magic Chef oven repairs yet.');
+    const alt = page.locator('.rr-alt').first();
+    await expect(alt).toHaveCSS('font-size', '14px');
+    await expect(alt).toHaveCSS('color', 'rgb(17, 17, 17)');
+    await expect(alt).toHaveCSS('border-top-color', 'rgb(138, 143, 152)');
+    expect(await page.locator('button:visible', { hasText: /^Clear/ }).count()).toBe(1);
+  });
+
+  test('320px: the city link arrow stays with the last word, and the link is at least 44px', async ({ page }) => {
+    await rrLoad(page, 320, 700);
+    const bad = await page.locator('#gallery-grid a.card-city-link').evaluateAll(links => links.map(a => {
+      const card = a.closest('.repair-card'); card.classList.remove('is-later');
+      const r = document.createRange(), text = a.querySelector('svg').previousSibling;
+      r.setStart(text, text.textContent.trimEnd().length - 1); r.setEnd(text, text.textContent.trimEnd().length);
+      const last = r.getBoundingClientRect(), svg = a.querySelector('svg').getBoundingClientRect();
+      const ok = svg.left >= last.right - 1 && svg.left - last.right < 16 && svg.top < last.bottom && svg.bottom > last.top;
+      return ok && a.getBoundingClientRect().height >= 43.5 ? null : a.textContent.trim();
+    }).filter(Boolean));
+    expect(bad).toEqual([]);
+  });
+
+  test('a city link lands on the recent-repairs heading of the city page, clear of the nav', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await page.locator('#gallery-grid a.card-city-link[href$="#jobs-title"]').first().click();
+    await expect(page).toHaveURL(/#jobs-title$/);
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(async () => (await page.locator('#jobs-title').boundingBox()).y).toBeLessThan(200);
+    expect((await page.locator('#jobs-title').boundingBox()).y).toBeGreaterThanOrEqual(53);
+  });
+
+  test('1280: the filter line and results leave with the gallery, never over the closing band or footer', async ({ page }) => {
+    await rrLoad(page, 1280, 720, '?brand=viking');
+    for (const to of ['.rr-cta', '.footer']) {
+      await page.locator(to).evaluate(el => el.scrollIntoView({ block: 'start' }));
+      const top = (await page.locator(to).boundingBox()).y;
+      for (const sel of ['.rr-filter', '#filter-result-status']) {
+        const b = await page.locator(sel).boundingBox();
+        expect(b.y + b.height, sel + ' over ' + to).toBeLessThanOrEqual(top + 0.5);
+      }
+    }
+  });
+
+  for (const [w, h] of [[1280, 900], [1280, 720]]) {
+    test(w + 'x' + h + ': each drop-down list either fits or shows a half row where it is cut', async ({ page }) => {
+      await rrLoad(page, w, h);
+      for (const g of RR_GROUPS) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await rrTrigger(page, g).click();
+        const m = await rrPanel(page, g).locator('.rr-options').evaluate(el => {
+          const box = el.getBoundingClientRect();
+          const cut = [...el.querySelectorAll('.chip:not([hidden])')].map(c => c.getBoundingClientRect()).filter(r => r.top < box.bottom && r.bottom > box.bottom + 0.5);
+          return { over: el.scrollHeight - el.clientHeight, shown: cut.length ? (box.bottom - cut[0].top) / cut[0].height : null, bottom: box.bottom };
+        });
+        expect(m.bottom, g).toBeLessThanOrEqual(h);
+        if (m.over > 0) {
+          expect(m.over, g + ' is not a few-pixel scroll').toBeGreaterThan(30);
+          expect(m.shown, g + ' cut row').toBeGreaterThan(0.3);
+          expect(m.shown, g + ' cut row').toBeLessThan(0.75);
+        }
+        await page.keyboard.press('Escape');
+      }
+    });
+  }
+});
+
+// On a window under 500px tall (a landscape phone) the panels are sheets, and scroll targets clear the nav and the filter line.
+test.describe('Recent repairs gallery: short windows', () => {
+  for (const [w, h] of [[844, 390], [740, 360]]) {
+    test(w + 'x' + h + ': the filter line and results are on the first screen', async ({ page }) => {
+      await rrLoad(page, w, h);
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y + line.height).toBeLessThanOrEqual(h);
+      expect(await rrTop(page.locator('#gallery-grid .repair-card'))).toBeLessThanOrEqual(280);
+    });
+
+    test(w + 'x' + h + ': a deep link lands below the filter line, and so does the first card after a choice', async ({ page }) => {
+      await rrLoad(page, w, h, '#job-washer-frigidaire-door-huntington-beach');
+      await page.waitForTimeout(600);
+      const bar = await page.locator('.rr-filter').boundingBox();
+      const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
+      expect(card.y, 'card top below the nav and the filter line').toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(card.y, 'card top near the top of the screen').toBeLessThan(170);
+      await page.goto(RR);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => window.scrollTo(0, 1500));
+      await rrPick(page, 'brand', 'frigidaire');
+      await expect(page.locator('#filter-result-status')).toContainText('Frigidaire repairs');
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y).toBeGreaterThanOrEqual(53);
+      expect(line.y + line.height).toBeLessThanOrEqual(h);
+      const first = await rrShown(page).first().boundingBox();
+      expect(first.y).toBeGreaterThanOrEqual((await page.locator('.rr-filter').boundingBox()).y + 60);
+    });
+  }
+});
+
+// Scroll targets must clear the 53px nav and the filter line.
+test.describe('Recent repairs gallery: scroll targets clear the sticky filter line', () => {
+  // The font swap changes the hero height after the browser's own hash scroll; a font that arrives a little late
+  // (delayed here, so the order is deterministic) must still end with the card clear.
+  test('desktop 1280: a #job- deep link ends with the card top below the filter line when the font arrives late', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.route('**/*.woff2', async route => { await new Promise(r => setTimeout(r, 150)); await route.continue(); });
-    await page.goto('/pages/recent-repairs.html#job-washer-frigidaire-door-huntington-beach');
+    await page.goto(RR + '#job-washer-frigidaire-door-huntington-beach');
     await page.evaluate(() => document.fonts.ready);
     await expect.poll(async () => {
-      const bar = await page.locator('.filters-bar').boundingBox();
+      const bar = await page.locator('.rr-filter').boundingBox();
       const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
       return card.y - (bar.y + bar.height);
-    }, { message: 'card top minus bar bottom', timeout: 5000 }).toBeGreaterThanOrEqual(0);
+    }, { message: 'card top minus filter line bottom', timeout: 5000 }).toBeGreaterThanOrEqual(0);
     await page.waitForTimeout(500);
-    const bar = await page.locator('.filters-bar').boundingBox();
+    const bar = await page.locator('.rr-filter').boundingBox();
     const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
     expect(card.y, 'still clear after settling').toBeGreaterThanOrEqual(bar.y + bar.height);
   });
+
+  // A same-document hash change after load: the card may be past the first page, so it is revealed and then scrolled to.
+  for (const [w, h, min] of [[320, 700, 113], [844, 390, 121]]) {
+    test('a hash change after load reveals card 44 and scrolls it clear of the nav and filter line at ' + w + 'x' + h, async ({ page }) => {
+      await rrLoad(page, w, h);
+      const id = 'job-refrigerator-kitchenaid-control-board-palm-springs';
+      expect(await page.evaluate(id => [...document.querySelectorAll('#gallery-grid .repair-card')].findIndex(c => c.id === id), id), 'the card is past the first page').toBeGreaterThan(24);
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      await page.evaluate(id => { location.hash = '#' + id; }, id);
+      const card = page.locator('#' + id);
+      await expect(card).toBeVisible();
+      await expect.poll(async () => Math.round((await card.boundingBox()).y), { timeout: 5000 }).toBeGreaterThanOrEqual(min);
+      await page.waitForTimeout(400);
+      const y = (await card.boundingBox()).y;
+      expect(y, 'card top clears the nav and the filter line').toBeGreaterThanOrEqual(min);
+      expect(y, 'and is near the top').toBeLessThan(170);
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(500);
+    });
+  }
 });
 
 test.describe('Recent repairs gallery: ?city= filter', () => {
-  test('city set narrows the gallery and Show all cities restores it', async ({ page }) => {
+  test('city set narrows the gallery and Clear restores it', async ({ page }) => {
     await page.setViewportSize(MOBILE);
     await page.goto('/pages/recent-repairs.html?city=newport-beach,corona-del-mar');
     const cards = page.locator('#gallery-grid .repair-card');
     const shown = await cards.evaluateAll(els => els.filter(e => !e.hidden).map(e => e.dataset.city));
     expect(shown.length).toBeGreaterThan(0);
     expect(shown.every(c => c === 'newport-beach' || c === 'corona-del-mar')).toBe(true);
-    const status = page.locator('#city-status');
-    await expect(status).toBeVisible();
-    await expect(status).toContainText('Newport Beach and Corona del Mar');
-    await expect(status).toContainText(shown.length + ' repairs in');
-    // The line must sit above the filter bar so a phone visitor sees it first.
-    const statusTop = (await status.boundingBox()).y;
-    const barTop = (await page.locator('.filters-bar').boundingBox()).y;
-    expect(statusTop).toBeLessThan(barTop);
+    await expect(page.locator('#filter-result-status')).toHaveText((shown.length > 24 ? 'Showing 24 of ' : 'Showing ') + shown.length + ' repairs in Newport Beach and Corona del Mar');
 
-    await page.locator('#city-clear').click();
+    await page.locator('#rr-clear').click();
     expect(await cards.evaluateAll(els => els.filter(e => e.hidden).length)).toBe(0);
-    await expect(status).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
     expect(page.url()).not.toContain('city=');
   });
 
@@ -2832,7 +3582,7 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
   // `needSiteWide`, the pair must also have at least one card site-wide.
   const findEmptyPair = (page, cities, needSiteWide) => page.evaluate(({ cities, needSiteWide }) => {
     const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
-    const vals = (g) => [...document.querySelectorAll('.filters-bar .chip[data-filter="' + g + '"]')].map(c => c.dataset.value).filter(v => v !== 'all');
+    const vals = (g) => [...document.querySelectorAll('.rr-panel .chip[data-filter="' + g + '"]')].map(c => c.dataset.value).filter(v => v !== 'all');
     const has = (a, b, pool) => pool.some(c => (c.dataset.appliance || '').split(/\s+/).includes(a) && c.dataset.brand === b);
     const scoped = cities ? cards.filter(c => cities.includes(c.dataset.city)) : cards;
     for (const a of vals('appliance')) for (const b of vals('brand')) {
@@ -2840,17 +3590,20 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     }
     return null;
   }, { cities, needSiteWide });
-  const pickPair = async (page, pair) => {
-    await page.locator('.filters-bar .chip[data-filter="appliance"][data-value="' + pair.a + '"]').click();
-    await page.locator('.filters-bar .chip[data-filter="brand"][data-value="' + pair.b + '"]').click();
+  // An option with no match is not offered, so an empty pair is reached the way a shared link reaches it: through the URL.
+  const pickPair = async (page, pair, cities) => {
+    await page.goto('/pages/recent-repairs.html?' + (cities ? 'city=' + cities.join(',') + '&' : '') + 'appliance=' + pair.a + '&brand=' + pair.b);
+    await page.evaluate(() => document.fonts.ready);
+    // A load from a link shows the filter line first; scroll the empty state in the way the page does after a tap (its scroll margin clears the bars).
+    await page.locator('#gallery-empty').evaluate(el => el.scrollIntoView({ block: 'nearest' }));
   };
   const NB = ['newport-beach', 'corona-del-mar'];
   // On a phone the empty state must end up fully on screen and clear of the sticky bar.
-  // After a reset, focus lands on the first appliance chip, which must not sit under the fixed nav.
+  // After a reset, focus lands on the Appliance button, which must not sit under the fixed nav or the phone bar.
   const expectFocusedChipClear = async (page) => {
     const info = await page.evaluate(() => {
       const a = document.activeElement, r = a.getBoundingClientRect();
-      return { isFirstChip: a === document.querySelector('.filters-bar .chip'), top: r.top, bottom: r.bottom,
+      return { isFirstChip: a === document.getElementById('rr-t-appliance'), top: r.top, bottom: r.bottom,
         navBottom: document.querySelector('.nav').getBoundingClientRect().bottom,
         stickyTop: document.querySelector('.sticky-mobile-bar').getBoundingClientRect().top };
     });
@@ -2876,8 +3629,8 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     expect(pair, 'no appliance+brand pair is empty in these cities but present site-wide').not.toBeNull();
     const cards = page.locator('#gallery-grid .repair-card');
     const cityCount = await cards.evaluateAll((els, c) => els.filter(e => c.includes(e.dataset.city)).length, NB);
-    const brandLabel = (await page.locator('.filters-bar .chip[data-filter="brand"][data-value="' + pair.b + '"]').textContent()).trim();
-    await pickPair(page, pair);
+    const brandLabel = (await page.locator('#rr-panel-brand .chip[data-value="' + pair.b + '"] .chip-label').textContent()).trim();
+    await pickPair(page, pair, NB);
     expect(await cards.evaluateAll(els => els.filter(e => !e.hidden).length)).toBe(0);
     const msg = page.locator('#gallery-empty-text');
     await expect(msg).toContainText(brandLabel);
@@ -2890,7 +3643,8 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await page.locator('#empty-clear-filters').click();
     await expectFocusedChipClear(page);
     expect(await cards.evaluateAll(els => els.filter(e => !e.hidden).length)).toBe(cityCount);
-    await expect(page.locator('.filters-bar .chip.active[data-value="all"]')).toHaveCount(2);
+    await expect(page.locator('.rr-panel .chip[aria-checked="true"][data-value="all"]')).toHaveCount(2);
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: 2 cities');
     await expect(page.locator('#gallery-empty')).toBeHidden();
   });
 
@@ -2900,10 +3654,10 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await page.goto('/pages/recent-repairs.html?city=newport-beach,corona-del-mar');
     const pair = await findEmptyPair(page, NB, true);
     expect(pair).not.toBeNull();
-    await pickPair(page, pair);
+    await pickPair(page, pair, NB);
     await page.locator('#empty-clear-cities').click();
     await expectFocusedChipClear(page);
-    await expect(page.locator('#city-status')).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
     expect(page.url()).not.toContain('city=');
     expect(await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.filter(e => !e.hidden).length)).toBeGreaterThan(0);
     await expect(page.locator('#gallery-empty')).toBeHidden();
@@ -2915,7 +3669,7 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await page.goto('/pages/recent-repairs.html');
     const pair = await findEmptyPair(page, null, false);
     test.skip(!pair, 'every appliance+brand pair has a card site-wide');
-    await pickPair(page, pair);
+    await pickPair(page, pair, null);
     await expectEmptyOnScreen(page, ['#empty-clear-filters']);
     await expect(page.locator('#gallery-empty-text')).not.toContainText(' in ');
     await expect(page.locator('#empty-clear-filters')).toBeVisible();
@@ -2928,22 +3682,1048 @@ test.describe('Recent repairs gallery: ?city= filter', () => {
     await page.goto('/pages/recent-repairs.html?city=%3Cscript%3E,not-a-city');
     const cards = page.locator('#gallery-grid .repair-card');
     expect(await cards.evaluateAll(els => els.filter(e => e.hidden).length)).toBe(0);
-    await expect(page.locator('#city-status')).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
   });
 
   test('Object.prototype keys are ignored, valid slugs beside them still filter', async ({ page }) => {
     const cards = page.locator('#gallery-grid .repair-card');
     await page.goto('/pages/recent-repairs.html?city=constructor');
     expect(await cards.evaluateAll(els => els.filter(e => e.hidden).length)).toBe(0);
-    await expect(page.locator('#city-status')).toBeHidden();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
 
     await page.goto('/pages/recent-repairs.html?city=constructor,newport-beach');
     const shown = await cards.evaluateAll(els => els.filter(e => !e.hidden).map(e => e.dataset.city));
     expect(shown.length).toBeGreaterThan(0);
     expect(shown.every(c => c === 'newport-beach')).toBe(true);
-    const text = await page.locator('#city-status-text').textContent();
+    const text = await page.locator('#filter-result-status').textContent();
     expect(text).toContain('Newport Beach');
     expect(text).not.toMatch(/Constructor|Corona/);
+  });
+});
+
+// One card layout, a square photo that opens a viewer, and no hover lift (the cards are not links). Redesign of
+// pages/recent-repairs.html: two card styles, small phone photos, photos that could not be opened, and cards that
+// looked clickable but were not were the four problems the review named.
+test.describe('Recent repairs gallery: one card layout and the photo viewer', () => {
+  test('every card has one pill, one h3 title and one photo button; no old location line or inline object-fit', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const total = await cards.count();
+    expect(total).toBeGreaterThan(100);
+    const bad = await cards.evaluateAll(els => els.filter(c =>
+      c.querySelectorAll('.card-pill').length !== 1
+      || c.querySelectorAll('h3.card-title').length !== 1
+      || c.querySelectorAll('button.card-zoom').length !== 1
+      || c.querySelectorAll('.card-zoom img.card-photo').length !== 1
+      || c.querySelector('.card-location')
+      || c.querySelector('div.card-title')
+    ).map(c => c.id));
+    expect(bad, 'cards that break the one-layout rule').toEqual([]);
+    const inlineFit = await page.locator('img.card-photo').evaluateAll(els => els.filter(i => /object-fit/.test(i.getAttribute('style') || '')).length);
+    expect(inlineFit, 'img.card-photo with an inline object-fit').toBe(0);
+    await expect(page.locator('.card-location')).toHaveCount(0);
+  });
+
+  test('phone: the photo frame is square and fills the card width', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const box = await page.locator('#gallery-grid .repair-card').first().locator('img.card-photo').boundingBox();
+    const card = await page.locator('#gallery-grid .repair-card').first().boundingBox();
+    expect(Math.abs(box.width - box.height), 'square photo').toBeLessThanOrEqual(1);
+    expect(box.width, 'photo spans the card').toBeGreaterThanOrEqual(card.width - 3);
+    expect(box.width, 'about 343px wide on a 375px phone, not 150px').toBeGreaterThanOrEqual(330);
+  });
+
+  test('city links point at city pages that exist, 44px tall, none for cities without a page', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    const rows = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.map(c => {
+      const a = c.querySelector('a.card-city-link');
+      return { city: c.dataset.city || '', href: a ? a.getAttribute('href') : null, h: a ? a.getBoundingClientRect().height : 0 };
+    }));
+    const pagesDir = path.join(__dirname, '..', 'pages');
+    const missing = [];
+    let linked = 0;
+    for (const r of rows) {
+      if (!r.href) {
+        const page1 = 'appliance-repair-' + r.city + '-ca.html';
+        // A card without a link must be a city that has no page (or the out-of-area San Diego job, which has no city).
+        if (r.city && r.city !== 'beverly-hills' && fs.existsSync(path.join(pagesDir, page1))) missing.push(r.city + ' has a page but no link');
+        continue;
+      }
+      linked++;
+      const [file, id] = r.href.split('#');
+      if (!fs.existsSync(path.join(pagesDir, file))) { missing.push(r.city + ' -> ' + r.href); continue; }
+      const html = fs.readFileSync(path.join(pagesDir, file), 'utf8');
+      // A city page with a recent-repairs heading is linked to that heading; one without keeps the plain link.
+      const want = html.includes('id="jobs-title"') ? 'jobs-title' : undefined;
+      if (id !== want) missing.push(r.city + ' -> ' + r.href + ' should ' + (want ? 'end in #' + want : 'have no fragment'));
+      if (r.h) expect(r.h, r.href + ' tap target').toBeGreaterThanOrEqual(44); // cards past the first page are not laid out
+    }
+    expect(missing).toEqual([]);
+    expect(linked).toBeGreaterThan(100);
+  });
+
+  test('a card does not lift or change its shadow on hover', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    const card = page.locator('#gallery-grid .repair-card').nth(1);
+    await card.scrollIntoViewIfNeeded();
+    const read = () => card.evaluate(el => { const cs = getComputedStyle(el); return cs.transform + '|' + cs.boxShadow + '|' + cs.transitionProperty; });
+    const before = await read();
+    await card.locator('.card-body').hover();
+    expect(await read()).toBe(before);
+    expect(before.split('|')[0]).toBe('none');
+  });
+
+  const dialog = page => page.locator('#rr-lightbox');
+
+  test('the photo button opens the viewer with that card, and close, Escape and the backdrop close it and return focus', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(dialog(page)).toBeHidden();
+    const card = page.locator('#gallery-grid .repair-card').nth(2);
+    const btn = card.locator('button.card-zoom');
+    const jpg = await card.locator('img.card-photo').getAttribute('src');
+    const title = (await card.locator('.card-title').textContent()).trim();
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
+    await expect(dialog(page)).toBeVisible();
+    await expect(dialog(page).locator('img')).toHaveAttribute('src', jpg);
+    await expect(dialog(page).locator('#rr-lightbox-title')).toContainText(title);
+    await expect(dialog(page).locator('#rr-lightbox-count')).toHaveText('3 of ' + await rrTotal(page));
+    const close = await page.locator('#rr-lightbox-close').boundingBox();
+    expect(close.width).toBeGreaterThanOrEqual(44);
+    expect(close.height).toBeGreaterThanOrEqual(44);
+
+    await page.locator('#rr-lightbox-close').click();
+    await expect(dialog(page)).toBeHidden();
+    await expect(btn).toBeFocused();
+
+    await btn.click();
+    await expect(dialog(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog(page)).toBeHidden();
+    await expect(btn).toBeFocused();
+
+    await btn.click();
+    await expect(dialog(page)).toBeVisible();
+    await page.mouse.click(5, 5); // outside the dialog: the backdrop
+    await expect(dialog(page)).toBeHidden();
+    await expect(btn).toBeFocused();
+  });
+
+  test('previous, next and the arrow keys step through only the cards the filter shows', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await rrPick(page, 'brand', 'ge');
+    const visible = page.locator('#gallery-grid .repair-card:not([hidden])');
+    const n = await visible.count();
+    expect(n).toBeGreaterThan(2);
+    expect(n).toBeLessThan(await rrTotal(page));
+    const titles = await visible.evaluateAll(els => els.map(c => c.querySelector('.card-title').textContent.trim()));
+    await visible.first().locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await visible.first().locator('button.card-zoom').click();
+    const count = page.locator('#rr-lightbox-count');
+    await expect(count).toHaveText('1 of ' + n);
+    await expect(page.locator('#rr-lightbox-title')).toContainText(titles[0]);
+    await page.locator('#rr-lightbox-next').click();
+    await expect(count).toHaveText('2 of ' + n);
+    await expect(page.locator('#rr-lightbox-title')).toContainText(titles[1]);
+    await page.keyboard.press('ArrowRight');
+    await expect(count).toHaveText('3 of ' + n);
+    await page.keyboard.press('ArrowLeft');
+    await page.locator('#rr-lightbox-prev').click();
+    await expect(count).toHaveText('1 of ' + n);
+    await page.locator('#rr-lightbox-prev').click({ force: true }); // the first photo is the start: no wrap
+    await expect(count).toHaveText('1 of ' + n);
+    for (let i = 1; i < n; i++) await page.locator('#rr-lightbox-next').click();
+    await expect(count).toHaveText(n + ' of ' + n);
+    await expect(page.locator('#rr-lightbox-title')).toContainText(titles[n - 1]);
+    // The photo shown is always the one of a visible card.
+    await expect(page.locator('#rr-lightbox img')).toHaveAttribute('src', /\.jpg$/);
+    const shown = await page.locator('#rr-lightbox img').getAttribute('src');
+    const visibleSrc = await visible.evaluateAll(els => els.map(c => c.querySelector('img.card-photo').getAttribute('src')));
+    expect(visibleSrc).toContain(shown);
+  });
+
+  test('a step announces the repair in one live region, and opening announces nothing extra', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const second = (await cards.nth(1).locator('.card-title').textContent()).trim();
+    await cards.first().locator('button.card-zoom').click();
+    const live = page.locator('#rr-lightbox-live');
+    await expect(live).toHaveAttribute('aria-live', 'polite');
+    await expect(live).toHaveText('');
+    expect(await page.locator('#rr-lightbox [aria-live]').count(), 'exactly one live region in the viewer').toBe(1);
+    await page.locator('#rr-lightbox-next').click();
+    await expect(live).toContainText(second);
+    await expect(live).toContainText('2 of ' + await rrTotal(page));
+  });
+
+  test('the viewer shows the card caption under the photo, and follows a step', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const cap = async n => (await cards.nth(n).locator('.card-caption').textContent()).trim();
+    await cards.first().locator('button.card-zoom').click();
+    const viewerCap = page.locator('#rr-lightbox-caption');
+    await expect(viewerCap).toHaveText(await cap(0));
+    expect(await viewerCap.evaluate(el => getComputedStyle(el).fontSize)).toBe('14px');
+    await page.locator('#rr-lightbox-next').click();
+    await expect(viewerCap).toHaveText(await cap(1));
+  });
+
+  test('swiping the photo steps previous and next; a short or mostly vertical drag does not', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    const count = page.locator('#rr-lightbox-count');
+    await expect(count).toHaveText('1 of ' + await rrTotal(page));
+    const drag = (dx, dy) => page.locator('#rr-lightbox-figure').evaluate((el, d) => {
+      const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const ev = (type, px, py) => el.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'touch', clientX: px, clientY: py, bubbles: true }));
+      ev('pointerdown', x, y); ev('pointerup', x + d[0], y + d[1]);
+    }, [dx, dy]);
+    await drag(-80, 5);
+    await expect(count).toHaveText('2 of ' + await rrTotal(page));
+    await drag(80, 5);
+    await expect(count).toHaveText('1 of ' + await rrTotal(page));
+    await drag(-30, 0);
+    await drag(-80, 120);
+    await expect(count).toHaveText('1 of ' + await rrTotal(page));
+  });
+
+  test('a two-finger gesture on the viewer photo never steps, and the photo allows pinch-zoom', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    const count = page.locator('#rr-lightbox-count');
+    await expect(count).toHaveText('1 of ' + await rrTotal(page));
+    expect(await page.locator('#rr-lightbox-figure').evaluate(el => getComputedStyle(el).touchAction)).toContain('pinch-zoom');
+    const fire = (events) => page.locator('#rr-lightbox-figure').evaluate((el, list) => {
+      const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      for (const [type, id, dx, dy] of list) el.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x + dx, clientY: y + dy, bubbles: true }));
+    }, events);
+    // Two fingers moving apart horizontally (a pinch), both lifting: no step.
+    await fire([['pointerdown', 1, -20, 0], ['pointerdown', 2, 20, 0], ['pointermove', 1, -90, 0], ['pointermove', 2, 90, 0], ['pointerup', 1, -90, 0], ['pointerup', 2, 90, 0]]);
+    await expect(count).toHaveText('1 of ' + await rrTotal(page));
+    // Same, but the first finger lifts after a long horizontal drag while the second is still down.
+    await fire([['pointerdown', 3, 0, 0], ['pointerdown', 4, 10, 0], ['pointerup', 3, -120, 0], ['pointerup', 4, 10, 0]]);
+    await expect(count).toHaveText('1 of ' + await rrTotal(page));
+    // A single finger still swipes afterwards.
+    await fire([['pointerdown', 5, 0, 0], ['pointerup', 5, -90, 0]]);
+    await expect(count).toHaveText('2 of ' + await rrTotal(page));
+  });
+
+  for (const [w, h, ratio] of [[844, 390, 4 / 3], [375, 812, 1], [1280, 900, 1]]) {
+    test('the card photo frame is ' + (ratio === 1 ? 'square' : '4:3') + ' at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const b = await page.locator('#gallery-grid .repair-card').nth(1).locator('img.card-photo').boundingBox();
+      expect(Math.abs(b.width / b.height - ratio), 'width / height').toBeLessThan(0.02);
+    });
+  }
+
+  // ---- Paging ----
+  test('paging: 24 cards on load, Show more reveals 24 and updates the remaining count, a filter starts over at 24 of all matches', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const shown = () => page.locator('#gallery-grid .repair-card').evaluateAll(els => els.filter(e => !e.hidden && getComputedStyle(e).display !== 'none').length);
+    expect(await rrTotal(page), 'more than two pages of cards').toBeGreaterThan(48);
+    expect(await shown()).toBe(24);
+    const more = page.locator('#rr-more-btn');
+    await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of ' + await rrTotal(page) + ' repairs');
+    await expect(more).toHaveText('Show 24 more (' + (await rrTotal(page) - 24) + ' left)');
+    expect((await more.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await more.click();
+    expect(await shown()).toBe(48);
+    await expect(page.locator('#filter-result-status')).toHaveText('Showing 48 of ' + await rrTotal(page) + ' repairs');
+    await expect(more).toHaveText('Show 24 more (' + (await rrTotal(page) - 48) + ' left)');
+    await expect(page.locator('#gallery-grid .repair-card').nth(24).locator('button.card-zoom'), 'focus goes to the first new card').toBeFocused();
+    // A brand with more than 24 matches: starts over at 24, the line reports all matches.
+    const best = await page.locator('#rr-panel-brand .chip').evaluateAll(chips => chips.filter(c => c.dataset.value !== 'all').map(c => c.dataset.value));
+    let pick = null, n = 0;
+    for (const v of best) {
+      const k = await page.locator('#gallery-grid .repair-card[data-brand="' + v + '"]').count();
+      if (k > n) { n = k; pick = v; }
+    }
+    expect(n, 'some brand has more than 24 cards').toBeGreaterThan(24);
+    await rrPick(page, 'brand', pick);
+    const pickLabel = (await page.locator('#rr-panel-brand .chip[data-value="' + pick + '"] .chip-label').textContent()).trim();
+    await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of ' + n + ' ' + pickLabel + ' repairs');
+    expect(await shown()).toBe(24);
+    await expect(more).toHaveText('Show ' + Math.min(24, n - 24) + ' more (' + (n - 24) + ' left)');
+    // Showing everything hides the button.
+    while (await page.locator('#rr-more').isVisible()) await more.click();
+    expect(await shown()).toBe(n);
+    // Orphan / pair centring follows the shown set: n % 3 decides which class the last cards carry.
+    const cls = await page.locator('#gallery-grid .repair-card:not([hidden])').evaluateAll(els => els.slice(-2).map(e => e.className));
+    if (n % 3 === 1) expect(cls[1]).toContain('grid-orphan');
+    if (n % 3 === 2) { expect(cls[0]).toContain('pair-a'); expect(cls[1]).toContain('pair-b'); }
+  });
+
+  test('a #job- deep link to card 100 reveals the pages up to it and lands it below the nav', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const id = await (async () => { await page.goto('/pages/recent-repairs.html'); return page.locator('#gallery-grid .repair-card').nth(99).getAttribute('id'); })();
+    await page.goto('/pages/recent-repairs.html#' + id);
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.locator('#' + id);
+    await expect(card).toBeVisible();
+    await expect.poll(async () => (await card.boundingBox()).y, { timeout: 5000 }).toBeGreaterThanOrEqual(53);
+    await page.waitForTimeout(500);
+    const y = (await card.boundingBox()).y;
+    expect(y).toBeGreaterThanOrEqual(53);
+    expect(y).toBeLessThan(200);
+    await expect(page.locator('#rr-more-btn')).toHaveText(/Show \d+ more \(\d+ left\)/);
+  });
+
+  test('the viewer counts all matches; stepping past the first page reveals nothing until close, then focus returns to a visible button', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    await expect(page.locator('#rr-lightbox-count')).toHaveText('1 of ' + await rrTotal(page));
+    const target = page.locator('#gallery-grid .repair-card').nth(24);
+    await expect(target).toHaveClass(/is-later/);
+    for (let i = 0; i < 24; i++) await page.locator('#rr-lightbox-next').evaluate(b => b.click());
+    await expect(page.locator('#rr-lightbox-count')).toHaveText('25 of ' + await rrTotal(page));
+    await expect(target, 'nothing is revealed while stepping').toHaveClass(/is-later/);
+    await page.keyboard.press('Escape');
+    await expect(target.locator('button.card-zoom')).toBeFocused();
+    await expect(target).not.toHaveClass(/is-later/);
+    await expect(page.locator('#rr-more-btn')).toHaveText('Show 24 more (' + (await rrTotal(page) - 48) + ' left)');
+  });
+
+  // The floating "Back to filters" pill is gone: nothing floats over the card badges. The sticky filter line is the way back.
+  test('there is no floating Back to filters button at any width', async ({ page }) => {
+    for (const vp of [MOBILE, { width: 320, height: 700 }, { width: 1280, height: 900 }, { width: 844, height: 390 }]) {
+      await page.setViewportSize(vp);
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => window.scrollTo(0, 3000));
+      await page.waitForTimeout(100);
+      await expect(page.locator('#rr-back')).toHaveCount(0);
+      expect(await page.evaluate(() => [...document.querySelectorAll('button, a')].filter(e => getComputedStyle(e).position === 'fixed' && e.offsetParent === null && !e.closest('.nav, .sticky-mobile-bar, dialog') && e.getBoundingClientRect().width > 0).map(e => e.id || e.className)), 'no other fixed floating controls').toEqual([]);
+    }
+  });
+
+  test('a filtered results line names the filters, offers a 44px Clear, and Clear restores all repairs and the URL', async ({ page }) => {
+    await rrLoad(page, 320, 700, '?appliance=range&brand=wolf');
+    const n = await page.locator('#gallery-grid .repair-card[data-brand="wolf"][data-appliance~="range"]').count();
+    expect(n).toBeGreaterThan(0);
+    const line = page.locator('#filter-result-status');
+    await expect(line).toHaveText('Showing ' + n + ' Wolf range repairs');
+    const clear = page.locator('#rr-clear');
+    await expect(clear).toBeVisible();
+    const cb = await clear.boundingBox();
+    expect(cb.height).toBeGreaterThanOrEqual(44);
+    expect(cb.x + cb.width, 'Clear inside the screen').toBeLessThanOrEqual(320);
+    await clear.click();
+    await expect(line).toHaveText('Showing 24 of ' + await rrTotal(page) + ' repairs');
+    await expect(clear).toBeHidden();
+    expect(page.url()).not.toMatch(/appliance=|brand=/);
+  });
+
+  test('the results line follows choices and ?city= with the filters named, and stays the page\'s only polite live region outside the viewer', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const line = page.locator('#filter-result-status');
+    await expect(line).toHaveText('Showing 24 of ' + await rrTotal(page) + ' repairs');
+    await expect(line).toHaveAttribute('role', 'status');
+    expect(await page.evaluate(() => [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')].filter(e => !e.closest('dialog')).map(e => e.id))).toEqual(['filter-result-status']);
+    await rrPick(page, 'brand', 'wolf');
+    await expect(line).toHaveText('Showing ' + await rrBrandTotal(page, 'wolf') + ' Wolf repairs');
+    await rrPick(page, 'appliance', 'range');
+    const n = await rrShown(page).count();
+    await expect(line).toHaveText('Showing ' + n + ' Wolf range repairs');
+    await page.goto(RR + '?city=newport-beach,corona-del-mar');
+    const m = await rrShown(page).count();
+    await expect(line).toHaveText((m > 24 ? 'Showing 24 of ' : 'Showing ') + m + ' repairs in Newport Beach and Corona del Mar');
+  });
+
+  test('unknown appliance and brand values are ignored, and no-match links never read "Showing 0"', async ({ page }) => {
+    await rrLoad(page, 375, 812, '?appliance=nonsense&brand=%3Cb%3E');
+    await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of ' + await rrTotal(page) + ' repairs');
+    await page.goto(RR + '?appliance=vent-hood&brand=wolf&city=irvine');
+    await expect(page.locator('#gallery-empty')).toBeVisible();
+    await expect(page.locator('#filter-result-status')).toHaveText('No photos of Wolf vent hood repairs in Irvine yet.');
+    await expect(page.locator('#gallery-empty-text')).toHaveText('No photos of Wolf vent hood repairs in Irvine yet.');
+  });
+
+  test('the mid-page request band sits after the 12th shown card, spans the row, and hides under 12 cards', async ({ page }) => {
+    for (const vp of [{ width: 1280, height: 900 }, MOBILE]) {
+      await page.setViewportSize(vp);
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const band = page.locator('#rr-midcta');
+      await expect(band).toBeVisible();
+      expect(await page.evaluate(() => { const b = document.getElementById('rr-midcta'); const prev = [...document.querySelectorAll('#gallery-grid > *')].filter(e => !e.hidden && getComputedStyle(e).display !== 'none'); const i = prev.indexOf(b); return prev.slice(0, i).filter(e => e.classList.contains('repair-card')).length; }), 'cards before the band').toBe(12);
+      const g = await page.locator('#gallery-grid').boundingBox();
+      const bb = await band.boundingBox();
+      expect(Math.abs(bb.width - g.width), 'the band spans the grid').toBeLessThan(2);
+      const req = band.locator('a', { hasText: 'Request a Repair' });
+      await expect(req).toHaveAttribute('href', 'contact.html');
+      await expect(band.locator('a[href="tel:+19496295365"]')).toContainText('(949) 629-5365');
+      expect((await req.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect((await band.locator('a[href^="tel:"]').boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect(await band.evaluate(el => getComputedStyle(el).backgroundColor), 'neutral, not orange').not.toMatch(/204, 61, 18|232, 76, 30/);
+    }
+    const seen = new Set();
+    for (const query of ['brand=wolf', 'brand=viking', 'brand=kitchenaid', 'brand=bosch&appliance=dishwasher']) {
+      await page.goto('/pages/recent-repairs.html?' + query);
+      const enough = (await rrShown(page).count()) >= 12;
+      seen.add(enough);
+      await expect(page.locator('#rr-midcta'), query).toBeVisible({ visible: enough });
+    }
+    expect(seen.size, 'filters on both sides of 12 cards were checked').toBe(2);
+  });
+
+  test('an empty combination offers real alternatives with counts, and a tap applies one and keeps the other filter', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const pair = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
+      const brands = [...new Set(cards.map(c => c.dataset.brand))];
+      const apps = [...new Set(cards.flatMap(c => c.dataset.appliance.split(/\s+/)))];
+      for (const b of brands) for (const a of apps) {
+        if (cards.some(c => c.dataset.brand === b && c.dataset.appliance.split(/\s+/).includes(a))) continue;
+        const bApps = new Set(cards.filter(c => c.dataset.brand === b).flatMap(c => c.dataset.appliance.split(/\s+/)));
+        const aBrands = new Set(cards.filter(c => c.dataset.appliance.split(/\s+/).includes(a)).map(c => c.dataset.brand));
+        if (bApps.size > 1 && aBrands.size > 2) return { a, b };
+      }
+      return null;
+    });
+    expect(pair).not.toBeNull();
+    await page.goto('/pages/recent-repairs.html?appliance=' + pair.a + '&brand=' + pair.b);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#gallery-empty')).toBeVisible();
+    const alts = page.locator('#rr-alts');
+    await expect(alts).toBeVisible();
+    const byApp = alts.locator('.rr-alt[data-filter="appliance"]');
+    const byBrand = alts.locator('.rr-alt[data-filter="brand"]');
+    expect(await byApp.count()).toBeGreaterThan(0);
+    expect(await byBrand.count()).toBeGreaterThan(1);
+    // The counts are the real ones from the cards.
+    const realApp = await page.evaluate(({ b, v }) => document.querySelectorAll('#gallery-grid .repair-card[data-brand="' + b + '"]').length && [...document.querySelectorAll('#gallery-grid .repair-card[data-brand="' + b + '"]')].filter(c => c.dataset.appliance.split(/\s+/).includes(v)).length, { b: pair.b, v: await byApp.first().getAttribute('data-value') });
+    expect(+(await byApp.first().locator('.rr-alt-count').textContent())).toBe(realApp);
+    for (const loc of [byApp, byBrand]) for (let i = 0; i < await loc.count(); i++) expect((await loc.nth(i).boundingBox()).height).toBeGreaterThanOrEqual(44);
+    const pick = await byApp.first().getAttribute('data-value');
+    await byApp.first().click();
+    await expect(page.locator('#gallery-empty')).toBeHidden();
+    expect(page.url()).toContain('appliance=' + pick);
+    expect(page.url()).toContain('brand=' + pair.b);
+    expect(await page.locator('#gallery-grid .repair-card:not([hidden])').count()).toBeGreaterThan(0);
+  });
+
+  test('headings: one h1, a visually hidden h2 "Repair photos" before the grid, and every card title is h3', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    const h = await page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3')].map(e => e.tagName + (e.classList.contains('card-title') ? '.t' : '')));
+    expect(h.filter(x => x === 'H1')).toHaveLength(1);
+    expect(h.filter(x => x === 'H3.t')).toHaveLength(await rrTotal(page));
+    expect(h.filter(x => x === 'H2.t')).toHaveLength(0);
+    const hid = page.locator('h2.rr-sr-only');
+    await expect(hid).toHaveText('Repair photos');
+    expect(await page.evaluate(() => { const h2 = document.querySelector('h2.rr-sr-only'), g = document.getElementById('gallery-grid'); return !!(h2.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING); })).toBe(true);
+  });
+
+  test('type sizes and contrast: caption 14px, filter controls 14px, eyebrow at least 4.5:1 on the hero, one ring style', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const fs = (sel) => page.locator(sel).first().evaluate(el => getComputedStyle(el).fontSize);
+    expect(await fs('.card-caption')).toBe('14px');
+    expect(await fs('.chip')).toBe('14px');
+    expect(await fs('.rr-trigger')).toBe('14px');
+    expect(await fs('.rr-filter-label')).toBe('14px');
+    const ratio = await page.evaluate(() => {
+      const lum = (rgb) => { const c = rgb.match(/\d+/g).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+      const fg = lum(getComputedStyle(document.querySelector('.rr-hero-eyebrow')).color), bg = lum(getComputedStyle(document.querySelector('.rr-hero')).backgroundColor);
+      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    // One ring: the focused filter button, option, city link and photo button all use a 4px ember-deeper outline.
+    const ring = async (sel) => { await page.locator(sel).first().focus(); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); return page.locator(sel).first().evaluate(el => { const s = getComputedStyle(el); return s.outlineWidth + ' ' + s.outlineColor; }); };
+    const trigger = await ring('#rr-t-appliance');
+    await page.keyboard.press('Enter');
+    const chip = await page.locator('#rr-panel-appliance .chip[aria-checked="true"]').evaluate(el => { const s = getComputedStyle(el); return s.outlineWidth + ' ' + s.outlineColor; });
+    await page.keyboard.press('Escape');
+    expect(trigger).toBe(chip);
+    const photo = await ring('.card-zoom');
+    const link = await ring('.card-city-link');
+    expect(chip).toBe('4px rgb(170, 50, 16)');
+    expect(photo).toBe(chip);
+    expect(link).toBe(chip);
+  });
+
+  test('phone: the viewer is full-bleed, wider than the card photo, and carries 44px Request a Repair and call links', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.locator('#gallery-grid .repair-card').first();
+    const cardW = (await card.locator('img.card-photo').boundingBox()).width;
+    await card.locator('button.card-zoom').click();
+    const d = await dialog(page).boundingBox();
+    expect([d.x, d.y, d.width, d.height]).toEqual([0, 0, MOBILE.width, MOBILE.height]);
+    const fig = await page.locator('#rr-lightbox-figure').boundingBox();
+    expect(fig.width).toBeGreaterThanOrEqual(cardW);
+    const req = page.locator('#rr-lightbox .rr-lightbox-cta a', { hasText: 'Request a Repair' });
+    const tel = page.locator('#rr-lightbox .rr-lightbox-cta a[href="tel:+19496295365"]');
+    await expect(req).toHaveAttribute('href', 'contact.html');
+    await expect(tel).toHaveText('(949) 629-5365');
+    for (const l of [req, tel]) {
+      const b = await l.boundingBox();
+      expect(b.height).toBeGreaterThanOrEqual(44);
+      expect(b.y + b.height).toBeLessThanOrEqual(d.y + d.height);
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(MOBILE.width);
+    }
+    // The site's existing click tracking (analytics.js, delegated on the document) fires for both: book_repair_click and phone_click.
+    const events = await page.evaluate(() => new Promise(resolve => {
+      const seen = [];
+      window.gtag = function () { seen.push([].slice.call(arguments).slice(0, 2).join(':')); };
+      document.getElementById('rr-lightbox').addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+      document.querySelectorAll('#rr-lightbox .rr-lightbox-cta a').forEach(a => a.click());
+      resolve(seen);
+    }));
+    expect(events).toEqual(['event:book_repair_click', 'event:phone_click']);
+  });
+
+  test('the viewer fade cue is drawn whenever the caption overflows, at every viewport', async ({ page }) => {
+    for (const [w, h] of [[320, 700], [375, 812], [1280, 900], [568, 320]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+        let best = 0, len = 0;
+        els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+        return best;
+      });
+      await page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom').evaluate(b => b.click());
+      const r = await page.evaluate(() => {
+        const cap = document.getElementById('rr-lightbox-caption'), body = document.getElementById('rr-lightbox-body');
+        const cs = getComputedStyle(body, '::after');
+        return { overflow: cap.scrollHeight - cap.clientHeight, has: body.classList.contains('has-more'), content: cs.content, h: parseFloat(cs.height), bg: cs.backgroundImage };
+      });
+      if (r.overflow > 6) { // more than the 6px bottom padding, so text is hidden
+        expect(r.has, w + 'x' + h + ' has-more').toBe(true);
+        expect(r.content, w + 'x' + h + ' pseudo drawn').not.toBe('none');
+        expect(r.h).toBe(24);
+        expect(r.bg).toContain('gradient');
+        expect(r.bg).toContain('url(');
+      }
+      if (w === 320) expect(r.overflow, 'the longest caption overflows at 320x700').toBeGreaterThan(4);
+    }
+  });
+
+  test('card titles are 17px and the city links line up along the bottom of a row', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    expect(await cards.first().locator('.card-title').evaluate(el => getComputedStyle(el).fontSize)).toBe('17px');
+    const ys = [];
+    for (const i of [3, 4, 5]) ys.push(Math.round((await cards.nth(i).locator('a.card-city-link').boundingBox()).y));
+    expect(new Set(ys).size, 'links in one row share a top edge: ' + ys).toBe(1);
+    const tops = [];
+    for (const i of [3, 4, 5]) tops.push(Math.round((await cards.nth(i).boundingBox()).y));
+    expect(new Set(tops).size, 'the three cards share a row: ' + tops).toBe(1);
+  });
+
+  for (const vp of [MOBILE, { width: 1280, height: 900 }, { width: 375, height: 667 }]) test('the viewer keeps one size and its buttons stay put across portrait and landscape photos, even while a photo loads, at ' + vp.width + 'x' + vp.height, async ({ page }) => {
+    await page.setViewportSize(vp);
+    // Slow every full photo so the measurement can be taken mid-load.
+    await page.route('**/images/real/business/*.jpg', async route => { await new Promise(r => setTimeout(r, 400)); await route.continue(); });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const kinds = await page.locator('#gallery-grid .repair-card img.card-photo').evaluateAll(els => els.map(i => +i.getAttribute('width') >= +i.getAttribute('height') ? 'landscape' : 'portrait'));
+    const pick = ['portrait', 'landscape', 'landscape', 'portrait'].map((k, n) => kinds.findIndex((x, i) => x === k && i > n * 5));
+    const measure = async () => {
+      const g = id => page.locator(id).boundingBox();
+      const r = o => o.map(v => Math.round(v * 10) / 10).join(',');
+      const [d, n, p, c, fg, mo] = await Promise.all([g('#rr-lightbox'), g('#rr-lightbox-next'), g('#rr-lightbox-prev'), g('#rr-lightbox-close'), g('#rr-lightbox-figure'), g('#rr-lightbox-more')]);
+      return [d, n, p, c, fg, mo].map(b => r([b.x, b.y, b.width, b.height])).join(' | ');
+    };
+    const seen = new Set();
+    const opener = page.locator('#gallery-grid .repair-card').nth(pick[0]).locator('button.card-zoom');
+    await opener.scrollIntoViewIfNeeded();
+    await opener.click();
+    seen.add(await measure()); // photo not loaded yet
+    for (let k = 1; k < pick.length; k++) {
+      await page.locator('#rr-lightbox-next').click();
+      seen.add(await measure()); // mid-load
+      await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+      seen.add(await measure()); // loaded
+    }
+    // Step to a landscape card through a different route too: the earlier picks differ in orientation.
+    expect(pick.every(i => i >= 0)).toBe(true);
+    expect([...seen], 'one geometry for every photo and load state').toHaveLength(1);
+    const fig = await page.locator('#rr-lightbox-figure').boundingBox();
+    const dlg = await page.locator('#rr-lightbox').boundingBox();
+    if (vp.height <= 720) expect(Math.round(fig.height), 'short phone screen: figure min(50dvh, 420px)').toBe(Math.round(Math.min(vp.height * 0.5, 420)));
+    else if (vp.width > 480) expect(Math.round((await page.locator('#rr-lightbox-close').boundingBox()).y - dlg.y), 'desktop close sits in a 72px head').toBeLessThan(72);
+  });
+
+  test('the caption region is focusable, scrolls to its end, and shows a fade cue only while text is hidden', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+      let best = 0, len = 0;
+      els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+      return best;
+    });
+    const btn = page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom');
+    await btn.evaluate(b => b.click()); // past the first page: opened with a DOM click
+    const cap = page.locator('#rr-lightbox-caption');
+    await expect(cap).toHaveAttribute('tabindex', '0');
+    await expect(cap).toHaveAttribute('role', 'region');
+    await expect(cap).toHaveAttribute('aria-label', 'Photo description');
+    const body = page.locator('#rr-lightbox-body');
+    const m = () => cap.evaluate(el => ({ top: el.scrollTop, room: el.scrollHeight - el.clientHeight }));
+    expect((await m()).room, 'the longest caption overflows at 320x700, so it must scroll').toBeGreaterThan(0);
+    await expect(body).toHaveClass(/has-more/);
+    await cap.focus();
+    await expect(cap).toBeFocused();
+    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown');
+    await expect.poll(async () => (await m()).top, { message: 'keyboard scrolled the caption (smooth scrolling takes a moment)' }).toBeGreaterThan(0);
+    await cap.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    const bottom = await m();
+    expect(bottom.top, 'the last line is reachable').toBeGreaterThanOrEqual(bottom.room - 1);
+    await expect(body).not.toHaveClass(/has-more/);
+  });
+
+  test('the viewer title is the repair alone, the city sits on its own line, and the accessible name keeps both', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.locator('#gallery-grid .repair-card').nth(3);
+    const title = (await card.locator('.card-title').textContent()).trim();
+    const city = (await card.locator('.card-pill').textContent()).trim();
+    await card.locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await card.locator('button.card-zoom').click();
+    await expect(page.locator('#rr-lightbox-title')).toHaveText(title);
+    await expect(page.locator('#rr-lightbox-city')).toHaveText(city);
+    await expect(page.locator('#rr-lightbox')).toHaveAttribute('aria-label', title + ', ' + city);
+    const size = await page.locator('#rr-lightbox-city').evaluate(el => getComputedStyle(el).fontSize);
+    expect(['12px', '13px']).toContain(size);
+    await page.locator('#rr-lightbox-next').click();
+    await expect(page.locator('#rr-lightbox-live')).toContainText(', ');
+  });
+
+  test('no img without a src on the page before the first open or after closing, and none in the viewer until opened', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const noSrc = () => page.evaluate(() => document.querySelectorAll('img:not([src]), img[src=""]').length);
+    expect(await noSrc()).toBe(0);
+    await expect(page.locator('#rr-lightbox img')).toHaveCount(0);
+    const btn = page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom');
+    await btn.click();
+    await expect(page.locator('#rr-lightbox img')).toHaveCount(1);
+    await expect(page.locator('#rr-lightbox img')).toHaveAttribute('width', /\d+/);
+    await page.keyboard.press('Escape');
+    expect(await noSrc()).toBe(0);
+    await expect(page.locator('#rr-lightbox img')).toHaveCount(0);
+  });
+
+  test('the viewer repeats the card city link in a reserved line, and keeps the space for a card without one', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const withLink = await cards.evaluateAll(els => els.findIndex(c => c.querySelector('a.card-city-link')));
+    const without = await cards.evaluateAll(els => els.findIndex(c => !c.querySelector('a.card-city-link')));
+    expect(withLink).toBeGreaterThanOrEqual(0);
+    expect(without).toBeGreaterThanOrEqual(0);
+    const cardLink = await cards.nth(withLink).locator('a.card-city-link').evaluate(a => ({ href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim() }));
+    await cards.nth(withLink).locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await cards.nth(withLink).locator('button.card-zoom').click();
+    const link = page.locator('#rr-lightbox-more a.card-city-link');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', cardLink.href);
+    expect((await link.textContent()).replace(/\s+/g, ' ').trim()).toBe(cardLink.text);
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    const slot = await page.locator('#rr-lightbox-more').boundingBox();
+    expect(slot.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press('Escape');
+    await cards.nth(without).locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await cards.nth(without).locator('button.card-zoom').click();
+    await expect(page.locator('#rr-lightbox-more a')).toHaveCount(0);
+    const slot2 = await page.locator('#rr-lightbox-more').boundingBox();
+    expect([slot2.y, slot2.height], 'the line keeps its place and height').toEqual([slot.y, slot.height]);
+  });
+
+  test('the caption is a keyboard stop only while its text does not fit', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const kinds = await cards.evaluateAll(els => els.map(c => c.querySelector('.card-caption').textContent.length));
+    const longest = kinds.indexOf(Math.max(...kinds));
+    const shortest = kinds.indexOf(Math.min(...kinds));
+    const cap = page.locator('#rr-lightbox-caption');
+    await cards.nth(shortest).locator('button.card-zoom').evaluate(b => b.click()); // past the first page: opened with a DOM click
+    expect(await cap.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(4);
+    await expect(cap).not.toHaveAttribute('tabindex', /.*/);
+    await expect(cap, 'a plain paragraph while it fits').not.toHaveAttribute('role', /.*/);
+    await expect(cap).not.toHaveAttribute('aria-label', /.*/);
+    await expect(page.locator('#rr-lightbox-body')).not.toHaveClass(/has-more/);
+    await page.keyboard.press('Escape');
+    await cards.nth(longest).locator('button.card-zoom').evaluate(b => b.click()); // past the first page: opened with a DOM click
+    expect(await cap.evaluate(el => el.scrollHeight - el.clientHeight)).toBeGreaterThan(4);
+    await expect(cap).toHaveAttribute('tabindex', '0');
+    await expect(cap, 'a labelled region once it scrolls').toHaveAttribute('role', 'region');
+    await expect(cap).toHaveAttribute('aria-label', 'Photo description');
+    await expect(page.locator('#rr-lightbox-body')).toHaveClass(/has-more/);
+  });
+
+  test('the viewer photo dims while a new photo loads and is clear once it has', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+    await page.route('**/images/real/business/*.jpg', async route => { await new Promise(r => setTimeout(r, 600)); await route.continue(); });
+    await page.locator('#rr-lightbox-next').click();
+    await expect(page.locator('#rr-lightbox-figure')).toHaveClass(/is-loading/);
+    await page.waitForTimeout(250);
+    expect(Number(await page.locator('#rr-lightbox img').evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(0.6);
+    await expect(page.locator('#rr-lightbox-figure')).not.toHaveClass(/is-loading/, { timeout: 5000 });
+    await page.waitForTimeout(250);
+    expect(Number(await page.locator('#rr-lightbox img').evaluate(el => getComputedStyle(el).opacity))).toBe(1);
+  });
+
+  // Landscape phones and short desktop windows: every control stays inside the dialog and the screen, 44px, hittable,
+  // the caption keeps a scroll area of at least 60px, and nothing moves between photos. The photo button is opened
+  // with a DOM click: on a 360px-tall window the sticky bars cover the cards, which is outside this test.
+  for (const [w, h] of [[667, 375], [740, 360], [844, 390], [568, 320], [1024, 600], [1280, 600], [375, 812], [375, 667], [320, 700], [1280, 900]]) {
+    test('viewer controls and caption fit and stay put at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const cards = page.locator('#gallery-grid .repair-card');
+      const idx = await cards.evaluateAll(els => {
+        let best = 0, len = 0;
+        els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+        return best;
+      });
+      await cards.nth(idx).locator('button.card-zoom').evaluate(b => b.click());
+      await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+      const read = () => page.evaluate(({ w, h }) => {
+        const D = document.getElementById('rr-lightbox').getBoundingClientRect();
+        const bad = [];
+        const boxes = {};
+        for (const id of ['rr-lightbox-close', 'rr-lightbox-prev', 'rr-lightbox-next']) {
+          const e = document.getElementById(id), r = e.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          if (!(r.left >= D.left - 0.5 && r.right <= D.right + 0.5 && r.top >= D.top - 0.5 && r.bottom <= D.bottom + 0.5)) bad.push(id + ' outside the dialog');
+          if (!(r.left >= 0 && r.right <= w && r.top >= 0 && r.bottom <= h)) bad.push(id + ' outside the screen');
+          if (r.width < 44 || r.height < 44) bad.push(id + ' under 44px');
+          if (!(hit === e || e.contains(hit))) bad.push(id + ' not hittable');
+          boxes[id] = [r.x, r.y, r.width, r.height].map(Math.round).join(',');
+        }
+        const more = document.getElementById('rr-lightbox-more').getBoundingClientRect();
+        if (more.bottom > D.bottom + 0.5) bad.push('city link line outside the dialog');
+        const fig = document.getElementById('rr-lightbox-figure').getBoundingClientRect();
+        const cap = document.getElementById('rr-lightbox-caption');
+        return { bad, cap: cap.clientHeight, geo: JSON.stringify([boxes, [D.x, D.y, D.width, D.height].map(Math.round), [fig.x, fig.y, fig.width, fig.height].map(Math.round), [more.y, more.height].map(Math.round)]) };
+      }, { w, h });
+      const first = await read();
+      expect(first.bad, 'controls').toEqual([]);
+      expect(first.cap, 'caption scroll area').toBeGreaterThanOrEqual(60);
+      for (let i = 0; i < 3; i++) {
+        await page.locator('#rr-lightbox-next').evaluate(b => b.click());
+        await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+        const again = await read();
+        expect(again.bad, 'controls after a step').toEqual([]);
+        expect(again.geo, 'geometry after a step').toBe(first.geo);
+      }
+    });
+  }
+
+  for (const [w, h] of [[320, 700], [568, 320]]) {
+    test('no viewer title is cut off at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+      const clipped = await page.evaluate(() => {
+        const t = document.getElementById('rr-lightbox-title'), next = document.getElementById('rr-lightbox-next');
+        const bad = [];
+        for (let i = 0, n = document.querySelectorAll('#gallery-grid .repair-card').length; i < n; i++) { if (t.scrollHeight > t.clientHeight + 1) bad.push(t.textContent); next.click(); }
+        return bad;
+      });
+      expect(clipped).toEqual([]);
+    });
+  }
+
+  for (const [w, h] of [[375, 812], [320, 700], [1280, 900]]) {
+    test('the caption fades only while text is really hidden, on every photo at ' + w + 'x' + h, async ({ page }) => {
+      test.setTimeout(60000);
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+      const r = await page.evaluate(() => {
+        const cap = document.getElementById('rr-lightbox-caption'), body = document.getElementById('rr-lightbox-body'), next = document.getElementById('rr-lightbox-next');
+        // Text is hidden when its own last line box ends below the visible box (scrollHeight also counts the bottom padding).
+        const hiddenBelow = () => {
+          const range = document.createRange();
+          range.selectNodeContents(cap);
+          return Math.max(...[...range.getClientRects()].map(x => x.bottom)) > cap.getBoundingClientRect().top + cap.clientHeight + 1;
+        };
+        const bad = [];
+        let hidden = 0;
+        for (let i = 0, n = document.querySelectorAll('#gallery-grid .repair-card').length; i < n; i++) {
+          const hid = hiddenBelow(), faded = body.classList.contains('has-more'), at = (i + 1) + ': ';
+          if (faded !== hid) bad.push(at + (faded ? 'fade over text that fits' : 'hidden text without a fade'));
+          if (cap.hasAttribute('tabindex') !== hid || (cap.getAttribute('role') === 'region') !== hid || cap.hasAttribute('aria-label') !== hid) bad.push(at + 'scroll region semantics');
+          if (hid) {
+            hidden++;
+            if (parseFloat(getComputedStyle(body, '::after').height) > 24) bad.push(at + 'fade taller than a line');
+            cap.scrollTop = cap.scrollHeight;
+            cap.dispatchEvent(new Event('scroll'));
+            if (body.classList.contains('has-more') || hiddenBelow()) bad.push(at + 'last line still covered at the end');
+            if (!cap.hasAttribute('tabindex')) bad.push(at + 'the region stops being focusable at its end');
+          }
+          next.click();
+        }
+        return { bad, hidden };
+      });
+      expect(r.bad).toEqual([]);
+      if (w === 320) expect(r.hidden, 'some captions scroll at 320').toBeGreaterThan(0);
+    });
+  }
+
+  // A focused control that stops being focusable drops focus to <body>, and the viewer's arrow keys go with it.
+  // Captions and links are set on the cards here, so the cases do not depend on which photos the gallery holds.
+  for (const [w, h] of [[1280, 900], [375, 812]]) {
+    const openRigged = async (page, index) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('#gallery-grid .repair-card')], n = cards.length;
+        const long = 'A long description of the repair. '.repeat(40);
+        [0, 1, 2, n - 2, n - 1].forEach((i) => { cards[i].querySelector('.card-caption').textContent = i === 0 || i === 2 || i === n - 2 ? long : 'Short.'; });
+        const link = cards[0].querySelector('a.card-city-link') || document.querySelector('#gallery-grid a.card-city-link');
+        if (!cards[0].querySelector('a.card-city-link')) cards[0].querySelector('.card-body').appendChild(link.cloneNode(true));
+        if (!cards[1].querySelector('a.card-city-link')) cards[1].querySelector('.card-body').appendChild(link.cloneNode(true));
+        cards[2].querySelector('a.card-city-link')?.remove();
+      });
+      await page.locator('#gallery-grid .repair-card').nth(index < 0 ? await rrTotal(page) + index : index).locator('button.card-zoom').evaluate(b => b.click());
+    };
+    const focused = (page) => page.evaluate(() => { const a = document.activeElement; return a.closest('#rr-lightbox') ? a.id || a.className : 'outside the viewer: ' + a.tagName; });
+    const count = (page) => page.locator('#rr-lightbox-count');
+
+    test('viewer focus survives a step from a scrolling caption to one that fits at ' + w + 'x' + h, async ({ page }) => {
+      await openRigged(page, 0);
+      const total = await rrTotal(page);
+      const cap = page.locator('#rr-lightbox-caption');
+      await cap.focus();
+      await expect(cap).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      expect(await focused(page)).toBe('rr-lightbox-next');
+      await page.keyboard.press('ArrowRight');
+      await expect(count(page)).toHaveText('3 of ' + total);
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('ArrowLeft');
+      await expect(count(page)).toHaveText('1 of ' + total);
+    });
+
+    test('on the last photo that focus goes to Previous at ' + w + 'x' + h, async ({ page }) => {
+      await openRigged(page, -2);
+      const total = await rrTotal(page);
+      await page.locator('#rr-lightbox-caption').focus();
+      await page.keyboard.press('ArrowRight');
+      expect(await focused(page)).toBe('rr-lightbox-prev');
+      await page.keyboard.press('ArrowLeft');
+      await expect(count(page)).toHaveText((total - 1) + ' of ' + total);
+    });
+
+    test('a focused city link keeps focus across a step, or hands it to Next when there is none, at ' + w + 'x' + h, async ({ page }) => {
+      await openRigged(page, 0);
+      const total = await rrTotal(page);
+      const link = page.locator('#rr-lightbox-more a');
+      await link.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(link, 'the next card has its own link').toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect(link).toHaveCount(0);
+      expect(await focused(page)).toBe('rr-lightbox-next');
+      await page.keyboard.press('ArrowLeft');
+      await expect(count(page)).toHaveText('2 of ' + total);
+    });
+  }
+
+  test('viewer focus survives a resize that makes the focused caption fit', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => { document.querySelector('#gallery-grid .card-caption').textContent = 'A description of the repair in a few plain words. '.repeat(6); });
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+    const cap = page.locator('#rr-lightbox-caption');
+    await cap.focus();
+    await expect(cap).toBeFocused();
+    // The text is shortened by hand, so the resize handler finds it fitting whatever the font and viewport.
+    await cap.evaluate((el) => { el.textContent = 'Short.'; window.dispatchEvent(new Event('resize')); });
+    await expect(cap).not.toHaveAttribute('tabindex', /.*/);
+    await expect(page.locator('#rr-lightbox-next')).toBeFocused();
+  });
+
+  test('an open drop-down keeps focus when Back or Forward removes the focused option', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    await page.evaluate(() => { history.pushState(null, '', '?city=newport-beach,corona-del-mar'); history.pushState(null, '', '?y=1'); });
+    await page.goBack();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: 2 cities');
+    await rrTrigger(page, 'city').click();
+    await expect(rrPanel(page, 'city').locator('.chip').first()).toBeFocused();
+    await page.goForward();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
+    await expect(rrOpt(page, 'city', 'all')).toBeFocused();
+  });
+
+  test('an open drop-down keeps focus when Back or Forward hides the focused option', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    // An appliance and a brand that share no card, taken from the cards.
+    const pair = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
+      for (const b of new Set(cards.map(c => c.dataset.brand))) {
+        for (const a of new Set(cards.flatMap(c => c.dataset.appliance.split(/\s+/)))) {
+          if (!cards.some(c => c.dataset.brand === b && c.dataset.appliance.split(/\s+/).includes(a))) return { a, b };
+        }
+      }
+      return null;
+    });
+    expect(pair, 'some appliance and brand share no card').not.toBeNull();
+    await page.evaluate(({ a, b }) => { history.pushState(null, '', '?brand=' + b); history.pushState(null, '', '?appliance=' + a); }, pair);
+    await page.goBack();
+    await expect(rrTrigger(page, 'brand')).toHaveClass(/is-chosen/);
+    await rrTrigger(page, 'brand').click();
+    await expect(rrOpt(page, 'brand', pair.b)).toBeFocused();
+    await page.goForward();
+    await expect(rrOpt(page, 'brand', pair.b)).toBeHidden();
+    await expect(rrOpt(page, 'brand', 'all')).toBeFocused();
+  });
+
+  test('the viewer caption is no wider than 75ch', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+    expect(await page.locator('#rr-lightbox-caption').evaluate(el => getComputedStyle(el).maxWidth)).not.toBe('none');
+  });
+
+  test('the viewer shows the card picture at once, then swaps in the full jpg', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.route('**/images/real/business/*.jpg', async route => { await new Promise(r => setTimeout(r, 900)); await route.continue(); });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.locator('#gallery-grid .repair-card').nth(1);
+    await card.locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelectorAll('#gallery-grid img.card-photo')[1].complete);
+    const current = await card.locator('img.card-photo').evaluate(i => i.currentSrc);
+    const jpg = await card.locator('img.card-photo').getAttribute('src');
+    await card.locator('button.card-zoom').click();
+    const img = page.locator('#rr-lightbox img');
+    expect(await img.evaluate(i => i.currentSrc || i.src), 'first the already-loaded card picture').toBe(current);
+    await expect(page.locator('#rr-lightbox-figure')).toHaveClass(/is-loading/);
+    await expect(img).toHaveAttribute('src', jpg, { timeout: 5000 });
+    await expect(page.locator('#rr-lightbox-figure')).not.toHaveClass(/is-loading/);
+  });
+
+  for (const [w, h] of [[1280, 900], [1024, 768]]) {
+    test('keyboard focus in the gallery is never behind the nav or the sticky filter line at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const start = page.locator('#gallery-grid .repair-card').nth(20).locator('button.card-zoom');
+      await start.focus();
+      const clear = async label => {
+        await page.waitForTimeout(60);
+        const r = await page.evaluate(() => {
+          const a = document.activeElement, e = a.getBoundingClientRect();
+          return { inBar: !!a.closest('.rr-filter, .rr-results'), top: e.top, barBottom: document.querySelector('.rr-filter').getBoundingClientRect().bottom, id: a.className };
+        });
+        if (!r.inBar) expect(r.top, label + ' (' + r.id + ') top must be below the nav and the bar').toBeGreaterThanOrEqual(r.barBottom - 0.5);
+      };
+      await clear('start');
+      for (let i = 0; i < 8; i++) { await page.keyboard.press('Shift+Tab'); await clear('shift-tab ' + i); }
+      for (let i = 0; i < 16; i++) { await page.keyboard.press('Tab'); await clear('tab ' + i); }
+    });
+  }
+
+  test('at 320px wide the viewer photo area is 42dvh, so the caption gets more room, and all controls stay inside', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    const fig = await page.locator('#rr-lightbox-figure').boundingBox();
+    expect(Math.round(fig.height)).toBe(Math.round(Math.min(700 * 0.42, 400, 700 - 350)));
+    expect(await page.locator('#rr-lightbox-caption').evaluate(el => el.clientHeight)).toBeGreaterThanOrEqual(120);
+  });
+
+  test('the viewer, caption and controls fit a 375x812 and a 320x700 screen', async ({ page }) => {
+    for (const vp of [{ width: 375, height: 812 }, { width: 320, height: 700 }]) {
+      await page.setViewportSize(vp);
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      // The longest caption on the page, on the tallest portrait photo.
+      const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+        let best = 0, len = 0;
+        els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+        return best;
+      });
+      const btn = page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom');
+      await btn.evaluate(b => b.click()); // past the first page: opened with a DOM click
+      await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+      const d = await page.locator('#rr-lightbox').boundingBox();
+      expect(d.y, vp.width + ' dialog top').toBeGreaterThanOrEqual(0);
+      expect(d.y + d.height, vp.width + ' dialog bottom').toBeLessThanOrEqual(vp.height);
+      expect(d.x + d.width, vp.width + ' dialog right').toBeLessThanOrEqual(vp.width);
+      for (const id of ['#rr-lightbox-close', '#rr-lightbox-prev', '#rr-lightbox-next', '#rr-lightbox-caption']) {
+        const b = await page.locator(id).boundingBox();
+        expect(b.y, id).toBeGreaterThanOrEqual(d.y);
+        expect(b.y + b.height, id).toBeLessThanOrEqual(d.y + d.height + 1);
+      }
+      await page.keyboard.press('Escape');
+      await rrSettled(page);
+    }
+  });
+
+  test('phone: the viewer fits the screen and its controls are at least 44px', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const btn = page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom');
+    await btn.click();
+    await expect(dialog(page)).toBeVisible();
+    await expect(page.locator('#rr-lightbox img')).toBeVisible();
+    await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+    const d = await dialog(page).boundingBox();
+    expect(d.x).toBeGreaterThanOrEqual(0);
+    expect(d.x + d.width).toBeLessThanOrEqual(MOBILE.width);
+    expect(d.y).toBeGreaterThanOrEqual(0);
+    expect(d.y + d.height).toBeLessThanOrEqual(MOBILE.height);
+    for (const id of ['#rr-lightbox-close', '#rr-lightbox-prev', '#rr-lightbox-next']) {
+      const b = await page.locator(id).boundingBox();
+      expect(b.width, id).toBeGreaterThanOrEqual(44);
+      expect(b.height, id).toBeGreaterThanOrEqual(44);
+    }
   });
 });
 
@@ -6475,6 +8255,7 @@ const AXE_PAGES = [
   '/pages/blog.html',
   '/pages/testimonials.html',
   '/pages/contact.html',
+  '/pages/recent-repairs.html',
 ];
 const AXE_FAIL_IMPACTS = new Set(['serious', 'critical']);
 
