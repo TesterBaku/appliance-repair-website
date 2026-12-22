@@ -4207,10 +4207,10 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         const cs = getComputedStyle(body, '::after');
         return { overflow: cap.scrollHeight - cap.clientHeight, has: body.classList.contains('has-more'), content: cs.content, h: parseFloat(cs.height), bg: cs.backgroundImage };
       });
-      if (r.overflow > 4) {
+      if (r.overflow > 6) { // more than the 6px bottom padding, so text is hidden
         expect(r.has, w + 'x' + h + ' has-more').toBe(true);
         expect(r.content, w + 'x' + h + ' pseudo drawn').not.toBe('none');
-        expect(r.h).toBeGreaterThanOrEqual(40);
+        expect(r.h).toBe(24);
         expect(r.bg).toContain('gradient');
         expect(r.bg).toContain('url(');
       }
@@ -4356,7 +4356,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect([slot2.y, slot2.height], 'the line keeps its place and height').toEqual([slot.y, slot.height]);
   });
 
-  test('the caption is a keyboard stop only while it overflows, and the fade needs more than 4px hidden', async ({ page }) => {
+  test('the caption is a keyboard stop only while its text does not fit', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/pages/recent-repairs.html');
     await page.evaluate(() => document.fonts.ready);
@@ -4457,6 +4457,44 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         return bad;
       });
       expect(clipped).toEqual([]);
+    });
+  }
+
+  for (const [w, h] of [[375, 812], [320, 700], [1280, 900]]) {
+    test('the caption fades only while text is really hidden, on all 157 photos at ' + w + 'x' + h, async ({ page }) => {
+      test.setTimeout(60000);
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+      const r = await page.evaluate(() => {
+        const cap = document.getElementById('rr-lightbox-caption'), body = document.getElementById('rr-lightbox-body'), next = document.getElementById('rr-lightbox-next');
+        // Text is hidden when its own last line box ends below the visible box (scrollHeight also counts the bottom padding).
+        const hiddenBelow = () => {
+          const range = document.createRange();
+          range.selectNodeContents(cap);
+          return Math.max(...[...range.getClientRects()].map(x => x.bottom)) > cap.getBoundingClientRect().top + cap.clientHeight + 1;
+        };
+        const bad = [];
+        let hidden = 0;
+        for (let i = 0; i < 157; i++) {
+          const hid = hiddenBelow(), faded = body.classList.contains('has-more'), at = (i + 1) + ': ';
+          if (faded !== hid) bad.push(at + (faded ? 'fade over text that fits' : 'hidden text without a fade'));
+          if (cap.hasAttribute('tabindex') !== hid || (cap.getAttribute('role') === 'region') !== hid || cap.hasAttribute('aria-label') !== hid) bad.push(at + 'scroll region semantics');
+          if (hid) {
+            hidden++;
+            if (parseFloat(getComputedStyle(body, '::after').height) > 24) bad.push(at + 'fade taller than a line');
+            cap.scrollTop = cap.scrollHeight;
+            cap.dispatchEvent(new Event('scroll'));
+            if (body.classList.contains('has-more') || hiddenBelow()) bad.push(at + 'last line still covered at the end');
+            if (!cap.hasAttribute('tabindex')) bad.push(at + 'the region stops being focusable at its end');
+          }
+          next.click();
+        }
+        return { bad, hidden };
+      });
+      expect(r.bad).toEqual([]);
+      if (w === 320) expect(r.hidden, 'some captions scroll at 320').toBeGreaterThan(0);
     });
   }
 

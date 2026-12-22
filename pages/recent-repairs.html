@@ -216,7 +216,7 @@
     .rr-lightbox-caption { flex: 1 1 auto; max-width: 75ch; margin: 0; padding: 10px 16px 6px; font-size: 14px; line-height: 1.5; color: var(--text-sub); overflow-y: auto; }
     .rr-lightbox-caption:focus-visible { outline: var(--rr-ring); outline-offset: -4px; }
     /* Fade cue, drawn only while there is more caption below the visible part. */
-    .rr-lightbox-body.has-more::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat center bottom 6px, linear-gradient(to bottom, rgba(255,255,255,0), #fff 70%); pointer-events: none; }
+    .rr-lightbox-body.has-more::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat center bottom 2px, linear-gradient(to bottom, rgba(255,255,255,0), #fff 90%); pointer-events: none; }
     .rr-lightbox-foot { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; }
     .rr-lightbox-count { margin: 0; font-size: 14px; color: var(--text-sub); }
 
@@ -5169,16 +5169,24 @@
         prev.setAttribute('aria-disabled', String(at === 0));
         next.setAttribute('aria-disabled', String(at === list.length - 1));
       }
-      // Show the fade cue only while more caption is hidden below the visible part.
-      // The caption is a keyboard stop only when it actually overflows (by more than 4px).
+      // How far the last line of text ends below the visible box. Measured on the text itself: scrollHeight also counts
+      // the bottom padding, which would fade a last line that is fully in view.
+      function textBelow() {
+        const range = document.createRange();
+        range.selectNodeContents(capEl);
+        const bottom = Math.max.apply(null, Array.prototype.map.call(range.getClientRects(), function (r) { return r.bottom; }));
+        return bottom - (capEl.getBoundingClientRect().top + capEl.clientHeight);
+      }
+      // Show the fade cue only while text is hidden below the visible part.
+      // The caption is a keyboard stop only when its text does not fit, wherever it is scrolled to.
       function fade() {
-        const hidden = capEl.scrollHeight - capEl.clientHeight;
-        if (hidden > 4) {
+        const below = textBelow();
+        if (below + capEl.scrollTop > 1) {
           capEl.setAttribute('tabindex', '0'); capEl.setAttribute('role', 'region'); capEl.setAttribute('aria-label', 'Photo description');
         } else {
           capEl.removeAttribute('tabindex'); capEl.removeAttribute('role'); capEl.removeAttribute('aria-label');
         }
-        bodyEl.classList.toggle('has-more', capEl.scrollHeight - capEl.scrollTop - capEl.clientHeight > 4);
+        bodyEl.classList.toggle('has-more', below > 1);
       }
       window.addEventListener('resize', function () { if (box.open) fade(); });
       capEl.addEventListener('scroll', fade);
