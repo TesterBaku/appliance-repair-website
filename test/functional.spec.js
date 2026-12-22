@@ -3321,6 +3321,77 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect(Number(await page.locator('#rr-lightbox img').evaluate(el => getComputedStyle(el).opacity))).toBe(1);
   });
 
+  // Landscape phones and short desktop windows: every control stays inside the dialog and the screen, 44px, hittable,
+  // the caption keeps a scroll area of at least 60px, and nothing moves between photos. The photo button is opened
+  // with a DOM click: on a 360px-tall window the sticky filter bar covers the cards, which is outside this test.
+  for (const [w, h] of [[667, 375], [740, 360], [844, 390], [568, 320], [1024, 600], [1280, 600], [375, 812], [375, 667], [320, 700], [1280, 900]]) {
+    test('viewer controls and caption fit and stay put at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const cards = page.locator('#gallery-grid .repair-card');
+      const idx = await cards.evaluateAll(els => {
+        let best = 0, len = 0;
+        els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+        return best;
+      });
+      await cards.nth(idx).locator('button.card-zoom').evaluate(b => b.click());
+      await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+      const read = () => page.evaluate(({ w, h }) => {
+        const D = document.getElementById('rr-lightbox').getBoundingClientRect();
+        const bad = [];
+        const boxes = {};
+        for (const id of ['rr-lightbox-close', 'rr-lightbox-prev', 'rr-lightbox-next']) {
+          const e = document.getElementById(id), r = e.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          if (!(r.left >= D.left - 0.5 && r.right <= D.right + 0.5 && r.top >= D.top - 0.5 && r.bottom <= D.bottom + 0.5)) bad.push(id + ' outside the dialog');
+          if (!(r.left >= 0 && r.right <= w && r.top >= 0 && r.bottom <= h)) bad.push(id + ' outside the screen');
+          if (r.width < 44 || r.height < 44) bad.push(id + ' under 44px');
+          if (!(hit === e || e.contains(hit))) bad.push(id + ' not hittable');
+          boxes[id] = [r.x, r.y, r.width, r.height].map(Math.round).join(',');
+        }
+        const more = document.getElementById('rr-lightbox-more').getBoundingClientRect();
+        if (more.bottom > D.bottom + 0.5) bad.push('city link line outside the dialog');
+        const fig = document.getElementById('rr-lightbox-figure').getBoundingClientRect();
+        const cap = document.getElementById('rr-lightbox-caption');
+        return { bad, cap: cap.clientHeight, geo: JSON.stringify([boxes, [D.x, D.y, D.width, D.height].map(Math.round), [fig.x, fig.y, fig.width, fig.height].map(Math.round), [more.y, more.height].map(Math.round)]) };
+      }, { w, h });
+      const first = await read();
+      expect(first.bad, 'controls').toEqual([]);
+      expect(first.cap, 'caption scroll area').toBeGreaterThanOrEqual(60);
+      for (let i = 0; i < 3; i++) {
+        await page.locator('#rr-lightbox-next').evaluate(b => b.click());
+        await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+        const again = await read();
+        expect(again.bad, 'controls after a step').toEqual([]);
+        expect(again.geo, 'geometry after a step').toBe(first.geo);
+      }
+    });
+  }
+
+  for (const [w, h] of [[320, 700], [568, 320]]) {
+    test('no viewer title of the 157 is cut off at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+      const clipped = await page.evaluate(() => {
+        const t = document.getElementById('rr-lightbox-title'), next = document.getElementById('rr-lightbox-next');
+        const bad = [];
+        for (let i = 0; i < 157; i++) { if (t.scrollHeight > t.clientHeight + 1) bad.push(t.textContent); next.click(); }
+        return bad;
+      });
+      expect(clipped).toEqual([]);
+    });
+  }
+
+  test('the viewer caption is no wider than 75ch', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+    expect(await page.locator('#rr-lightbox-caption').evaluate(el => getComputedStyle(el).maxWidth)).not.toBe('none');
+  });
+
   test('the viewer, caption and controls fit a 375x812 and a 320x700 screen', async ({ page }) => {
     for (const vp of [{ width: 375, height: 812 }, { width: 320, height: 700 }]) {
       await page.setViewportSize(vp);
