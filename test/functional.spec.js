@@ -3157,8 +3157,8 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect(new Set(tops).size, 'the three cards share a row: ' + tops).toBe(1);
   });
 
-  test('the viewer keeps one size and its buttons stay put across portrait and landscape photos, even while a photo loads', async ({ page }) => {
-    await page.setViewportSize(MOBILE);
+  for (const vp of [MOBILE, { width: 1280, height: 900 }, { width: 375, height: 667 }]) test('the viewer keeps one size and its buttons stay put across portrait and landscape photos, even while a photo loads, at ' + vp.width + 'x' + vp.height, async ({ page }) => {
+    await page.setViewportSize(vp);
     // Slow every full photo so the measurement can be taken mid-load.
     await page.route('**/images/real/business/*.jpg', async route => { await new Promise(r => setTimeout(r, 400)); await route.continue(); });
     await page.goto('/pages/recent-repairs.html');
@@ -3168,8 +3168,8 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     const measure = async () => {
       const g = id => page.locator(id).boundingBox();
       const r = o => o.map(v => Math.round(v * 10) / 10).join(',');
-      const [d, n, p, c, fg] = await Promise.all([g('#rr-lightbox'), g('#rr-lightbox-next'), g('#rr-lightbox-prev'), g('#rr-lightbox-close'), g('#rr-lightbox-figure')]);
-      return [d, n, p, c, fg].map(b => r([b.x, b.y, b.width, b.height])).join(' | ');
+      const [d, n, p, c, fg, mo] = await Promise.all([g('#rr-lightbox'), g('#rr-lightbox-next'), g('#rr-lightbox-prev'), g('#rr-lightbox-close'), g('#rr-lightbox-figure'), g('#rr-lightbox-more')]);
+      return [d, n, p, c, fg, mo].map(b => r([b.x, b.y, b.width, b.height])).join(' | ');
     };
     const seen = new Set();
     const opener = page.locator('#gallery-grid .repair-card').nth(pick[0]).locator('button.card-zoom');
@@ -3185,6 +3185,10 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     // Step to a landscape card through a different route too: the earlier picks differ in orientation.
     expect(pick.every(i => i >= 0)).toBe(true);
     expect([...seen], 'one geometry for every photo and load state').toHaveLength(1);
+    const fig = await page.locator('#rr-lightbox-figure').boundingBox();
+    const dlg = await page.locator('#rr-lightbox').boundingBox();
+    if (vp.height <= 720) expect(Math.round(fig.height), 'short phone screen: figure min(50dvh, 420px)').toBe(Math.round(Math.min(vp.height * 0.5, 420)));
+    else if (vp.width > 480) expect(Math.round((await page.locator('#rr-lightbox-close').boundingBox()).y - dlg.y), 'desktop close sits in a 72px head').toBeLessThan(72);
   });
 
   test('the caption region is focusable, scrolls to its end, and shows a fade cue only while text is hidden', async ({ page }) => {
@@ -3250,6 +3254,71 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.keyboard.press('Escape');
     expect(await noSrc()).toBe(0);
     await expect(page.locator('#rr-lightbox img')).toHaveCount(0);
+  });
+
+  test('the viewer repeats the card city link in a reserved line, and keeps the space for a card without one', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const withLink = await cards.evaluateAll(els => els.findIndex(c => c.querySelector('a.card-city-link')));
+    const without = await cards.evaluateAll(els => els.findIndex(c => !c.querySelector('a.card-city-link')));
+    expect(withLink).toBeGreaterThanOrEqual(0);
+    expect(without).toBeGreaterThanOrEqual(0);
+    const cardLink = await cards.nth(withLink).locator('a.card-city-link').evaluate(a => ({ href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim() }));
+    await cards.nth(withLink).locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await cards.nth(withLink).locator('button.card-zoom').click();
+    const link = page.locator('#rr-lightbox-more a.card-city-link');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', cardLink.href);
+    expect((await link.textContent()).replace(/\s+/g, ' ').trim()).toBe(cardLink.text);
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    const slot = await page.locator('#rr-lightbox-more').boundingBox();
+    expect(slot.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press('Escape');
+    await cards.nth(without).locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await cards.nth(without).locator('button.card-zoom').click();
+    await expect(page.locator('#rr-lightbox-more a')).toHaveCount(0);
+    const slot2 = await page.locator('#rr-lightbox-more').boundingBox();
+    expect([slot2.y, slot2.height], 'the line keeps its place and height').toEqual([slot.y, slot.height]);
+  });
+
+  test('the caption is a keyboard stop only while it overflows, and the fade needs more than 4px hidden', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('#gallery-grid .repair-card');
+    const kinds = await cards.evaluateAll(els => els.map(c => c.querySelector('.card-caption').textContent.length));
+    const longest = kinds.indexOf(Math.max(...kinds));
+    const shortest = kinds.indexOf(Math.min(...kinds));
+    const cap = page.locator('#rr-lightbox-caption');
+    await cards.nth(shortest).locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await cards.nth(shortest).locator('button.card-zoom').click();
+    expect(await cap.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(4);
+    await expect(cap).not.toHaveAttribute('tabindex', /.*/);
+    await expect(page.locator('#rr-lightbox-body')).not.toHaveClass(/has-more/);
+    await page.keyboard.press('Escape');
+    await cards.nth(longest).locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await cards.nth(longest).locator('button.card-zoom').click();
+    expect(await cap.evaluate(el => el.scrollHeight - el.clientHeight)).toBeGreaterThan(4);
+    await expect(cap).toHaveAttribute('tabindex', '0');
+    await expect(page.locator('#rr-lightbox-body')).toHaveClass(/has-more/);
+  });
+
+  test('the viewer photo dims while a new photo loads and is clear once it has', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+    await page.route('**/images/real/business/*.jpg', async route => { await new Promise(r => setTimeout(r, 600)); await route.continue(); });
+    await page.locator('#rr-lightbox-next').click();
+    await expect(page.locator('#rr-lightbox-figure')).toHaveClass(/is-loading/);
+    await page.waitForTimeout(250);
+    expect(Number(await page.locator('#rr-lightbox img').evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(0.6);
+    await expect(page.locator('#rr-lightbox-figure')).not.toHaveClass(/is-loading/, { timeout: 5000 });
+    await page.waitForTimeout(250);
+    expect(Number(await page.locator('#rr-lightbox img').evaluate(el => getComputedStyle(el).opacity))).toBe(1);
   });
 
   test('the viewer, caption and controls fit a 375x812 and a 320x700 screen', async ({ page }) => {
