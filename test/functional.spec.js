@@ -4598,6 +4598,29 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(rrOpt(page, 'city', 'all')).toBeFocused();
   });
 
+  test('an open drop-down keeps focus when Back or Forward hides the focused option', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    // An appliance and a brand that share no card, taken from the cards.
+    const pair = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#gallery-grid .repair-card')];
+      for (const b of new Set(cards.map(c => c.dataset.brand))) {
+        for (const a of new Set(cards.flatMap(c => c.dataset.appliance.split(/\s+/)))) {
+          if (!cards.some(c => c.dataset.brand === b && c.dataset.appliance.split(/\s+/).includes(a))) return { a, b };
+        }
+      }
+      return null;
+    });
+    expect(pair, 'some appliance and brand share no card').not.toBeNull();
+    await page.evaluate(({ a, b }) => { history.pushState(null, '', '?brand=' + b); history.pushState(null, '', '?appliance=' + a); }, pair);
+    await page.goBack();
+    await expect(rrTrigger(page, 'brand')).toHaveClass(/is-chosen/);
+    await rrTrigger(page, 'brand').click();
+    await expect(rrOpt(page, 'brand', pair.b)).toBeFocused();
+    await page.goForward();
+    await expect(rrOpt(page, 'brand', pair.b)).toBeHidden();
+    await expect(rrOpt(page, 'brand', 'all')).toBeFocused();
+  });
+
   test('the viewer caption is no wider than 75ch', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
