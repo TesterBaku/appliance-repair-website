@@ -2747,7 +2747,9 @@ async function rrPick(page, g, v) {
   const done = rrPanel(page, g).locator('.rr-panel-show');
   if (await done.isVisible()) await done.click();
   await expect(rrPanel(page, g)).toBeHidden();
+  await rrSettled(page);
 }
+const rrSettled = (page) => page.waitForFunction(() => !(history.state && history.state.rrOverlay));
 const rrLoad = async (page, w, h, query) => {
   await page.setViewportSize({ width: w, height: h });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -2920,6 +2922,7 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
       const done = await sheet.locator('.rr-panel-show').boundingBox();
       expect(done.y + done.height, 'the footer stays on screen').toBeLessThanOrEqual(h);
       await page.keyboard.press('Escape');
+      await rrSettled(page);
     }
   });
 
@@ -3353,9 +3356,11 @@ test.describe('Recent repairs gallery: round 11', () => {
 
   test('a link in the viewer navigates, and Back from there returns to the gallery, then leaves it', async ({ page }) => {
     await loadFromElsewhere(page, 375, 812);
-    await openViewer(page);
+    const at = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.findIndex(c => c.querySelector('a.card-city-link[href*="#"]')));
+    const href = await page.locator('#gallery-grid .repair-card').nth(at).locator('a.card-city-link').getAttribute('href');
+    await openViewer(page, at);
     await page.locator('#rr-lightbox-more a').click();
-    await expect(page).toHaveURL(/appliance-repair-san-clemente-ca\.html#jobs-title/);
+    await expect.poll(() => page.url()).toContain(href);
     await page.goBack();
     await expect(page).toHaveURL(/recent-repairs/);
     if (await lightbox(page).isVisible()) await page.goBack(); // restored from the back-forward cache with the viewer open
@@ -3431,7 +3436,7 @@ test.describe('Recent repairs gallery: round 11', () => {
 
   test('a city link lands on the recent-repairs heading of the city page, clear of the nav', async ({ page }) => {
     await rrLoad(page, 375, 812);
-    await page.locator('#gallery-grid .repair-card').first().locator('a.card-city-link').click();
+    await page.locator('#gallery-grid a.card-city-link[href$="#jobs-title"]').first().click();
     await expect(page).toHaveURL(/#jobs-title$/);
     await page.evaluate(() => document.fonts.ready);
     await expect.poll(async () => (await page.locator('#jobs-title').boundingBox()).y).toBeLessThan(200);
@@ -4535,8 +4540,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         expect(b.y + b.height, id).toBeLessThanOrEqual(d.y + d.height + 1);
       }
       await page.keyboard.press('Escape');
-      // Closing takes the viewer's history entry back out; wait for that before navigating again.
-      await page.waitForFunction(() => !(history.state && history.state.rrOverlay));
+      await rrSettled(page);
     }
   });
 
