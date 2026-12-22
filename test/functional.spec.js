@@ -4599,7 +4599,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
   });
 
   test('the viewer caption is no wider than 75ch', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
     await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
     expect(await page.locator('#rr-lightbox-caption').evaluate(el => getComputedStyle(el).maxWidth)).not.toBe('none');
@@ -4749,7 +4749,7 @@ test.describe('Blog page', () => {
   });
 
   test('desktop: first paint is capped to one batch, and Load more extends it', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     const total = await page.locator('.blog-card').count();
     expect(total).toBeGreaterThan(12);
@@ -4815,7 +4815,7 @@ test.describe('Blog page', () => {
   });
 
   test('search hides the featured post', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     await page.locator('#blog-search').fill('dryer');
     await expect(page.locator('#featured-section')).toBeHidden();
@@ -4833,7 +4833,7 @@ test.describe('Blog page', () => {
   });
 
   test('zero results says so in the heading and the count', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     await page.locator('.cat-pill[data-filter="dryer"]').click();
     await page.locator('#blog-search').fill('zzqqxxnomatch');
@@ -4845,7 +4845,7 @@ test.describe('Blog page', () => {
   });
 
   test('category counts follow the search and restore', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     const totalCards = await page.locator('.blog-card').count();
     const allPill = page.locator('.cat-pill[data-filter="all"]');
@@ -4873,7 +4873,7 @@ test.describe('Blog page', () => {
 
   test('Clear search keeps the category, Search all widens it', async ({ page }) => {
     await stubPagefind(page);
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     const dryer = page.locator('.cat-pill[data-filter="dryer"]');
     await dryer.click();
@@ -4901,7 +4901,7 @@ test.describe('Blog page', () => {
   // result repainted "No results in Dryer" over the restored list.
   test('a search that finishes after Clear search does not repaint the list', async ({ page }) => {
     await stubPagefind(page);
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     await page.locator('.cat-pill[data-filter="dryer"]').click();
     await page.locator('#blog-search').fill('slowterm');
@@ -4915,7 +4915,7 @@ test.describe('Blog page', () => {
   });
 
   test('Search all button is hidden unless a category search is empty', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     await page.locator('#blog-search').fill('zzqqxxnomatch');
     await expect(page.locator('#search-empty')).toBeVisible();
@@ -4923,7 +4923,7 @@ test.describe('Blog page', () => {
   });
 
   test('focus lands on the first new card after the last Load more', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/blog.html?category=refrigerator');
     const btn = page.locator('#blog-load-more');
     await expect(btn).toBeVisible();
@@ -8030,7 +8030,7 @@ test.describe('City hubs: long lists collapse on phones', () => {
   });
 
   test('1280px: every entry is visible and the buttons are hidden', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/appliance-repair-brea-ca.html');
     expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
     expect(await visibleEntries(page, CITY_LIST_PROBLEMS)).toBe(12);
