@@ -3252,11 +3252,6 @@ test.describe('Recent repairs gallery: round 11', () => {
   const outlineOf = (loc) => loc.evaluate(el => { const c = getComputedStyle(el); return c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor; });
   // Tab is pressed first so programmatic focus counts as keyboard focus (:focus-visible).
   const focusByKey = async (page, loc) => { await page.keyboard.press('Shift'); await loc.evaluate(el => el.focus({ focusVisible: true })); };
-  const longestCard = (page) => page.locator('#gallery-grid .repair-card').evaluateAll(els => {
-    let best = 0, len = 0;
-    els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len && c.querySelector('.card-city-link')) { len = l; best = i; } });
-    return best;
-  });
   const lightbox = (page) => page.locator('#rr-lightbox');
   const openViewer = async (page, n) => {
     await page.locator('#gallery-grid .repair-card').nth(n || 0).locator('button.card-zoom').click();
