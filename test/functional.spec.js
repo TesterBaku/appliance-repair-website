@@ -2776,6 +2776,7 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
     expect(await rrTop(page.locator('#gallery-grid .repair-card'))).toBeLessThanOrEqual(260);
     await expect(page.locator('#filter-result-status')).toHaveCount(1);
     await expect(page.locator('#rr-clear')).toHaveCount(1);
+    expect((await page.locator('#filter-result-status').boundingBox()).height, 'the line is readable, not a 1px screen-reader box').toBeGreaterThanOrEqual(14);
   });
 
   for (const query of ['?appliance=refrigerator&brand=sub-zero&city=newport-beach', '?appliance=refrigerator&brand=kitchenaid&city=rancho-santa-margarita', '?appliance=dishwasher&brand=frigidaire&city=newport-beach,corona-del-mar']) {
@@ -2923,6 +2924,7 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
   });
 
   test('desktop: a click applies and closes; Escape, a second click, an outside click and another group close', async ({ page }) => {
+    test.setTimeout(30000);
     await rrLoad(page, 1280, 900);
     const brand = rrPanel(page, 'brand');
     await rrTrigger(page, 'brand').click();
@@ -3058,6 +3060,13 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
       return { bad, visible };
     });
     expect((await check()).bad).toEqual([]);
+    // Appliance and brand lists keep their order: "All" first, then by job count.
+    for (const [g, label] of [['appliance', 'All appliances'], ['brand', 'All brands']]) {
+      const chips = await page.locator('#rr-panel-' + g + ' .chip').evaluateAll(els => els.map(c => ({ label: c.querySelector('.chip-label').textContent, n: +c.querySelector('.chip-count').textContent })));
+      expect(chips[0].label).toBe(label);
+      const counts = chips.slice(1).map(c => c.n);
+      expect(counts, g + ' ordered by count, high to low').toEqual([...counts].sort((a, b) => b - a));
+    }
     await expect(rrOpt(page, 'brand', 'wolf')).toHaveAttribute('aria-label', 'Wolf, 6 repairs');
     await expect(rrOpt(page, 'brand', 'arctic-air')).toHaveAttribute('aria-label', 'Arctic Air, 1 repair');
     const before = (await check()).visible;
@@ -3192,6 +3201,13 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
 // On a window under 500px tall (a landscape phone) the panels are sheets, and scroll targets clear the nav and the filter line.
 test.describe('Recent repairs gallery: short windows', () => {
   for (const [w, h] of [[844, 390], [740, 360]]) {
+    test(w + 'x' + h + ': the filter line and results are on the first screen', async ({ page }) => {
+      await rrLoad(page, w, h);
+      const line = await page.locator('#filter-result-status').boundingBox();
+      expect(line.y + line.height).toBeLessThanOrEqual(h);
+      expect(await rrTop(page.locator('#gallery-grid .repair-card'))).toBeLessThanOrEqual(280);
+    });
+
     test(w + 'x' + h + ': a deep link lands below the filter line, and so does the first card after a choice', async ({ page }) => {
       await rrLoad(page, w, h, '#job-washer-frigidaire-door-huntington-beach');
       await page.waitForTimeout(600);

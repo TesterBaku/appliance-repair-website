@@ -304,6 +304,12 @@
       .rr-lightbox-cta a { padding: 0 4px; font-size: 13px; }
       .rr-lightbox-foot { grid-area: foot; }
     }
+    /* A short, wide window (a landscape phone) gets the compact hero too, so the filter line and results are on the first screen. */
+    @media (max-height: 500px) and (min-width: 481px) {
+      .rr-hero-eyebrow, .rr-hero-lede, .rr-br { display: none; }
+      .rr-hero { padding: 68px 16px 16px; }
+      .rr-hero h1 { margin-bottom: 0; font-size: 24px; }
+    }
     @media (max-height: 500px) {
       /* A square photo would fill the whole screen height here; 4:3 leaves the title in view with it. */
       .card-photo { aspect-ratio: 4 / 3; }
