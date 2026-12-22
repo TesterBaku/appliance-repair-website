@@ -3046,6 +3046,32 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
     });
   }
 
+  // shared.css gives every [id] a 76px scroll-margin-top. On a button of the stuck line that made any scroll-into-view
+  // (keyboard focus, Playwright's click) push the page back up, leaving a strip between the nav and the line.
+  for (const [w, h] of [[375, 812], [320, 700], [1280, 900]]) {
+    test(w + 'x' + h + ': the second and third choices from a stuck line also land flush under the nav', async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(RR);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+      const barTop = () => page.locator('.rr-filter').evaluate(el => Math.round(el.getBoundingClientRect().top));
+      for (const [g, v] of [['brand', 'lg'], ['appliance', 'washer'], ['city', 'huntington-beach']]) {
+        await rrPick(page, g, v);
+        await page.waitForTimeout(700); // the smooth scroll
+        expect(await barTop(), 'after ' + g).toBe(53);
+      }
+    });
+
+    test(w + 'x' + h + ': scrolling a stuck filter button into view does not move the page', async ({ page }) => {
+      await rrLoad(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 2000));
+      for (const sel of ['#rr-t-appliance', '#rr-t-brand', '#rr-t-city']) {
+        await page.locator(sel).evaluate(el => el.scrollIntoView({ block: 'nearest' }));
+        expect(await page.evaluate(() => scrollY), sel).toBe(2000);
+      }
+    });
+  }
+
   test('a choice made at the top of the page does not scroll it', async ({ page }) => {
     await rrLoad(page, 375, 812);
     await rrPick(page, 'brand', 'lg');
@@ -4194,7 +4220,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     const req = page.locator('#rr-lightbox .rr-lightbox-cta a', { hasText: 'Request a Repair' });
     const tel = page.locator('#rr-lightbox .rr-lightbox-cta a[href="tel:+19496295365"]');
     await expect(req).toHaveAttribute('href', 'contact.html');
-    await expect(tel).toHaveText('(949) 629-5365');
+    await expect(tel).toHaveText('Call (949) 629-5365');
     for (const l of [req, tel]) {
       const b = await l.boundingBox();
       expect(b.height).toBeGreaterThanOrEqual(44);
@@ -4638,6 +4664,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/pages/recent-repairs.html');
       await page.evaluate(() => document.fonts.ready);
+      await rrLongCaption(page); // the real captions may all fit two lines
       const r = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
         let cut = -1;
         const tall = [];
@@ -4694,6 +4721,32 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         return [...new Set(out)];
       });
       expect(bad).toEqual([]);
+    });
+  }
+
+  for (const [w, h] of [[320, 700], [375, 812], [568, 320], [844, 390], [1280, 900]]) {
+    test('the viewer phone button starts "Call" and fits on one line beside Request a Repair at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+      await expect(page.locator('#rr-lightbox').getByRole('link', { name: 'Call (949) 629-5365' })).toBeVisible();
+      // The word is shown wherever it fits; the narrow landscape column keeps the number alone on screen.
+      expect((await page.locator('.rr-lightbox-cta .rr-call-word').boundingBox()).width > 1, 'the word "Call" is on screen').toBe(w !== 568);
+      const fit = await page.evaluate(() => [...document.querySelectorAll('.rr-lightbox-cta a')].map((a) => {
+        // Only the text on screen: the visually hidden word is left out.
+        const nodes = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), r = document.createRange();
+        const shown = [];
+        for (let n = nodes.nextNode(); n; n = nodes.nextNode()) if (n.textContent.trim() && n.parentElement.getBoundingClientRect().width > 1) shown.push(n);
+        r.setStart(shown[0], 0);
+        r.setEnd(shown[shown.length - 1], shown[shown.length - 1].length);
+        const t = r.getBoundingClientRect(), b = a.getBoundingClientRect();
+        return { lines: new Set([...r.getClientRects()].map(x => Math.round(x.top))).size, inside: t.left >= b.left - 0.5 && t.right <= b.right + 0.5, top: Math.round(b.top), h: b.height };
+      }));
+      expect(fit.map(f => f.lines)).toEqual([1, 1]);
+      expect(fit.map(f => f.inside), 'text inside its button').toEqual([true, true]);
+      expect(fit[0].top).toBe(fit[1].top);
+      expect(fit[1].h).toBeGreaterThanOrEqual(44);
     });
   }
 
