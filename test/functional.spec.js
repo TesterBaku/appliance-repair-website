@@ -3198,6 +3198,281 @@ test.describe('Recent repairs gallery: the one-line filter', () => {
   }
 });
 
+// Round 11: fixes from the two critiques.
+test.describe('Recent repairs gallery: round 11', () => {
+  const DEEPER = 'rgb(170, 50, 16)';
+  const WHITE = 'rgb(255, 255, 255)';
+  const outlineOf = (loc) => loc.evaluate(el => { const c = getComputedStyle(el); return c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor; });
+  // Tab is pressed first so programmatic focus counts as keyboard focus (:focus-visible).
+  const focusByKey = async (page, loc) => { await page.keyboard.press('Shift'); await loc.evaluate(el => el.focus({ focusVisible: true })); };
+  const longestCard = (page) => page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+    let best = 0, len = 0;
+    els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len && c.querySelector('.card-city-link')) { len = l; best = i; } });
+    return best;
+  });
+  const lightbox = (page) => page.locator('#rr-lightbox');
+  const openViewer = async (page, n) => {
+    await page.locator('#gallery-grid .repair-card').nth(n || 0).locator('button.card-zoom').click();
+    await expect(lightbox(page)).toBeVisible();
+  };
+  const hstate = (page) => page.evaluate(() => ({ overlay: !!(history.state && history.state.rrOverlay), len: history.length }));
+  // A first page to go back to, so that "Back leaves the gallery" can be told apart from "Back closes".
+  const loadFromElsewhere = async (page, w, h, query) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/pages/faq.html');
+    await page.goto(RR + (query || ''));
+    await page.evaluate(() => document.fonts.ready);
+  };
+
+  test('every viewer control draws the page focus ring', async ({ page }) => {
+    await rrLoad(page, 320, 700);
+    const idx = await longestCard(page);
+    await page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom').evaluate(b => b.click());
+    await page.locator('#rr-lightbox-next').click();
+    await page.locator('#rr-lightbox-prev').click();
+    for (const sel of ['#rr-lightbox-close', '#rr-lightbox-prev', '#rr-lightbox-next', '.rr-lightbox-cta .btn-primary', '.rr-lightbox-cta .rr-call', '#rr-lightbox-more .card-city-link', '#rr-lightbox-caption']) {
+      const el = page.locator(sel);
+      await focusByKey(page, el);
+      await expect(el).toBeFocused();
+      await expect.poll(() => outlineOf(el), { message: sel }).toBe('solid 4px ' + DEEPER);
+    }
+  });
+
+  test('closing band: a white primary button that reads at 4.5:1, a hover, and a white focus ring on both links', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    const main = page.locator('.rr-cta .btn-primary');
+    await main.scrollIntoViewIfNeeded();
+    await expect(main).toHaveCSS('background-color', WHITE);
+    await expect(main).toHaveCSS('color', DEEPER);
+    await main.hover();
+    await expect(main).not.toHaveCSS('background-color', WHITE);
+    await expect(main).not.toHaveCSS('background-color', DEEPER);
+    for (const link of await page.locator('.rr-cta a').all()) {
+      await focusByKey(page, link);
+      await expect.poll(() => outlineOf(link)).toBe('solid 4px ' + WHITE);
+    }
+  });
+
+  for (const [w, h] of [[375, 812], [1280, 900]]) {
+    test(w + 'x' + h + ': Back closes the viewer and stays on the page; the next Back leaves', async ({ page }) => {
+      await loadFromElsewhere(page, w, h);
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await openViewer(page, 1);
+      expect((await hstate(page)).overlay).toBe(true);
+      const y = await page.evaluate(() => scrollY);
+      await page.goBack();
+      await expect(lightbox(page)).toBeHidden();
+      expect(page.url()).toContain('recent-repairs');
+      await expect(page.locator('#gallery-grid .repair-card').nth(1).locator('button.card-zoom')).toBeFocused();
+      await page.waitForTimeout(200);
+      expect(Math.abs(await page.evaluate(() => scrollY) - y)).toBeLessThanOrEqual(2);
+      await page.goBack();
+      await expect(page).toHaveURL(/faq/);
+    });
+  }
+
+  test('closing the viewer by button or Escape uses up its history entry and keeps scroll, focus and revealed cards', async ({ page }) => {
+    await loadFromElsewhere(page, 375, 812);
+    await page.locator('#rr-more-btn').click();
+    for (const close of [() => page.locator('#rr-lightbox-close').click(), () => page.keyboard.press('Escape')]) {
+      const btn = page.locator('#gallery-grid .repair-card').nth(30).locator('button.card-zoom');
+      await btn.scrollIntoViewIfNeeded();
+      await btn.click();
+      const y = await page.evaluate(() => scrollY);
+      await close();
+      await expect(lightbox(page)).toBeHidden();
+      await expect.poll(async () => (await hstate(page)).overlay).toBe(false);
+      await page.waitForTimeout(200);
+      expect(await page.evaluate(() => scrollY)).toBe(y);
+      await expect(btn).toBeFocused();
+      await expect(page.locator('#rr-more-btn')).toHaveText('Show 24 more (109 left)');
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  test('closing and reopening the viewer in the same tick leaves exactly one entry', async ({ page }) => {
+    await loadFromElsewhere(page, 375, 812);
+    await openViewer(page);
+    await page.evaluate(() => { document.getElementById('rr-lightbox-close').click(); });
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    await expect(lightbox(page)).toBeVisible();
+    await expect.poll(async () => (await hstate(page)).overlay).toBe(true);
+    await page.goBack();
+    await expect(lightbox(page)).toBeHidden();
+    expect(page.url()).toContain('recent-repairs');
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  for (const how of ['Back', 'Show', 'Escape', 'backdrop']) {
+    test('a choice made in the sheet survives closing it with ' + how, async ({ page }) => {
+      await loadFromElsewhere(page, 375, 812, '?appliance=washer');
+      await rrTrigger(page, 'brand').click();
+      expect((await hstate(page)).overlay).toBe(true);
+      await rrOpt(page, 'brand', 'lg').click();
+      const n = await rrShown(page).count();
+      if (how === 'Back') await page.goBack();
+      if (how === 'Show') await rrPanel(page, 'brand').locator('.rr-panel-show').click();
+      if (how === 'Escape') await page.keyboard.press('Escape');
+      if (how === 'backdrop') await page.mouse.click(187, 30);
+      await expect(rrPanel(page, 'brand')).toBeHidden();
+      await expect.poll(async () => (await hstate(page)).overlay).toBe(false);
+      await expect(page).toHaveURL(/appliance=washer&brand=lg/);
+      await expect(rrTrigger(page, 'brand')).toBeFocused();
+      await page.waitForTimeout(200);
+      expect(await rrShown(page).count()).toBe(n);
+      await expect(rrTrigger(page, 'brand')).toHaveAccessibleName('Brand: LG');
+      await page.goBack();
+      await expect(page).toHaveURL(/faq/);
+    });
+  }
+
+  test('a choice from a stuck line still scrolls to the results with motion on', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(RR);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
+    await rrPick(page, 'brand', 'lg');
+    await expect.poll(async () => Math.round((await rrShown(page).first().boundingBox()).y), { timeout: 5000 }).toBeLessThanOrEqual(53 + 60 + 60);
+    await page.waitForTimeout(300);
+    expect((await rrShown(page).first().boundingBox()).y).toBeGreaterThanOrEqual(53 + 60);
+  });
+
+  test('the desktop drop-down adds no history entry', async ({ page }) => {
+    await loadFromElsewhere(page, 1280, 900);
+    const before = await hstate(page);
+    await rrTrigger(page, 'brand').click();
+    expect(await hstate(page)).toEqual(before);
+    await rrOpt(page, 'brand', 'lg').click();
+    expect(await hstate(page)).toEqual(before);
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  test('a link in the viewer navigates, and Back from there returns to the gallery, then leaves it', async ({ page }) => {
+    await loadFromElsewhere(page, 375, 812);
+    await openViewer(page);
+    await page.locator('#rr-lightbox-more a').click();
+    await expect(page).toHaveURL(/appliance-repair-san-clemente-ca\.html#jobs-title/);
+    await page.goBack();
+    await expect(page).toHaveURL(/recent-repairs/);
+    if (await lightbox(page).isVisible()) await page.goBack(); // restored from the back-forward cache with the viewer open
+    await expect(lightbox(page)).toBeHidden();
+    await page.goBack();
+    await expect(page).toHaveURL(/faq/);
+  });
+
+  test('a #job- deep link keeps its place through the viewer', async ({ page }) => {
+    await rrLoad(page, 375, 812, '#job-washer-frigidaire-door-huntington-beach');
+    await page.waitForTimeout(500);
+    await page.evaluate(() => window.scrollBy(0, 900));
+    const btn = page.locator('#gallery-grid .repair-card').nth(4).locator('button.card-zoom');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
+    const y = await page.evaluate(() => scrollY);
+    await page.locator('#rr-lightbox-close').click();
+    await expect.poll(async () => (await hstate(page)).overlay).toBe(false);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+    expect(page.url()).toContain('#job-washer-frigidaire-door-huntington-beach');
+  });
+
+  test('viewer ends: Previous and Next are aria-disabled, dimmed, focusable and inert', async ({ page }) => {
+    await rrLoad(page, 1280, 900, '?brand=wolf');
+    await rrShown(page).first().locator('button.card-zoom').click();
+    const prev = page.locator('#rr-lightbox-prev'), next = page.locator('#rr-lightbox-next'), count = page.locator('#rr-lightbox-count');
+    const swipe = (dx) => page.locator('#rr-lightbox-figure').evaluate((el, d) => {
+      for (const [type, x] of [['pointerdown', 200], ['pointerup', 200 + d]]) el.dispatchEvent(new PointerEvent(type, { pointerId: 9, pointerType: 'touch', clientX: x, clientY: 100, bubbles: true }));
+    }, dx);
+    await expect(prev).toHaveAttribute('aria-disabled', 'true');
+    await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+    expect(Number(await prev.evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(0.5);
+    await focusByKey(page, prev);
+    await expect(prev).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowLeft');
+    await swipe(90);
+    await expect(count).toHaveText('1 of 6');
+    for (let i = 0; i < 5; i++) await next.click();
+    await expect(count).toHaveText('6 of 6');
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await expect(prev).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await swipe(-90);
+    await expect(count).toHaveText('6 of 6');
+  });
+
+  test('no match: plain wording, alternatives that look tappable, one Clear control', async ({ page }) => {
+    await rrLoad(page, 375, 812, '?appliance=oven&brand=magic-chef');
+    await expect(page.locator('#gallery-empty-text')).toHaveText('No photos of Magic Chef oven repairs yet.');
+    const alt = page.locator('.rr-alt').first();
+    await expect(alt).toHaveCSS('font-size', '14px');
+    await expect(alt).toHaveCSS('color', 'rgb(17, 17, 17)');
+    await expect(alt).toHaveCSS('border-top-color', 'rgb(138, 143, 152)');
+    expect(await page.locator('button:visible', { hasText: /^Clear/ }).count()).toBe(1);
+  });
+
+  test('320px: the city link arrow stays with the last word, and the link is at least 44px', async ({ page }) => {
+    await rrLoad(page, 320, 700);
+    const bad = await page.locator('#gallery-grid a.card-city-link').evaluateAll(links => links.map(a => {
+      const card = a.closest('.repair-card'); card.classList.remove('is-later');
+      const r = document.createRange(), text = a.querySelector('svg').previousSibling;
+      r.setStart(text, text.textContent.trimEnd().length - 1); r.setEnd(text, text.textContent.trimEnd().length);
+      const last = r.getBoundingClientRect(), svg = a.querySelector('svg').getBoundingClientRect();
+      const ok = svg.left >= last.right - 1 && svg.left - last.right < 16 && svg.top < last.bottom && svg.bottom > last.top;
+      return ok && a.getBoundingClientRect().height >= 43.5 ? null : a.textContent.trim();
+    }).filter(Boolean));
+    expect(bad).toEqual([]);
+  });
+
+  test('a city link lands on the recent-repairs heading of the city page, clear of the nav', async ({ page }) => {
+    await rrLoad(page, 375, 812);
+    await page.locator('#gallery-grid .repair-card').first().locator('a.card-city-link').click();
+    await expect(page).toHaveURL(/#jobs-title$/);
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(async () => (await page.locator('#jobs-title').boundingBox()).y).toBeLessThan(200);
+    expect((await page.locator('#jobs-title').boundingBox()).y).toBeGreaterThanOrEqual(53);
+  });
+
+  test('1280: the filter line and results leave with the gallery, never over the closing band or footer', async ({ page }) => {
+    await rrLoad(page, 1280, 720, '?brand=viking');
+    for (const to of ['.rr-cta', '.footer']) {
+      await page.locator(to).evaluate(el => el.scrollIntoView({ block: 'start' }));
+      const top = (await page.locator(to).boundingBox()).y;
+      for (const sel of ['.rr-filter', '#filter-result-status']) {
+        const b = await page.locator(sel).boundingBox();
+        expect(b.y + b.height, sel + ' over ' + to).toBeLessThanOrEqual(top + 0.5);
+      }
+    }
+  });
+
+  for (const [w, h] of [[1280, 900], [1280, 720]]) {
+    test(w + 'x' + h + ': each drop-down list either fits or shows a half row where it is cut', async ({ page }) => {
+      await rrLoad(page, w, h);
+      for (const g of RR_GROUPS) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await rrTrigger(page, g).click();
+        const m = await rrPanel(page, g).locator('.rr-options').evaluate(el => {
+          const box = el.getBoundingClientRect();
+          const cut = [...el.querySelectorAll('.chip:not([hidden])')].map(c => c.getBoundingClientRect()).filter(r => r.top < box.bottom && r.bottom > box.bottom + 0.5);
+          return { over: el.scrollHeight - el.clientHeight, shown: cut.length ? (box.bottom - cut[0].top) / cut[0].height : null, bottom: box.bottom };
+        });
+        expect(m.bottom, g).toBeLessThanOrEqual(h);
+        if (m.over > 0) {
+          expect(m.over, g + ' is not a few-pixel scroll').toBeGreaterThan(30);
+          expect(m.shown, g + ' cut row').toBeGreaterThan(0.3);
+          expect(m.shown, g + ' cut row').toBeLessThan(0.75);
+        }
+        await page.keyboard.press('Escape');
+      }
+    });
+  }
+});
+
 // On a window under 500px tall (a landscape phone) the panels are sheets, and scroll targets clear the nav and the filter line.
 test.describe('Recent repairs gallery: short windows', () => {
   for (const [w, h] of [[844, 390], [740, 360]]) {
@@ -3463,7 +3738,12 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         continue;
       }
       linked++;
-      if (!fs.existsSync(path.join(pagesDir, r.href))) missing.push(r.city + ' -> ' + r.href);
+      const [file, id] = r.href.split('#');
+      if (!fs.existsSync(path.join(pagesDir, file))) { missing.push(r.city + ' -> ' + r.href); continue; }
+      const html = fs.readFileSync(path.join(pagesDir, file), 'utf8');
+      // A city page with a recent-repairs heading is linked to that heading; one without keeps the plain link.
+      const want = html.includes('id="jobs-title"') ? 'jobs-title' : undefined;
+      if (id !== want) missing.push(r.city + ' -> ' + r.href + ' should ' + (want ? 'end in #' + want : 'have no fragment'));
       if (r.h) expect(r.h, r.href + ' tap target').toBeGreaterThanOrEqual(44); // cards past the first page are not laid out
     }
     expect(missing).toEqual([]);
@@ -3543,11 +3823,11 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.keyboard.press('ArrowLeft');
     await page.locator('#rr-lightbox-prev').click();
     await expect(count).toHaveText('1 of ' + n);
-    await page.locator('#rr-lightbox-prev').click(); // wraps to the last visible card, never a hidden one
+    await page.locator('#rr-lightbox-prev').click({ force: true }); // the first photo is the start: no wrap
+    await expect(count).toHaveText('1 of ' + n);
+    for (let i = 1; i < n; i++) await page.locator('#rr-lightbox-next').click();
     await expect(count).toHaveText(n + ' of ' + n);
     await expect(page.locator('#rr-lightbox-title')).toContainText(titles[n - 1]);
-    await page.locator('#rr-lightbox-next').click(); // and wraps back
-    await expect(count).toHaveText('1 of ' + n);
     // The photo shown is always the one of a visible card.
     await expect(page.locator('#rr-lightbox img')).toHaveAttribute('src', /\.jpg$/);
     const shown = await page.locator('#rr-lightbox img').getAttribute('src');
@@ -3649,12 +3929,12 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect(await shown()).toBe(24);
     const more = page.locator('#rr-more-btn');
     await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of 157 repairs');
-    await expect(more).toHaveText('Show 24 more of 133');
+    await expect(more).toHaveText('Show 24 more (133 left)');
     expect((await more.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await more.click();
     expect(await shown()).toBe(48);
     await expect(page.locator('#filter-result-status')).toHaveText('Showing 48 of 157 repairs');
-    await expect(more).toHaveText('Show 24 more of 109');
+    await expect(more).toHaveText('Show 24 more (109 left)');
     await expect(page.locator('#gallery-grid .repair-card').nth(24).locator('button.card-zoom'), 'focus goes to the first new card').toBeFocused();
     // A brand with more than 24 matches: starts over at 24, the line reports all matches.
     const best = await page.locator('#rr-panel-brand .chip').evaluateAll(chips => chips.filter(c => c.dataset.value !== 'all').map(c => c.dataset.value));
@@ -3668,7 +3948,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     const pickLabel = (await page.locator('#rr-panel-brand .chip[data-value="' + pick + '"] .chip-label').textContent()).trim();
     await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of ' + n + ' ' + pickLabel + ' repairs');
     expect(await shown()).toBe(24);
-    await expect(more).toHaveText('Show ' + Math.min(24, n - 24) + ' more of ' + (n - 24));
+    await expect(more).toHaveText('Show ' + Math.min(24, n - 24) + ' more (' + (n - 24) + ' left)');
     // Showing everything hides the button.
     while (await page.locator('#rr-more').isVisible()) await more.click();
     expect(await shown()).toBe(n);
@@ -3691,10 +3971,10 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     const y = (await card.boundingBox()).y;
     expect(y).toBeGreaterThanOrEqual(53);
     expect(y).toBeLessThan(200);
-    await expect(page.locator('#rr-more-btn')).toHaveText(/Show \d+ more of \d+/);
+    await expect(page.locator('#rr-more-btn')).toHaveText(/Show \d+ more \(\d+ left\)/);
   });
 
-  test('the viewer counts all matches, and stepping past the first page reveals the card so focus returns to a visible button', async ({ page }) => {
+  test('the viewer counts all matches; stepping past the first page reveals nothing until close, then focus returns to a visible button', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
     await page.evaluate(() => document.fonts.ready);
@@ -3704,10 +3984,11 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(target).toHaveClass(/is-later/);
     for (let i = 0; i < 24; i++) await page.locator('#rr-lightbox-next').evaluate(b => b.click());
     await expect(page.locator('#rr-lightbox-count')).toHaveText('25 of 157');
-    await expect(target).not.toHaveClass(/is-later/);
+    await expect(target, 'nothing is revealed while stepping').toHaveClass(/is-later/);
     await page.keyboard.press('Escape');
     await expect(target.locator('button.card-zoom')).toBeFocused();
-    await expect(page.locator('#rr-more-btn')).toHaveText('Show 24 more of 109');
+    await expect(target).not.toHaveClass(/is-later/);
+    await expect(page.locator('#rr-more-btn')).toHaveText('Show 24 more (109 left)');
   });
 
   // The floating "Back to filters" pill is gone: nothing floats over the card badges. The sticky filter line is the way back.
@@ -3760,8 +4041,8 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(page.locator('#filter-result-status')).toHaveText('Showing 24 of 157 repairs');
     await page.goto(RR + '?appliance=vent-hood&brand=wolf&city=irvine');
     await expect(page.locator('#gallery-empty')).toBeVisible();
-    await expect(page.locator('#filter-result-status')).toHaveText('No Wolf vent hood repairs in Irvine yet.');
-    await expect(page.locator('#gallery-empty-text')).toHaveText('No Wolf vent hood repairs in Irvine yet.');
+    await expect(page.locator('#filter-result-status')).toHaveText('No photos of Wolf vent hood repairs in Irvine yet.');
+    await expect(page.locator('#gallery-empty-text')).toHaveText('No photos of Wolf vent hood repairs in Irvine yet.');
   });
 
   test('the mid-page request band sits after the 12th shown card, spans the row, and hides under 12 cards', async ({ page }) => {
@@ -4254,6 +4535,8 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         expect(b.y + b.height, id).toBeLessThanOrEqual(d.y + d.height + 1);
       }
       await page.keyboard.press('Escape');
+      // Closing takes the viewer's history entry back out; wait for that before navigating again.
+      await page.waitForFunction(() => !(history.state && history.state.rrOverlay));
     }
   });
 
