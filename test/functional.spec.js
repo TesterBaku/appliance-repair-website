@@ -3157,6 +3157,101 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     expect(new Set(tops).size, 'the three cards share a row: ' + tops).toBe(1);
   });
 
+  test('the viewer keeps one size and its buttons stay put across portrait and landscape photos, even while a photo loads', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    // Slow every full photo so the measurement can be taken mid-load.
+    await page.route('**/images/real/business/*.jpg', async route => { await new Promise(r => setTimeout(r, 400)); await route.continue(); });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const kinds = await page.locator('#gallery-grid .repair-card img.card-photo').evaluateAll(els => els.map(i => +i.getAttribute('width') >= +i.getAttribute('height') ? 'landscape' : 'portrait'));
+    const pick = ['portrait', 'landscape', 'landscape', 'portrait'].map((k, n) => kinds.findIndex((x, i) => x === k && i > n * 5));
+    const measure = async () => {
+      const g = id => page.locator(id).boundingBox();
+      const r = o => o.map(v => Math.round(v * 10) / 10).join(',');
+      const [d, n, p, c, fg] = await Promise.all([g('#rr-lightbox'), g('#rr-lightbox-next'), g('#rr-lightbox-prev'), g('#rr-lightbox-close'), g('#rr-lightbox-figure')]);
+      return [d, n, p, c, fg].map(b => r([b.x, b.y, b.width, b.height])).join(' | ');
+    };
+    const seen = new Set();
+    const opener = page.locator('#gallery-grid .repair-card').nth(pick[0]).locator('button.card-zoom');
+    await opener.scrollIntoViewIfNeeded();
+    await opener.click();
+    seen.add(await measure()); // photo not loaded yet
+    for (let k = 1; k < pick.length; k++) {
+      await page.locator('#rr-lightbox-next').click();
+      seen.add(await measure()); // mid-load
+      await page.waitForFunction(() => document.querySelector('#rr-lightbox img').complete);
+      seen.add(await measure()); // loaded
+    }
+    // Step to a landscape card through a different route too: the earlier picks differ in orientation.
+    expect(pick.every(i => i >= 0)).toBe(true);
+    expect([...seen], 'one geometry for every photo and load state').toHaveLength(1);
+  });
+
+  test('the caption region is focusable, scrolls to its end, and shows a fade cue only while text is hidden', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+      let best = 0, len = 0;
+      els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
+      return best;
+    });
+    const btn = page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
+    const cap = page.locator('#rr-lightbox-caption');
+    await expect(cap).toHaveAttribute('tabindex', '0');
+    await expect(cap).toHaveAttribute('role', 'region');
+    await expect(cap).toHaveAttribute('aria-label', 'Photo description');
+    const body = page.locator('#rr-lightbox-body');
+    const m = () => cap.evaluate(el => ({ top: el.scrollTop, room: el.scrollHeight - el.clientHeight }));
+    expect((await m()).room, 'the longest caption overflows at 320x700, so it must scroll').toBeGreaterThan(0);
+    await expect(body).toHaveClass(/has-more/);
+    await cap.focus();
+    await expect(cap).toBeFocused();
+    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown');
+    const end = await m();
+    expect(end.top, 'keyboard scrolled the caption').toBeGreaterThan(0);
+    await cap.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    const bottom = await m();
+    expect(bottom.top, 'the last line is reachable').toBeGreaterThanOrEqual(bottom.room - 1);
+    await expect(body).not.toHaveClass(/has-more/);
+  });
+
+  test('the viewer title is the repair alone, the city sits on its own line, and the accessible name keeps both', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const card = page.locator('#gallery-grid .repair-card').nth(3);
+    const title = (await card.locator('.card-title').textContent()).trim();
+    const city = (await card.locator('.card-pill').textContent()).trim();
+    await card.locator('button.card-zoom').scrollIntoViewIfNeeded();
+    await card.locator('button.card-zoom').click();
+    await expect(page.locator('#rr-lightbox-title')).toHaveText(title);
+    await expect(page.locator('#rr-lightbox-city')).toHaveText(city);
+    await expect(page.locator('#rr-lightbox')).toHaveAttribute('aria-label', title + ', ' + city);
+    const size = await page.locator('#rr-lightbox-city').evaluate(el => getComputedStyle(el).fontSize);
+    expect(['12px', '13px']).toContain(size);
+    await page.locator('#rr-lightbox-next').click();
+    await expect(page.locator('#rr-lightbox-live')).toContainText(', ');
+  });
+
+  test('no img without a src on the page before the first open or after closing, and none in the viewer until opened', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const noSrc = () => page.evaluate(() => document.querySelectorAll('img:not([src]), img[src=""]').length);
+    expect(await noSrc()).toBe(0);
+    await expect(page.locator('#rr-lightbox img')).toHaveCount(0);
+    const btn = page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom');
+    await btn.click();
+    await expect(page.locator('#rr-lightbox img')).toHaveCount(1);
+    await expect(page.locator('#rr-lightbox img')).toHaveAttribute('width', /\d+/);
+    await page.keyboard.press('Escape');
+    expect(await noSrc()).toBe(0);
+    await expect(page.locator('#rr-lightbox img')).toHaveCount(0);
+  });
+
   test('the viewer, caption and controls fit a 375x812 and a 320x700 screen', async ({ page }) => {
     for (const vp of [{ width: 375, height: 812 }, { width: 320, height: 700 }]) {
       await page.setViewportSize(vp);

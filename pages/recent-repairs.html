@@ -117,22 +117,29 @@
     .card-city-link:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; border-radius: 2px; }
 
     /* Photo viewer: one shared native dialog (opened by .card-zoom, filled by the page script below). */
-    .rr-lightbox { margin: auto; width: min(92vw, 640px); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 0; border: 0; border-radius: 12px; background: #fff; overflow: hidden; }
+    /* Fixed geometry: the dialog, the photo area and the nav row never change size or position between photos or while one loads. */
+    .rr-lightbox { margin: auto; width: min(92vw, 640px); height: min(calc(100vh - 48px), 900px); height: min(calc(100dvh - 48px), 900px); padding: 0; border: 0; border-radius: 12px; background: #fff; overflow: hidden; }
     .rr-lightbox[open] { display: flex; flex-direction: column; }
     .rr-lightbox::backdrop { background: rgba(0,0,0,0.7); }
     body:has(.rr-lightbox[open]) { overflow: hidden; }
-    .rr-lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; }
-    .rr-lightbox-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--text-primary); min-width: 0; }
+    .rr-lightbox-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: 0 0 92px; box-sizing: border-box; height: 92px; padding: 10px 8px 8px 16px; overflow: hidden; }
+    .rr-lightbox-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .rr-lightbox-titles { min-width: 0; flex: 1 1 auto; }
+    .rr-lightbox-city { margin: 2px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-sub); }
     .rr-lightbox-close, .rr-lightbox-nav { flex-shrink: 0; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: #fff; border: 0; border-radius: 50%; color: #111; cursor: pointer; }
     .rr-lightbox-nav { border: 1.5px solid var(--border-subtle); }
     .rr-lightbox-close:hover, .rr-lightbox-nav:hover:not(:disabled) { background: #f0f0f0; }
     .rr-lightbox-nav:disabled { opacity: 0.35; cursor: default; }
     .rr-lightbox-close:focus-visible, .rr-lightbox-nav:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
-    .rr-lightbox-figure { margin: 0; background: #111; display: flex; justify-content: center; min-height: 0; touch-action: pan-y; }
-    .rr-lightbox-figure img { display: block; max-width: 100%; max-height: calc(100vh - 290px); max-height: calc(100dvh - 290px); width: auto; height: auto; object-fit: contain; }
-    .rr-lightbox-caption { margin: 0; padding: 10px 16px 0; font-size: 14px; line-height: 1.5; color: var(--text-sub); max-height: 5.5em; overflow-y: auto; }
+    .rr-lightbox-figure { flex: 0 0 auto; margin: 0; height: min(62vh, 620px); height: min(62dvh, 620px); background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; }
+    .rr-lightbox-figure img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .rr-lightbox-body { position: relative; flex: 1 1 0; min-height: 0; display: flex; }
+    .rr-lightbox-caption { flex: 1 1 auto; margin: 0; padding: 10px 16px 0; font-size: 14px; line-height: 1.5; color: var(--text-sub); overflow-y: auto; }
+    .rr-lightbox-caption:focus-visible { outline: 2px solid var(--brand-text); outline-offset: -2px; }
+    /* Fade cue, drawn only while there is more caption below the visible part. */
+    .rr-lightbox-body.has-more::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); pointer-events: none; }
     .rr-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-    .rr-lightbox-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; }
+    .rr-lightbox-foot { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; }
     .rr-lightbox-count { margin: 0; font-size: 14px; color: var(--text-sub); }
 
     /* Empty state */
@@ -171,8 +178,8 @@
     }
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: 1fr; }
-      .rr-lightbox { width: calc(100vw - 16px); }
-      .rr-lightbox-figure img { width: 100%; object-fit: contain; }
+      .rr-lightbox { width: calc(100vw - 16px); height: calc(100vh - 32px); height: calc(100dvh - 32px); }
+      .rr-lightbox-figure { height: min(58vh, 520px); height: min(58dvh, 520px); }
     }
   </style>
 
@@ -4271,13 +4278,18 @@
     </div>
 
     <!-- PHOTO VIEWER (one dialog for every card; filled and opened by the script at the bottom) -->
-    <dialog class="rr-lightbox" id="rr-lightbox" aria-labelledby="rr-lightbox-title">
+    <dialog class="rr-lightbox" id="rr-lightbox" aria-label="Repair photo">
       <div class="rr-lightbox-head">
-        <p class="rr-lightbox-title" id="rr-lightbox-title"></p>
+        <div class="rr-lightbox-titles">
+          <p class="rr-lightbox-title" id="rr-lightbox-title"></p>
+          <p class="rr-lightbox-city" id="rr-lightbox-city"></p>
+        </div>
         <button type="button" class="rr-lightbox-close" id="rr-lightbox-close" aria-label="Close photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
       </div>
       <div class="rr-lightbox-figure" id="rr-lightbox-figure"></div>
-      <p class="rr-lightbox-caption" id="rr-lightbox-caption"></p>
+      <div class="rr-lightbox-body" id="rr-lightbox-body">
+        <p class="rr-lightbox-caption" id="rr-lightbox-caption" tabindex="0" role="region" aria-label="Photo description"></p>
+      </div>
       <div class="rr-lightbox-foot">
         <button type="button" class="rr-lightbox-nav" id="rr-lightbox-prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 4l-6 6 6 6"/></svg></button>
         <p class="rr-lightbox-count" id="rr-lightbox-count"></p>
@@ -4587,13 +4599,14 @@
       if (!box || !grid) return;
       const figure = document.getElementById('rr-lightbox-figure');
       const titleEl = document.getElementById('rr-lightbox-title');
+      const cityEl = document.getElementById('rr-lightbox-city');
+      const bodyEl = document.getElementById('rr-lightbox-body');
       const countEl = document.getElementById('rr-lightbox-count');
       const capEl = document.getElementById('rr-lightbox-caption');
       const liveEl = document.getElementById('rr-lightbox-live');
       const prev = document.getElementById('rr-lightbox-prev');
       const next = document.getElementById('rr-lightbox-next');
-      const img = document.createElement('img'); // created here so the page ships no empty-src image
-      figure.appendChild(img);
+      let img = null; // created on first open, removed on close: the page never holds an img without a src
       let current = null;
 
       function visibleCards() {
@@ -4603,16 +4616,32 @@
         const list = visibleCards();
         const photo = card.querySelector('img.card-photo');
         current = card;
-        img.src = photo.getAttribute('src'); // the full .jpg, uncropped; fetched only now
+        if (!img) { img = document.createElement('img'); figure.appendChild(img); }
+        img.width = +photo.getAttribute('width');
+        img.height = +photo.getAttribute('height');
         img.alt = photo.alt;
-        titleEl.textContent = card.querySelector('.card-title').textContent.trim() + ', ' + card.querySelector('.card-pill').textContent.trim();
+        img.src = photo.getAttribute('src'); // the full .jpg, uncropped; fetched only now
+        const name = card.querySelector('.card-title').textContent.trim();
+        const place = card.querySelector('.card-pill').textContent.trim();
+        titleEl.textContent = name;
+        cityEl.textContent = place;
+        box.setAttribute('aria-label', name + ', ' + place);
         const cap = card.querySelector('.card-caption');
         capEl.textContent = cap ? cap.textContent.trim() : '';
         countEl.textContent = (list.indexOf(card) + 1) + ' of ' + list.length;
-        liveEl.textContent = announce ? titleEl.textContent + '. ' + countEl.textContent : '';
+        capEl.scrollTop = 0;
+        liveEl.textContent = announce ? name + ', ' + place + '. ' + countEl.textContent : '';
+        fade();
+        // Warm the cache for the two photos a step can reach.
+        [list[(list.indexOf(card) + 1) % list.length], list[(list.indexOf(card) - 1 + list.length) % list.length]].forEach(function (c) {
+          if (c !== card) new Image().src = c.querySelector('img.card-photo').getAttribute('src');
+        });
         // Wraps at both ends; with a single card there is nowhere to go, so both buttons are disabled.
         prev.disabled = next.disabled = list.length < 2;
       }
+      // Show the fade cue only while more caption is hidden below the visible part.
+      function fade() { bodyEl.classList.toggle('has-more', capEl.scrollHeight - capEl.scrollTop - capEl.clientHeight > 1); }
+      capEl.addEventListener('scroll', fade);
       function step(delta) {
         const list = visibleCards();
         if (list.length < 2) return;
@@ -4626,6 +4655,7 @@
         if (typeof box.showModal !== 'function') { window.location.href = card.querySelector('img.card-photo').getAttribute('src'); return; }
         show(card);
         box.showModal();
+        fade(); // measured only now: a closed dialog has no layout
         document.getElementById('rr-lightbox-close').focus();
       });
       // Swipe on the photo: a mostly horizontal drag of more than 40px steps; touch-action: pan-y keeps vertical scroll native.
@@ -4648,7 +4678,7 @@
         else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       });
       box.addEventListener('close', function () {
-        img.removeAttribute('src');
+        if (img) { img.remove(); img = null; }
         const btn = current && current.querySelector('.card-zoom');
         if (btn) btn.focus();
       });
