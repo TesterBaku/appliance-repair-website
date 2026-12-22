@@ -131,7 +131,7 @@
     .rr-lightbox-close:hover, .rr-lightbox-nav:hover:not(:disabled) { background: #f0f0f0; }
     .rr-lightbox-nav:disabled { opacity: 0.35; cursor: default; }
     .rr-lightbox-close:focus-visible, .rr-lightbox-nav:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
-    .rr-lightbox-figure { flex: 0 0 auto; margin: 0; height: min(62vh, 620px, calc(100vh - 288px)); height: min(62dvh, 620px, calc(100dvh - 288px)); background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; }
+    .rr-lightbox-figure { flex: 0 0 auto; margin: 0; height: min(62vh, 620px, calc(100vh - 288px)); height: min(62dvh, 620px, calc(100dvh - 288px)); background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y pinch-zoom; }
     .rr-lightbox-figure img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
     .rr-lightbox-figure img { transition: opacity 0.15s; }
     .rr-lightbox-figure.is-loading img { opacity: 0.4; }
@@ -163,6 +163,8 @@
     .rr-cta p { font-size: 14px; color: var(--surface); margin-bottom: 28px; }   /* was rgba(255,255,255,0.8): composites to 3.68:1 on the brand gradient, under the 4.5:1 floor for 14px */
     .rr-cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
+    /* Keeps a focus ring at the bottom edge of the screen from touching it. */
+    .card-zoom, .card-city-link { scroll-margin-bottom: 24px; }
     /* While the filter bar is sticky, a control focused from the keyboard must scroll clear of the nav and the bar (WCAG 2.4.11).
        --rr-bar is set on .rr-browse, so the controls inside it can read it. The deep-link and result-count margins above are for
        other elements and are not doubled. */
@@ -221,6 +223,8 @@
        of the screen. Same as the phone rule: it scrolls with the page, and the scroll targets clear only the 53px nav. The measured
        --rr-bar the script writes is then not used. All chips stay visible. */
     @media (max-height: 500px) {
+      /* A square photo would fill the whole screen height here; 4:3 leaves the title in view with it. */
+      .card-photo { aspect-ratio: 4 / 3; }
       .filters-bar { position: static; }
       .repair-card[id], .gallery-empty, .rr-result-count { scroll-margin-top: 76px; }
     }
@@ -4730,13 +4734,22 @@
         document.getElementById('rr-lightbox-close').focus();
       });
       // Swipe on the photo: a mostly horizontal drag of more than 40px steps; touch-action: pan-y keeps vertical scroll native.
-      let down = null;
-      figure.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
-      figure.addEventListener('pointercancel', function () { down = null; });
+      // A second finger (pinch-zoom) cancels the swipe for the whole gesture: a two-finger gesture never steps.
+      const starts = {};
+      let fingers = 0, multi = false;
+      function lift(e) { if (starts[e.pointerId]) { delete starts[e.pointerId]; fingers--; } if (!fingers) multi = false; }
+      figure.addEventListener('pointerdown', function (e) {
+        if (!starts[e.pointerId]) fingers++;
+        starts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (fingers > 1) multi = true;
+      });
+      figure.addEventListener('pointercancel', lift);
       figure.addEventListener('pointerup', function (e) {
-        if (!down || down.id !== e.pointerId) return;
-        const dx = e.clientX - down.x, dy = e.clientY - down.y;
-        down = null;
+        const st = starts[e.pointerId];
+        const wasMulti = multi;
+        lift(e);
+        if (!st || wasMulti) return;
+        const dx = e.clientX - st.x, dy = e.clientY - st.y;
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
       });
       prev.addEventListener('click', function () { step(-1); });

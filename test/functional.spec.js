@@ -3173,6 +3173,39 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(count).toHaveText('1 of 157');
   });
 
+  test('a two-finger gesture on the viewer photo never steps, and the photo allows pinch-zoom', async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
+    const count = page.locator('#rr-lightbox-count');
+    await expect(count).toHaveText('1 of 157');
+    expect(await page.locator('#rr-lightbox-figure').evaluate(el => getComputedStyle(el).touchAction)).toContain('pinch-zoom');
+    const fire = (events) => page.locator('#rr-lightbox-figure').evaluate((el, list) => {
+      const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      for (const [type, id, dx, dy] of list) el.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x + dx, clientY: y + dy, bubbles: true }));
+    }, events);
+    // Two fingers moving apart horizontally (a pinch), both lifting: no step.
+    await fire([['pointerdown', 1, -20, 0], ['pointerdown', 2, 20, 0], ['pointermove', 1, -90, 0], ['pointermove', 2, 90, 0], ['pointerup', 1, -90, 0], ['pointerup', 2, 90, 0]]);
+    await expect(count).toHaveText('1 of 157');
+    // Same, but the first finger lifts after a long horizontal drag while the second is still down.
+    await fire([['pointerdown', 3, 0, 0], ['pointerdown', 4, 10, 0], ['pointerup', 3, -120, 0], ['pointerup', 4, 10, 0]]);
+    await expect(count).toHaveText('1 of 157');
+    // A single finger still swipes afterwards.
+    await fire([['pointerdown', 5, 0, 0], ['pointerup', 5, -90, 0]]);
+    await expect(count).toHaveText('2 of 157');
+  });
+
+  for (const [w, h, ratio] of [[844, 390, 4 / 3], [375, 812, 1], [1280, 900, 1]]) {
+    test('the card photo frame is ' + (ratio === 1 ? 'square' : '4:3') + ' at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const b = await page.locator('#gallery-grid .repair-card').nth(1).locator('img.card-photo').boundingBox();
+      expect(Math.abs(b.width / b.height - ratio), 'width / height').toBeLessThan(0.02);
+    });
+  }
+
   test('card titles are 17px and the city links line up along the bottom of a row', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/pages/recent-repairs.html');
