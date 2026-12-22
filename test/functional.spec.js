@@ -2766,6 +2766,35 @@ test.describe('Recent repairs gallery: sticky bar and visible result count', () 
   });
 });
 
+// On a window under 500px tall (a landscape phone) the 235px-plus filter bar would cover most of the screen, so it scrolls
+// with the page, as on a phone, and the scroll targets clear only the nav.
+test.describe('Recent repairs gallery: short windows', () => {
+  for (const [w, h] of [[844, 390], [740, 360]]) {
+    test(w + 'x' + h + ': the filter bar is not sticky and a deep link and the result count land just below the nav', async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/pages/recent-repairs.html#job-washer-frigidaire-door-huntington-beach');
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(600);
+      expect(await page.locator('.filters-bar').evaluate(el => getComputedStyle(el).position)).toBe('static');
+      const nav = await page.locator('.nav').boundingBox();
+      const card = await page.locator('#job-washer-frigidaire-door-huntington-beach').boundingBox();
+      expect(card.y, 'card top below the nav').toBeGreaterThanOrEqual(nav.y + nav.height);
+      expect(card.y, 'card top near the top of the screen, not under a 235px offset').toBeLessThan(120);
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => window.scrollTo(0, 1500));
+      await page.locator('.filters-bar .chip[data-filter="brand"][data-value="frigidaire"]').evaluate(c => c.click());
+      await expect(page.locator('#filter-result-status')).toContainText('repairs shown');
+      await page.waitForTimeout(300);
+      const count = await page.locator('#filter-result-status').boundingBox();
+      expect(count.y).toBeGreaterThanOrEqual(nav.y + nav.height);
+      expect(count.y + count.height).toBeLessThanOrEqual(h);
+      expect(count.y, 'count sits just under the nav').toBeLessThan(120);
+    });
+  }
+});
+
 // The sticky bar is 235 to 339px tall depending on the chip wrap; scroll targets must clear its real height.
 test.describe('Recent repairs gallery: scroll targets clear the sticky filter bar', () => {
   for (const width of [900, 1150, 1440]) {
@@ -3214,8 +3243,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await cap.focus();
     await expect(cap).toBeFocused();
     for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown');
-    const end = await m();
-    expect(end.top, 'keyboard scrolled the caption').toBeGreaterThan(0);
+    await expect.poll(async () => (await m()).top, { message: 'keyboard scrolled the caption (smooth scrolling takes a moment)' }).toBeGreaterThan(0);
     await cap.evaluate(el => { el.scrollTop = el.scrollHeight; });
     const bottom = await m();
     expect(bottom.top, 'the last line is reachable').toBeGreaterThanOrEqual(bottom.room - 1);

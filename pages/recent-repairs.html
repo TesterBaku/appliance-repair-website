@@ -211,6 +211,13 @@
       .rr-lightbox-more { grid-area: more; }
       .rr-lightbox-foot { grid-area: foot; }
     }
+    /* Short windows (landscape phones, small desktop windows): the filter bar is 235px or more of chips, so sticky would cover most
+       of the screen. Same as the phone rule: it scrolls with the page, and the scroll targets clear only the 53px nav. The measured
+       --rr-bar the script writes is then not used. All chips stay visible. */
+    @media (max-height: 500px) {
+      .filters-bar { position: static; }
+      .repair-card[id], .gallery-empty, .rr-result-count { scroll-margin-top: 76px; }
+    }
   </style>
 
   <!-- Schema: CollectionPage + ImageGallery -->
