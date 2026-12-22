@@ -261,7 +261,7 @@
     @media (max-width: 768px) {
       .gallery-grid.pair-row { grid-template-columns: 1fr; }
       .rr-hero h1 { font-size: 26px; letter-spacing: -0.5px; margin-bottom: 8px; line-height: 1.15; }
-      .rr-hero { padding: 72px 16px 22px; }
+      .rr-hero { padding: 74px 16px 20px; }
       .rr-hero-eyebrow { margin-bottom: 8px; }
       .rr-hero p { font-size: 14px; line-height: 1.5; }
       .rr-hero-extra { display: none; }
@@ -275,7 +275,7 @@
     }
     @media (max-width: 480px) {
       .rr-hero-eyebrow, .rr-hero-lede, .rr-br { display: none; }
-      .rr-hero { padding: 68px 16px 16px; }
+      .rr-hero { padding: 74px 16px 14px; }
       .rr-hero h1 { margin-bottom: 0; font-size: 20px; }
       .gallery-grid { grid-template-columns: 1fr; }
       /* Full-bleed viewer: edge to edge and top to bottom, inside the safe-area insets. The UA caps a dialog at 100% minus 3em, so max-* are reset. */
@@ -315,7 +315,7 @@
     /* A short, wide window (a landscape phone) gets the compact hero too, so the filter line and results are on the first screen. */
     @media (max-height: 500px) and (min-width: 481px) {
       .rr-hero-eyebrow, .rr-hero-lede, .rr-br { display: none; }
-      .rr-hero { padding: 68px 16px 16px; }
+      .rr-hero { padding: 74px 16px 14px; }
       .rr-hero h1 { margin-bottom: 0; font-size: 24px; }
     }
     @media (max-height: 500px) {
@@ -323,7 +323,7 @@
       .card-photo { aspect-ratio: 4 / 3; }
     }
   </style>
-  <noscript><style>.rr-filter, .rr-results { display: none; }</style></noscript>
+  <noscript><style>.rr-filter, .rr-results, .card-zoom-badge { display: none; } .card-zoom { visibility: hidden; cursor: default; } .card-zoom picture { visibility: visible; }</style></noscript>
 
   <!-- Schema: CollectionPage + ImageGallery -->
   <script type="application/ld+json">
@@ -4594,6 +4594,14 @@
         list.city.appendChild(makeChip('city', e[0], e[1]));
       });
       const chipsOf = function (g) { return Array.prototype.slice.call(list[g].querySelectorAll('.chip')); };
+      // "All" first, then by job count, taken from the cards: a new photo reorders the list without a markup edit.
+      ['appliance', 'brand'].forEach(function (g) {
+        const total = function (chip) {
+          const v = chip.dataset.value;
+          return v === 'all' ? Infinity : cards.filter(function (c) { return g === 'brand' ? c._b === v : c._a.indexOf(v) !== -1; }).length;
+        };
+        chipsOf(g).sort(function (a, b) { return total(b) - total(a); }).forEach(function (chip) { list[g].appendChild(chip); });
+      });
 
       const calm = function () { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
       const behavior = function () { return calm() ? 'auto' : 'smooth'; };

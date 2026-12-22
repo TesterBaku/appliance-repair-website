@@ -99,12 +99,12 @@ height from the image's own intrinsic ratio instead.
 <img src="..." style="width:100%;max-width:360px;height:auto;border-radius:12px;display:block;margin:0 auto;">
 ```
 
-**This does not apply to `.card-photo`** (the fixed 240px-tall grid used on `pages/recent-repairs.html`
-and similar galleries): that box is deliberately a fixed height so cards align in a row, so a portrait
-source there is corrected with `style="object-fit:contain;"` on the `<img>` instead, not `height:auto`
-(which would break the row alignment `.card-photo` exists to guarantee). Use `height:auto` only where
-the image controls its own container height; use `object-fit:contain` where the container height is
-fixed and the image must fit inside it without stretching.
+**This does not apply to `.card-photo`** on `pages/recent-repairs.html`: that is a square cover frame
+(`aspect-ratio: 1 / 1; object-fit: cover`, 4:3 on windows 500px tall or less) so cards align in a row.
+When the centre crop cuts the subject, set a per-card `object-position` in a `style` attribute on that
+`<img>`, never an inline `object-fit`. Elsewhere, use `height:auto` where the image controls its own
+container height, and `object-fit:contain` where a fixed container must show the whole image without
+stretching.
 
 ## Decorative elements
 
