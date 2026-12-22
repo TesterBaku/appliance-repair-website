@@ -208,7 +208,8 @@
     @media (prefers-reduced-motion: reduce) { .rr-lightbox-figure img { transition: none; } }
     /* A reserved line for the card's city link: its space stays even when the card has none, so nothing moves. */
     .rr-lightbox-more { flex: 0 0 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; }
-    .rr-lightbox-more .card-city-link { margin-top: 0; }
+    /* The viewer row is a fixed 44px: a long city name wraps to two 20px lines inside it, centred either way. */
+    .rr-lightbox-more .card-city-link { margin-top: 0; height: 44px; padding: 0; line-height: 20px; align-content: center; }
     /* Request and call links: a reserved 52px row, so the conversion path is one tap from any photo. */
     .rr-lightbox-cta { flex: 0 0 52px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 4px 16px; }
     .rr-lightbox-cta a { flex: 1 1 0; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 8px; font-size: 14px; white-space: nowrap; }
@@ -277,6 +278,8 @@
       .rr-hero-eyebrow, .rr-hero-lede, .rr-br { display: none; }
       .rr-hero { padding: 74px 16px 14px; }
       .rr-hero h1 { margin-bottom: 0; font-size: 20px; }
+      /* Two lines on a phone card; the photo opens the viewer, which shows the whole text. */
+      .card-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
       .gallery-grid { grid-template-columns: 1fr; }
       /* Full-bleed viewer: edge to edge and top to bottom, inside the safe-area insets. The UA caps a dialog at 100% minus 3em, so max-* are reset. */
       .rr-lightbox { inset: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
@@ -1863,7 +1866,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">GE Wall Oven Bake Igniter Replacement</h3>
             <p class="card-caption">From the bake igniter replacement on a GE wall oven in San Clemente. The photo shows the oven set into wood cabinets with its black control panel, a lit display and the stainless door closed.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1880,7 +1883,7 @@
             <div class="card-pill">San Juan Capistrano, CA</div>
             <h3 class="card-title">Bosch Dishwasher Wash Filter Replacement</h3>
             <p class="card-caption">From the wash filter replacement on a Bosch dishwasher in San Juan Capistrano. The photo shows the dishwasher under a granite countertop with its door lowered part way and the racks visible.</p>
-            <a class="card-city-link" href="appliance-repair-san-juan-capistrano-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Juan&nbsp;Capistrano<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-juan-capistrano-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Juan&nbsp;Capistrano<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1897,7 +1900,7 @@
             <div class="card-pill">Huntington Beach, CA</div>
             <h3 class="card-title">Frigidaire Washer Door Replacement</h3>
             <p class="card-caption">From the washer door replacement on a Frigidaire washer in Huntington Beach. The photo shows the stacked pair in a laundry closet with the front-load washer's black door closed, a gray mat and laundry bottles on the floor in front.</p>
-            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1914,7 +1917,7 @@
             <div class="card-pill">La Mirada, CA</div>
             <h3 class="card-title">GE Wall Oven Bake Igniter Replacement</h3>
             <p class="card-caption">A stainless GE gas wall oven in La Mirada, door closed and display lit, from a bake igniter replacement on an oven that was not heating.</p>
-            <a class="card-city-link" href="appliance-repair-la-mirada-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;La&nbsp;Mirada<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-la-mirada-ca.html">Appliance repair <span class="card-city-end">in&nbsp;La&nbsp;Mirada<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1931,7 +1934,7 @@
             <div class="card-pill">Huntington Beach, CA</div>
             <h3 class="card-title">LG Washer Water Valve Replacement</h3>
             <p class="card-caption">The LG washer and dryer stacked in a Huntington Beach closet, from a job in which the washer's water valve was replaced.</p>
-            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1948,7 +1951,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">EuroCave Wine Cooler Control Board and Temperature Sensor Replacement</h3>
             <p class="card-caption">A tall EuroCave wine cooler in Laguna Beach with its glass door open and a cable on a pulled-out shelf, from a job in which its main control board and temperature sensor were replaced.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1965,7 +1968,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Wolf Range Burner Switch Replacement</h3>
             <p class="card-caption">A stainless Wolf range in Newport Beach with double ovens and a wooden board over part of the cooktop, from a job in which a burner switch was replaced.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -1982,7 +1985,7 @@
             <div class="card-pill">Long Beach, CA</div>
             <h3 class="card-title">Bosch Dishwasher Lower Rack Replacement</h3>
             <p class="card-caption">A built-in Bosch dishwasher in Long Beach with its door folded down and both racks in the tub, from a job in which its lower rack was replaced.</p>
-            <a class="card-city-link" href="appliance-repair-long-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-long-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2015,7 +2018,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Dacor Refrigerator Evaporator Replacement</h3>
             <p class="card-caption">From the Dacor refrigerator evaporator replacement in Palm Springs: the inside of a stainless refrigerator with a cover removed, showing the evaporator coil and a fan, gray cover pieces and an open drawer below.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2032,7 +2035,7 @@
             <div class="card-pill">La Habra, CA</div>
             <h3 class="card-title">Frigidaire Oven Bake Igniter Replacement</h3>
             <p class="card-caption">From the Frigidaire oven bake igniter replacement in La Habra: a Frigidaire gas range with the oven cavity open, and a discolored metal panel and a wire rack resting on the foil-covered cooktop.</p>
-            <a class="card-city-link" href="appliance-repair-la-habra-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;La&nbsp;Habra<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-la-habra-ca.html">Appliance repair <span class="card-city-end">in&nbsp;La&nbsp;Habra<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2049,7 +2052,7 @@
             <div class="card-pill">San Juan Capistrano, CA</div>
             <h3 class="card-title">LG Washer Door Gasket Replacement</h3>
             <p class="card-caption">From the LG washer door gasket replacement in San Juan Capistrano: a front-load washer with its front panel removed, showing the stainless drum and the gray door gasket around the tub opening, with wiring and hoses visible above and below.</p>
-            <a class="card-city-link" href="appliance-repair-san-juan-capistrano-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Juan&nbsp;Capistrano<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-juan-capistrano-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Juan&nbsp;Capistrano<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2066,7 +2069,7 @@
             <div class="card-pill">Buena Park, CA</div>
             <h3 class="card-title">LG Washer Drain Pump Replacement</h3>
             <p class="card-caption">From the LG washer drain pump replacement in Buena Park: the white front-load washer with its top panel removed, exposing the wiring and control board area, with a dryer beside it holding a laundry basket and a tool case.</p>
-            <a class="card-city-link" href="appliance-repair-buena-park-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Buena&nbsp;Park<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-buena-park-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Buena&nbsp;Park<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2083,7 +2086,7 @@
             <div class="card-pill">Laguna Niguel, CA</div>
             <h3 class="card-title">Viking Cooktop Spark Module Replacement</h3>
             <p class="card-caption">From the Viking cooktop spark module replacement in Laguna Niguel: a stainless Viking cooktop under a tall stainless backsplash, with two burners on each side of an open center section and five control knobs along the front.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-niguel-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Niguel<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-niguel-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Niguel<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2100,7 +2103,7 @@
             <div class="card-pill">Long Beach, CA</div>
             <h3 class="card-title">Bosch Combination Wall Oven Installation</h3>
             <p class="card-caption">From the Bosch combination wall oven installation in Long Beach: a stainless Bosch combination wall oven with blue protective film still on its upper section, resting on a metal stand in front of wood cabinets.</p>
-            <a class="card-city-link" href="appliance-repair-long-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-long-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2117,7 +2120,7 @@
             <div class="card-pill">Lake Forest, CA</div>
             <h3 class="card-title">LG Washer Drain Pump Replacement</h3>
             <p class="card-caption">From the LG washer drain pump replacement in Lake Forest: the stainless front-load washer with its top panel removed, exposing the wiring and hoses on top, and its door open showing the drum.</p>
-            <a class="card-city-link" href="appliance-repair-lake-forest-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Lake&nbsp;Forest<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-lake-forest-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Lake&nbsp;Forest<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2134,7 +2137,7 @@
             <div class="card-pill">Huntington Beach, CA</div>
             <h3 class="card-title">Amana Dryer Heating Element and Thermostat Replacement</h3>
             <p class="card-caption">From the heating element and thermostat replacement on an Amana dryer in Huntington Beach: the white dryer with a heating element assembly resting on its top surface.</p>
-            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2151,7 +2154,7 @@
             <div class="card-pill">La Mirada, CA</div>
             <h3 class="card-title">Bosch Dryer Door Replacement</h3>
             <p class="card-caption">From the door replacement on a Bosch dryer in La Mirada: the white front-load Bosch 300 Series dryer with its door closed, standing on a wooden platform with a small clear plastic bag on top.</p>
-            <a class="card-city-link" href="appliance-repair-la-mirada-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;La&nbsp;Mirada<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-la-mirada-ca.html">Appliance repair <span class="card-city-end">in&nbsp;La&nbsp;Mirada<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2168,7 +2171,7 @@
             <div class="card-pill">La Mirada, CA</div>
             <h3 class="card-title">Bosch Washer Motor Control Board Replacement</h3>
             <p class="card-caption">From the motor control board replacement on a Bosch washer in La Mirada: the white front-load Bosch 300 Series washer with its door closed and display lit, standing on a wooden platform with an Energy Guide label on top.</p>
-            <a class="card-city-link" href="appliance-repair-la-mirada-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;La&nbsp;Mirada<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-la-mirada-ca.html">Appliance repair <span class="card-city-end">in&nbsp;La&nbsp;Mirada<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2185,7 +2188,7 @@
             <div class="card-pill">Chino Hills, CA</div>
             <h3 class="card-title">KitchenAid Refrigerator Condenser Fan Motor Replacement</h3>
             <p class="card-caption">From the condenser fan motor replacement on a KitchenAid refrigerator in Chino Hills: the stainless two-door refrigerator with its doors closed, set under wood cabinetry.</p>
-            <a class="card-city-link" href="appliance-repair-chino-hills-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Chino&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-chino-hills-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Chino&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2202,7 +2205,7 @@
             <div class="card-pill">Anaheim, CA</div>
             <h3 class="card-title">LG Washer Drain Pump Replacement</h3>
             <p class="card-caption">From the drain pump replacement on an LG washer in Anaheim: the white front-load washer with its top panel lifted and a gloved hand holding a drain pump.</p>
-            <a class="card-city-link" href="appliance-repair-anaheim-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Anaheim<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-anaheim-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Anaheim<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2219,7 +2222,7 @@
             <div class="card-pill">Cypress, CA</div>
             <h3 class="card-title">Maytag Dryer Timer and Start/Stop Button Replacement</h3>
             <p class="card-caption">From a Maytag dryer timer and start/stop button replacement in Cypress: the dryer in the laundry room with two parts resting on its lid.</p>
-            <a class="card-city-link" href="appliance-repair-cypress-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Cypress<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-cypress-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Cypress<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2236,7 +2239,7 @@
             <div class="card-pill">Long Beach, CA</div>
             <h3 class="card-title">Frigidaire Freezer Display Board Replacement</h3>
             <p class="card-caption">From the Frigidaire freezer display board replacement in Long Beach: a control panel with High Temp, Freeze Boost and Temp labels fitted in a dark door, and a hand in a blue glove holding a second panel of the same design beside it.</p>
-            <a class="card-city-link" href="appliance-repair-long-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-long-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2253,7 +2256,7 @@
             <div class="card-pill">Fullerton, CA</div>
             <h3 class="card-title">Magic Chef Range Display Board Replacement</h3>
             <p class="card-caption">We replaced the display board on an older Magic Chef range in Fullerton. The photo shows a separate display panel held just below the range controls.</p>
-            <a class="card-city-link" href="appliance-repair-fullerton-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-fullerton-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2270,7 +2273,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Dacor Refrigerator Compressor Replacement</h3>
             <p class="card-caption">From the Dacor refrigerator compressor replacement in Palm Springs: the front of a stainless French-door refrigerator with a bottom drawer, set in a dark cabinet surround.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2287,7 +2290,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Dacor Refrigerator Compressor Replacement, Base Compartment</h3>
             <p class="card-caption">From the Dacor refrigerator compressor replacement in Palm Springs: the compartment at the base of the unit open, showing a compressor, copper tubing and a yellow warning label.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2304,7 +2307,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Dacor Refrigerator Compressor Replacement, Gauge Set</h3>
             <p class="card-caption">From the Dacor refrigerator compressor replacement in Palm Springs: a gauge set with blue, red and yellow hoses, a tool bag and parts organizers on the kitchen floor in front of the refrigerator, whose bottom drawer area is open.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2321,7 +2324,7 @@
             <div class="card-pill">Placentia, CA</div>
             <h3 class="card-title">Whirlpool Dishwasher Drain Line Cleared</h3>
             <p class="card-caption">From the Whirlpool dishwasher drain line job in Placentia: a Whirlpool dishwasher with the door partly open and both racks empty, under a grey countertop.</p>
-            <a class="card-city-link" href="appliance-repair-placentia-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Placentia<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-placentia-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Placentia<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2338,7 +2341,7 @@
             <div class="card-pill">Costa Mesa, CA</div>
             <h3 class="card-title">Whirlpool Refrigerator Damper Control Replacement</h3>
             <p class="card-caption">From the Whirlpool refrigerator damper control replacement in Costa Mesa: a hand holding the removed white damper control in front of a stainless side-by-side Whirlpool refrigerator with a door dispenser.</p>
-            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2355,7 +2358,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Bertazzoni Range Bake Igniter Replacement</h3>
             <p class="card-caption">From the Bertazzoni range bake igniter replacement in Laguna Beach: the front of a black and stainless range with gas burners under cast-iron grates, a dial thermometer standing on the flat plate at the right, and two oven doors, the left oven lit inside.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2372,7 +2375,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Thor Kitchen Range Oven Igniter Replacement</h3>
             <p class="card-caption">From the Thor Kitchen range oven igniter replacement in Laguna Beach: the front of a stainless Thor Kitchen gas range with cast-iron burner grates, seven knobs and a single oven door, between dark wood cabinets on a terracotta tile floor.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2389,7 +2392,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">Viking Vent Hood Motor Replacement</h3>
             <p class="card-caption">From the Viking vent hood motor replacement in Irvine: the underside of a vent hood set into dark wood cabinetry above a white tiled backsplash with a brass pot-filler faucet.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2406,7 +2409,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">Viking Range Light Switch Replacement</h3>
             <p class="card-caption">From the Viking range light switch replacement in Irvine: the front of a yellow Viking Professional range with a stainless control panel and seven knobs, between dark cabinets.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2423,7 +2426,7 @@
             <div class="card-pill">Seal Beach, CA</div>
             <h3 class="card-title">Dacor Upper Oven Thermostat Replacement</h3>
             <p class="card-caption">From the Dacor upper oven thermostat replacement in Seal Beach (the upper oven was not heating): a white Dacor double wall oven set in wood cabinetry beside a tiled counter.</p>
-            <a class="card-city-link" href="appliance-repair-seal-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Seal&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-seal-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Seal&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2440,7 +2443,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">GE Oven Cooling Fan Motor Replacement</h3>
             <p class="card-caption">From the GE oven cooling fan motor replacement in Newport Beach: a white GE wall oven shown pulled out of its cabinet opening and resting on a metal work stand.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2457,7 +2460,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Amana Refrigerator Evaporator Fan Motor Replacement</h3>
             <p class="card-caption">From the Amana refrigerator evaporator fan motor replacement in Laguna Beach: a closed stainless-steel built-in refrigerator with a bottom drawer, set in dark wood cabinetry.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2474,7 +2477,7 @@
             <div class="card-pill">Long Beach, CA</div>
             <h3 class="card-title">LG Dryer Belt Replacement</h3>
             <p class="card-caption">From the LG dryer belt replacement in Long Beach: a stacked LG front-load washer and dryer pair in a laundry closet.</p>
-            <a class="card-city-link" href="appliance-repair-long-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-long-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2491,7 +2494,7 @@
             <div class="card-pill">Stanton, CA</div>
             <h3 class="card-title">Maytag Washer Lid Lock Replacement</h3>
             <p class="card-caption">From the Maytag washer lid lock replacement in Stanton: the top-load washer with its lid closed and the control display lit.</p>
-            <a class="card-city-link" href="appliance-repair-stanton-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Stanton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-stanton-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Stanton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2508,7 +2511,7 @@
             <div class="card-pill">Dana Point, CA</div>
             <h3 class="card-title">Bosch Dishwasher Drain Pump Replacement</h3>
             <p class="card-caption">From the Bosch dishwasher drain pump replacement in Dana Point: the dishwasher door open with the upper and lower racks in place under a veined countertop, and the Bosch control strip on the door.</p>
-            <a class="card-city-link" href="appliance-repair-dana-point-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Dana&nbsp;Point<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-dana-point-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Dana&nbsp;Point<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2524,7 +2527,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Sub-Zero Under-Counter Evaporator Leak Repair: Grille Removed</h3>
             <p class="card-caption">From the Sub-Zero under-counter refrigerator evaporator leak job in Palm Springs: a stainless under-counter refrigerator door with its toe-kick grille removed and lying on the floor.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2540,7 +2543,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Sub-Zero Under-Counter Evaporator Leak Repair: Control Panel</h3>
             <p class="card-caption">From the Sub-Zero under-counter refrigerator evaporator leak job in Palm Springs: the Sub-Zero control panel, display reading 28 and 58, with the kick grille on the floor below.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2556,7 +2559,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">Sub-Zero Under-Counter Evaporator Leak Repair: Coil Assembly</h3>
             <p class="card-caption">From the Sub-Zero under-counter refrigerator evaporator leak job in Palm Springs: the unit opened up, showing a copper-and-aluminum coil assembly with a fan beside it, wiring, screws and hand tools on the work surface.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2572,7 +2575,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">KitchenAid Refrigerator Condenser Fan Motor Replacement</h3>
             <p class="card-caption">From the KitchenAid refrigerator condenser fan motor job in Palm Springs: a panel-ready built-in refrigerator with its bottom drawer open, in a kitchen beside a built-in wall oven.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2588,7 +2591,7 @@
             <div class="card-pill">Palm Springs, CA</div>
             <h3 class="card-title">KitchenAid Refrigerator Control Board Replacement</h3>
             <p class="card-caption">From the control board replacement on a KitchenAid refrigerator in Palm Springs: a hand holds up a green circuit board in front of the stainless built-in refrigerator, whose top grille is off and top machine compartment open, showing wiring, a yellow transformer and sound insulation.</p>
-            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-palm-springs-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Palm&nbsp;Springs<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2604,7 +2607,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Dacor Cooktop Spark Module and Wire Replacement Job: Chassis Open</h3>
             <p class="card-caption">From the spark module and wire replacement on a Dacor gas cooktop in Newport Beach: the cooktop top is removed, showing the burner bases, gas lines, red and white wiring and a row of small components along the right side, with a cordless drill and pliers on the counters.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2620,7 +2623,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Dacor Cooktop Spark Module and Wire Replacement Job: Burners Lit</h3>
             <p class="card-caption">From the spark module and wire replacement on a Dacor gas cooktop in Newport Beach: a stainless six-burner Dacor gas rangetop with cast-iron grates, all six burners lit with blue flames and blue-lit control knobs.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2636,7 +2639,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">Cove Dishwasher Water Leak: Water Hose Replaced</h3>
             <p class="card-caption">From the water leak job on a Cove dishwasher in San Clemente, where the water hose was replaced: the dishwasher in a kitchen island with its door partly open, racks loaded and the control strip lit, and a tool bag on the floor.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2652,7 +2655,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">DCS Range Spark Module and Bake Igniter Job: Panel Off</h3>
             <p class="card-caption">From the spark module and bake igniter replacement on a DCS range in Orange: the front control panel and knobs are off, with wiring harnesses and valve stems exposed along the front and an open socket set case on the floor.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2668,7 +2671,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">DCS Range Spark Module and Bake Igniter Job: Reassembled</h3>
             <p class="card-caption">From the spark module and bake igniter replacement on a DCS range in Orange: the range with all knobs on the control panel, a pot on a right-side burner and a tool bag on the floor.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2684,7 +2687,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">LG Refrigerator Ice Maker Replacement</h3>
             <p class="card-caption">Ice maker replaced on the freezer side of this LG refrigerator in Orange. The photo shows the French-door refrigerator in its kitchen.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2700,7 +2703,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">LG Refrigerator Ice Maker Job: Freezer Drawer Out</h3>
             <p class="card-caption">From the freezer-side ice maker replacement on an LG refrigerator in Orange: the bottom freezer drawer is out, showing the empty freezer compartment and drawer rails, with a drill and bit case on the floor.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2731,7 +2734,7 @@
             <div class="card-pill">Beverly Hills, CA</div>
             <h3 class="card-title">LG Washer Door Gasket Replacement</h3>
             <p class="card-caption">The door gasket was replaced on this LG front-load washer in Beverly Hills. The photo shows a door gasket resting on top of the washer and a gasket fitted in the door opening.</p>
-            <a class="card-city-link" href="luxury-appliance-repair-beverly-hills-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Beverly&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="luxury-appliance-repair-beverly-hills-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Beverly&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2747,7 +2750,7 @@
             <div class="card-pill">Cypress, CA</div>
             <h3 class="card-title">LG Washer Door Lock and Door Hook Replacement</h3>
             <p class="card-caption">Door hook (door pin) and door lock replaced on this LG front-load washer in Cypress. The photo shows the open door and its door hook after the repair.</p>
-            <a class="card-city-link" href="appliance-repair-cypress-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Cypress<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-cypress-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Cypress<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2763,7 +2766,7 @@
             <div class="card-pill">Cypress, CA</div>
             <h3 class="card-title">LG Washer Door Lock: Old Parts Removed</h3>
             <p class="card-caption">The old parts taken out of the same LG washer in Cypress: the door lock assembly, a small spring, the door hook and its pin.</p>
-            <a class="card-city-link" href="appliance-repair-cypress-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Cypress<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-cypress-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Cypress<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <div class="repair-card" id="job-range-wolf-bake-igniter-newport-beach" data-appliance="range" data-brand="wolf" data-city="newport-beach">
@@ -2778,7 +2781,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Wolf Range Oven Not Heating</h3>
             <p class="card-caption">The oven on this Wolf gas range would not heat; the bake igniter was replaced.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2794,7 +2797,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Sub-Zero Refrigerator Maintenance</h3>
             <p class="card-caption">Scheduled maintenance on a built-in Sub-Zero side-by-side: evaporator coil cleaned and refrigerant charge adjusted.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2810,7 +2813,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Viking Burner Heads Before Cleaning</h3>
             <p class="card-caption">Three brass burner heads from a Viking range in Newport Beach, tarnished and darkened before cleaning.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2826,7 +2829,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Viking Burner Heads After Cleaning</h3>
             <p class="card-caption">The same three Viking burner heads after cleaning, back to a bright brass finish.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2858,7 +2861,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">Frigidaire Dishwasher Not-Draining Repair</h3>
             <p class="card-caption">This Frigidaire dishwasher in Irvine was not draining. Repair completed; the photo shows the black built-in dishwasher under the counter.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2919,7 +2922,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">LG French-Door Refrigerator Ice Maker Replacement</h3>
             <p class="card-caption">Ice maker replaced on this LG French-door refrigerator in Mission Viejo.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2935,7 +2938,7 @@
             <div class="card-pill">Chino Hills, CA</div>
             <h3 class="card-title">Frigidaire Refrigerator Damper Control Replacement</h3>
             <p class="card-caption">Damper control replaced on this Frigidaire side-by-side refrigerator in Chino Hills after it stopped cooling.</p>
-            <a class="card-city-link" href="appliance-repair-chino-hills-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Chino&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-chino-hills-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Chino&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2951,7 +2954,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">KitchenAid Double Wall Oven Control Board Replacement</h3>
             <p class="card-caption">Control board replaced on this KitchenAid double wall oven in San Clemente. The control panel is pulled forward to reach the board.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2967,7 +2970,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">KitchenAid Double Wall Oven Control Boards, Close-Up</h3>
             <p class="card-caption">Close-up of the two control boards, wiring and transformer inside the opened control panel of the same San Clemente oven.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2983,7 +2986,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">KitchenAid French-Door Refrigerator Door Gasket Replacement</h3>
             <p class="card-caption">Door gasket replaced on this KitchenAid French-door refrigerator in San Clemente. The photo shows the refrigerator set into white cabinetry.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -2999,7 +3002,7 @@
             <div class="card-pill">Brea, CA</div>
             <h3 class="card-title">KitchenAid Refrigerator Water Leak Repair</h3>
             <p class="card-caption">Water leak repair on this KitchenAid refrigerator in Brea.</p>
-            <a class="card-city-link" href="appliance-repair-brea-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Brea<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-brea-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Brea<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3015,7 +3018,7 @@
             <div class="card-pill">Santa Ana, CA</div>
             <h3 class="card-title">KitchenAid Dishwasher Control Board Replacement</h3>
             <p class="card-caption">Control board replaced on this KitchenAid dishwasher in Santa Ana.</p>
-            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3031,7 +3034,7 @@
             <div class="card-pill">Anaheim, CA</div>
             <h3 class="card-title">LG Dryer No-Heat Repair</h3>
             <p class="card-caption">This LG dryer was repaired after a reported no-heat issue in Anaheim.</p>
-            <a class="card-city-link" href="appliance-repair-anaheim-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Anaheim<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-anaheim-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Anaheim<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3047,7 +3050,7 @@
             <div class="card-pill">San Juan Capistrano, CA</div>
             <h3 class="card-title">Samsung Dryer Control Board Replacement</h3>
             <p class="card-caption">Control board replaced on this Samsung dryer that would not turn on, in San Juan Capistrano.</p>
-            <a class="card-city-link" href="appliance-repair-san-juan-capistrano-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Juan&nbsp;Capistrano<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-juan-capistrano-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Juan&nbsp;Capistrano<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3063,7 +3066,7 @@
             <div class="card-pill">Costa Mesa, CA</div>
             <h3 class="card-title">GE Dryer Timer Replacement</h3>
             <p class="card-caption">Timer replaced on this GE dryer in Costa Mesa.</p>
-            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3094,7 +3097,7 @@
             <div class="card-pill">Yorba Linda, CA</div>
             <h3 class="card-title">Frigidaire Freezer Evaporator Fan</h3>
             <p class="card-caption">Evaporator fan replaced on this Frigidaire freezer in Yorba Linda.</p>
-            <a class="card-city-link" href="appliance-repair-yorba-linda-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Yorba&nbsp;Linda<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-yorba-linda-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Yorba&nbsp;Linda<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3110,7 +3113,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">GE Monogram Control Board and Thermistors</h3>
             <p class="card-caption">Main control board and thermistors replaced on this GE Monogram refrigerator in Irvine.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3126,7 +3129,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">GE Monogram Condenser Fan Motor</h3>
             <p class="card-caption">Condenser fan motor replaced on this GE Monogram refrigerator in Irvine.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3142,7 +3145,7 @@
             <div class="card-pill">Fullerton, CA</div>
             <h3 class="card-title">JennAir Refrigerator Maintenance</h3>
             <p class="card-caption">Refrigerator maintenance completed on this JennAir in Fullerton.</p>
-            <a class="card-city-link" href="appliance-repair-fullerton-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-fullerton-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3158,7 +3161,7 @@
             <div class="card-pill">Tustin, CA</div>
             <h3 class="card-title">LG Washer Drain Pump Replacement</h3>
             <p class="card-caption">Drain pump replaced on this LG washer in Tustin. The photo shows the appliance opened during the repair.</p>
-            <a class="card-city-link" href="appliance-repair-tustin-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Tustin<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-tustin-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Tustin<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3174,7 +3177,7 @@
             <div class="card-pill">Chino Hills, CA</div>
             <h3 class="card-title">Viking Oven No-Heat Repair</h3>
             <p class="card-caption">This Viking oven was repaired after a reported no-heat issue in Chino Hills.</p>
-            <a class="card-city-link" href="appliance-repair-chino-hills-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Chino&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-chino-hills-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Chino&nbsp;Hills<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3190,7 +3193,7 @@
             <div class="card-pill">Costa Mesa, CA</div>
             <h3 class="card-title">Viking Refrigerator Evaporator Fan</h3>
             <p class="card-caption">Evaporator fan replaced on this Viking refrigerator in Costa Mesa.</p>
-            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3207,7 +3210,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Bosch Dishwasher Drain Pump Replacement</h3>
             <p class="card-caption">Bosch dishwasher drain pump replaced in Laguna Beach. Open view.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Bosch dishwasher drain pump replacement, front view (Laguna Beach) -->
@@ -3223,7 +3226,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Bosch Dishwasher Drain Pump Replacement</h3>
             <p class="card-caption">Closed view of the same Bosch dishwasher from the Laguna Beach drain pump replacement job.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG washer drain pump replacement (Newport Beach) -->
@@ -3239,7 +3242,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">LG Washer Drain Pump Replacement</h3>
             <p class="card-caption">LG washer drain pump replaced in Newport Beach.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <div class="repair-card" id="job-dcs-oven-fan-sensor-irvine" data-appliance="oven" data-brand="dcs" data-city="irvine">
@@ -3251,7 +3254,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">DCS Oven Convection Fan Motor &amp; Temperature Sensor Replacement</h3>
             <p class="card-caption">DCS oven convection fan motor and temperature sensor replaced in Irvine.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: GE Monogram condenser motor replacement (Mission Viejo) -->
@@ -3267,7 +3270,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">GE Monogram Refrigerator Condenser Motor Replacement</h3>
             <p class="card-caption">GE Monogram refrigerator condenser motor replaced in Mission Viejo.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: GE Monogram display board replacement (Huntington Beach) -->
@@ -3283,7 +3286,7 @@
             <div class="card-pill">Huntington Beach, CA</div>
             <h3 class="card-title">GE Monogram Refrigerator Display Board Replacement</h3>
             <p class="card-caption">GE Monogram refrigerator display board replaced in Huntington Beach.</p>
-            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: GE Monogram compressor replacement (Laguna Beach) -->
@@ -3299,7 +3302,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">GE Monogram Refrigerator Compressor Replacement</h3>
             <p class="card-caption">GE Monogram refrigerator compressor replaced in Laguna Beach.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Bosch double oven display/power board replacement (Newport Beach) -->
@@ -3315,7 +3318,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Bosch Double Wall Oven Display/Power Board Replacement</h3>
             <p class="card-caption">Bosch double oven display/power board replaced in Newport Beach.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Sub-Zero refrigerator water leak and drain line cleaning (San Clemente) -->
@@ -3331,7 +3334,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">Sub-Zero Refrigerator Water Leak &amp; Drain Line Cleaning</h3>
             <p class="card-caption">We cleaned the drain line on this Sub-Zero refrigerator during a San Clemente service call for a water leak.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG washer and dryer maintenance (Foothill Ranch) -->
@@ -3362,7 +3365,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">Bosch Dishwasher Spray Arm Replacement</h3>
             <p class="card-caption">This Bosch built-in dishwasher in Irvine ran its full cycle but the spray arm was not spraying, leaving dishes coming out dirty. We replaced the spray arm so water reaches every rack again.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Samsung washer vibration repair (Mission Viejo) -->
@@ -3378,7 +3381,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">Samsung Washer Vibration Repair</h3>
             <p class="card-caption">This Samsung top-load washer in Mission Viejo shook violently every time it reached spin speed. It holds steady through a full spin cycle now.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Thermador cooktop spark module and igniter replacement (Newport Beach) -->
@@ -3394,7 +3397,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Thermador Cooktop Spark Module &amp; Igniter Replacement</h3>
             <p class="card-caption">This Thermador professional gas cooktop in Newport Beach clicked non-stop, even with every burner switched off. We replaced the spark module and the failed spark igniter, so the burners light on demand and stay quiet in between.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Empava gas cooktop replacement (Fullerton) -->
@@ -3410,7 +3413,7 @@
             <div class="card-pill">Fullerton, CA</div>
             <h3 class="card-title">Empava Gas Cooktop Replacement</h3>
             <p class="card-caption">Stainless Empava gas cooktop installed in a Fullerton kitchen as part of a cooktop replacement.</p>
-            <a class="card-city-link" href="appliance-repair-fullerton-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-fullerton-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: KitchenAid double wall oven temperature sensor replacement (Irvine) -->
@@ -3426,7 +3429,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">KitchenAid Double Wall Oven Temperature Sensor Replacement</h3>
             <p class="card-caption">A KitchenAid built-in double wall oven in Irvine was baking well off its set temperature. We replaced the oven temperature sensor and confirmed the cavity held its setpoint before we left.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Samsung dishwasher drain pump replacement (Lake Forest) -->
@@ -3442,7 +3445,7 @@
             <div class="card-pill">Lake Forest, CA</div>
             <h3 class="card-title">Samsung Dishwasher Drain Pump Replacement</h3>
             <p class="card-caption">This Samsung built-in dishwasher in Lake Forest was leaving standing water in the tub at the end of every cycle. We replaced the drain pump and ran a full cycle to confirm the tub emptied clean.</p>
-            <a class="card-city-link" href="appliance-repair-lake-forest-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Lake&nbsp;Forest<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-lake-forest-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Lake&nbsp;Forest<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: KitchenAid double wall oven installation (Tustin) -->
@@ -3458,7 +3461,7 @@
             <div class="card-pill">Tustin, CA</div>
             <h3 class="card-title">KitchenAid Double Wall Oven Installation</h3>
             <p class="card-caption">New KitchenAid built-in double wall oven fitted into the existing cabinet opening in Tustin, replacing an older Thermador double oven. Leveled, powered up, and tested before we left.</p>
-            <a class="card-city-link" href="appliance-repair-tustin-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Tustin<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-tustin-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Tustin<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Thermador double wall oven removal (Tustin) -->
@@ -3474,7 +3477,7 @@
             <div class="card-pill">Tustin, CA</div>
             <h3 class="card-title">Thermador Double Wall Oven Removal</h3>
             <p class="card-caption">The original Thermador double wall oven, photographed before removal. Built-in ovens have to come out of a tight cabinet opening without marking the surrounding woodwork.</p>
-            <a class="card-city-link" href="appliance-repair-tustin-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Tustin<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-tustin-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Tustin<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Bosch washer drain pump replacement (Laguna Beach) -->
@@ -3490,7 +3493,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Bosch Washer Drain Pump Replacement</h3>
             <p class="card-caption">Stacked Bosch washer and dryer in a narrow laundry closet. The washer needed a new drain pump, which means unstacking the pair to reach it and restacking it square afterwards.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: GE Profile range control board replacement (Irvine) -->
@@ -3506,7 +3509,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">GE Range Control Board Replacement</h3>
             <p class="card-caption">GE Profile slide-in electric range that needed a new oven control board; replaced same-day so the range heats and the display reads correctly again.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Samsung double wall oven installation (Newport Beach) -->
@@ -3522,7 +3525,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Samsung Double Wall Oven Installation</h3>
             <p class="card-caption">New Samsung stainless built-in double wall oven installed in a Newport Beach kitchen, replacing an older Wolf double oven.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Wolf double wall oven removal (Newport Beach) -->
@@ -3538,7 +3541,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Wolf Double Wall Oven Removal</h3>
             <p class="card-caption">Older Wolf built-in double wall oven removed from a Newport Beach kitchen during a double-oven replacement.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG refrigerator compressor replacement (Orange): diagnosis shot -->
@@ -3554,7 +3557,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">LG Refrigerator Compressor Replacement</h3>
             <p class="card-caption">LG refrigerator that stopped cooling because the linear compressor (model FC75LBNA) failed; the old part is shown still mounted at the base of the fridge before removal.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG refrigerator compressor replacement (Orange): old vs new part -->
@@ -3570,7 +3573,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">LG Refrigerator New Compressor Installed</h3>
             <p class="card-caption">The old FC75LBNA compressor set beside the genuine LG replacement (FL80YLANA) on a workbench; the new compressor was brazed into the sealed system and the unit recharged with R134a so the refrigerator cools again.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Thermador range burner ignition repair (Orange) -->
@@ -3586,7 +3589,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">Thermador Range Burner Ignition Repair</h3>
             <p class="card-caption">Thermador pro-style gas range whose burners would not light reliably; the range is shown pulled forward with the stainless backguard raised to reach the burner ignition components underneath.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: GE Monogram refrigerator maintenance (Orange), same home as the Thermador range job -->
@@ -3602,7 +3605,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">GE Refrigerator Water Filter and Coil Service</h3>
             <p class="card-caption">Built-in GE Monogram side-by-side refrigerator serviced at the same Orange home as the Thermador range repair: the water filter was replaced and the condenser coil cleaned to keep the sealed system running efficiently.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Monogram refrigerator control and inverter board replacements (Anaheim) -->
@@ -3618,7 +3621,7 @@
             <div class="card-pill">Anaheim, CA</div>
             <h3 class="card-title">GE Monogram Refrigerator Control &amp; Inverter Board Replacements</h3>
             <p class="card-caption">Monogram refrigerator with the upper service compartment open, showing wiring and electrical components during control-board and inverter-board replacements in Anaheim.</p>
-            <a class="card-city-link" href="appliance-repair-anaheim-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Anaheim<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-anaheim-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Anaheim<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: GE Monogram refrigerator main control board replacement (Irvine) -->
@@ -3634,7 +3637,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">GE Monogram Refrigerator Main Control Board Replacement</h3>
             <p class="card-caption">Stainless GE Monogram side-by-side refrigerator with the upper service compartment open, exposing the water filter and wiring, during a main control board replacement in Irvine.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Samsung refrigerator condenser coil cleaning (Garden Grove) -->
@@ -3650,7 +3653,7 @@
             <div class="card-pill">Garden Grove, CA</div>
             <h3 class="card-title">Samsung Refrigerator Condenser Coil Cleaning</h3>
             <p class="card-caption">Samsung French-door refrigerator serviced in a Garden Grove kitchen: the condenser coils were cleaned to keep the sealed system shedding heat and holding temperature efficiently.</p>
-            <a class="card-city-link" href="appliance-repair-garden-grove-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Garden&nbsp;Grove<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-garden-grove-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Garden&nbsp;Grove<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG washer dispenser assembly replacement (Orange): machine open, new part waiting -->
@@ -3666,7 +3669,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">LG Washer Dispenser Assembly Replacement</h3>
             <p class="card-caption">LG front-load washer opened up in an Orange laundry closet to swap the detergent dispenser: the top panel is off, the old housing lifted clear, and the white replacement assembly is sitting on the machine ready to go in.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG washer dispenser assembly replacement (Orange): old housing vs new part -->
@@ -3682,7 +3685,7 @@
             <div class="card-pill">Orange, CA</div>
             <h3 class="card-title">LG Washer Old and New Dispenser Housing</h3>
             <p class="card-caption">The old dispenser housing tilted out of the same LG washer, its black interior caked with hardened detergent, next to the clean white replacement; the blue residue streaking the drawer front is what pointed at the dispenser in the first place.</p>
-            <a class="card-city-link" href="appliance-repair-orange-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-orange-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Orange<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Whirlpool washer door gasket replacement (Aliso Viejo) -->
@@ -3698,7 +3701,7 @@
             <div class="card-pill">Aliso Viejo, CA</div>
             <h3 class="card-title">Whirlpool Washer Door Gasket Replacement</h3>
             <p class="card-caption">Whirlpool Duet front-load washer with a torn door boot seal replaced, so the drum seals tight against the door and the leak at the front of the machine is gone.</p>
-            <a class="card-city-link" href="appliance-repair-aliso-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Aliso&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-aliso-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Aliso&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Viking Professional range no-power repair (Pico Rivera) -->
@@ -3714,7 +3717,7 @@
             <div class="card-pill">Pico Rivera, CA</div>
             <h3 class="card-title">Viking Range Not Turning On</h3>
             <p class="card-caption">Viking Professional gas range that would not power on, diagnosed and repaired so the burners and both ovens come back to life and hold their settings.</p>
-            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Viking dishwasher not draining (Pico Rivera) -->
@@ -3730,7 +3733,7 @@
             <div class="card-pill">Pico Rivera, CA</div>
             <h3 class="card-title">Viking Dishwasher Not Draining</h3>
             <p class="card-caption">Graphite Viking built-in dishwasher that would not drain, cleared and repaired so standing water empties fully at the end of every cycle.</p>
-            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: LG washer drain pump replacement (Santa Ana) -->
@@ -3746,7 +3749,7 @@
             <div class="card-pill">Santa Ana, CA</div>
             <h3 class="card-title">LG Washer Drain Pump Replacement</h3>
             <p class="card-caption">LG front-load washer that would not drain, fitted with a genuine LG drain pump so it empties and spins the load out fully at the end of the cycle.</p>
-            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Maytag washer control board problem (Corona del Mar) -->
@@ -3777,7 +3780,7 @@
             <div class="card-pill">Pico Rivera, CA</div>
             <h3 class="card-title">Dacor Range Oven Convection Fan Replacement</h3>
             <p class="card-caption">Dacor professional gas range with a failed oven convection fan replaced so heated air circulates evenly again and convection baking holds temperature across the rack.</p>
-            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Arctic Air commercial refrigerator condenser coil cleaning (Pico Rivera) -->
@@ -3793,7 +3796,7 @@
             <div class="card-pill">Pico Rivera, CA</div>
             <h3 class="card-title">Arctic Air Refrigerator Condenser Coil Cleaning</h3>
             <p class="card-caption">Arctic Air commercial refrigerator with the condenser compartment opened and the coils and filter cleared of packed dust so the unit sheds heat and holds temperature again.</p>
-            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <!-- Card: Whirlpool dishwasher door adjustment (Mission Viejo) -->
@@ -3809,7 +3812,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">Whirlpool Dishwasher Door Adjustment &amp; Alignment</h3>
             <p class="card-caption">Built-in Whirlpool dishwasher door realigned and adjusted so it sits square in the cabinet, closes flush, and latches and seals correctly.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <div class="repair-card" id="job-range-viking-mission-viejo" data-appliance="range" data-brand="viking" data-city="mission-viejo">
@@ -3824,7 +3827,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">Viking Range Gas Oven Thermostat Service</h3>
             <p class="card-caption">Viking professional gas range diagnosed and the oven thermostat and safety valve replaced, restoring accurate oven temperatures.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <div class="repair-card" id="job-oven-kitchenaid-control-board-san-clemente" data-appliance="oven" data-brand="kitchenaid" data-city="san-clemente">
@@ -3839,7 +3842,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">KitchenAid Oven Control Board Replacement</h3>
             <p class="card-caption">KitchenAid built-in electric wall oven with a failed control board diagnosed and the board replaced to restore full bake and broil function.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3856,7 +3859,7 @@
             <div class="card-pill">Santa Ana, CA</div>
             <h3 class="card-title">Thermador Cooktop Nonstop Igniter Clicking Fix</h3>
             <p class="card-caption">Thermador five-burner gas cooktop that clicked continuously the moment it was powered on, traced to the spark ignition switches and module so the burners light cleanly and stop clicking once lit.</p>
-            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3873,7 +3876,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Wolf Pro Gas Range Service</h3>
             <p class="card-caption">Six-burner Wolf range serviced and returned to factory performance. Hex tile kitchen, signature red knobs.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3890,7 +3893,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Wolf Range Convection Fan Switch Replacement</h3>
             <p class="card-caption">Convection fan on/off switch failed. Technician shown holding the replaced part beside the knob row.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3907,7 +3910,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">KitchenAid Double Wall Oven Installation</h3>
             <p class="card-caption">New KitchenAid double oven installed in a Newport Beach kitchen. Factory plastic still in place mid-install.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3924,7 +3927,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Whirlpool Refrigerator Drawer Rail Replacement</h3>
             <p class="card-caption">Broken drawer rail bracket replaced. Technician shown holding the failed part during the service call.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3941,7 +3944,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Whirlpool Refrigerator Post-Repair: Drawer Interior</h3>
             <p class="card-caption">Drawer area restored to full function after rail replacement.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3959,7 +3962,7 @@
             <div class="card-pill">Costa Mesa, CA</div>
             <h3 class="card-title">Viking Wine Cooler Compressor &amp; Evaporator Replacement</h3>
             <p class="card-caption">Older Viking wine cooler restored with a fresh Embraco compressor and new evaporator coil. Owner left a 5&#9733; review the next day.</p>
-            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3976,7 +3979,7 @@
             <div class="card-pill">Costa Mesa, CA</div>
             <h3 class="card-title">Viking Wine Cooler Compressor Brazing: Close-up</h3>
             <p class="card-caption">Diagnostic-level work: micro-torch brazing the suction and discharge lines onto the new compressor body. No shortcuts, no glue-on fittings.</p>
-            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-costa-mesa-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Costa&nbsp;Mesa<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -3993,7 +3996,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">LG Dryer Exhaust Temperature Sensor Replacement</h3>
             <p class="card-caption">Faulty exhaust temperature sensor replaced on an LG dryer. Sensor failure caused the unit to overheat and shut off mid-cycle.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4026,7 +4029,7 @@
             <div class="card-pill">Huntington Beach, CA</div>
             <h3 class="card-title">LG Dryer No-Heat Repair</h3>
             <p class="card-caption">LG front-load dryer not heating during cycle, restored to full function. Top panel lifted to access heating components in a Huntington Beach home.</p>
-            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-huntington-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Huntington&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4043,7 +4046,7 @@
             <div class="card-pill">Santa Ana, CA</div>
             <h3 class="card-title">LG Dryer No-Heat Repair: Opened On Site</h3>
             <p class="card-caption">LG front-load dryer that ran but wouldn't heat, opened up on site in Santa Ana to reach the drum, blower, and heating circuit.</p>
-            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4060,7 +4063,7 @@
             <div class="card-pill">Santa Ana, CA</div>
             <h3 class="card-title">LG Dryer Overheated Exhaust Grille</h3>
             <p class="card-caption">Heat scorching around the rear exhaust grille inside the drum, a common sign of restricted airflow forcing the dryer to overheat and cut the heat.</p>
-            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4077,7 +4080,7 @@
             <div class="card-pill">Santa Ana, CA</div>
             <h3 class="card-title">LG Dryer Motor &amp; Blower Inspection</h3>
             <p class="card-caption">Drive motor, blower housing, and wiring exposed at the base of the LG dryer during diagnosis. The factory LG motor is visible at left.</p>
-            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-santa-ana-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Santa&nbsp;Ana<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4094,7 +4097,7 @@
             <div class="card-pill">Long Beach, CA</div>
             <h3 class="card-title">Whirlpool Dryer No-Heat Repair</h3>
             <p class="card-caption">Whirlpool AccuDry front-load dryer that tumbled normally but ran cold and left loads damp, diagnosed on site in a Long Beach garage and restored to full heat.</p>
-            <a class="card-city-link" href="appliance-repair-long-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-long-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Long&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4111,7 +4114,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">Whirlpool Dishwasher Water Leak Repair</h3>
             <p class="card-caption">Whirlpool stainless built-in dishwasher that leaked water onto the kitchen floor, pulled from the cabinet to trace the leak at the base and sealed up so it drains and runs dry.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4128,7 +4131,7 @@
             <div class="card-pill">Aliso Viejo, CA</div>
             <h3 class="card-title">KitchenAid Refrigerator Temperature Sensor Replacement</h3>
             <p class="card-caption">KitchenAid built-in French-door refrigerator in an Aliso Viejo kitchen, back in service after a temperature sensor replacement so it reads and holds the set temperature correctly again.</p>
-            <a class="card-city-link" href="appliance-repair-aliso-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Aliso&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-aliso-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Aliso&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4145,7 +4148,7 @@
             <div class="card-pill">Fountain Valley, CA</div>
             <h3 class="card-title">LG Washer Shock Absorber Replacement</h3>
             <p class="card-caption">Three shock absorbers removed from an LG front-load washer, laid out on the floor in front of a red washer and dryer in a Fountain Valley laundry room.</p>
-            <a class="card-city-link" href="appliance-repair-fountain-valley-ca.html">More repairs <span class="card-city-end">in&nbsp;Fountain&nbsp;Valley<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-fountain-valley-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Fountain&nbsp;Valley<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4178,7 +4181,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Bosch Dishwasher Not Draining</h3>
             <p class="card-caption">Panel-ready Bosch dishwasher with the door open and the racks empty during a not-draining repair in a Newport Beach kitchen.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4195,7 +4198,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">Bosch Dishwasher Custom Panel Front</h3>
             <p class="card-caption">The same Bosch dishwasher closed behind its custom dark wood cabinet panel after the not-draining repair in Newport Beach.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4212,7 +4215,7 @@
             <div class="card-pill">San Clemente, CA</div>
             <h3 class="card-title">Thermador Range Spark Module Replacement</h3>
             <p class="card-caption">Continuous burner clicking. The cooktop lifts clear of the chassis to reach the spark ignition module and the igniter harness.</p>
-            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-san-clemente-ca.html">Appliance repair <span class="card-city-end">in&nbsp;San&nbsp;Clemente<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4229,7 +4232,7 @@
             <div class="card-pill">Laguna Beach, CA</div>
             <h3 class="card-title">Wolf Range Oven Door Hinge Replacement</h3>
             <p class="card-caption">Both oven door hinges replaced on this Wolf range.</p>
-            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-laguna-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Laguna&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4246,7 +4249,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">LG Dryer No-Heat Repair</h3>
             <p class="card-caption">An LG front-load dryer that kept tumbling but never got warm. Garage laundry setup, vented straight to the wall behind it.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4263,7 +4266,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">Frigidaire Refrigerator Ice Maker Replacement</h3>
             <p class="card-caption">The open freezer, with the ice maker housing on the freezer wall. The ice maker had stopped filling, which on this side-by-side turned out to be two faults at once.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4283,7 +4286,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">Frigidaire Refrigerator Water Inlet Valve Replacement</h3>
             <p class="card-caption">The refrigerator standing closed. A dead water inlet valve starves the ice maker even when the ice maker itself is new, so both were replaced on one visit.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4304,7 +4307,7 @@
             <div class="card-pill">Mission Viejo, CA</div>
             <h3 class="card-title">KitchenAid White Double Wall Oven Sensor Replacement</h3>
             <p class="card-caption">A white KitchenAid built-in double wall oven in Mission Viejo, its control panel lit above the upper oven window. We replaced the oven temperature sensor, the same part as the KitchenAid double oven we serviced in Irvine, though that one was stainless.</p>
-            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-mission-viejo-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Mission&nbsp;Viejo<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4321,7 +4324,7 @@
             <div class="card-pill">Rancho Santa Margarita, CA</div>
             <h3 class="card-title">LG Refrigerator Water Filter &amp; Housing Replacement</h3>
             <p class="card-caption">This LG French-door refrigerator in Rancho Santa Margarita was back in service after we replaced both the water filter and the water filter housing it sits in.</p>
-            <a class="card-city-link" href="appliance-repair-rancho-santa-margarita-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Rancho&nbsp;Santa&nbsp;Margarita<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-rancho-santa-margarita-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Rancho&nbsp;Santa&nbsp;Margarita<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4338,7 +4341,7 @@
             <div class="card-pill">Pico Rivera, CA</div>
             <h3 class="card-title">Samsung Dryer Not Spinning</h3>
             <p class="card-caption">A Samsung dryer in Pico Rivera, serviced for a drum that had stopped spinning.</p>
-            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-pico-rivera-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Pico&nbsp;Rivera<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4355,7 +4358,7 @@
             <div class="card-pill">Buena Park, CA</div>
             <h3 class="card-title">Samsung Top-Load Washer Not Draining</h3>
             <p class="card-caption">A Samsung top-load washer in Buena Park, serviced because it would not drain.</p>
-            <a class="card-city-link" href="appliance-repair-buena-park-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Buena&nbsp;Park<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-buena-park-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Buena&nbsp;Park<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4372,7 +4375,7 @@
             <div class="card-pill">Newport Beach, CA</div>
             <h3 class="card-title">DCS Range Oven Not Baking</h3>
             <p class="card-caption">A DCS professional gas range in Newport Beach, serviced for an oven that would not bake.</p>
-            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-newport-beach-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Newport&nbsp;Beach<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4389,7 +4392,7 @@
             <div class="card-pill">Irvine, CA</div>
             <h3 class="card-title">Whirlpool Dryer Timer Replacement</h3>
             <p class="card-caption">The timer assembly from a Whirlpool dryer in Irvine, held up during its replacement.</p>
-            <a class="card-city-link" href="appliance-repair-irvine-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-irvine-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Irvine<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4406,7 +4409,7 @@
             <div class="card-pill">Fullerton, CA</div>
             <h3 class="card-title">Cooktop Replacement, Step 1: Old Cooktop Removed</h3>
             <p class="card-caption">Step 1 of a cooktop replacement in Fullerton: the old white cooktop, removed from the countertop.</p>
-            <a class="card-city-link" href="appliance-repair-fullerton-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-fullerton-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
 
@@ -4423,7 +4426,7 @@
             <div class="card-pill">Fullerton, CA</div>
             <h3 class="card-title">Cooktop Replacement, Step 2: Countertop Opening Prepared</h3>
             <p class="card-caption">Step 2 of the same Fullerton cooktop replacement: the countertop opening prepared for the new Empava cooktop.</p>
-            <a class="card-city-link" href="appliance-repair-fullerton-ca.html#jobs-title">More repairs <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="card-city-link" href="appliance-repair-fullerton-ca.html">Appliance repair <span class="card-city-end">in&nbsp;Fullerton<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           </div>
         </div>
         <div class="rr-midcta" id="rr-midcta" hidden>

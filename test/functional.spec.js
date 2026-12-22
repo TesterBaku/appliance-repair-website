@@ -3367,7 +3367,7 @@ test.describe('Recent repairs gallery: round 11', () => {
 
   test('a link in the viewer navigates, and Back from there returns to the gallery, then leaves it', async ({ page }) => {
     await loadFromElsewhere(page, 375, 812);
-    const at = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.findIndex(c => c.querySelector('a.card-city-link[href*="#"]')));
+    const at = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.findIndex(c => c.querySelector('a.card-city-link')));
     const href = await page.locator('#gallery-grid .repair-card').nth(at).locator('a.card-city-link').getAttribute('href');
     await openViewer(page, at);
     await page.locator('#rr-lightbox-more a').click();
@@ -3446,13 +3446,15 @@ test.describe('Recent repairs gallery: round 11', () => {
     expect(bad).toEqual([]);
   });
 
-  test('a city link lands on the recent-repairs heading of the city page, clear of the nav', async ({ page }) => {
+  test('a city link lands at the top of the city page', async ({ page }) => {
     await rrLoad(page, 375, 812);
-    await page.locator('#gallery-grid a.card-city-link[href$="#jobs-title"]').first().click();
-    await expect(page).toHaveURL(/#jobs-title$/);
-    await page.evaluate(() => document.fonts.ready);
-    await expect.poll(async () => (await page.locator('#jobs-title').boundingBox()).y).toBeLessThan(200);
-    expect((await page.locator('#jobs-title').boundingBox()).y).toBeGreaterThanOrEqual(53);
+    const link = page.locator('#gallery-grid a.card-city-link').first();
+    const href = await link.getAttribute('href');
+    await link.click();
+    await expect.poll(() => page.url()).toContain(href);
+    expect(page.url()).not.toContain('#');
+    await page.waitForLoadState('load');
+    expect(await page.evaluate(() => scrollY)).toBe(0);
   });
 
   test('1280: the filter line and results leave with the gallery, never over the closing band or footer', async ({ page }) => {
@@ -3742,7 +3744,8 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.goto('/pages/recent-repairs.html');
     const rows = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.map(c => {
       const a = c.querySelector('a.card-city-link');
-      return { city: c.dataset.city || '', href: a ? a.getAttribute('href') : null, h: a ? a.getBoundingClientRect().height : 0 };
+      const pill = c.querySelector('.card-pill').textContent.trim().replace(/, CA$/, '');
+      return { city: c.dataset.city || '', pill, text: a ? a.textContent.replace(/\s+/g, ' ').trim() : null, href: a ? a.getAttribute('href') : null, h: a ? a.getBoundingClientRect().height : 0 };
     }));
     const pagesDir = path.join(__dirname, '..', 'pages');
     const missing = [];
@@ -3755,12 +3758,12 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         continue;
       }
       linked++;
-      const [file, id] = r.href.split('#');
-      if (!fs.existsSync(path.join(pagesDir, file))) { missing.push(r.city + ' -> ' + r.href); continue; }
-      const html = fs.readFileSync(path.join(pagesDir, file), 'utf8');
-      // A city page with a recent-repairs heading is linked to that heading; one without keeps the plain link.
-      const want = html.includes('id="jobs-title"') ? 'jobs-title' : undefined;
-      if (id !== want) missing.push(r.city + ' -> ' + r.href + ' should ' + (want ? 'end in #' + want : 'have no fragment'));
+      if (r.text !== 'Appliance repair in ' + r.pill) missing.push(r.city + ' reads "' + r.text + '"');
+      if (r.href.includes('#')) missing.push(r.city + ' -> ' + r.href + ' should have no fragment');
+      const want = (r.city === 'beverly-hills' ? 'luxury-' : '') + 'appliance-repair-' + r.city + '-ca.html';
+      // Corona del Mar is served by the Newport Beach page.
+      if (r.href !== want && !(r.city === 'corona-del-mar' && r.href === 'appliance-repair-newport-beach-ca.html')) missing.push(r.city + ' -> ' + r.href);
+      if (!fs.existsSync(path.join(pagesDir, r.href))) missing.push(r.city + ' -> ' + r.href + ' does not exist');
       if (r.h) expect(r.h, r.href + ' tap target').toBeGreaterThanOrEqual(44); // cards past the first page are not laid out
     }
     expect(missing).toEqual([]);
@@ -4620,6 +4623,70 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await expect(rrOpt(page, 'brand', pair.b)).toBeHidden();
     await expect(rrOpt(page, 'brand', 'all')).toBeFocused();
   });
+
+  for (const [w, h] of [[375, 812], [320, 700]]) {
+    test('phone ' + w + ': card captions show two lines at most, and the viewer shows the full text', async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      const r = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
+        let cut = -1;
+        const tall = [];
+        els.forEach((c, i) => {
+          c.classList.remove('is-later');
+          const cap = c.querySelector('.card-caption');
+          if (cap.getBoundingClientRect().height > 2 * parseFloat(getComputedStyle(cap).lineHeight) + 1) tall.push(i);
+          if (cut < 0 && cap.scrollHeight > cap.clientHeight + 1) cut = i;
+        });
+        return { tall, cut, clamp: getComputedStyle(els[0].querySelector('.card-caption')).webkitLineClamp };
+      });
+      expect(r.tall, 'captions taller than two lines').toEqual([]);
+      expect(r.clamp, 'cut with an ellipsis').toBe('2');
+      expect(r.cut, 'some caption is longer than two lines').toBeGreaterThanOrEqual(0);
+      const card = page.locator('#gallery-grid .repair-card').nth(r.cut);
+      const full = (await card.locator('.card-caption').textContent()).trim();
+      await card.locator('button.card-zoom').evaluate(b => b.click());
+      const cap = page.locator('#rr-lightbox-caption');
+      await expect(cap).toHaveText(full);
+      await expect(cap).toHaveCSS('-webkit-line-clamp', 'none');
+    });
+  }
+
+  test('1280: no card caption is cut', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const cut = await page.locator('#gallery-grid .repair-card').evaluateAll(els => els.filter(c => {
+      c.classList.remove('is-later');
+      const cap = c.querySelector('.card-caption');
+      return getComputedStyle(cap).webkitLineClamp !== 'none' || cap.scrollHeight > cap.clientHeight + 1;
+    }).length);
+    expect(cut).toBe(0);
+  });
+
+  // The viewer gives the city link a fixed 44px row, so a long city name must still fit in it.
+  for (const [w, h] of [[320, 700], [375, 812], [568, 320], [844, 390], [1280, 900]]) {
+    test('every city link fits its row in the viewer at ' + w + 'x' + h, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+      const bad = await page.evaluate(() => {
+        const row = document.getElementById('rr-lightbox-more'), next = document.getElementById('rr-lightbox-next');
+        const out = [];
+        for (let i = 0, n = document.querySelectorAll('#gallery-grid .repair-card').length; i < n; i++) {
+          const a = row.querySelector('a');
+          if (a) {
+            const l = a.getBoundingClientRect(), r = row.getBoundingClientRect();
+            if (l.height < 43.5 || l.top < r.top - 0.5 || l.bottom > r.bottom + 0.5 || l.right > r.right + 0.5) out.push(a.textContent.trim() + ' ' + Math.round(l.height));
+          }
+          next.click();
+        }
+        return [...new Set(out)];
+      });
+      expect(bad).toEqual([]);
+    });
+  }
 
   test('the viewer caption is no wider than 75ch', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
