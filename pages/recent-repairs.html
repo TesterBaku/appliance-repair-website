@@ -4726,6 +4726,8 @@
       // Each option shows how many repairs it would give with the other two choices. Options with none are hidden
       // (except the chosen one and "All"), so a choice never leads to an empty page.
       function updateOptions() {
+        // The focused control of an open panel may be removed or hidden below (Back or Forward under a drop-down).
+        const held = document.activeElement, inPanel = held && held.closest('.rr-panel[open]');
         // A link naming several cities is one extra checked option at the top; another choice replaces it.
         const several = cities.length > 1 ? cities.join(',') : '';
         const extra = list.city.querySelector('.chip[data-value*=","]');
@@ -4764,6 +4766,7 @@
           panel[g].querySelector('.rr-panel-show').textContent = matches.length ? 'Show ' + plural(matches.length) : 'Close';
         });
         filterBar.classList.toggle('has-choice', anyChosen());
+        if (inPanel && (!held.isConnected || held.closest('[hidden]'))) inPanel.querySelector('.chip[aria-checked="true"]').focus({ preventScroll: true });
       }
       // Empty state: real alternatives from the data, as buttons with their counts.
       function renderAlts() {
@@ -5133,6 +5136,11 @@
       function visibleCards() {
         return Array.prototype.filter.call(grid.querySelectorAll('.repair-card'), function (c) { return !c.hidden; });
       }
+      // Where focus goes when the focused control stops being usable: on <body> the arrow keys would stop working.
+      function keepFocus() {
+        const list = visibleCards();
+        (list.indexOf(current) < list.length - 1 ? next : prev).focus();
+      }
       function show(card, announce) {
         const list = visibleCards();
         const photo = card.querySelector('img.card-photo');
@@ -5165,8 +5173,10 @@
         capEl.scrollTop = 0;
         liveEl.textContent = announce ? name + ', ' + place + '. ' + countEl.textContent : '';
         const link = card.querySelector('a.card-city-link');
+        const onLink = moreEl.contains(document.activeElement);
         moreEl.textContent = '';
         if (link) moreEl.appendChild(link.cloneNode(true)); // same text, same href as the card's own link
+        if (onLink) { if (link) moreEl.firstChild.focus(); else keepFocus(); }
         fade();
         // Warm the cache for the two photos a step can reach.
         const at = list.indexOf(card);
@@ -5192,6 +5202,7 @@
         if (below + capEl.scrollTop > 1) {
           capEl.setAttribute('tabindex', '0'); capEl.setAttribute('role', 'region'); capEl.setAttribute('aria-label', 'Photo description');
         } else {
+          if (document.activeElement === capEl) keepFocus();
           capEl.removeAttribute('tabindex'); capEl.removeAttribute('role'); capEl.removeAttribute('aria-label');
         }
         bodyEl.classList.toggle('has-more', below > 1);

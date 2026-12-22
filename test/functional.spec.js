@@ -4510,8 +4510,96 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     });
   }
 
+  // A focused control that stops being focusable drops focus to <body>, and the viewer's arrow keys go with it.
+  // Captions and links are set on the cards here, so the cases do not depend on which photos the gallery holds.
+  for (const [w, h] of [[1280, 900], [375, 812]]) {
+    const openRigged = async (page, index) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/pages/recent-repairs.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('#gallery-grid .repair-card')], n = cards.length;
+        const long = 'A long description of the repair. '.repeat(40);
+        [0, 1, 2, n - 2, n - 1].forEach((i) => { cards[i].querySelector('.card-caption').textContent = i === 0 || i === 2 || i === n - 2 ? long : 'Short.'; });
+        const link = cards[0].querySelector('a.card-city-link') || document.querySelector('#gallery-grid a.card-city-link');
+        if (!cards[0].querySelector('a.card-city-link')) cards[0].querySelector('.card-body').appendChild(link.cloneNode(true));
+        if (!cards[1].querySelector('a.card-city-link')) cards[1].querySelector('.card-body').appendChild(link.cloneNode(true));
+        cards[2].querySelector('a.card-city-link')?.remove();
+      });
+      await page.locator('#gallery-grid .repair-card').nth(index < 0 ? await rrTotal(page) + index : index).locator('button.card-zoom').evaluate(b => b.click());
+    };
+    const focused = (page) => page.evaluate(() => { const a = document.activeElement; return a.closest('#rr-lightbox') ? a.id || a.className : 'outside the viewer: ' + a.tagName; });
+    const count = (page) => page.locator('#rr-lightbox-count');
+
+    test('viewer focus survives a step from a scrolling caption to one that fits at ' + w + 'x' + h, async ({ page }) => {
+      await openRigged(page, 0);
+      const total = await rrTotal(page);
+      const cap = page.locator('#rr-lightbox-caption');
+      await cap.focus();
+      await expect(cap).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      expect(await focused(page)).toBe('rr-lightbox-next');
+      await page.keyboard.press('ArrowRight');
+      await expect(count(page)).toHaveText('3 of ' + total);
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('ArrowLeft');
+      await expect(count(page)).toHaveText('1 of ' + total);
+    });
+
+    test('on the last photo that focus goes to Previous at ' + w + 'x' + h, async ({ page }) => {
+      await openRigged(page, -2);
+      const total = await rrTotal(page);
+      await page.locator('#rr-lightbox-caption').focus();
+      await page.keyboard.press('ArrowRight');
+      expect(await focused(page)).toBe('rr-lightbox-prev');
+      await page.keyboard.press('ArrowLeft');
+      await expect(count(page)).toHaveText((total - 1) + ' of ' + total);
+    });
+
+    test('a focused city link keeps focus across a step, or hands it to Next when there is none, at ' + w + 'x' + h, async ({ page }) => {
+      await openRigged(page, 0);
+      const total = await rrTotal(page);
+      const link = page.locator('#rr-lightbox-more a');
+      await link.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(link, 'the next card has its own link').toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect(link).toHaveCount(0);
+      expect(await focused(page)).toBe('rr-lightbox-next');
+      await page.keyboard.press('ArrowLeft');
+      await expect(count(page)).toHaveText('2 of ' + total);
+    });
+  }
+
+  test('viewer focus survives a resize that makes the focused caption fit', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => { document.querySelector('#gallery-grid .card-caption').textContent = 'A description of the repair in a few plain words. '.repeat(6); });
+    await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
+    const cap = page.locator('#rr-lightbox-caption');
+    await cap.focus();
+    await expect(cap).toBeFocused();
+    // The text is shortened by hand, so the resize handler finds it fitting whatever the font and viewport.
+    await cap.evaluate((el) => { el.textContent = 'Short.'; window.dispatchEvent(new Event('resize')); });
+    await expect(cap).not.toHaveAttribute('tabindex', /.*/);
+    await expect(page.locator('#rr-lightbox-next')).toBeFocused();
+  });
+
+  test('an open drop-down keeps focus when Back or Forward removes the focused option', async ({ page }) => {
+    await rrLoad(page, 1280, 900);
+    await page.evaluate(() => { history.pushState(null, '', '?city=newport-beach,corona-del-mar'); history.pushState(null, '', '?y=1'); });
+    await page.goBack();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City: 2 cities');
+    await rrTrigger(page, 'city').click();
+    await expect(rrPanel(page, 'city').locator('.chip').first()).toBeFocused();
+    await page.goForward();
+    await expect(rrTrigger(page, 'city')).toHaveAccessibleName('City');
+    await expect(rrOpt(page, 'city', 'all')).toBeFocused();
+  });
+
   test('the viewer caption is no wider than 75ch', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/pages/recent-repairs.html');
     await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').evaluate(b => b.click());
     expect(await page.locator('#rr-lightbox-caption').evaluate(el => getComputedStyle(el).maxWidth)).not.toBe('none');
@@ -4661,7 +4749,7 @@ test.describe('Blog page', () => {
   });
 
   test('desktop: first paint is capped to one batch, and Load more extends it', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     const total = await page.locator('.blog-card').count();
     expect(total).toBeGreaterThan(12);
@@ -4727,7 +4815,7 @@ test.describe('Blog page', () => {
   });
 
   test('search hides the featured post', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     await page.locator('#blog-search').fill('dryer');
     await expect(page.locator('#featured-section')).toBeHidden();
@@ -4745,7 +4833,7 @@ test.describe('Blog page', () => {
   });
 
   test('zero results says so in the heading and the count', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     await page.locator('.cat-pill[data-filter="dryer"]').click();
     await page.locator('#blog-search').fill('zzqqxxnomatch');
@@ -4757,7 +4845,7 @@ test.describe('Blog page', () => {
   });
 
   test('category counts follow the search and restore', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     const totalCards = await page.locator('.blog-card').count();
     const allPill = page.locator('.cat-pill[data-filter="all"]');
@@ -4785,7 +4873,7 @@ test.describe('Blog page', () => {
 
   test('Clear search keeps the category, Search all widens it', async ({ page }) => {
     await stubPagefind(page);
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     const dryer = page.locator('.cat-pill[data-filter="dryer"]');
     await dryer.click();
@@ -4813,7 +4901,7 @@ test.describe('Blog page', () => {
   // result repainted "No results in Dryer" over the restored list.
   test('a search that finishes after Clear search does not repaint the list', async ({ page }) => {
     await stubPagefind(page);
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     await page.locator('.cat-pill[data-filter="dryer"]').click();
     await page.locator('#blog-search').fill('slowterm');
@@ -4827,7 +4915,7 @@ test.describe('Blog page', () => {
   });
 
   test('Search all button is hidden unless a category search is empty', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.reload();
     await page.locator('#blog-search').fill('zzqqxxnomatch');
     await expect(page.locator('#search-empty')).toBeVisible();
@@ -4835,7 +4923,7 @@ test.describe('Blog page', () => {
   });
 
   test('focus lands on the first new card after the last Load more', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/pages/blog.html?category=refrigerator');
     const btn = page.locator('#blog-load-more');
     await expect(btn).toBeVisible();
@@ -7942,7 +8030,7 @@ test.describe('City hubs: long lists collapse on phones', () => {
   });
 
   test('1280px: every entry is visible and the buttons are hidden', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/pages/appliance-repair-brea-ca.html');
     expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
     expect(await visibleEntries(page, CITY_LIST_PROBLEMS)).toBe(12);
