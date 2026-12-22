@@ -2760,6 +2760,13 @@ const rrShown = (page) => page.locator('#gallery-grid .repair-card:not([hidden])
 // Every gallery count comes from the cards, so adding a job photo breaks no test.
 const rrTotal = (page) => page.locator('#gallery-grid .repair-card').count();
 const rrBrandTotal = (page, b) => page.locator('#gallery-grid .repair-card[data-brand="' + b + '"]').count();
+// Real captions may all fit the viewer, so the tests of its scrolling caption put a long one on a card first
+// (the first card with a city link, which the focus-ring test also needs). Returns that card's index.
+const rrLongCaption = (page) => page.locator('#gallery-grid .repair-card').evaluateAll((els) => {
+  const i = els.findIndex((c) => c.querySelector('a.card-city-link'));
+  els[i].querySelector('.card-caption').textContent = 'A long description of the repair. '.repeat(40);
+  return i;
+});
 const rrTop = (loc) => loc.first().evaluate(el => el.getBoundingClientRect().top + window.scrollY);
 
 test.describe('Recent repairs gallery: the one-line filter', () => {
@@ -3241,7 +3248,7 @@ test.describe('Recent repairs gallery: round 11', () => {
 
   test('every viewer control draws the page focus ring', async ({ page }) => {
     await rrLoad(page, 320, 700);
-    const idx = await longestCard(page);
+    const idx = await rrLongCaption(page);
     await page.locator('#gallery-grid .repair-card').nth(idx).locator('button.card-zoom').evaluate(b => b.click());
     await page.locator('#rr-lightbox-next').click();
     await page.locator('#rr-lightbox-prev').click();
@@ -4211,6 +4218,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/pages/recent-repairs.html');
       await page.evaluate(() => document.fonts.ready);
+      await rrLongCaption(page);
       const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
         let best = 0, len = 0;
         els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
@@ -4222,14 +4230,12 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         const cs = getComputedStyle(body, '::after');
         return { overflow: cap.scrollHeight - cap.clientHeight, has: body.classList.contains('has-more'), content: cs.content, h: parseFloat(cs.height), bg: cs.backgroundImage };
       });
-      if (r.overflow > 6) { // more than the 6px bottom padding, so text is hidden
-        expect(r.has, w + 'x' + h + ' has-more').toBe(true);
-        expect(r.content, w + 'x' + h + ' pseudo drawn').not.toBe('none');
-        expect(r.h).toBe(24);
-        expect(r.bg).toContain('gradient');
-        expect(r.bg).toContain('url(');
-      }
-      if (w === 320) expect(r.overflow, 'the longest caption overflows at 320x700').toBeGreaterThan(4);
+      expect(r.overflow, w + 'x' + h + ': the long caption overflows').toBeGreaterThan(6); // more than the 6px bottom padding
+      expect(r.has, w + 'x' + h + ' has-more').toBe(true);
+      expect(r.content, w + 'x' + h + ' pseudo drawn').not.toBe('none');
+      expect(r.h).toBe(24);
+      expect(r.bg).toContain('gradient');
+      expect(r.bg).toContain('url(');
     }
   });
 
@@ -4285,6 +4291,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/pages/recent-repairs.html');
     await page.evaluate(() => document.fonts.ready);
+    await rrLongCaption(page);
     const idx = await page.locator('#gallery-grid .repair-card').evaluateAll(els => {
       let best = 0, len = 0;
       els.forEach((c, i) => { const l = c.querySelector('.card-caption').textContent.length; if (l > len) { len = l; best = i; } });
@@ -4376,6 +4383,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.goto('/pages/recent-repairs.html');
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('#gallery-grid .repair-card');
+    await rrLongCaption(page);
     const kinds = await cards.evaluateAll(els => els.map(c => c.querySelector('.card-caption').textContent.length));
     const longest = kinds.indexOf(Math.max(...kinds));
     const shortest = kinds.indexOf(Math.min(...kinds));
@@ -4481,6 +4489,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/pages/recent-repairs.html');
       await page.evaluate(() => document.fonts.ready);
+      await rrLongCaption(page); // the real captions, plus one that is sure to be hidden
       await page.locator('#gallery-grid .repair-card').first().locator('button.card-zoom').click();
       const r = await page.evaluate(() => {
         const cap = document.getElementById('rr-lightbox-caption'), body = document.getElementById('rr-lightbox-body'), next = document.getElementById('rr-lightbox-next');
@@ -4509,7 +4518,7 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
         return { bad, hidden };
       });
       expect(r.bad).toEqual([]);
-      if (w === 320) expect(r.hidden, 'some captions scroll at 320').toBeGreaterThan(0);
+      expect(r.hidden, 'at least the long caption is hidden').toBeGreaterThan(0);
     });
   }
 
