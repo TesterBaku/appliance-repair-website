@@ -4270,9 +4270,13 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('#gallery-grid .repair-card');
     expect(await cards.first().locator('.card-title').evaluate(el => getComputedStyle(el).fontSize)).toBe('17px');
-    const ys = [];
-    for (const i of [3, 4, 5]) ys.push(Math.round((await cards.nth(i).locator('a.card-city-link').boundingBox()).y));
-    expect(new Set(ys).size, 'links in one row share a top edge: ' + ys).toBe(1);
+    // Bottom edges, not tops: a long city name may wrap to two lines (it does with CI's fonts), which moves only its top.
+    const bottoms = [];
+    for (const i of [3, 4, 5]) {
+      const b = await cards.nth(i).locator('a.card-city-link').boundingBox();
+      bottoms.push(Math.round(b.y + b.height));
+    }
+    expect(new Set(bottoms).size, 'links in one row share a bottom edge: ' + bottoms).toBe(1);
     const tops = [];
     for (const i of [3, 4, 5]) tops.push(Math.round((await cards.nth(i).boundingBox()).y));
     expect(new Set(tops).size, 'the three cards share a row: ' + tops).toBe(1);
