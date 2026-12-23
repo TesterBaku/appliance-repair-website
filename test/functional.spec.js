@@ -4910,6 +4910,18 @@ test.describe('Blog page', () => {
     expect(await visible()).toBe(Math.min(24, total));
   });
 
+  test('featured article is not repeated in the unfiltered grid, but filters still find it', async ({ page }) => {
+    const href = await page.locator('#featured-section .read-more').getAttribute('href');
+    const twin = page.locator(`.blog-card:has(a[href="${href}"])`);
+    await expect(twin).toHaveCount(1);
+    const btn = page.locator('#blog-load-more');
+    while (await btn.isVisible()) await btn.click();
+    await expect(twin).toBeHidden();
+    await page.locator(`.cat-pill[data-filter="${await twin.getAttribute('data-category')}"]`).click();
+    while (await btn.isVisible()) await btn.click();
+    await expect(twin).toBeVisible();
+  });
+
   for (const vp of [{ width: 1280, height: 900 }, { width: 375, height: 812 }]) {
     test(`category pill brings its articles into focus (${vp.width}px)`, async ({ page }) => {
       await page.setViewportSize(vp);

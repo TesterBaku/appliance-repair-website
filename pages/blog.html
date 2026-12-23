@@ -468,7 +468,7 @@
     <div class="featured">
       <picture>
         <source srcset="../images/appliance-repair-generic-800w.webp 800w, ../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Appliance repair or replace decision guide: Orange County" loading="lazy" width="1200" height="801" />
+        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801" />
       </picture>
       <div class="featured-body">
         <span class="featured-tag">Decision Guide</span>
@@ -575,7 +575,7 @@
       <!-- Post: How to Clean Clogged Gas Stove Burners -->
       <div class="blog-card" data-category="oven">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf six-burner gas range cooktop with its cast iron grates and burner caps in place" loading="lazy" width="1600" height="1200" />
+          <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner gas range cooktop with its cast iron grates and burner caps in place" loading="lazy" width="1600" height="1200" />
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
@@ -1178,7 +1178,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-800w.webp 800w, ../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf six-burner gas range serviced in Newport Beach by Universal Appliances Repair" loading="lazy" width="1200" height="900" />
+            <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner gas range serviced in Newport Beach by Universal Appliances Repair" loading="lazy" width="1200" height="900" />
           </picture>
           <span class="blog-cat-badge">Symptom Guide</span>
         </div>
@@ -1314,7 +1314,7 @@
         <div class="blog-img-wrap">
           <picture>
   <source srcset="../images/appliance-repair-generic-800w.webp 800w, ../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/appliance-repair-generic.jpg" alt="Repair or Replace Your Appliance" loading="lazy" width="1200" height="801" />
+  <img class="blog-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801" />
 </picture>
           <span class="blog-cat-badge">Advice</span>
         </div>
@@ -1348,7 +1348,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine.jpg" alt="Black Frigidaire built-in dishwasher under a white countertop between oak cabinets" loading="lazy" width="1200" height="1600" style="object-position:50% 35%" />
+            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine.jpg" alt="Black Frigidaire built-in dishwasher between oak cabinets" loading="lazy" width="1200" height="1600" style="object-position:50% 35%" />
           </picture>
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
@@ -1731,12 +1731,12 @@
         </div>
       </div>
 
-      <!-- Post: Microwave Not Heating Mission Viejo -->
+      <!-- Post: Dorm Appliances Guide -->
       <div class="blog-card" data-category="other">
         <div class="blog-img-wrap">
           <picture>
   <source srcset="../images/dorm-appliances-800w.webp 800w, ../images/dorm-appliances.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/dorm-appliances.jpg" alt="Must-have appliances for dorm life" loading="lazy" width="1200" height="900" />
+  <img class="blog-img" src="../images/dorm-appliances.jpg" alt="Dorm room desk with a blue folding chair, shelves above and jackets hanging beside it" loading="lazy" width="1200" height="900" />
 </picture>
           <span class="blog-cat-badge">Buying Guide</span>
         </div>
@@ -1748,7 +1748,7 @@
         </div>
       </div>
 
-      <!-- Post: Sub-Zero Refrigerator Not Cooling Orange County -->
+      <!-- Post: Microwave Not Heating Mission Viejo -->
       <div class="blog-card" data-category="other">
         <div class="blog-img-wrap">
           <picture>
@@ -1765,7 +1765,7 @@
         </div>
       </div>
 
-      <!-- Post: Dorm Appliances Guide -->
+      <!-- Post: Sub-Zero Refrigerator Not Cooling Orange County -->
       <div class="blog-card" data-category="refrigerator">
         <div class="blog-img-wrap">
           <picture>
@@ -1936,6 +1936,8 @@
       var searchAll = document.getElementById('search-all');
       var focusFrom = null, focusKeyboard = false;
       var featuredSection = document.getElementById('featured-section');
+      // The featured article is also a grid card, so filters and search can find it.
+      var featuredHref = featuredSection.querySelector('.read-more').getAttribute('href');
       var heading = document.getElementById('grid-heading');
       var countEl = document.getElementById('grid-count');
       var basePlaceholder = input.getAttribute('placeholder');
@@ -2019,6 +2021,10 @@
         });
         var anywhere = matched.length;   // search matches before the category filter
         matched = matched.filter(inCat);
+        // Unfiltered, the featured block already shows this article: skip its grid card.
+        if (currentCat === 'all' && !hasQuery) {
+          matched = matched.filter(function(c) { return c.querySelector('.blog-link').getAttribute('href') !== featuredHref; });
+        }
         matched.forEach(function(c) { grid.appendChild(c); }); // reorder visible cards to match order
         cards.forEach(function(c) { c.style.display = 'none'; });
         matched.slice(0, showing).forEach(function(c) { c.style.display = ''; });
