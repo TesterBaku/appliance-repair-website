@@ -699,6 +699,10 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2-jobs .v2-job { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
 .v2-jobs .v2-job-photo { min-height: 0; aspect-ratio: 4 / 3; }
 .v2-jobs .v2-job-photo figcaption { display: none; }
+/* A hero caption that links to its job: the whole chip is the link. */
+.v2-hero-photo figcaption:has(> a) { padding: 0; }
+.v2 .v2-hero-photo figcaption a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.v2 .v2-hero-photo figcaption a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .v2-jobs .v2-job-body { padding: 16px 16px 6px; }
 .v2-jobs .v2-job-loc { font-size: 13px; }
 .v2-jobs .v2-job-body h3 { margin-top: 4px; font-size: 16px; letter-spacing: -0.01em; line-height: 1.3; }
