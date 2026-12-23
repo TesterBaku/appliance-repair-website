@@ -358,7 +358,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 
 /* NAV DRAWER ACCORDION (mobile) */
 .nav-drawer details { border-bottom: 1px solid var(--border-subtle); }
-.nav-drawer details summary { font-size: 15px; color: var(--text-soft); padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.nav-drawer details summary { min-height: 44px; font-size: 15px; color: var(--text-soft); padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .nav-drawer details summary::-webkit-details-marker { display: none; }
 .nav-drawer details summary::after { content: '▾'; font-size: 11px; color: var(--text-inactive); transition: transform 0.2s; }
 .nav-drawer details[open] summary::after { transform: rotate(180deg); }
