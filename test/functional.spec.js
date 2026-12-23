@@ -4951,6 +4951,16 @@ test.describe('Blog page', () => {
     expect(await visible()).toBe(Math.min(24, total));
   });
 
+  test('phone search: Enter closes the keyboard and scrolls to the results', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.reload();
+    const input = page.locator('#blog-search');
+    await input.fill('dryer');
+    await input.press('Enter');
+    await expect(input).not.toBeFocused();
+    await expect.poll(async () => (await page.locator('.blog-card:visible').first().boundingBox()).y).toBeLessThan(200);
+  });
+
   test('featured article is not repeated in the unfiltered grid, but filters still find it', async ({ page }) => {
     const href = await page.locator('#featured-section .read-more').getAttribute('href');
     const twin = page.locator(`.blog-card:has(a[href="${href}"])`);

@@ -100,6 +100,7 @@
     .blog-card { position: relative; cursor: pointer; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     /* Keeps a card scrolled into view clear of the fixed nav and the phone sticky bar. */
     .blog-card { scroll-margin: 72px 0; }
+    #grid-heading { scroll-margin-top: 72px; }
     .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
     .blog-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
     .blog-card:focus-within { outline: 2px solid #e84c1e; outline-offset: 4px; }
@@ -468,7 +469,7 @@
     <div class="featured">
       <picture>
         <source srcset="../images/appliance-repair-generic-800w.webp 800w, ../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801" />
+        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" fetchpriority="high" width="1200" height="801" />
       </picture>
       <div class="featured-body">
         <span class="featured-tag">Decision Guide</span>
@@ -1146,8 +1147,8 @@
       <div class="blog-card" data-category="dishwasher">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../images/real/business/completed-repair-dishwasher-pump-drain.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-pump-drain.jpg" alt="Dishwasher drain pump close-up during a Miele error-code diagnostic in Orange County" loading="lazy" width="750" height="1000" />
+            <source srcset="../images/real/business/completed-repair-dishwasher-cove-water-leak-san-clemente-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-cove-water-leak-san-clemente.webp 1024w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
+            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-cove-water-leak-san-clemente.jpg" alt="Built-in dishwasher with its door open and both racks visible under a white countertop" loading="lazy" width="1024" height="704" />
           </picture>
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
@@ -2151,6 +2152,13 @@
       });
       // Warm up Pagefind as soon as the user engages the search box.
       input.addEventListener('focus', initPagefind, { once: true });
+      // Enter closes the phone keyboard and brings the results up under the header.
+      input.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' || e.isComposing || !input.value.trim() || !window.matchMedia('(max-width: 768px)').matches) return;
+        e.preventDefault();
+        input.blur();
+        heading.scrollIntoView({ block: 'start' });
+      });
 
       pills.forEach(function(pill) {
         pill.addEventListener('click', function(e) {
