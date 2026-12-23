@@ -60,6 +60,7 @@ process.stdout.write(`Repo non-negotiables (SessionStart hook; canonical text in
 9. NEVER solicit Yelp reviews, from anyone, in any copy -- including a generic
     'please leave us a review' email/SMS that could reach a Yelp audience. Google allows
     asking; Yelp does not, and its Consumer Alerts posts a public warning for this.
+    Never open, upload to or post on Yelp at all (owner, 2026-12-23: no automated systems).
     Full rules: .claude/skills/gbp-platform-policy/SKILL.md.
 10. Cross-check every published fact against 2+ independent, current sources (5yr or
     newer unless Census/standards/OEM-spec) before writing it into site content; if

@@ -1,4 +1,4 @@
-# Social Post: publish job posts to GBP, Instagram and Yelp
+# Social Post: publish job posts to GBP and Instagram
 
 Publishes owner job photos that are already live on the site as one post per job, one job per morning.
 Owner decisions behind every default here were made in chat on 2026-12-10 and are recorded in
@@ -17,7 +17,7 @@ procedure, not a standing permission: each batch is published only after the own
 | Order | The order the jobs went live on the site, oldest first. If posts are already queued, continue after the last queued day. |
 | GBP | **Update** post, scheduled. Button **Learn more** to the job's page with the tracking tag below. Also upload the same photo to the profile's **Photos** at scheduling time (owner, 2026-12-15); it carries no text. |
 | Instagram | Single-image post, scheduled for the same morning. |
-| Yelp | No free scheduling (Yelp Connect and Portfolio are paid upgrades: never buy them). Upload each job photo **at scheduling time** with the GBP text as its caption. |
+| Yelp | **Never** (owner, 2026-12-23: "it doesn't let automated systems"). Do not open, upload to or post on Yelp, and put no Yelp caption in the approval table. |
 | Approval | One table for the whole batch; the owner's single yes covers it. |
 
 Tracking tag, appended to the Learn more link:
@@ -50,10 +50,6 @@ the job's appliance hub instead (precedent: the Ladera Ranch job, PR #899).
 - **Instagram caption:** `<Brand> <appliance> in <City>, CA. <Outcome in the owner's words>.` then a blank
   line and 3 to 5 hashtags: city, brand, appliance repair, `#ApplianceRepair`, and the county tag used on
   earlier posts for that county (Orange County: `#OrangeCounty`). Five is Instagram's cap.
-- **Yelp caption:** the GBP body, unchanged. The caption field is limited to 140 characters (its counter
-  read 140 in the Yelp for Business upload dialog on 2026-12-10). If a GBP body is longer, put a
-  shorter caption for that job in the approval table for the owner to approve; never shorten Yelp text
-  after approval.
 - Never ask for a review on any platform, and never mention a customer.
 
 ## 3. Approval table (one message, then wait for the owner's yes)
@@ -61,8 +57,7 @@ the job's appliance hub instead (precedent: the Ladera Ranch job, PR #899).
 | Date, 8:00 AM PT | Job | GBP text | Learn more link | Instagram caption | Photo file |
 |---|---|---|---|---|---|
 
-Say once per session that Yelp's guidelines prohibit AI-drafted text and that the owner has accepted that
-risk for the Yelp caption. A change requested to any row means a new table and a new yes.
+A change requested to any row means a new table and a new yes.
 
 ## 4. Publish
 
@@ -93,15 +88,14 @@ California"), never a customer's home; **Add AI label** stays off for real photo
 content** and set the date and 8:00 AM; share. Never press Escape in this dialog: it opens "Discard post?"
 (click Cancel if it appears). The account's "Share to Facebook" toggle is left as the owner set it.
 
-**Yelp, all jobs now.** biz.yelp.com > **Photos and Videos**; `file_upload` on the hidden file input; type
-the caption; **Upload**. Yelp shows "Your photo has been uploaded."
-
 **Scheduler time zones (first used 2026-12-12).** Both pickers use the browser's local time zone; on this
 machine that is America/Los_Angeles, so 8:00 AM in the picker is 8:00 AM Pacific. Check it with
 `Intl.DateTimeFormat().resolvedOptions().timeZone` in the page if the machine changes.
 - GBP: the Date field takes typed `MM/DD/YYYY`; Time is a 30-minute list (pick "8:00 AM"). No zone label
   is shown. After posting, the posts list reads "Scheduled <Mon DD>".
-- Instagram: Date opens a calendar; Time is three spinbuttons (Hours, Minutes, AM PM) that default to the
+- Instagram: after picking the location its list stays open and swallows the next click, so click once to
+  close it, then switch on **Schedule content**. Wait for "Your post has been scheduled." before leaving;
+  the queue is under **More > Scheduled content**. Date opens a calendar; Time is three spinbuttons (Hours, Minutes, AM PM) that default to the
   current local time. Type `08`, `00`, `A` and read the spinbuttons back before pressing **Schedule**.
   Instagram confirms "Your post has been scheduled."
 
