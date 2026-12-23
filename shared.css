@@ -382,6 +382,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 /* STICKY BOTTOM CALL / BOOK BAR (hidden on desktop) */
 .sticky-mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; height: 56px; }
 .sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--brand-dark); color: var(--surface); gap: 6px; }
+/* The phone emoji is pink or red on most phones and vanishes on ember: paint it white. */
+.sticky-call span { filter: brightness(0) invert(1); }
 .sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--text-primary); color: var(--surface); }
 
 /* ── COMPACT NAV: 769px to 1099px ───────────────────────────
@@ -407,12 +409,30 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   /* the logo carries an inline height to avoid layout shift, so this needs the override */
   .logo img { height: 42px !important; }
 }
+/* The row leaves 61px free at 820px, 141px at 900px and 241px at 1000px, so the
+   wordmark returns as soon as it fits: three short lines, then two, then one. */
+@media (min-width: 820px) and (max-width: 1099px) {
+  .logo span { display: block; max-width: 62px; font-size: 10.5px; line-height: 1.2; }
+  .nav-links { gap: 6px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .logo span { max-width: 118px; font-size: 13px; }
+  .nav-links { gap: 8px; }
+}
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .logo span { max-width: none; white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .nav-links > a, .nav-links .nav-dropdown-toggle { font-size: 12px; }
+}
 
 /* ── MOBILE: 768px ─────────────────────────────────────── */
 @media (max-width: 768px) {
   /* P6-62 tap targets: the linked brand tags rendered 38px. */
   .brand-tag { min-height: 44px; display: inline-flex; align-items: center; }
   body { padding-bottom: 64px; }
+  /* Keyboard focus must not land behind the 56px bottom bar (WCAG 2.4.11). */
+  html, .nav-drawer { scroll-padding-bottom: 76px; }
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .nav-hamburger { display: flex; }
@@ -435,6 +455,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
   /* P6-62 tap targets: the footer phone + email links are the site's primary conversion path and rendered 15px tall. */
   .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-contact-line { min-height: 44px; align-items: center; }
   /* P6-50 tap target: the hero rating chip rendered 30px tall (padding: 6px 16px). Already
      inline-flex/align-items:center in the base rule, so min-height alone is enough. */
   .hero-rating { min-height: 44px; }
