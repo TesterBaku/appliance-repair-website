@@ -360,8 +360,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .nav-drawer details { border-bottom: 1px solid var(--border-subtle); }
 .nav-drawer details summary { min-height: 44px; font-size: 15px; color: var(--text-soft); padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .nav-drawer details summary::-webkit-details-marker { display: none; }
-.nav-drawer details summary::after { content: '▾'; font-size: 11px; color: var(--text-inactive); transition: transform 0.2s; }
-.nav-drawer details[open] summary::after { transform: rotate(180deg); }
+.nav-drawer details summary::after { content: ''; width: 9px; height: 9px; margin: -4px 6px 0 12px; flex: none; border: solid var(--text-soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+.nav-drawer details[open] summary::after { transform: translateY(4px) rotate(225deg); }
 .nav-drawer details a { display: block; font-size: 13.5px; color: var(--text-sub); padding: 9px 0 9px 14px; border-bottom: 1px solid var(--border-subtle); text-decoration: none; }
 .nav-drawer details a:last-child { border-bottom: none; padding-bottom: 12px; }
 .nav-drawer details .drawer-all { color: var(--brand-text); font-weight: 600; }
@@ -409,15 +409,10 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   /* the logo carries an inline height to avoid layout shift, so this needs the override */
   .logo img { height: 42px !important; }
 }
-/* The row leaves 61px free at 820px, 141px at 900px and 241px at 1000px, so the
-   wordmark returns as soon as it fits: three short lines, then two, then one. */
-@media (min-width: 820px) and (max-width: 1099px) {
-  .logo span { display: block; max-width: 62px; font-size: 10.5px; line-height: 1.2; }
-  .nav-links { gap: 6px; }
-}
+/* The row leaves 141px free at 900px and 241px at 1000px, so the wordmark returns
+   as soon as it fits at a readable size: two lines, then one. */
 @media (min-width: 900px) and (max-width: 1099px) {
-  .logo span { max-width: 118px; font-size: 13px; }
-  .nav-links { gap: 8px; }
+  .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; }
 }
 @media (min-width: 1000px) and (max-width: 1099px) {
   .logo span { max-width: none; white-space: nowrap; }

@@ -252,7 +252,7 @@
     .sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #cc3d12; color: #fff; gap: 6px; }
     .sticky-call span { filter: brightness(0) invert(1); }
     .sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: #111; color: #fff; }
-    @media (max-width: 768px) { body { padding-bottom: 64px; } .sticky-mobile-bar { display: flex; } }
+    @media (max-width: 768px) { body { padding-bottom: 64px; } html, .nav-drawer { scroll-padding-bottom: 76px; } .sticky-mobile-bar { display: flex; } }
     /* COMPACT NAV: 769px to 1099px. Below 1100px the row (~1016px of content) no
        longer fits, so the wordmark gives way first and spacing tightens, which keeps
        every nav link visible down to the mobile breakpoint instead of hiding them all
@@ -268,6 +268,9 @@
       /* the logo carries an inline height to avoid layout shift, so this needs the override */
       .logo img { height: 42px !important; }
     }
+    /* From 900px the row has room for the name again: two lines, then one from 1000px. */
+    @media (min-width: 900px) and (max-width: 1099px) { .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; } }
+    @media (min-width: 1000px) and (max-width: 1099px) { .logo span { max-width: none; white-space: nowrap; } }
     /* Mobile header (P6-57b): the header phone wrapped to 2 lines at 375px and 3 at
        320px in a 63px box. The sticky Call/Book bar carries the call path below this
        breakpoint, so hide the wrapping copy rather than shrinking it further. */
@@ -300,7 +303,7 @@
           <a href="../pages/about.html">About</a>
           <div class="nav-dropdown">
             <a href="../pages/services.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
-            <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-menu" style="max-height:calc(100vh - 64px);overflow-y:auto;">
               <a href="../pages/refrigerator-repair-orange-county.html">Refrigerator Repair</a>
               <a href="../pages/washer-repair-orange-county.html">Washer Repair</a>
               <a href="../pages/dryer-repair-orange-county.html">Dryer Repair</a>
@@ -315,7 +318,7 @@
           </div>
           <div class="nav-dropdown">
             <a href="../pages/services.html#brands" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Brands <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
-            <div class="nav-dropdown-menu nav-dropdown-menu--brands" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:-16px;">
+            <div class="nav-dropdown-menu nav-dropdown-menu--brands" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:-16px;max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;gap:0;align-items:flex-start;">
                 <div>
                   <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Premium &amp; Luxury</span>

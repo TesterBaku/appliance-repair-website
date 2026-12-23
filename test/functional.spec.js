@@ -237,6 +237,28 @@ test('homepage: a late Inter font swap causes no layout shift (CLS < 0.05)', asy
   expect(cls).toBeLessThan(0.05);
 });
 
+// ─── Touch tablets: the first tap opens a dropdown, the second follows its link ─────────
+test.describe('nav dropdowns on a touch tablet', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  for (const url of ['/', '/articles/article-mini-fridge.html']) {
+    test(`${url}: first tap opens the menu, a tap outside closes it, a second tap navigates`, async ({ page }) => {
+      await page.goto(url);
+      const start = page.url();
+      const toggle = page.locator('.nav-dropdown-toggle', { hasText: 'Service Areas' });
+      const menu = page.locator('.nav-dropdown-menu--areas');
+      await toggle.tap();
+      await expect(menu).toBeVisible();
+      expect(page.url(), 'the first tap must not follow the link').toBe(start);
+      await page.touchscreen.tap(500, 740);
+      await expect(menu).toBeHidden();
+      await toggle.tap();
+      await expect(menu).toBeVisible();
+      await toggle.tap();
+      await expect(page).toHaveURL(/service-areas\.html$/);
+    });
+  }
+});
+
 // ─── Desktop nav dropdowns stay inside the viewport ────────────────────────────
 // The Service Areas mega-dropdown (.nav-dropdown-menu--areas) used to anchor to its
 // toggle with `left:-16px`, which pushed its widest columns (LA County, Riverside
