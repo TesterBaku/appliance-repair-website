@@ -4957,7 +4957,7 @@ test.describe('Blog page', () => {
     const input = page.locator('#blog-search');
     await input.fill('dryer');
     await input.press('Enter');
-    await expect(input).not.toBeFocused();
+    await expect(page.locator('#grid-heading')).toBeFocused();
     await expect.poll(async () => (await page.locator('.blog-card:visible').first().boundingBox()).y).toBeLessThan(200);
   });
 
