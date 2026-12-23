@@ -238,6 +238,7 @@
          footer nav-link rule every other page has, so those rendered 15px AND
          display:inline, which additionally hid them from the tap-target sweep. */
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
+      .footer-contact-line { min-height: 44px; align-items: center; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     }
@@ -279,6 +280,14 @@
     /* From 900px the row has room for the name again: two lines, then one from 1000px. */
     @media (min-width: 900px) and (max-width: 1099px) { .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; } }
     @media (min-width: 1000px) and (max-width: 1099px) { .logo span { max-width: none; white-space: nowrap; } }
+    @media (min-width: 1024px) and (max-width: 1099px) { .nav-links > a, .nav-links .nav-dropdown-toggle { font-size: 12px; } }
+    .nav-dropdown-menu { overscroll-behavior: contain; }
+    .nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
+    @media (min-width: 769px) and (pointer: coarse) {
+      .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+      .nav-dropdown-menu a { display: flex; }
+      .nav-dropdown-menu { top: calc(50% + 18px); }
+    }
     /* Mobile header (P6-57b): the header phone wrapped to 2 lines at 375px and 3 at
        320px in a 63px box. The sticky Call/Book bar carries the call path below this
        breakpoint, so hide the wrapping copy rather than shrinking it further. */
@@ -545,7 +554,7 @@
           <h3>Blocked Garbage Disposal Connection</h3>
           <p>If your dishwasher drains into a garbage disposal, a clogged or jammed disposal will hold the water back. Restore the power and water, keep the sink tap running cold, and switch the disposal on. If it hums or won't turn, switch it off and leave it off. Never put your hand inside a disposal.</p>
           <p>If the disposal is new, the knockout plug inside its dishwasher inlet may never have been removed. The plug ships in place and has to come out during installation, or the dishwasher has nowhere to drain. Removing it means taking the drain hose off the disposal, so leave that to a technician.</p>
-          <span class="diy-badge pro">Pro recommended</span>
+          <span class="diy-badge pro">Plug removal: pro recommended</span>
         </div>
       </div>
 
@@ -646,7 +655,7 @@
           <div class="related-card-body"><div class="related-card-cat">Advice</div><div class="related-card-title">Repair or Replace? How to Decide for Any Appliance</div></div>
         </a>
       </div>
-      <p style="margin-top:14px;font-size:13px;color:#666;">Also see: <a href="article-washer-repair-irvine.html" style="color:#aa3210;font-weight:600;text-decoration:none;">Washer Repair in Irvine, CA: Costs, Timeline &amp; What to Expect</a></p>
+      <p style="margin-top:14px;font-size:13px;color:#666;">Also see: <a href="article-garbage-disposal-repair-costa-mesa.html" style="color:#aa3210;font-weight:600;text-decoration:none;display:inline-block;padding:12px 0;">Garbage Disposal Repair in Costa Mesa, CA</a></p>
     </div>
   </div>
 

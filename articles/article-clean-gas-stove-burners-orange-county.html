@@ -138,6 +138,7 @@
     @media (max-width: 768px) {
       .article-hero-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 100%); }
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
+      .footer-contact-line { min-height: 44px; align-items: center; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
       .nav-links { display: none; }
       .nav-cta { display: none; }
@@ -165,6 +166,14 @@
     /* From 900px the row has room for the name again: two lines, then one from 1000px. */
     @media (min-width: 900px) and (max-width: 1099px) { .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; } }
     @media (min-width: 1000px) and (max-width: 1099px) { .logo span { max-width: none; white-space: nowrap; } }
+    @media (min-width: 1024px) and (max-width: 1099px) { .nav-links > a, .nav-links .nav-dropdown-toggle { font-size: 12px; } }
+    .nav-dropdown-menu { overscroll-behavior: contain; }
+    .nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
+    @media (min-width: 769px) and (pointer: coarse) {
+      .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+      .nav-dropdown-menu a { display: flex; }
+      .nav-dropdown-menu { top: calc(50% + 18px); }
+    }
     @media (max-width: 480px) { .nav-phone { display: none; } .nav-inner { gap: 16px; } }
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level

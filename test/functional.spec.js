@@ -249,12 +249,23 @@ test.describe('nav dropdowns on a touch tablet', () => {
       await toggle.tap();
       await expect(menu).toBeVisible();
       expect(page.url(), 'the first tap must not follow the link').toBe(start);
-      await page.touchscreen.tap(500, 740);
+      await page.touchscreen.tap(10, 740);
       await expect(menu).toBeHidden();
       await toggle.tap();
       await expect(menu).toBeVisible();
       await toggle.tap();
       await expect(page).toHaveURL(/service-areas\.html$/);
+    });
+
+    test(`${url}: header links and menu links are at least 44px tall`, async ({ page }) => {
+      await page.goto(url);
+      for (const toggle of await page.locator('.nav-links .nav-dropdown-toggle').all()) {
+        await toggle.tap();
+        const short = await page.evaluate(() => [...document.querySelectorAll('.nav-inner a')]
+          .filter(a => a.offsetParent && !a.classList.contains('logo') && a.getBoundingClientRect().height < 43.5)
+          .map(a => `${a.textContent.trim()} ${Math.round(a.getBoundingClientRect().height)}px`));
+        expect(short).toEqual([]);
+      }
     });
   }
 });
@@ -5678,7 +5689,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
       // Expand every disclosure, which is the worst case and the state that broke.
       await page.evaluate((sel) => {
         const d = document.querySelector(sel);
-        if (d) for (const el of d.querySelectorAll('details')) el.open = true;
+        if (d) for (const el of d.querySelectorAll('details')) { el.removeAttribute('name'); el.open = true; }
       }, drawer);
 
       const unreachable = await page.evaluate((sel) => {
@@ -5734,7 +5745,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
     await page.goto('/index.html');
     await page.locator('.nav-hamburger').click();
     await page.evaluate(() => {
-      for (const el of document.querySelectorAll('.nav-drawer details')) el.open = true;
+      for (const el of document.querySelectorAll('.nav-drawer details')) { el.removeAttribute('name'); el.open = true; } // the shared name allows one open at a time
     });
     const box = await page.locator('.nav-drawer').evaluate(el => ({
       clientHeight: el.clientHeight,
@@ -5756,7 +5767,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
     await page.goto('/index.html');
     await page.locator('.nav-hamburger').click();
     await page.evaluate(() => {
-      for (const el of document.querySelectorAll('.nav-drawer details')) el.open = true;
+      for (const el of document.querySelectorAll('.nav-drawer details')) { el.removeAttribute('name'); el.open = true; } // the shared name allows one open at a time
     });
     const h = await page.locator('.nav-drawer').evaluate(el => ({
       scrollWidth: el.scrollWidth,
@@ -7750,7 +7761,7 @@ test('mobile 320px: no page scrolls sideways, site-wide', async ({ page }) => {
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts && document.fonts.ready);
     await page.evaluate(() => {
-      document.querySelectorAll('details').forEach(d => { d.open = true; });
+      document.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
       document.querySelectorAll('.faq-item').forEach(f => f.classList.add('open'));
     });
     await page.waitForTimeout(200);

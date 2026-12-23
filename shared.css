@@ -355,6 +355,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .nav-dropdown-menu a:hover { background: var(--bg); color: var(--text-primary); font-weight: 500; }
 .nav-dropdown-menu .dropdown-all { border-top: 1px solid var(--border-subtle); margin-top: 4px; color: var(--brand-text); font-weight: 600; }
 .nav-dropdown-menu .dropdown-all:hover { background: #fff7f5; }
+.nav-dropdown-menu { overscroll-behavior: contain; }
+.nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
 
 /* NAV DRAWER ACCORDION (mobile) */
 .nav-drawer details { border-bottom: 1px solid var(--border-subtle); }
@@ -411,6 +413,12 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 }
 /* The row leaves 141px free at 900px and 241px at 1000px, so the wordmark returns
    as soon as it fits at a readable size: two lines, then one. */
+/* Tablets: header links are finger targets. */
+@media (min-width: 769px) and (pointer: coarse) {
+  .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-dropdown-menu a { display: flex; }
+  .nav-dropdown-menu { top: calc(50% + 18px); }
+}
 @media (min-width: 900px) and (max-width: 1099px) {
   .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; }
 }
@@ -742,6 +750,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2-split > .v2-panel.v2-span { margin-top: 20px; }
 /* Variants. --1: one column, for long prose or an odd item count. --3: exactly three items side by side on desktop. */
 .v2-defs--1 { grid-template-columns: minmax(0, 1fr); }
+.v2-defs--1 dd { max-width: 70ch; }
 .v2-defs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---- Service-area section: the legacy .service-area rules (old template) still match it, so match a normal v2 prose block ---- */

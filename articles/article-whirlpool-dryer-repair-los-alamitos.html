@@ -178,6 +178,7 @@
          footer nav-link rule every other page has, so those rendered 15px AND
          display:inline, which additionally hid them from the tap-target sweep. */
       .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
+      .footer-contact-line { min-height: 44px; align-items: center; }
       .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
       .inline-cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     }
@@ -219,6 +220,14 @@
     /* From 900px the row has room for the name again: two lines, then one from 1000px. */
     @media (min-width: 900px) and (max-width: 1099px) { .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; } }
     @media (min-width: 1000px) and (max-width: 1099px) { .logo span { max-width: none; white-space: nowrap; } }
+    @media (min-width: 1024px) and (max-width: 1099px) { .nav-links > a, .nav-links .nav-dropdown-toggle { font-size: 12px; } }
+    .nav-dropdown-menu { overscroll-behavior: contain; }
+    .nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
+    @media (min-width: 769px) and (pointer: coarse) {
+      .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+      .nav-dropdown-menu a { display: flex; }
+      .nav-dropdown-menu { top: calc(50% + 18px); }
+    }
     /* Mobile header (P6-57b): the header phone wrapped to 2 lines at 375px and 3 at
        320px in a 63px box. The sticky Call/Book bar carries the call path below this
        breakpoint, so hide the wrapping copy rather than shrinking it further. */
