@@ -5689,7 +5689,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
       // Expand every disclosure, which is the worst case and the state that broke.
       await page.evaluate((sel) => {
         const d = document.querySelector(sel);
-        if (d) for (const el of d.querySelectorAll('details')) { el.removeAttribute('name'); el.open = true; }
+        if (d) for (const el of d.querySelectorAll('details')) el.open = true;
       }, drawer);
 
       const unreachable = await page.evaluate((sel) => {
@@ -5745,7 +5745,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
     await page.goto('/index.html');
     await page.locator('.nav-hamburger').click();
     await page.evaluate(() => {
-      for (const el of document.querySelectorAll('.nav-drawer details')) { el.removeAttribute('name'); el.open = true; } // the shared name allows one open at a time
+      for (const el of document.querySelectorAll('.nav-drawer details')) el.open = true;
     });
     const box = await page.locator('.nav-drawer').evaluate(el => ({
       clientHeight: el.clientHeight,
@@ -5767,7 +5767,7 @@ test.describe('Regression: mobile nav drawer reachability (P6-52)', () => {
     await page.goto('/index.html');
     await page.locator('.nav-hamburger').click();
     await page.evaluate(() => {
-      for (const el of document.querySelectorAll('.nav-drawer details')) { el.removeAttribute('name'); el.open = true; } // the shared name allows one open at a time
+      for (const el of document.querySelectorAll('.nav-drawer details')) el.open = true;
     });
     const h = await page.locator('.nav-drawer').evaluate(el => ({
       scrollWidth: el.scrollWidth,
@@ -7761,7 +7761,7 @@ test('mobile 320px: no page scrolls sideways, site-wide', async ({ page }) => {
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts && document.fonts.ready);
     await page.evaluate(() => {
-      document.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
+      document.querySelectorAll('details').forEach(d => { d.open = true; });
       document.querySelectorAll('.faq-item').forEach(f => f.classList.add('open'));
     });
     await page.waitForTimeout(200);

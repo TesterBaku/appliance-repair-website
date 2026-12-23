@@ -185,7 +185,7 @@
     .diy-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-right: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
     .diy-badge.diy { color: #166534; background: #dcfce7; }
     .diy-badge.pro { color: #9a3412; background: #fff7ed; }
-    .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
+    .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 15px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
@@ -282,12 +282,15 @@
     @media (min-width: 1000px) and (max-width: 1099px) { .logo span { max-width: none; white-space: nowrap; } }
     @media (min-width: 1024px) and (max-width: 1099px) { .nav-links > a, .nav-links .nav-dropdown-toggle { font-size: 12px; } }
     .nav-dropdown-menu { overscroll-behavior: contain; }
+    .nav-dropdown-menu .dropdown-all { position: sticky; bottom: 0; background: #fff; }
     .nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
     @media (min-width: 769px) and (pointer: coarse) {
       .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
       .nav-dropdown-menu a { display: flex; }
       .nav-dropdown-menu { top: calc(50% + 18px); }
+      .footer-links a, .footer-contact-line a { display: inline-flex; align-items: center; min-height: 44px; }
     }
+    @media (min-width: 481px) and (max-width: 768px) { .nav-phone { display: inline-flex; align-items: center; min-height: 44px; } }
     /* Mobile header (P6-57b): the header phone wrapped to 2 lines at 375px and 3 at
        320px in a 63px box. The sticky Call/Book bar carries the call path below this
        breakpoint, so hide the wrapping copy rather than shrinking it further. */
@@ -552,7 +555,7 @@
         <div class="cause-num">3</div>
         <div class="cause-content">
           <h3>Blocked Garbage Disposal Connection</h3>
-          <p>If your dishwasher drains into a garbage disposal, a clogged or jammed disposal will hold the water back. Restore the power and water, keep the sink tap running cold, and switch the disposal on. If it hums or won't turn, switch it off and leave it off. Never put your hand inside a disposal.</p>
+          <p>If your dishwasher drains into a garbage disposal, a clogged or jammed disposal will hold the water back. Restore the power and water, keep the sink tap running cold, and switch the disposal on. If it hums or won't turn, switch it off, leave it off and have it looked at. Never put your hand inside a disposal.</p>
           <p>If the disposal is new, the knockout plug inside its dishwasher inlet may never have been removed. The plug ships in place and has to come out during installation, or the dishwasher has nowhere to drain. Removing it means taking the drain hose off the disposal, so leave that to a technician.</p>
           <span class="diy-badge pro">Plug removal: pro recommended</span>
         </div>
@@ -591,9 +594,9 @@
       <p>Run through this quick checklist before calling for service:</p>
 
       <ol class="steps-list">
-        <li>With the power and water off, scoop out the standing water, remove the bottom rack and check the filter. Clean it if it's clogged with debris or mineral scale.</li>
+        <li>With the power and water off, scoop out the standing water, remove the bottom rack and check the filter. Clean it if it's clogged with debris or mineral scale, then put the filter and rack back.</li>
         <li>Still with the power off, look under the sink for a kinked drain hose and straighten it if you find one.</li>
-        <li>Turn the breaker and the water valve back on. If you have a garbage disposal, run it for 30 seconds with cold water on; if it hums or won't turn, switch it off and stop there. Then start a drain cycle on the dishwasher.</li>
+        <li><span>Turn the breaker and the water valve back on. If you have a garbage disposal, run it for 30 seconds with cold water on; if it hums or won't turn, switch it off, stop there and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>. Otherwise, start a drain cycle on the dishwasher.</span></li>
         <li>Listen during the drain phase with the door closed: silence means the pump isn't running (a pump, wiring or control board fault); humming with no water movement means a seized pump; gurgling means a partial blockage in the hose or disposal.</li>
         <li>If none of the above resolves it, turn the breaker and water off again. The problem is internal, so request a technician.</li>
       </ol>
@@ -632,7 +635,7 @@
 
     <div class="inline-cta">
       <h3>Dishwasher still full of water in Anaheim?</h3>
-      <p>We serve Anaheim and all of Orange County with same-day service and a written quote before we start. See our <a href="../pages/dishwasher-repair-orange-county.html">dishwasher repair page</a> or all <a href="../pages/appliance-repair-anaheim-ca.html">appliance repair in Anaheim</a>.</p>
+      <p>We serve Anaheim and all of Orange County with same-day service and a written quote before we start. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>, or see our <a href="../pages/dishwasher-repair-orange-county.html">dishwasher repair page</a> or all <a href="../pages/appliance-repair-anaheim-ca.html">appliance repair in Anaheim</a>.</p>
       <a href="../pages/contact.html">Request a Dishwasher Repair</a>
     </div>
 
@@ -655,7 +658,7 @@
           <div class="related-card-body"><div class="related-card-cat">Advice</div><div class="related-card-title">Repair or Replace? How to Decide for Any Appliance</div></div>
         </a>
       </div>
-      <p style="margin-top:14px;font-size:13px;color:#666;">Also see: <a href="article-garbage-disposal-repair-costa-mesa.html" style="color:#aa3210;font-weight:600;text-decoration:none;display:inline-block;padding:12px 0;">Garbage Disposal Repair in Costa Mesa, CA</a></p>
+      <p style="margin-top:14px;font-size:13px;color:#666;">Also see: <a href="../pages/garbage-disposal-repair-orange-county.html" style="color:#aa3210;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;">Garbage Disposal Repair in Orange County</a></p>
     </div>
   </div>
 

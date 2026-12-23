@@ -356,6 +356,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .nav-dropdown-menu .dropdown-all { border-top: 1px solid var(--border-subtle); margin-top: 4px; color: var(--brand-text); font-weight: 600; }
 .nav-dropdown-menu .dropdown-all:hover { background: #fff7f5; }
 .nav-dropdown-menu { overscroll-behavior: contain; }
+.nav-dropdown-menu .dropdown-all { position: sticky; bottom: 0; background: #fff; }
 .nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
 
 /* NAV DRAWER ACCORDION (mobile) */
@@ -418,7 +419,9 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
   .nav-dropdown-menu a { display: flex; }
   .nav-dropdown-menu { top: calc(50% + 18px); }
+  .footer-links a, .footer-contact-line a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+@media (min-width: 481px) and (max-width: 768px) { .nav-phone { display: inline-flex; align-items: center; min-height: 44px; } }
 @media (min-width: 900px) and (max-width: 1099px) {
   .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; }
 }
