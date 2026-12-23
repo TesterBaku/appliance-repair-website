@@ -757,7 +757,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2-split > .v2-defs.v2-span { margin-top: clamp(28px, 3.5vw, 40px); }
 .v2-split > .v2-panel.v2-span { margin-top: 20px; }
 /* Variants. --1: one column, for long prose or an odd item count. --3: exactly three items side by side on desktop. */
-.v2-defs--1 { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
+.v2-defs--1 { grid-template-columns: minmax(0, 1fr); }
 .v2-defs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---- Service-area section: the legacy .service-area rules (old template) still match it, so match a normal v2 prose block ---- */
