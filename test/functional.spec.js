@@ -3377,9 +3377,13 @@ test.describe('Recent repairs gallery: round 11', () => {
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
     await rrPick(page, 'brand', 'lg');
-    await expect.poll(async () => Math.round((await rrShown(page).first().boundingBox()).y), { timeout: 5000 }).toBeLessThanOrEqual(53 + 60 + 60);
+    // Wait for y to be inside the band: a negative y mid smooth-scroll would satisfy an upper bound alone.
+    const top = async () => (await rrShown(page).first().boundingBox()).y;
+    await expect.poll(async () => { const y = await top(); return y >= 53 + 60 && y <= 53 + 60 + 60; }, { timeout: 5000 }).toBe(true);
     await page.waitForTimeout(300);
-    expect((await rrShown(page).first().boundingBox()).y).toBeGreaterThanOrEqual(53 + 60);
+    const settled = await top();
+    expect(settled).toBeGreaterThanOrEqual(53 + 60);
+    expect(settled).toBeLessThanOrEqual(53 + 60 + 60);
   });
 
   test('the desktop drop-down adds no history entry', async ({ page }) => {
