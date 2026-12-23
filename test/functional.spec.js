@@ -1507,8 +1507,8 @@ const CITY_PROSE_NEIGHBORHOODS = {
 // photo (hero under images/real/business/, caption "Our job: ..."): the inverse guard below then covers it.
 const CITY_PHOTO_HEROES = [
   'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca',
-  'appliance-repair-laguna-niguel-ca', 'appliance-repair-los-alamitos-ca', 'appliance-repair-whittier-ca',
-  'appliance-repair-cerritos-ca', 'appliance-repair-riverside-ca', 'appliance-repair-corona-ca',
+  'appliance-repair-laguna-niguel-ca', 'appliance-repair-whittier-ca',
+  'appliance-repair-cerritos-ca', 'appliance-repair-corona-ca',
   'appliance-repair-norco-ca',
 ];
 
