@@ -60,8 +60,9 @@
   <link rel="preload" href="../../shared.css" as="style" />
   <link rel="stylesheet" href="../../shared.css" />
   <style>
+    .gas-warning { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 14px; padding: 16px 20px; font-size: 16px; color: #7f1d1d; line-height: 1.7; max-width: 780px; margin: 0 auto 20px; }
     .service-callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 18px 24px; margin: 0 auto 48px; max-width: 780px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .service-callout p { font-size: 13.5px; color: #7c2d12; line-height: 1.6; flex: 1 1 260px; }
+    .service-callout p { font-size: 14px; color: #7c2d12; line-height: 1.6; flex: 1 1 260px; }
     .service-callout a { background: #cc3d12; color: #fff; font-size: 12.5px; font-weight: 600; padding: 9px 18px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
     .service-callout a:hover { background: #aa3210; }
     .content-wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 56px; }
@@ -87,11 +88,11 @@
     .blog-img-wrap { position: relative; overflow: hidden; }
     .blog-img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s; }
     .blog-card:hover .blog-img { transform: scale(1.03); }
-    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
+    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .blog-date { font-size: 11px; color: #666666; margin-bottom: 9px; }
+    .blog-date { font-size: 12px; color: #666666; margin-bottom: 9px; }
     .blog-title { font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 9px; }
-    .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
+    .blog-excerpt { font-size: 14px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 14px; }
     .blog-link:hover { gap: 9px; }
     /* Hero shortcuts: the article cards sit below a long guide, so offer a jump
@@ -391,6 +392,7 @@
 
   <!-- SERVICE HUB CALLOUT -->
   <div style="padding: 0 24px; max-width: 1100px; margin: 40px auto 0;">
+    <p class="gas-warning"><strong>Smell gas? Leave the home right away.</strong> Don't touch the range, light anything, flip a switch, or use a phone until you're outside. Then call your gas company or 911. Call for appliance repair only after they say it's safe.</p>
     <div class="service-callout">
       <p><strong>Need help right now?</strong> Our technicians repair gas and electric ovens and stoves, from igniters and bake elements to thermostats and control boards, across Orange County and parts of Los Angeles and Riverside Counties. Same-day available.</p>
       <a href="../oven-stove-repair-orange-county.html">Oven &amp; Stove Repair Service &rarr;</a>
@@ -402,19 +404,19 @@
 
     <h2>Oven Not Heating: Gas vs. Electric Failures</h2>
     <p>The oven was preheating fine yesterday. Today it's been on for 30 minutes and the interior is barely warm. This problem looks the same from the outside whether you have a gas or electric range, but the root cause is completely different depending on your fuel type.</p>
-    <p>On an electric oven, the most common cause is a failed bake element, the curved metal heating rod at the bottom of the oven cavity. When it burns out, the oven won't reach temperature even though the control panel responds normally. You can often see the failure point: a visible break in the element, blistering, or a spot where the coating has melted. Replace the element and the oven is typically back to normal.</p>
-    <p>On a gas oven, the igniter is usually the culprit. The igniter draws current to glow hot enough to open the gas valve, a safety design that prevents raw gas from flowing if the igniter fails. When the igniter weakens with age, it can glow orange but never get hot enough to trigger the valve. You can see this in action by watching the oven ignition cycle: the igniter glows for 60–90 seconds and the burner never lights. Replacing the igniter usually solves it. If a new igniter doesn't fix the problem, the gas valve itself has failed, a less common but more involved repair.</p>
+    <p>On an electric oven, the most common cause is a failed bake element, the curved metal heating rod at the bottom of the oven cavity. When it burns out, the oven won't reach temperature even though the control panel responds normally. You can often see the failure point: a visible break in the element, blistering, or a spot where the coating has melted. If you see damage, leave the oven off. Replacing the element usually fixes it, but the oven runs on 240 volts, so the breaker has to be off first. If you're not used to electrical work, leave it to a technician.</p>
+    <p>On a gas oven, the igniter is usually the culprit. The igniter draws current to glow hot enough to open the gas valve, a safety design that prevents raw gas from flowing if the igniter fails. When the igniter weakens with age, it can glow orange but never get hot enough to trigger the valve. If the oven doesn't light, turn it off and leave it off instead of trying again. Replacing the igniter, a job for a technician, usually solves it. If a new igniter doesn't fix the problem, the gas valve itself has failed, a less common but more involved repair.</p>
 
     <h2>Oven Temperature Running Off: More Common Than You'd Think</h2>
     <p>Your cookies burn on the bottom, your roast takes an hour longer than the recipe says, or your meat thermometer never agrees with the oven display. Temperature calibration problems affect a lot of ovens, and they're easy to misdiagnose as a cooking mistake when the real issue is a failing oven temperature sensor or thermostat.</p>
-    <p>The oven temperature sensor is a thin probe inside the oven cavity, usually visible in the upper back corner. It sends resistance signals to the control board, which uses those readings to regulate the heating element or gas valve. When the sensor drifts, the oven thinks it's at 350°F when it's actually at 300°F or 400°F. You can verify this with a basic oven thermometer from any kitchen store, if the displayed temperature and the thermometer reading differ by more than 25°F, the sensor is worth testing.</p>
+    <p>The oven temperature sensor is a thin probe inside the oven cavity, usually visible in the upper back corner. It sends resistance signals to the control board, which uses those readings to regulate the heating element or gas valve. When the sensor drifts, the oven thinks it's at 350°F when it's actually at 300°F or 400°F. You can verify this with a basic oven thermometer from any kitchen store. If the displayed temperature and the thermometer reading differ by more than 25°F, the sensor is worth testing.</p>
     <p>Some ovens allow manual temperature calibration through the settings menu, worth checking the manual before scheduling a repair. If the offset is consistent (always 30°F low, for example) and calibration is an option, it can resolve the problem without a service call.</p>
 
     <h2>Stove Burners That Won't Light or Stay Lit</h2>
-    <p>A gas burner that clicks repeatedly but won't ignite is usually one of three things: a wet or dirty igniter, a clogged burner port, or a failed igniter module.</p>
-    <p>After cleaning up a spill, moisture can get into the igniter assembly and prevent it from sparking effectively. Let the stovetop dry completely, sometimes overnight, and try again. If the burner has been igniting inconsistently for a while, the ceramic igniter tip is likely coated with grease or food debris. Clean it carefully with a dry toothbrush or a toothpick (fine on the ceramic tip, but not inside the gas ports, which need the tool described below). Don't use water; that's how you get the moisture problem.</p>
-    <p>Clogged burner ports are easy to miss. Each gas burner has small holes around its perimeter where gas flows out to be ignited. If even a few of these ports are blocked, the flame pattern becomes uneven or the burner won't light at all. Soak the burner cap in warm soapy water, then clear any blocked ports with a straightened paper clip or thin wire. Never use anything that enlarges or gouges the hole; that's what creates a new problem.</p>
-    <p>If the igniter clicks but still won't light after cleaning, and the gas supply is confirmed on (other burners work), the igniter module for that specific burner has likely failed. This is a part that a technician can swap in about 30 minutes.</p>
+    <p>A gas burner that clicks repeatedly but won't ignite is usually one of three things: a wet or dirty igniter, a clogged burner port, or a failed spark part.</p>
+    <p>After cleaning up a spill, moisture can get into the igniter assembly and prevent it from sparking effectively. Turn every knob to Off and let the stovetop dry completely, sometimes overnight, before you try the burner again. If the burner has been igniting inconsistently for a while, the ceramic igniter tip is likely coated with grease or food debris. With every knob turned to Off and the burner cool, clean it carefully with a dry toothbrush or a toothpick (fine on the ceramic tip, but not inside the gas ports, which need the tool described below). Don't use water; that's how you get the moisture problem.</p>
+    <p>Clogged burner ports are easy to miss. Each gas burner has small holes around its perimeter where gas flows out to be ignited. If even a few of these ports are blocked, the flame pattern becomes uneven or the burner won't light at all. With every knob turned to Off and the burner cool, lift off the burner cap (and the head, if yours comes off), soak them in warm soapy water, rinse and dry them completely. Then clear any blocked ports with a straightened paper clip or thin wire. Never use anything that enlarges or gouges the hole; that's what creates a new problem. Set the head and cap back flat and level before you turn the burner on.</p>
+    <p>If the burner still won't light after cleaning and your other burners work, turn it off. The spark electrode for that burner has likely failed. If none of the burners spark, the spark module they share is the likelier cause. Both are jobs for a technician.</p>
 
     <h2>Self-Cleaning Cycle Problems</h2>
     <p>The self-cleaning cycle heats the oven to around 900°F to incinerate food residue. It's effective but hard on components, particularly the door latch motor, the temperature sensors, and the control board. Many ovens fail or throw error codes during or after a self-cleaning cycle precisely because of the extreme heat.</p>
@@ -430,7 +432,7 @@
 
       <div class="blog-card">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf six-burner gas range cooktop with its cast iron grates and burner caps in place" loading="lazy" width="1600" height="1200" />
+          <img class="blog-img" src="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner gas range cooktop with its cast iron grates and burner caps in place" loading="lazy" width="1600" height="1200" />
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
@@ -456,11 +458,11 @@
 
       <div class="blog-card">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-oven-dacor-convection-fan-pico-rivera.jpg" alt="Dacor wall oven convection fan replaced by a Universal Appliances Repair technician during a no-heat repair" loading="lazy" width="1024" height="768" />
+          <img class="blog-img" src="../../images/real/business/completed-repair-oven-dacor-convection-fan-pico-rivera.jpg" alt="Dacor range with its oven door open, from a convection fan repair in Pico Rivera" loading="lazy" width="1024" height="768" />
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">July 25, 2026</div>
+          <div class="blog-date">Updated September 2026</div>
           <div class="blog-title">Dacor Oven Not Heating? Causes, DIY Checks and Repair Costs</div>
           <div class="blog-excerpt">The igniter glows but the burner never lights, or the oven quit right after a self-clean? The five parts behind a Dacor oven that won't heat, and the checks to run first.</div>
           <a href="../../articles/article-dacor-oven-not-heating-orange-county.html" class="blog-link" aria-label="Read Article: Dacor Oven Not Heating? Causes, DIY Checks and Repair Costs">Read Article &rarr;</a>
@@ -532,15 +534,15 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Gas cooktop burner repair in Orange County CA" loading="lazy" width="1600" height="1200" />
+            <source srcset="../../images/real/business/completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach-480w.webp 480w, ../../images/real/business/completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach.jpg" alt="Dacor gas rangetop with all six burners lit and blue-lit control knobs, white cabinets below" loading="lazy" width="1600" height="1200" style="object-position:50% 60%" />
           </picture>
           <span class="blog-cat-badge">Symptom Guide</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated September 2026</div>
           <div class="blog-title">Stove Burner Not Lighting After Cleaning? 3 Causes and Quick Fixes</div>
-          <div class="blog-excerpt">Usually moisture, a misaligned cap, or clogged ports. Step-by-step fix you can do in 10 minutes, and when to call a technician in Orange County.</div>
+          <div class="blog-excerpt">Usually moisture, a misaligned cap, or clogged ports. Step-by-step fix you can do yourself, and when to call a technician in Orange County.</div>
           <a href="../../articles/article-stove-burner-not-lighting-orange-county.html" class="blog-link" aria-label="Read Article: Stove Burner Not Lighting After Cleaning? 3 Causes and Quick Fixes">Read Article &rarr;</a>
         </div>
       </div>
@@ -562,12 +564,12 @@
         <div class="blog-img-wrap">
           <picture>
   <source srcset="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-800w.webp 800w, ../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf six-burner gas range serviced in Newport Beach by Universal Appliances Repair" loading="lazy" width="1200" height="900" />
+  <img class="blog-img" src="../../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner gas range serviced in Newport Beach by Universal Appliances Repair" loading="lazy" width="1200" height="900" />
 </picture>
           <span class="blog-cat-badge">Symptom Guide</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">May 20, 2026</div>
+          <div class="blog-date">Updated August 2026</div>
           <div class="blog-title">Wolf Range Igniter Not Working? 4 Causes and How to Fix It</div>
           <div class="blog-excerpt">The burner clicks but won't catch. Four causes from a dirty ceramic tip to a failed spark module, what you can check yourself, and what each repair costs in Orange County.</div>
           <a href="../../articles/article-wolf-range-igniter-not-working-orange-county.html" class="blog-link" aria-label="Read Article: Wolf Range Igniter Not Working? 4 Causes and How to Fix It">Read Article &rarr;</a>
@@ -583,7 +585,7 @@
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">May 1, 2026</div>
+          <div class="blog-date">Updated September 2026</div>
           <div class="blog-title">Oven Not Heating in Tustin? What to Check Before Calling a Pro</div>
           <div class="blog-excerpt">Oven cold before dinner? Learn what's most likely wrong, bake element, igniter, or thermostat, and what you can check yourself first.</div>
           <a href="../../articles/article-oven-not-heating-tustin.html" class="blog-link" aria-label="Read Article: Oven Not Heating in Tustin? What to Check Before Calling a Pro">Read Article &rarr;</a>
@@ -599,7 +601,7 @@
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 28, 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <div class="blog-title">Oven Repair in Laguna Niguel, CA: What to Expect</div>
           <div class="blog-excerpt">Oven not heating or running way off temperature? Learn the most common causes for gas and electric ovens and what a repair visit looks like.</div>
           <a href="../../articles/article-oven-repair-laguna-niguel.html" class="blog-link" aria-label="Read Article: Oven Repair in Laguna Niguel, CA: What to Expect">Read Article &rarr;</a>
@@ -615,7 +617,7 @@
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated November 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <div class="blog-title">Oven Repair in Santa Ana, CA: What to Expect</div>
           <div class="blog-excerpt">Oven not heating, burner won't ignite, or temperature running off? Learn the most common oven problems Santa Ana homeowners face and what a professional repair visit looks like.</div>
           <a href="../../articles/article-oven-repair-santa-ana.html" class="blog-link" aria-label="Read Article: Oven Repair in Santa Ana, CA: What to Expect">Read Article &rarr;</a>
@@ -630,9 +632,9 @@
     <div style="max-width:560px;margin:0 auto;">
       <div style="background:#fff;border-radius:18px;padding:44px 52px;box-shadow:0 24px 70px rgba(0,0,0,0.5);">
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
-        <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">A broken oven means no home-cooked meals and no baked goods. Our technicians diagnose and repair gas and electric ranges across Orange County and parts of Los Angeles and Riverside Counties, same-day appointments available.</p>
-        <p style="font-size:13px;color:#555;line-height:1.85;">Give us a call and we'll get your kitchen back on track.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <p style="font-size:14px;color:#555;line-height:1.85;margin-bottom:14px;">A broken oven means no home-cooked meals and no baked goods. Our technicians diagnose and repair gas and electric ranges across Orange County and parts of Los Angeles and Riverside Counties, same-day appointments available.</p>
+        <p style="font-size:14px;color:#555;line-height:1.85;">Give us a call and we'll get your kitchen back on track.</p>
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
           <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message &rarr;</a>
         </div>

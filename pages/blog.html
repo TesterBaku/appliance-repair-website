@@ -84,9 +84,9 @@
     .featured:focus-within .read-more:focus-visible { outline: none; }
     .featured-img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block; }
     .featured-body { padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; }
-    .featured-tag { display: inline-block; background: #fff7ed; color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+    .featured-tag { display: inline-block; align-self: flex-start; background: #fff7ed; color: #aa3210; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
     .featured-title { margin-top: 0; font-size: 26px; font-weight: 800; color: #111; line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 14px; }
-    .featured-excerpt { font-size: 13.5px; color: #666; line-height: 1.8; }
+    .featured-excerpt { font-size: 14px; color: #666; line-height: 1.8; }
     .featured-meta { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
     .featured-date { font-size: 12px; color: #666; }
     .read-more { display: inline-flex; align-items: center; gap: 6px; background: #cc3d12; color: #fff; font-size: 12.5px; font-weight: 600; padding: 10px 20px; border-radius: 8px; text-decoration: none; margin-top: 28px; align-self: flex-start; }
@@ -113,11 +113,11 @@
     .blog-img-wrap { position: relative; overflow: hidden; }
     .blog-img { width: 100%; height: 210px; object-fit: cover; display: block; transition: transform 0.3s; }
     .blog-card:hover .blog-img { transform: scale(1.03); }
-    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
+    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 22px 24px 26px; flex: 1; display: flex; flex-direction: column; }
     .blog-date { font-size: 12px; color: #666; margin-bottom: 10px; }
     .blog-title { margin-top: 0; font-size: 16px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 10px; }
-    .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
+    .blog-excerpt { font-size: 14px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 16px; }
     .blog-link:hover { gap: 9px; }
 
@@ -468,7 +468,7 @@
     <div class="featured">
       <picture>
         <source srcset="../images/appliance-repair-generic-800w.webp 800w, ../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Appliance repair or replace decision guide: Orange County" loading="lazy" width="1200" height="801" />
+        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801" />
       </picture>
       <div class="featured-body">
         <span class="featured-tag">Decision Guide</span>
@@ -575,7 +575,7 @@
       <!-- Post: How to Clean Clogged Gas Stove Burners -->
       <div class="blog-card" data-category="oven">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf six-burner gas range cooktop with its cast iron grates and burner caps in place" loading="lazy" width="1600" height="1200" />
+          <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner gas range cooktop with its cast iron grates and burner caps in place" loading="lazy" width="1600" height="1200" />
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
@@ -625,7 +625,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera-480w.webp 480w, ../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Refrigerator condenser coils cleaned during a service call in Pico Rivera, Los Angeles County" loading="lazy" width="768" height="1024" />
+            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Dust-coated condenser filter under an Arctic Air refrigerator in Pico Rivera" loading="lazy" width="768" height="1024" />
           </picture>
           <span class="blog-cat-badge">Data &amp; Statistics</span>
         </div>
@@ -668,7 +668,7 @@
       <!-- Post: Thermador Cooktop Igniter Not Working -->
       <div class="blog-card" data-category="oven">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-cooktop-thermador-clicking-santa-ana.jpg" alt="Thermador gas cooktop serviced by Universal Appliances Repair for a burner igniter that would not light in Santa Ana CA" loading="lazy" width="1600" height="1200" />
+          <img class="blog-img" src="../images/real/business/completed-repair-cooktop-thermador-clicking-santa-ana.jpg" alt="Five-burner Thermador gas cooktop set in a granite counter, from an igniter repair in Santa Ana" loading="lazy" width="1600" height="1200" />
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
@@ -696,7 +696,7 @@
       <!-- Post: Dacor Oven Not Heating -->
       <div class="blog-card" data-category="oven">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-oven-dacor-convection-fan-pico-rivera.jpg" alt="Dacor wall oven convection fan replaced by a Universal Appliances Repair technician during a no-heat repair" loading="lazy" width="1024" height="768" />
+          <img class="blog-img" src="../images/real/business/completed-repair-oven-dacor-convection-fan-pico-rivera.jpg" alt="Dacor range with its oven door open, from a convection fan repair in Pico Rivera" loading="lazy" width="1024" height="768" />
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
@@ -738,7 +738,7 @@
       <!-- Post: Dishwasher Not Draining La Habra -->
       <div class="blog-card" data-category="dishwasher">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera.jpg" alt="Universal Appliances Repair technician servicing a dishwasher drain pump during a not-draining repair in Pico Rivera CA" loading="lazy" width="768" height="1024" />
+          <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera.jpg" alt="Viking dishwasher with its door closed, from a not-draining repair in Pico Rivera" loading="lazy" width="768" height="1024" style="object-position:center 78%;" />
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
         <div class="blog-body">
@@ -752,7 +752,7 @@
       <!-- Post: Dryer Not Heating Lake Forest -->
       <div class="blog-card" data-category="dryer">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-dryer-maytag-thermostat-trabuco-canyon.jpg" alt="Universal Appliances Repair technician replacing a dryer thermostat during a no-heat repair near Trabuco Canyon CA" loading="lazy" width="768" height="1024" />
+          <img class="blog-img" src="../images/real/business/completed-repair-dryer-maytag-thermostat-trabuco-canyon.jpg" alt="Back of a Maytag dryer with the panel off, from a thermostat repair in Trabuco Canyon" loading="lazy" width="768" height="1024" />
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
         <div class="blog-body">
@@ -766,7 +766,7 @@
       <!-- Post: Refrigerator Not Cooling La Habra -->
       <div class="blog-card" data-category="refrigerator">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Universal Appliances Repair technician cleaning refrigerator condenser coils during a not-cooling repair in Pico Rivera CA" loading="lazy" width="768" height="1024" />
+          <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Dust-coated condenser filter under an Arctic Air refrigerator in Pico Rivera" loading="lazy" width="768" height="1024" />
           <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
         <div class="blog-body">
@@ -857,8 +857,8 @@
       <div class="blog-card" data-category="dishwasher">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../images/real/business/completed-repair-dishwasher-pump-drain.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-pump-drain.jpg" alt="Bosch dishwasher repair in Lake Forest CA" loading="lazy" width="750" height="1000" style="object-position:center 75%;" />
+            <source srcset="../images/real/business/completed-repair-dishwasher-bosch-not-draining-newport-beach-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-bosch-not-draining-newport-beach.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
+            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-bosch-not-draining-newport-beach.jpg" alt="Panel-ready Bosch dishwasher with the door open, showing the racks and the control panel along the top of the door" loading="lazy" width="768" height="1024" style="object-position:50% 60%" />
           </picture>
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
@@ -892,7 +892,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/dishwasher-open-800w.webp 800w, ../images/dishwasher-open.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/dishwasher-open.jpg" alt="Thermador dishwasher open showing the tub and filter" loading="lazy" width="1200" height="1800" />
+            <img class="blog-img" src="../images/dishwasher-open.jpg" alt="Open dishwasher with clean plates in the lower rack" loading="lazy" width="1200" height="1800" />
           </picture>
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
@@ -994,7 +994,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/fridge-sidebyside-800w.webp 800w, ../images/fridge-sidebyside.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/fridge-sidebyside.jpg" alt="Samsung refrigerator showing an error code on the display panel" loading="lazy" width="1200" height="800" />
+            <img class="blog-img" src="../images/fridge-sidebyside.jpg" alt="Side-by-side refrigerator with a door dispenser in a bright kitchen" loading="lazy" width="1200" height="800" />
           </picture>
           <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
@@ -1129,8 +1129,8 @@
       <div class="blog-card" data-category="oven">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Gas cooktop burner repair in Orange County CA" loading="lazy" width="1600" height="1200" />
+            <source srcset="../images/real/business/completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach-480w.webp 480w, ../images/real/business/completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
+            <img class="blog-img" src="../images/real/business/completed-repair-cooktop-dacor-spark-module-burners-lit-newport-beach.jpg" alt="Dacor gas rangetop with all six burners lit and blue-lit control knobs, white cabinets below" loading="lazy" width="1600" height="1200" style="object-position:50% 60%" />
           </picture>
           <span class="blog-cat-badge">Symptom Guide</span>
         </div>
@@ -1178,7 +1178,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-800w.webp 800w, ../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf six-burner gas range serviced in Newport Beach by Universal Appliances Repair" loading="lazy" width="1200" height="900" />
+            <img class="blog-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Wolf eight-burner gas range serviced in Newport Beach by Universal Appliances Repair" loading="lazy" width="1200" height="900" />
           </picture>
           <span class="blog-cat-badge">Symptom Guide</span>
         </div>
@@ -1195,7 +1195,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.jpg" alt="GE Monogram built-in refrigerator repair in Orange County CA" loading="lazy" width="750" height="1000" style="object-position:center 25%;" />
+            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.jpg" alt="GE Monogram built-in refrigerator with refrigerant gauges connected during a repair" loading="lazy" width="750" height="1000" style="object-position:center 25%;" />
           </picture>
           <span class="blog-cat-badge">Repair Guide</span>
         </div>
@@ -1212,7 +1212,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-dryer-whirlpool-timer-irvine-480w.webp 480w, ../images/real/business/completed-repair-dryer-whirlpool-timer-irvine.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dryer-whirlpool-timer-irvine.jpg" alt="Whirlpool dryer timer assembly removed during a repair by Universal Appliances Repair" loading="lazy" width="1200" height="1600" style="object-position:center 30%;" />
+            <img class="blog-img" src="../images/real/business/completed-repair-dryer-whirlpool-timer-irvine.jpg" alt="Whirlpool dryer timer assembly removed during a repair by Universal Appliances Repair" loading="lazy" width="1200" height="1600" style="object-position:center 65%;" />
           </picture>
           <span class="blog-cat-badge">Brand-Specific</span>
         </div>
@@ -1314,15 +1314,15 @@
         <div class="blog-img-wrap">
           <picture>
   <source srcset="../images/appliance-repair-generic-800w.webp 800w, ../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/appliance-repair-generic.jpg" alt="Repair or Replace Your Appliance" loading="lazy" width="1200" height="801" />
+  <img class="blog-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801" />
 </picture>
-          <span class="blog-cat-badge">Advice</span>
+          <span class="blog-cat-badge">Decision Guide</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Repair or Replace? How to Decide What to Do With a Broken Appliance</h3>
-          <div class="blog-excerpt">When your stove stops working or your washer leaks, should you repair it or buy new? The answer depends on age, repair cost, and efficiency. Here's a simple guide to make the right call.</div>
-          <a href="../articles/article-repair-replace.html" class="blog-link" aria-label="Read Article: Repair or Replace? How to Decide What to Do With a Broken Appliance">Read Article →</a>
+          <h3 class="blog-title">Appliance Repair or Replace? The 50% Rule + What It Costs in 2026 (OC)</h3>
+          <div class="blog-excerpt">Should you spend $400 fixing your washer or put it toward a new one? Apply the 50% Rule, check it against real 2026 Orange County repair costs for every major appliance, and stop guessing before you buy.</div>
+          <a href="../articles/article-repair-replace.html" class="blog-link" aria-label="Read Article: Appliance Repair or Replace? The 50% Rule + What It Costs in 2026 (OC)">Read Article →</a>
         </div>
       </div>
 
@@ -1333,13 +1333,13 @@
             <source srcset="../images/real/business/completed-repair-dryer-frontload-motor-blower.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
             <img class="blog-img" src="../images/real/business/completed-repair-dryer-frontload-motor-blower.jpg" alt="Front-load dryer motor and blower repair in Orange County CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
           </picture>
-          <span class="blog-cat-badge">Dryer Repair</span>
+          <span class="blog-cat-badge">Cost Guide</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Dryer Repair in Orange County, CA: Common Problems & When to Call a Pro</h3>
-          <div class="blog-excerpt">Dryer not heating, won't start, or making strange noises? Learn what's behind the most common dryer failures in Orange County and whether repair or replacement makes more sense.</div>
-          <a href="../articles/article-dryer-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Dryer Repair in Orange County, CA: Common Problems &amp; When to Call a Pro">Read Article →</a>
+          <h3 class="blog-title">Dryer Repair Cost in Orange County, CA: 2026 Price Guide by Failure Type</h3>
+          <div class="blog-excerpt">What dryer repairs usually cost in Orange County, broken down by failure type, and how to tell when replacing the dryer makes more sense.</div>
+          <a href="../articles/article-dryer-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Dryer Repair Cost in Orange County, CA: 2026 Price Guide by Failure Type">Read Article →</a>
         </div>
       </div>
 
@@ -1347,8 +1347,8 @@
       <div class="blog-card" data-category="dishwasher">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../images/real/business/completed-repair-dishwasher-pump-drain.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-pump-drain.jpg" alt="Dishwasher pump and drain repair in Anaheim CA" loading="lazy" width="750" height="1000" style="object-position:center 75%;" />
+            <source srcset="../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
+            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-frigidaire-not-draining-irvine.jpg" alt="Black Frigidaire built-in dishwasher between oak cabinets" loading="lazy" width="1200" height="1600" style="object-position:50% 35%" />
           </picture>
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
@@ -1382,7 +1382,7 @@
         <div class="blog-img-wrap">
           <picture>
   <source srcset="../images/microwave-800w.webp 800w, ../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/microwave.jpg" alt="Microwave not heating repair Costa Mesa CA" loading="lazy" width="1200" height="800" />
+  <img class="blog-img" src="../images/microwave.jpg" alt="Over-the-range microwave in a white kitchen" loading="lazy" width="1200" height="800" />
 </picture>
           <span class="blog-cat-badge">Microwave Repair</span>
         </div>
@@ -1421,7 +1421,7 @@
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <h3 class="blog-title">Dryer Not Heating in Santa Ana? Here's Why and What to Do</h3>
           <div class="blog-excerpt">Drum spins but clothes come out cold? Learn the most common causes of a dryer not heating: for both gas and electric models, and what you can check before calling a tech.</div>
           <a href="../articles/article-dryer-not-heating-santa-ana.html" class="blog-link" aria-label="Read Article: Dryer Not Heating in Santa Ana? Here&#x27;s Why and What to Do">Read Article →</a>
@@ -1503,7 +1503,7 @@
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated November 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <h3 class="blog-title">Oven Repair in Santa Ana, CA: What to Expect</h3>
           <div class="blog-excerpt">Oven not heating, burner won't ignite, or temperature running off? Learn the most common oven problems Santa Ana homeowners face and what a professional repair visit looks like.</div>
           <a href="../articles/article-oven-repair-santa-ana.html" class="blog-link" aria-label="Read Article: Oven Repair in Santa Ana, CA: What to Expect">Read Article →</a>
@@ -1566,7 +1566,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo-480w.webp 480w, ../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo.jpg" alt="LG dryer exhaust temperature sensor replacement during a Mission Viejo service call" loading="lazy" width="768" height="1024" style="object-position:center 30%;" />
+            <img class="blog-img" src="../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo.jpg" alt="LG dryer exhaust temperature sensor replacement during a Mission Viejo service call" loading="lazy" width="768" height="1024" style="object-position:center 75%;" />
           </picture>
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
@@ -1588,7 +1588,7 @@
           <span class="blog-cat-badge">Oven &amp; Stove Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <h3 class="blog-title">Oven Repair in Laguna Niguel, CA: What to Expect</h3>
           <div class="blog-excerpt">Oven not heating or running way off temperature? Learn the most common causes for gas and electric ovens, what to check yourself, and what a repair visit looks like.</div>
           <a href="../articles/article-oven-repair-laguna-niguel.html" class="blog-link" aria-label="Read Article: Oven Repair in Laguna Niguel, CA: What to Expect">Read Article →</a>
@@ -1701,9 +1701,9 @@
       <div class="blog-card" data-category="dishwasher">
         <div class="blog-img-wrap">
           <picture>
-  <source srcset="../images/real/business/completed-repair-dishwasher-whirlpool-door-mission-viejo-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-whirlpool-door-mission-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-whirlpool-door-mission-viejo.jpg" alt="Dishwasher repair cost in Orange County CA" loading="lazy" width="768" height="1024" />
-</picture>
+            <source srcset="../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia.webp 1137w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
+            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia.jpg" alt="Whirlpool dishwasher with its door partly open and both racks empty, under a grey countertop" loading="lazy" width="1137" height="1600" style="object-position:50% 50%" />
+          </picture>
           <span class="blog-cat-badge">Cost Guide</span>
         </div>
         <div class="blog-body">
@@ -1731,29 +1731,12 @@
         </div>
       </div>
 
-      <!-- Post: Microwave Not Heating Mission Viejo -->
-      <div class="blog-card" data-category="other">
-        <div class="blog-img-wrap">
-          <picture>
-  <source srcset="../images/microwave-800w.webp 800w, ../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/microwave.jpg" alt="Microwave not heating in Mission Viejo CA" loading="lazy" width="1200" height="800" />
-</picture>
-          <span class="blog-cat-badge">Microwave Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It</h3>
-          <div class="blog-excerpt">Microwave not heating in Mission Viejo? Learn the 5 most common causes and how we repair them. Same-day service available.</div>
-          <a href="../articles/article-microwave-not-heating-mission-viejo.html" class="blog-link" aria-label="Read Article: Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It">Read Article →</a>
-        </div>
-      </div>
-
       <!-- Post: Dorm Appliances Guide -->
       <div class="blog-card" data-category="other">
         <div class="blog-img-wrap">
           <picture>
   <source srcset="../images/dorm-appliances-800w.webp 800w, ../images/dorm-appliances.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../images/dorm-appliances.jpg" alt="Must-have appliances for dorm life" loading="lazy" width="1200" height="900" />
+  <img class="blog-img" src="../images/dorm-appliances.jpg" alt="Dorm room desk with a blue folding chair, shelves above and jackets hanging beside it" loading="lazy" width="1200" height="900" />
 </picture>
           <span class="blog-cat-badge">Buying Guide</span>
         </div>
@@ -1762,6 +1745,23 @@
           <h3 class="blog-title">5 Must-Have Appliances for Dorm Life</h3>
           <div class="blog-excerpt">College dorm life is tight on space. Every appliance has to pull its weight. Here are 5 compact, student-friendly picks that are functional and worth every penny.</div>
           <a href="../articles/article-dorm-appliances.html" class="blog-link" aria-label="Read Article: 5 Must-Have Appliances for Dorm Life">Read Article →</a>
+        </div>
+      </div>
+
+      <!-- Post: Microwave Not Heating Mission Viejo -->
+      <div class="blog-card" data-category="other">
+        <div class="blog-img-wrap">
+          <picture>
+  <source srcset="../images/microwave-800w.webp 800w, ../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
+  <img class="blog-img" src="../images/microwave.jpg" alt="Over-the-range microwave in a white kitchen" loading="lazy" width="1200" height="800" />
+</picture>
+          <span class="blog-cat-badge">Microwave Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It</h3>
+          <div class="blog-excerpt">Microwave not heating in Mission Viejo? Learn the 5 most common causes and how we repair them. Same-day service available.</div>
+          <a href="../articles/article-microwave-not-heating-mission-viejo.html" class="blog-link" aria-label="Read Article: Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It">Read Article →</a>
         </div>
       </div>
 
@@ -1786,8 +1786,8 @@
       <div class="blog-card" data-category="refrigerator">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../images/real/business/completed-repair-refrigerator-marine-compressor.webp 927w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-marine-compressor.jpg" alt="Refrigerator compressor repair in Orange County CA" loading="lazy" width="927" height="1000" style="object-position:center 30%;" />
+            <source srcset="../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente-480w.webp 480w, ../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
+            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente.jpg" alt="Stainless Sub-Zero side-by-side refrigerator built in beside white cabinets" loading="lazy" width="768" height="1024" style="object-position:50% 25%" />
           </picture>
           <span class="blog-cat-badge">Cost Guide</span>
         </div>
@@ -1821,7 +1821,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove-480w.webp 480w, ../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.jpg" alt="Refrigerator condenser coils cleaned by a Universal Appliances Repair technician during a not-cooling repair" loading="lazy" width="768" height="1024" />
+            <img class="blog-img" src="../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.jpg" alt="Stainless Samsung French-door refrigerator in a Garden Grove kitchen after a condenser coil cleaning" loading="lazy" width="768" height="1024" />
           </picture>
           <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
@@ -1849,9 +1849,9 @@
     <div style="max-width:560px;margin:0 auto;position:relative;">
       <div style="background:#fff;border-radius:18px;padding:44px 52px;position:relative;box-shadow:0 24px 70px rgba(0,0,0,0.5);">
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
-        <p style="font-size:13px;color:#666;line-height:1.85;margin-bottom:14px;">Got a broken appliance? We diagnose and fix refrigerators, washers, dryers, dishwashers, ovens, and stoves. Most visits are same day across Orange County and parts of Los Angeles and Riverside Counties.</p>
-        <p style="font-size:13px;color:#666;line-height:1.85;">Reading our blog is great, but sometimes you just need an expert on-site. Give us a call.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <p style="font-size:14px;color:#666;line-height:1.85;margin-bottom:14px;">Got a broken appliance? We diagnose and fix refrigerators, washers, dryers, dishwashers, ovens, and stoves. Most visits are same day across Orange County and parts of Los Angeles and Riverside Counties.</p>
+        <p style="font-size:14px;color:#666;line-height:1.85;">Reading our blog is great, but sometimes you just need an expert on-site. Give us a call.</p>
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
           <a href="contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message →</a>
         </div>
@@ -1936,6 +1936,8 @@
       var searchAll = document.getElementById('search-all');
       var focusFrom = null, focusKeyboard = false;
       var featuredSection = document.getElementById('featured-section');
+      // The featured article is also a grid card, so filters and search can find it.
+      var featuredHref = featuredSection.querySelector('.read-more').getAttribute('href');
       var heading = document.getElementById('grid-heading');
       var countEl = document.getElementById('grid-count');
       var basePlaceholder = input.getAttribute('placeholder');
@@ -2019,13 +2021,20 @@
         });
         var anywhere = matched.length;   // search matches before the category filter
         matched = matched.filter(inCat);
+        // Unfiltered, the featured block already shows this article: skip its grid card,
+        // but keep it in the counts so they agree with the category buttons.
+        var featuredShown = 0;
+        if (currentCat === 'all' && !hasQuery) {
+          matched = matched.filter(function(c) { return c.querySelector('.blog-link').getAttribute('href') !== featuredHref; });
+          featuredShown = 1;
+        }
         matched.forEach(function(c) { grid.appendChild(c); }); // reorder visible cards to match order
         cards.forEach(function(c) { c.style.display = 'none'; });
         matched.slice(0, showing).forEach(function(c) { c.style.display = ''; });
         empty.style.display = matched.length === 0 ? 'block' : 'none';
 
-        var total = matched.length;
-        var shown = Math.min(showing, total);
+        var total = matched.length + featuredShown;
+        var shown = Math.min(showing, matched.length) + featuredShown;
         var q = input.value.trim();
         var filtering = currentCat !== 'all' || q !== '';
         featuredSection.hidden = filtering;
