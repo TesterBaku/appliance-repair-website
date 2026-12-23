@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-12-19** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-22** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -16,13 +16,13 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 | Metric | Value |
 |---|---|
 | Distinct reviews currently on >=1 hub | 146 |
-| On exactly 1 hub (1 free slot each) | 45 |
-| On exactly 2 hubs (at cap) | 97 |
+| On exactly 1 hub (1 free slot each) | 44 |
+| On exactly 2 hubs (at cap) | 98 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **45** |
-| Approx. new city hubs supportable @ 3/hub | **~15** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **44** |
+| Approx. new city hubs supportable @ 3/hub | **~14** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 45 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 44 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -62,7 +62,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Kat Tesh | viking-hub |
 | Katherine Bosboom | cost-hub |
 | Kathleen Street | chino-hills |
-| Laurie Summers | wolf-hub |
 | Leticia Caro | downey |
 | Linda B. | laguna-niguel |
 | Maaddiie Machar | maytag-hub |
@@ -138,6 +137,7 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Julianna Gamulao | oven-stove-repair-hub, viking-pico-rivera |
 | Julie L. | huntington-beach, dryer-repair-cost-hub |
 | Justine Shaw | buena-park, norco |
+| Karen Aarestad | riverside, wolf-hub |
 | Karina Cardenas | cerritos, refrigerator-repair-cost-hub |
 | Kathy Calderon | aliso-viejo, speed-queen-hub |
 | Katie Holst | fullerton, dishwasher-repair-hub |

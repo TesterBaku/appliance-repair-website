@@ -1,16 +1,20 @@
 {
   "_meta": {
-    "lastUpdated": "2026-12-14",
+    "lastUpdated": "2026-12-22",
     "sources": {
       "google": {
         "name": "Google Business Profile",
         "listingId": "0x8b077922f41c72e9:0x553def80f47c770e",
         "businessName": "Universal Appliances Repair Group INC",
-        "totalReviewsOnListing": 170,
-        "publishedCount": 170,
-        "capturedCount": 170,
+        "totalReviewsOnListing": 171,
+        "publishedCount": 171,
+        "capturedCount": 171,
         "ratingAverage": 5,
         "captureHistory": [
+          {
+            "date": "2026-12-22",
+            "note": "TRACK A CAPTURE + TRACK B PUBLISH (branch content/riverside-los-alamitos-jobs, owner decisions 2026-12-22): one new Google review read on 2026-12-22 by the orchestrator from the public Google Maps listing sorted Newest, header 5.0 / 171. Record added: Karen Aarestad (5-star, '7 hours ago', two photos attached; google-karen-aarestad-2026-12). It accounts for the 170 to 171 move. Evidence: .audits/work/review-batch-2026-12-22/listing-newest-171-karen-aarestad.jpg (SHA-256 b09ec0c5285d8fd7e8b29e31e2370bc3986120ccfc5a2ea6280847cafd1cf373). capturedCount 170 to 171. Placed first on pages/appliance-repair-riverside-ca.html (replacing Allie) and pages/wolf-appliance-repair-orange-county.html (replacing Laurie Summers) and carded on pages/testimonials.html. Separately, Justine Shaw's existing review was edited by the reviewer (record google-justine-shaw-2026-02 updated); that edit changes no count. publishedCount 170 to 171 via build:review-counts --publish."
+          },
           {
             "date": "2026-12-14",
             "note": "TRACK A CAPTURE + TRACK B PUBLISH, same PR (branch content/long-beach-bosch-dishwasher-rack-review-170, owner directed 2026-12-14): one Google review read on 2026-12-14 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session, header 5.0 / 170 reviews. Record added: Margaret Meloni (5-star, '11 hours ago', NEW, 46 words, no photo; google-margaret-meloni-2026-12). It accounts exactly for the 169 to 170 move in the listing header. Evidence: the orchestrator's own browser screenshot at .audits/work/review-batch-2026-12-14/listing-newest-170-margaret-meloni.jpg (SHA-256 191f3a207367f3d63be029d8871275456cfaad39a4a0f183bd6c176d31dfdad1), which shows the 170 header and Margaret Meloni's review at the top of the Newest list (body truncated with More). GBP listing total 169 to 170. capturedCount 169 to 170. Quality floor clause (b) passes (no photo, 46 words, at least 8). Appliance and brand (dishwasher, Bosch) and the county-level location label (Los Angeles County, CA) from the owner's attestation 2026-12-14 that this review is for the Long Beach Bosch dishwasher lower-rack job. Carded on pages/testimonials.html (Dishwasher category) and placed on two hubs: pages/appliance-repair-long-beach-ca.html (first card, replacing J's review) and pages/bosch-appliance-repair-orange-county.html (replacing Marie Bennett's review, three cards each per the v2 rule). publishedCount 169 to 170 via build:review-counts --publish."
@@ -1426,15 +1430,17 @@
       "source": "google",
       "name": "Justine Shaw",
       "location": "Orange County, CA",
-      "appliance": "washer",
-      "brand": null,
+      "appliance": "dishwasher",
+      "brand": "Bosch",
       "rating": 5,
       "approxDate": "2026-02",
       "dateText": "3 months ago",
-      "body": "AG did a great job detecting and repairing my washing machine leak. He was prompt and courteous. Will use him and his company in the future.",
+      "body": "AG did a great job detecting my Bosch dishwasher problem. He was prompt and courteous. Will use him and his company in the future.",
+      "previousBody": "AG did a great job detecting and repairing my washing machine leak. He was prompt and courteous. Will use him and his company in the future.",
       "bodyStatus": "complete",
       "profilePhoto": null,
-      "reviewPhoto": null
+      "reviewPhoto": null,
+      "_note": "Justine Shaw edited this review: the listing showed 'Edited a day ago' on 2026-12-22. body is the current text, verbatim; previousBody is the earlier text, reference only and never displayed. Appliance and brand updated from washer / none to dishwasher / Bosch from the current text. Owner decision 2026-12-22 (Rufat Malikov): update the review everywhere it appears. id, approxDate and location unchanged."
     },
     {
       "id": "google-katie-holst-2026-02",
@@ -3227,6 +3233,24 @@
       "profilePhoto": null,
       "reviewPhoto": null,
       "_note": "Source: read on 2026-12-14 by the orchestrator from the live public Google Maps listing 'Universal Appliances Repair Group INC', Reviews tab sorted Newest, in the owner's own Chrome session; header read on screen as 5.0 / 170 reviews. No owner-supplied screenshot; the orchestrator saved its own browser screenshot at .audits/work/review-batch-2026-12-14/listing-newest-170-margaret-meloni.jpg (SHA-256 191f3a207367f3d63be029d8871275456cfaad39a4a0f183bd6c176d31dfdad1), which shows the 170 header and Margaret Meloni's review at the top of the Newest list, body truncated with More. NEW badge, 5-star, shown '11 hours ago' (read 2026-12-14, so about 2026-12-13); the reviewer's profile line reads '2 reviews' and the reply dialog showed '2 reviews • 0 photos'; no photo is attached to the review. Body copied verbatim (46 words); no typos, so bodyHasTypos is false. The review text names a dishwasher but no brand and no city; Google also showed structured fields (Price assessment: Reasonable price; Price $150–200; Response time 0–1 hr; Repair wait time 0–1 hr), recorded here only and never rendered. Appliance (dishwasher) and brand (Bosch) come from the owner's attestation on 2026-12-14 (Rufat Malikov) that this review is for the Long Beach Bosch dishwasher lower-rack job (business job photo images/real/business/completed-repair-dishwasher-bosch-lower-rack-long-beach.jpg). Location label: Los Angeles County, CA, an owner decision of 2026-12-14. Long Beach is in LA County, so the Orange County default would be a known-false label; Exception 1 fails (the text names no city) and Exception 2 fails (there is no reviewer photo to match against the job photo), so no city label is used and the owner chose the county-level label, which is used on every surface including the Long Beach city page (this supersedes the non-OC drop-the-location fallback for this card). Quality floor: clause (b) passes (no photo, 46 words, at least 8). Owner placement decision 2026-12-14: card on pages/testimonials.html (Dishwasher category) and on two hubs, as the first review card on pages/appliance-repair-long-beach-ca.html, replacing J's review there, and on pages/bosch-appliance-repair-orange-county.html, replacing Marie Bennett's review there (owner decision 2026-12-14, keeping the exactly-3-cards v2 rule); J and Marie Bennett each have one free hub slot again. Both hub slots used. The owner's reply, posted 2026-12-14 with the owner's pick of the text ('Thank you so much for the kind words, Margaret! We're glad your dishwasher is back in good shape, and AG will be happy to hear it.'), exists and is not rendered anywhere."
+    },
+    {
+      "id": "google-karen-aarestad-2026-12",
+      "source": "google",
+      "name": "Karen Aarestad",
+      "location": "Riverside, CA",
+      "appliance": "range",
+      "brand": "Wolf",
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "7 hours ago",
+      "isNew": true,
+      "body": "Ag always is reliable in fixing my appliances, coming when he says, and communicating all plans with me.",
+      "bodyStatus": "complete",
+      "bodyHasTypos": false,
+      "profilePhoto": null,
+      "reviewPhoto": "images/real/reviews/range-wolf-karen-aarestad.webp",
+      "_note": "Source: read on 2026-12-22 by the orchestrator from the public Google Maps listing sorted Newest, header 5.0 / 171. Evidence .audits/work/review-batch-2026-12-22/listing-newest-171-karen-aarestad.jpg (SHA-256 b09ec0c5285d8fd7e8b29e31e2370bc3986120ccfc5a2ea6280847cafd1cf373). Body copied verbatim (18 words). Two photos attached (Wolf range, Viking refrigerator). Only the range photo was downloaded, with owner permission, saved at images/real/reviews/range-wolf-karen-aarestad.webp (768x1024); the refrigerator photo was left out because a paper note on the door may be readable. Structured fields, recorded only and never rendered: Reasonable price, $500+, response 0-1 hr, repair wait 2-3 hr. Location 'Riverside, CA' under Exception 2. Part 1, visual match with images/real/business/completed-repair-range-wolf-bake-broil-igniters-riverside.jpg (same etched stalk pattern on the steel backsplash, same covered center section, six red knobs, same two bottles on a plate and black coffee machine at right, white cabinets with dark pulls) and images/real/business/completed-repair-refrigerator-viking-ice-maker-riverside.jpg (same wreath and red truck cards, magnets and paper note on the Viking doors). Part 2, owner attestation 2026-12-22 (Rufat Malikov) that this review is for the Riverside jobs. The body names no appliance; appliance and brand come from the photos. Placement (owner, 2026-12-22): featured with the Wolf job on pages/appliance-repair-riverside-ca.html (DESIGN.md featured job rule; Allie keeps her card in the review row) and on pages/wolf-appliance-repair-orange-county.html (replacing Laurie Summers), plus a card on pages/testimonials.html. Owner reply posted 2026-12-22 with his approval of the text (\"Thank you so much for the kind words, Karen! We're glad we could take care of your range and refrigerator, and AG will be happy to hear it.\"), not rendered anywhere."
     }
   ]
 }
