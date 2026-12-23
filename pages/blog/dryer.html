@@ -60,8 +60,9 @@
   <link rel="preload" href="../../shared.css" as="style" />
   <link rel="stylesheet" href="../../shared.css" />
   <style>
+    .gas-warning, .content-wrap .gas-warning { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 14px; padding: 16px 20px; font-size: 16px; color: #7f1d1d; line-height: 1.7; max-width: 780px; margin: 0 auto 20px; }
     .service-callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 18px 24px; margin: 0 auto 48px; max-width: 780px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .service-callout p { font-size: 13.5px; color: #7c2d12; line-height: 1.6; flex: 1 1 260px; }
+    .service-callout p { font-size: 14px; color: #7c2d12; line-height: 1.6; flex: 1 1 260px; }
     .service-callout a { background: #cc3d12; color: #fff; font-size: 12.5px; font-weight: 600; padding: 9px 18px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
     .service-callout a:hover { background: #aa3210; }
     .content-wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 56px; }
@@ -87,11 +88,11 @@
     .blog-img-wrap { position: relative; overflow: hidden; }
     .blog-img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s; }
     .blog-card:hover .blog-img { transform: scale(1.03); }
-    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
+    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .blog-date { font-size: 11px; color: #666666; margin-bottom: 9px; }
+    .blog-date { font-size: 12px; color: #666666; margin-bottom: 9px; }
     .blog-title { font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 9px; }
-    .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
+    .blog-excerpt { font-size: 14px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 14px; }
     .blog-link:hover { gap: 9px; }
     /* Hero shortcuts: the article cards sit below a long guide, so offer a jump
@@ -402,17 +403,19 @@
 
     <h2>Dryer Not Heating: The Most Common Cause</h2>
     <p>Open the dryer door after a full cycle and everything's still damp. The drum was spinning, you heard the motor running, but there was no heat. This is the single most common dryer complaint, and the cause depends almost entirely on whether you have a gas or electric dryer.</p>
-    <p>On an electric dryer, the heating element is the first suspect. It's a coiled resistive wire inside a metal housing that heats up as current passes through it. When one section of the coil breaks, the element stops generating heat entirely. You can test it with a multimeter for continuity; a broken element reads as an open circuit. It's one of the more straightforward dryer repairs: the part is typically affordable and the replacement is accessible from the back panel.</p>
-    <p>On a gas dryer that runs but won't heat, the igniter is usually the culprit. The igniter glows orange-hot to light the gas burner, but igniters weaken over time and eventually can't generate enough heat to open the gas valve. You can sometimes see this happen if you watch the igniter glow but the flame never catches. The other gas-specific failure is the thermal fuse, a one-time-use safety device that blows if the dryer overheats. Once it blows, the dryer won't heat until the fuse is replaced, even if the underlying cause (usually a blocked vent) is already fixed.</p>
+    <p>On an electric dryer, the heating element is the first suspect. It's a coiled resistive wire inside a metal housing that heats up as current passes through it. When one section of the coil breaks, the element stops generating heat entirely. With the dryer unplugged, you can test it with a multimeter for continuity; a broken element reads as an open circuit. It's one of the more straightforward dryer repairs: the part is typically affordable and the replacement is accessible from the back panel.</p>
+    <p>On a gas dryer that runs but won't heat, the igniter is usually the culprit. The igniter glows orange-hot to light the gas burner, but igniters weaken over time and eventually can't generate enough heat to open the gas valve. If a gas dryer runs without heat, stop using it and leave the igniter, burner and gas valve to a technician.</p>
+    <p class="gas-warning"><strong>Smell gas? Leave the home right away.</strong> Don't touch the dryer, light anything, flip a switch, or use a phone until you're outside. Then call your gas company or 911. Call for appliance repair only after they say it's safe.</p>
+    <p>Both gas and electric dryers have a thermal fuse, a one-time-use safety device that blows if the dryer overheats. Once it blows, the dryer won't heat until the fuse is replaced, even if the underlying cause (usually a blocked vent) is already fixed.</p>
 
     <h2>Why Your Dryer Takes Too Long, and the Danger of Ignoring It</h2>
     <p>A dryer that takes two cycles to dry one load isn't just inconvenient; it's a fire hazard. Slow drying is almost always caused by restricted airflow, and the most common cause of restricted airflow is a lint-clogged exhaust vent.</p>
     <p>The exhaust duct runs from the back of the dryer through the wall and exits outside the house. Over time, lint accumulates in the duct, particularly in sections with bends or long horizontal runs. The duct fills slowly, airflow decreases gradually, and most homeowners don't notice until the dryer is taking twice as long and running much hotter than it should. At that point, the risk of a dryer fire is real.</p>
-    <p>Clean the lint screen after every load. Clean the exhaust duct at least once a year, more often if you run large loads frequently. Use a dryer vent brush kit (about $20 at any hardware store) to clean from the dryer end. If the duct run is long or has multiple bends, have a technician clean it; you want to make sure lint isn't packed in the sections you can't reach.</p>
-    <p>Beyond the duct, slow drying can also come from a failing heating element (the heat is there but weaker than spec), a partially blocked moisture sensor (the dryer thinks clothes are dry when they're not), or consistently overloaded drums. An 8-pound load in a dryer rated for 7 pounds will take longer. It's not a mechanical problem; it's just physics.</p>
+    <p>Clean the lint screen after every load. Clean the exhaust duct at least once a year, more often if you run large loads frequently. Unplug the dryer first, and move a gas model gently so you don't strain the gas line. Use a dryer vent brush kit (about $20 at any hardware store) to clean from the dryer end. If the duct run is long or has multiple bends, have a technician clean it; you want to make sure lint isn't packed in the sections you can't reach.</p>
+    <p>Beyond the duct, slow drying can also come from a failing heating element (the heat is there but weaker than spec), a partially blocked moisture sensor (the dryer thinks clothes are dry when they're not), or consistently overloaded drums. A drum packed past its capacity will take longer. It's not a mechanical problem; it's just physics.</p>
 
     <h2>Thumping, Squealing, and Grinding: What Dryer Noises Mean</h2>
-    <p>Dryers aren't quiet, but there's a difference between normal operation noise and something that warrants attention. A low rumble or hum is normal. Here's what the abnormal sounds usually mean:</p>
+    <p>Dryers aren't quiet, but there's a difference between normal operation noise and something that warrants attention. A low rumble or hum is normal. Unplug the dryer before you open it up or reach inside, and if you ever smell burning, stop it, unplug it and don't run it again until it's been checked. Here's what the abnormal sounds usually mean:</p>
     <p><strong>Thumping:</strong> Usually a worn drum support roller or a flat spot that's developed on one of the rollers. Dryers use two or four small wheels to support the drum as it rotates. When they wear, the drum dips slightly with each rotation, creating a rhythmic thump. The fix is replacing the rollers, typically done as a set.</p>
     <p><strong>Squealing:</strong> Almost always the drum belt or one of the idler pulleys. The belt is a long, thin loop that wraps around the drum and is driven by the motor. As it ages, it dries out and begins to squeal against the drum edges. An idler pulley maintains belt tension and its bearing can fail, creating a high-pitched squeal that's worse at startup. Replace the belt and idler together; they're cheap and it saves a second disassembly later.</p>
     <p><strong>Grinding:</strong> Could be the drum glides (the plastic pieces the front of the drum rests on) or a foreign object caught between the drum and the dryer cabinet. Coins, underwire from bras, and pens are common culprits. Grinding that only happens when the drum is loaded typically points to the glides; they wear down and the drum starts scraping the metal housing beneath them.</p>
@@ -446,7 +449,7 @@
 
       <div class="blog-card">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-dryer-maytag-thermostat-trabuco-canyon.jpg" alt="Universal Appliances Repair technician replacing a dryer thermostat during a no-heat repair near Trabuco Canyon CA" loading="lazy" width="768" height="1024" />
+          <img class="blog-img" src="../../images/real/business/completed-repair-dryer-maytag-thermostat-trabuco-canyon.jpg" alt="Back of a Maytag dryer with the panel off, from a thermostat repair in Trabuco Canyon" loading="lazy" width="768" height="1024" />
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
         <div class="blog-body">
@@ -461,12 +464,12 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../../images/real/business/completed-repair-dryer-whirlpool-timer-irvine-480w.webp 480w, ../../images/real/business/completed-repair-dryer-whirlpool-timer-irvine.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-dryer-whirlpool-timer-irvine.jpg" alt="Whirlpool dryer timer assembly removed during a repair by Universal Appliances Repair" loading="lazy" width="1200" height="1600" style="object-position:center 30%;" />
+            <img class="blog-img" src="../../images/real/business/completed-repair-dryer-whirlpool-timer-irvine.jpg" alt="Whirlpool dryer timer assembly removed during a repair by Universal Appliances Repair" loading="lazy" width="1200" height="1600" style="object-position:center 65%;" />
           </picture>
           <span class="blog-cat-badge">Brand-Specific</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">May 3, 2026</div>
+          <div class="blog-date">Updated September 2026</div>
           <div class="blog-title">Whirlpool Dryer Repair in Los Alamitos, CA: Common Problems, Costs &amp; What to Expect</div>
           <div class="blog-excerpt">If your Whirlpool dryer runs but stays cold, thumps, or takes all afternoon to finish one load, this guide breaks down the likely failure and when fixing it still makes sense.</div>
           <a href="../../articles/article-whirlpool-dryer-repair-los-alamitos.html" class="blog-link" aria-label="Read Article: Whirlpool Dryer Repair in Los Alamitos, CA: Common Problems, Costs &amp; What to Expect">Read Article &rarr;</a>
@@ -477,7 +480,7 @@
         <div class="blog-img-wrap">
           <picture>
             <source srcset="../../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo-480w.webp 480w, ../../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo.jpg" alt="LG dryer exhaust temperature sensor replacement during a Mission Viejo service call" loading="lazy" width="768" height="1024" style="object-position:center 30%;" />
+            <img class="blog-img" src="../../images/real/business/completed-repair-dryer-lg-exhaust-temperature-sensor-mission-viejo.jpg" alt="LG dryer exhaust temperature sensor replacement during a Mission Viejo service call" loading="lazy" width="768" height="1024" style="object-position:center 75%;" />
           </picture>
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
@@ -498,7 +501,7 @@
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 23, 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <div class="blog-title">Dryer Not Heating in Santa Ana? Here's Why and What to Do</div>
           <div class="blog-excerpt">Drum spins but clothes come out cold? Learn the most common causes of a dryer not heating, for both gas and electric models, and what you can check before calling a tech.</div>
           <a href="../../articles/article-dryer-not-heating-santa-ana.html" class="blog-link" aria-label="Read Article: Dryer Not Heating in Santa Ana? Here&#x27;s Why and What to Do">Read Article &rarr;</a>
@@ -514,10 +517,10 @@
           <span class="blog-cat-badge">Dryer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 21, 2025</div>
-          <div class="blog-title">Dryer Repair in Orange County, CA: Common Problems &amp; When to Call a Pro</div>
-          <div class="blog-excerpt">Dryer not heating, won't start, or making strange noises? Learn what's behind the most common dryer failures in Orange County and whether repair or replacement makes more sense.</div>
-          <a href="../../articles/article-dryer-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Dryer Repair in Orange County, CA: Common Problems &amp; When to Call a Pro">Read Article &rarr;</a>
+          <div class="blog-date">Updated September 2026</div>
+          <div class="blog-title">Dryer Repair Cost in Orange County, CA: 2026 Price Guide by Failure Type</div>
+          <div class="blog-excerpt">What dryer repairs usually cost in Orange County, broken down by failure type, and how to tell when replacing the dryer makes more sense.</div>
+          <a href="../../articles/article-dryer-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Dryer Repair Cost in Orange County, CA: 2026 Price Guide by Failure Type">Read Article &rarr;</a>
         </div>
       </div>
 
@@ -529,9 +532,9 @@
     <div style="max-width:560px;margin:0 auto;">
       <div style="background:#fff;border-radius:18px;padding:44px 52px;box-shadow:0 24px 70px rgba(0,0,0,0.5);">
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
-        <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">A dryer that's running hot or slow isn't just inconvenient; it's a fire risk. Our technicians are available same-day across Orange County and parts of Los Angeles and Riverside Counties for heating, belt, and vent repairs.</p>
-        <p style="font-size:13px;color:#555;line-height:1.85;">Don't put off the repair. Give us a call today.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <p style="font-size:14px;color:#555;line-height:1.85;margin-bottom:14px;">A dryer that's running hot or slow isn't just inconvenient; it's a fire risk. Our technicians are available same-day across Orange County and parts of Los Angeles and Riverside Counties for heating, belt, and vent repairs.</p>
+        <p style="font-size:14px;color:#555;line-height:1.85;">Don't put off the repair. Give us a call today.</p>
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
           <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message &rarr;</a>
         </div>
