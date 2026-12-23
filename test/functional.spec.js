@@ -1507,8 +1507,8 @@ const CITY_PROSE_NEIGHBORHOODS = {
 // photo (hero under images/real/business/, caption "Our job: ..."): the inverse guard below then covers it.
 const CITY_PHOTO_HEROES = [
   'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca',
-  'appliance-repair-laguna-niguel-ca', 'appliance-repair-los-alamitos-ca', 'appliance-repair-whittier-ca',
-  'appliance-repair-cerritos-ca', 'appliance-repair-riverside-ca', 'appliance-repair-corona-ca',
+  'appliance-repair-laguna-niguel-ca', 'appliance-repair-whittier-ca',
+  'appliance-repair-cerritos-ca', 'appliance-repair-corona-ca',
   'appliance-repair-norco-ca',
 ];
 
@@ -3377,9 +3377,13 @@ test.describe('Recent repairs gallery: round 11', () => {
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
     await rrPick(page, 'brand', 'lg');
-    await expect.poll(async () => Math.round((await rrShown(page).first().boundingBox()).y), { timeout: 5000 }).toBeLessThanOrEqual(53 + 60 + 60);
+    // Wait for y to be inside the band: a negative y mid smooth-scroll would satisfy an upper bound alone.
+    const top = async () => (await rrShown(page).first().boundingBox()).y;
+    await expect.poll(async () => { const y = await top(); return y >= 53 + 60 && y <= 53 + 60 + 60; }, { timeout: 5000 }).toBe(true);
     await page.waitForTimeout(300);
-    expect((await rrShown(page).first().boundingBox()).y).toBeGreaterThanOrEqual(53 + 60);
+    const settled = await top();
+    expect(settled).toBeGreaterThanOrEqual(53 + 60);
+    expect(settled).toBeLessThanOrEqual(53 + 60 + 60);
   });
 
   test('the desktop drop-down adds no history entry', async ({ page }) => {
@@ -4266,9 +4270,13 @@ test.describe('Recent repairs gallery: one card layout and the photo viewer', ()
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('#gallery-grid .repair-card');
     expect(await cards.first().locator('.card-title').evaluate(el => getComputedStyle(el).fontSize)).toBe('17px');
-    const ys = [];
-    for (const i of [3, 4, 5]) ys.push(Math.round((await cards.nth(i).locator('a.card-city-link').boundingBox()).y));
-    expect(new Set(ys).size, 'links in one row share a top edge: ' + ys).toBe(1);
+    // Bottom edges, not tops: a long city name may wrap to two lines (it does with CI's fonts), which moves only its top.
+    const bottoms = [];
+    for (const i of [3, 4, 5]) {
+      const b = await cards.nth(i).locator('a.card-city-link').boundingBox();
+      bottoms.push(Math.round(b.y + b.height));
+    }
+    expect(new Set(bottoms).size, 'links in one row share a bottom edge: ' + bottoms).toBe(1);
     const tops = [];
     for (const i of [3, 4, 5]) tops.push(Math.round((await cards.nth(i).boundingBox()).y));
     expect(new Set(tops).size, 'the three cards share a row: ' + tops).toBe(1);
