@@ -11,13 +11,6 @@ taken from the hero caption on each city page.
 - Commons file page: https://commons.wikimedia.org/wiki/File:Chet_Holifield_Federal_Building_2020.jpg
 - Changes: cropped and resized
 
-## Los Alamitos: Los Alamitos City Hall
-- Files: `los-alamitos-city-hall.*`
-- Author: Epolk
-- Licence: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
-- Commons file page: https://commons.wikimedia.org/wiki/File:Los_alamitos_city_hall.jpg
-- Changes: cropped and resized
-
 ## Placentia: A. S. Bradford House
 - Files: `placentia-bradford-house.*`
 - Author: Cbl62
@@ -44,13 +37,6 @@ taken from the hero caption on each city page.
 - Author: Jengod (Wikimedia Commons user), as recorded on the file's Commons page
 - Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Commons file page: https://commons.wikimedia.org/wiki/File:Cerritos_Civic_Center_-_2026_January.jpg
-- Changes: cropped and resized
-
-## Riverside: Mission Inn
-- Files: `riverside-mission-inn.*`
-- Author: Maliagould (Wikimedia Commons user), as recorded on the file's Commons page
-- Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
-- Commons file page: https://commons.wikimedia.org/wiki/File:Mission_Inn_Hotel_in_Riverside,_California.jpg
 - Changes: cropped and resized
 
 ## Corona: Historic Civic Center

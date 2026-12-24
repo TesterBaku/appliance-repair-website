@@ -1539,8 +1539,7 @@ const CITY_PROSE_NEIGHBORHOODS = {
 // a credit link to the photo's file page and its licence. A page leaves this list when it gets a real job
 // photo (hero under images/real/business/, caption "Our job: ..."): the inverse guard below then covers it.
 const CITY_PHOTO_HEROES = [
-  'appliance-repair-placentia-ca', 'appliance-repair-westminster-ca',
-  'appliance-repair-laguna-niguel-ca', 'appliance-repair-whittier-ca',
+  'appliance-repair-westminster-ca', 'appliance-repair-whittier-ca',
   'appliance-repair-cerritos-ca', 'appliance-repair-corona-ca',
   'appliance-repair-norco-ca',
 ];
