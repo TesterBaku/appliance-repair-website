@@ -6223,13 +6223,13 @@ const v2VisibleTiles = loc => loc.evaluateAll(els => els.filter(e => {
 // follows it. Big two-up cards (`.v2-grid2`) hold 1 to 4 jobs,
 // all visible, no disclosure. The small-tile gallery (`.v2-jobs--brand`) shows the FIRST FOUR tiles on
 // desktop and phones alike (owner rule, 2026-11-15) and keeps the rest in `details.v2-more` whose summary
-// names the total ("Show all N <Brand> repairs"); with four tiles or fewer there is no disclosure. Electrolux and Kenmore have no job photos at all (none on master either,
+// names the total ("Show all N <Brand> repairs"); with four tiles or fewer there is no disclosure. Electrolux has no job photos at all (none on master either,
 // verified 2026-11-12 with git show), and Speed Queen and U-Line have none yet (2026-12-08; U-Line is mainstream-listed because it has no gallery, 3 reviews and 8 cross-link cards), so they are the only pages allowed zero tiles; every other page must
 // have at least one.
 const BRAND_GALLERY_PAGES = [
   ...BRAND_HUBS, ...MAINSTREAM_HUBS, { brand: 'Dacor', file: 'dacor-appliance-repair-orange-county.html' },
 ];
-const NO_GALLERY = new Set(['electrolux-appliance-repair-orange-county.html', 'kenmore-appliance-repair-orange-county.html', 'speed-queen-appliance-repair-orange-county.html', 'u-line-appliance-repair-orange-county.html']);
+const NO_GALLERY = new Set(['electrolux-appliance-repair-orange-county.html', 'speed-queen-appliance-repair-orange-county.html', 'u-line-appliance-repair-orange-county.html']);
 
 test('brand gallery: all 19 brand hubs are covered', () => {
   expect(new Set(BRAND_GALLERY_PAGES.map(h => h.file)).size).toBe(19);

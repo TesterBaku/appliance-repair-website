@@ -1,16 +1,20 @@
 {
   "_meta": {
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "sources": {
       "google": {
         "name": "Google Business Profile",
         "listingId": "0x8b077922f41c72e9:0x553def80f47c770e",
         "businessName": "Universal Appliances Repair Group INC",
-        "totalReviewsOnListing": 171,
-        "publishedCount": 171,
-        "capturedCount": 171,
+        "totalReviewsOnListing": 173,
+        "publishedCount": 173,
+        "capturedCount": 173,
         "ratingAverage": 5,
         "captureHistory": [
+          {
+            "date": "2026-12-23",
+            "note": "TRACK A CAPTURE + TRACK B PUBLISH (branch content/three-jobs-two-reviews): two new Google reviews read on 2026-12-23 from the public Google Maps listing sorted Newest, header 5.0 / 173. Records added: Angela G (5-star, '5 hours ago', no photo; google-angela-g-2026-12) and Randall Gamache (5-star, '7 hours ago', one photo; google-randall-gamache-2026-12). They account for the 171 to 173 move. Evidence: .audits/work/review-batch-2026-12-23/listing-newest-173-angela-g.jpg (SHA-256 50f212e131d03a1d0f108e74df42e38ce48ce2f2bf88e03551c8a6d36bca1097); .audits/work/review-batch-2026-12-23/listing-newest-173-randall-gamache.jpg (SHA-256 9e19a407d22c412c30122512a3f1a38d0f2e53629f1180a65ddaff9089ad9a52). capturedCount 171 to 173. Angela placed on pages/kenmore-appliance-repair-orange-county.html (replacing Muhammed Nusratli) and pages/appliance-repair-rancho-santa-margarita-ca.html (replacing Mark Koss); Randall on pages/appliance-repair-lake-forest-ca.html (featured with the Samsung job) and pages/samsung-appliance-repair-orange-county.html (replacing Who-Bangin Sports Talk); both carded on pages/testimonials.html. publishedCount 171 to 173 via build:review-counts --publish."
+          },
           {
             "date": "2026-12-22",
             "note": "TRACK A CAPTURE + TRACK B PUBLISH (branch content/riverside-los-alamitos-jobs, owner decisions 2026-12-22): one new Google review read on 2026-12-22 by the orchestrator from the public Google Maps listing sorted Newest, header 5.0 / 171. Record added: Karen Aarestad (5-star, '7 hours ago', two photos attached; google-karen-aarestad-2026-12). It accounts for the 170 to 171 move. Evidence: .audits/work/review-batch-2026-12-22/listing-newest-171-karen-aarestad.jpg (SHA-256 b09ec0c5285d8fd7e8b29e31e2370bc3986120ccfc5a2ea6280847cafd1cf373). capturedCount 170 to 171. Placed first on pages/appliance-repair-riverside-ca.html (replacing Allie) and pages/wolf-appliance-repair-orange-county.html (replacing Laurie Summers) and carded on pages/testimonials.html. Separately, Justine Shaw's existing review was edited by the reviewer (record google-justine-shaw-2026-02 updated); that edit changes no count. publishedCount 170 to 171 via build:review-counts --publish."
@@ -3251,6 +3255,42 @@
       "profilePhoto": null,
       "reviewPhoto": "images/real/reviews/range-wolf-karen-aarestad.webp",
       "_note": "Source: read on 2026-12-22 by the orchestrator from the public Google Maps listing sorted Newest, header 5.0 / 171. Evidence .audits/work/review-batch-2026-12-22/listing-newest-171-karen-aarestad.jpg (SHA-256 b09ec0c5285d8fd7e8b29e31e2370bc3986120ccfc5a2ea6280847cafd1cf373). Body copied verbatim (18 words). Two photos attached (Wolf range, Viking refrigerator). Only the range photo was downloaded, with owner permission, saved at images/real/reviews/range-wolf-karen-aarestad.webp (768x1024); the refrigerator photo was left out because a paper note on the door may be readable. Structured fields, recorded only and never rendered: Reasonable price, $500+, response 0-1 hr, repair wait 2-3 hr. Location 'Riverside, CA' under Exception 2. Part 1, visual match with images/real/business/completed-repair-range-wolf-bake-broil-igniters-riverside.jpg (same etched stalk pattern on the steel backsplash, same covered center section, six red knobs, same two bottles on a plate and black coffee machine at right, white cabinets with dark pulls) and images/real/business/completed-repair-refrigerator-viking-ice-maker-riverside.jpg (same wreath and red truck cards, magnets and paper note on the Viking doors). Part 2, owner attestation 2026-12-22 (Rufat Malikov) that this review is for the Riverside jobs. The body names no appliance; appliance and brand come from the photos. Placement (owner, 2026-12-22): featured with the Wolf job on pages/appliance-repair-riverside-ca.html (DESIGN.md featured job rule; Allie keeps her card in the review row) and on pages/wolf-appliance-repair-orange-county.html (replacing Laurie Summers), plus a card on pages/testimonials.html. Owner reply posted 2026-12-22 with his approval of the text (\"Thank you so much for the kind words, Karen! We're glad we could take care of your range and refrigerator, and AG will be happy to hear it.\"), not rendered anywhere."
+    },
+    {
+      "id": "google-angela-g-2026-12",
+      "source": "google",
+      "name": "Angela G",
+      "location": "Orange County, CA",
+      "appliance": "dryer",
+      "brand": "Kenmore",
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "5 hours ago",
+      "isNew": true,
+      "body": "AG was great. Very helpful and quick to fix our much needed dryer.",
+      "bodyStatus": "complete",
+      "bodyHasTypos": false,
+      "profilePhoto": null,
+      "reviewPhoto": null,
+      "_note": "Source: read on 2026-12-23 from the public Google Maps listing sorted Newest, header 5.0 / 173. Evidence .audits/work/review-batch-2026-12-23/listing-newest-173-angela-g.jpg (SHA-256 50f212e131d03a1d0f108e74df42e38ce48ce2f2bf88e03551c8a6d36bca1097). NEW badge. Body copied verbatim. Structured fields, recorded only and never rendered: Great price, $450-500, response 0-1 hr, repair wait 1-2 hr. Location 'Orange County, CA': Exception 2 fails (no reviewer photo). Appliance and brand (Kenmore dryer) from the owner attestation 2026-12-23 (Rufat Malikov) that this review is for the Kenmore dryer job (images/real/business/completed-repair-dryer-kenmore-gas-valve-rancho-santa-margarita.jpg). Quality floor: clause (b) passes (no photo, 13 words, at least 8). Exception 1 fails (the text names no city). Placement: pages/kenmore-appliance-repair-orange-county.html (replacing Muhammed Nusratli), pages/appliance-repair-rancho-santa-margarita-ca.html (replacing Mark Koss) and a card on pages/testimonials.html (Dryer category). Both hub slots used. Owner-approved public reply posted 2026-12-23 (\"Thank you, Angela! We know how much a household depends on its dryer, and we're glad AG could get yours working again quickly.\"), not rendered anywhere."
+    },
+    {
+      "id": "google-randall-gamache-2026-12",
+      "source": "google",
+      "name": "Randall Gamache",
+      "location": "Lake Forest, CA",
+      "appliance": "range",
+      "brand": "Samsung",
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "7 hours ago",
+      "isNew": true,
+      "body": "Very, very satisfied!! Arrived when he said he would, had the part needed to fix my oven and was done in 1 hour. Worth very penny!!!",
+      "bodyStatus": "complete",
+      "bodyHasTypos": true,
+      "profilePhoto": null,
+      "reviewPhoto": "images/real/reviews/range-samsung-randall-gamache.webp",
+      "_note": "Source: read on 2026-12-23 from the public Google Maps listing sorted Newest, header 5.0 / 173. Evidence .audits/work/review-batch-2026-12-23/listing-newest-173-randall-gamache.jpg (SHA-256 9e19a407d22c412c30122512a3f1a38d0f2e53629f1180a65ddaff9089ad9a52). NEW badge, one photo, downloaded with owner permission to images/real/reviews/range-samsung-randall-gamache.webp (768x1020). Body verbatim; 'very penny' is the reviewer's typo, shown on the site as 'every penny'. Structured fields, recorded only and never rendered: Great price, response 0-1 hr. Location 'Lake Forest, CA' under Exception 2. Part 1, visual match with images/real/business/completed-repair-range-samsung-bake-igniter-lake-forest.jpg: same speckled granite counter, wood knife block with black-handled knives, painted spoon rest, blue patterned screwdriver on the counter, honey-colored raised-panel cabinets, oven display at 350, display clocks minutes apart (1:33 and 1:36). Part 2, owner attestation 2026-12-23 (Rufat Malikov) that this review is for the Samsung job and that the job was in Lake Forest. Quality floor: clause (a) passes (photo and body of at least 2 words). Exception 1 fails (the text names no city). Placement: featured with the Samsung job on pages/appliance-repair-lake-forest-ca.html (no review-row card removed), review row on pages/samsung-appliance-repair-orange-county.html (replacing Who-Bangin Sports Talk) and a card on pages/testimonials.html (Oven & Stove category). Both hub slots used. Owner reply posted 2026-12-23 (\"Thank you, Randall! We're happy we had the right part with us and could get your oven heating again in one visit. Enjoy your cooking!\"), not rendered anywhere."
     }
   ]
 }
