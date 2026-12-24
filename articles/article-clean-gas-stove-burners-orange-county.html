@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="How to clean clogged gas stove burners safely: the soak method, the right port-clearing tool, what to never use, and when it's not a clog. Orange County guide." />
   <meta name="twitter:image" content="https://fixappliancesfast.com/images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" />
   <meta property="article:published_time" content="2026-08-26T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-24T00:00:00+00:00" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
@@ -62,21 +62,15 @@
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
     .article-body ul { margin: 14px 0 22px 20px; }
-    .article-body ol { margin: 14px 0 22px 20px; }
     .article-body li { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 8px; }
     .article-body strong { color: #111; font-weight: 600; }
-    .cause-card { background: #fff; border-radius: 14px; padding: 24px 26px; margin: 20px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
-    .cause-num { display: inline-block; font-size: 11px; font-weight: 700; color: #cc3d12; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-    .cause-card h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .cause-card p { font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 10px; }
-    .cause-card p:last-child { margin-bottom: 0; }
+    .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .step-card { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); display: flex; gap: 16px; align-items: flex-start; }
     .step-num { flex-shrink: 0; width: 32px; height: 32px; background: #cc3d12; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
     .step-content h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 6px; }
     .step-content p { font-size: 14px; color: #444; line-height: 1.8; margin: 0; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .callout-danger { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14.5px; color: #991b1b; line-height: 1.75; }
     /* Anchor scroll offset (P6-24, #797 critique, 2026-09-03): fixed .nav is 71px tall
        (70px .nav-inner + 1px border), so an in-page #anchor jump (TOC links, FAQ
        links) lands the target flush under the header with no offset.
@@ -88,7 +82,6 @@
     .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
-    .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
     .inline-cta a { display: inline-block; background: #fff; color: #cc3d12; font-size: 14px; font-weight: 700; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
     .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #737373; margin-bottom: 28px; flex-wrap: wrap; }
@@ -182,10 +175,27 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    @media (max-width: 480px) { .step-card { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 20px 18px; } .step-content { display: contents; } .step-content h3 { align-self: center; margin: 0; } .step-content p { grid-column: 1 / -1; } }
+    /* 2026-12-24: one text measure, 15px text, 12px labels */
+    .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
+    .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
+    .step-content p, .faq-item p, .callout, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-item p { color: #444; }
+    .related-card-cat, .meta-tag, .article-toc__label { font-size: 12px; }
+    /* one column: every block ends at the same right edge */
+    .hero-text { max-width: 760px; margin: 0 auto; }
+    @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
+    .inline-cta h2 { font-size: 20px; margin: 0 0 8px; color: #fff; letter-spacing: 0; }
+    /* headline inset, balanced title, wider related row */
+    .article-hero h1 { text-wrap: balance; }
+    @media (min-width: 769px) { .related-grid, h2:has(+ .related-grid) { width: min(760px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
+    @media (max-width: 640px) { .article-hero .hero-text { margin: 0 -8px; } }
+    .step-content ul { grid-column: 1 / -1; margin: 8px 0 0 18px; font-size: 15px; color: #444; line-height: 1.8; }
+    .step-content ul li { margin-bottom: 6px; }
   </style>
   <script type="application/ld+json">
   {
@@ -200,7 +210,7 @@
       "logo": { "@type": "ImageObject", "url": "https://fixappliancesfast.com/logo.png" }
     },
     "datePublished": "2026-08-26T00:00:00+00:00",
-    "dateModified": "2026-12-18T00:00:00+00:00"
+    "dateModified": "2026-12-24T00:00:00+00:00"
   }
   </script>
   <script type="application/ld+json">
@@ -259,17 +269,17 @@
       {
         "@type": "Question",
         "name": "Why won't my gas stove burner light even after I cleaned it?",
-        "acceptedAnswer": { "@type": "Answer", "text": "If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist." }
+        "acceptedAnswer": { "@type": "Answer", "text": "If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist. Turn the knob to Off, leave it off and call us." }
       },
       {
         "@type": "Question",
         "name": "How do I clean the small holes in my gas stove burner?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Soak the burner cap in warm water with mild dish soap, then clear each port with a thin, rigid tool. Manufacturers disagree on which exact tool: some specify a straight pin or thin wire and warn against a wooden toothpick, while others name a toothpick as an option. The safer, more widely supported choice is a straightened paper clip, sewing needle, or thin wire, and never anything that could scratch or enlarge the hole." }
+        "acceptedAnswer": { "@type": "Answer", "text": "With every knob off, the power off and the burner cool, soak the cap and removable burner head in warm soapy water unless your manual says not to (Thermador says not to soak its caps). Wipe the base with a damp cloth only. Let the parts dry, then clear each port with a straightened paper clip, sewing needle or thin wire without widening the hole. The step-by-step cleaning section on this page has the full order." }
       },
       {
         "@type": "Question",
         "name": "Why does my gas burner click but not light?",
-        "acceptedAnswer": { "@type": "Answer", "text": "This is usually a wet or greasy igniter tip, not a gas problem. Moisture or grease on the ceramic electrode gives the spark an easier path than the small gap it's supposed to jump across, so it shorts against the burner instead of igniting the gas. Manufacturer troubleshooting guidance for this exact symptom instructs drying the area, confirming moisture as the recognized cause." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually a wet or greasy igniter tip: moisture or grease gives the spark an easier path than the gap it is supposed to jump. Follow the step-by-step cleaning section on this page once, including the smell-for-gas check before the power goes back on. If it still doesn't light, turn the knob to Off, leave it off and call us. If it clicks with the knob at Off, switch the power off too." }
       },
       {
         "@type": "Question",
@@ -471,7 +481,7 @@
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
-      <div style="max-width:760px;margin:0 auto;">
+      <div class="hero-text">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Maintenance Guide</span>
           <span style="font-size:12px;color:#fff;">August 26, 2026</span>
@@ -490,7 +500,16 @@
       <span style="color:#111;">Clean Gas Stove Burners</span>
     </div>
 
-    <p class="article-intro">Learning how to clean clogged gas stove burners is the first thing to try before you assume your range needs a repair. Grease, boil-over, and food debris build up in the small ports where gas meets the spark, and left alone they turn a strong blue flame into something weak, uneven, or silent. Every major manufacturer describes almost the same safe method for clearing that buildup, and it takes about 30 minutes with things most Orange County kitchens already have under the sink.</p>
+    <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
+      <h2 id="gas-lead">Smell gas near your range? Leave the home right away.</h2>
+      On your way out, don't touch the range, light anything, flip a switch or use a phone. Once you're outside, call your gas company (SoCalGas: <span style="white-space:nowrap">1-800-427-2200</span>) or 911, not us. Call for appliance repair only after they say it's safe.
+    </div>
+
+    <p class="article-intro">Learning how to clean clogged gas stove burners is the first thing to try before you assume your range needs a repair. Grease, boil-over, and food debris build up in the small ports where gas meets the spark, and left alone they turn a strong blue flame into something weak, uneven, or silent. Every major manufacturer describes almost the same safe method for clearing that buildup, using things most Orange County kitchens already have under the sink.</p>
+
+    <div class="callout-blue">
+      <strong>Short answer:</strong> If your range has a pilot light that stays lit, stop and call us. Turn every knob off, switch off the range's breaker or unplug it if you can reach the plug without moving the range, and let it cool. Soak the caps and removable burner heads in warm soapy water for 20 to 30 minutes, unless your manual says not to (Thermador says not to soak its caps). Scrub, rinse and dry them, then clear each port with a straightened paper clip or thin wire. Let everything dry and reassemble with the cap flat. Smell for gas; if you smell it, leave and call from outside. If not, check every knob is at Off, restore the power and try each burner once. If one doesn't light, leave it off and call us. <a href="#step-by-step">Go to the steps</a>.
+    </div>
 
     <nav class="article-toc" aria-label="In this guide">
       <p class="article-toc__label">In this guide</p>
@@ -499,25 +518,21 @@
         <li><a href="#step-by-step">How to clean clogged gas stove burners, step by step</a></li>
         <li><a href="#never-use">What to never use on your burners</a></li>
         <li><a href="#right-tool">The right tool for clogged ports</a></li>
-        <li><a href="#drying-reassembly">Drying and reassembly</a></li>
+        <li><a href="#drying-reassembly">Why drying matters</a></li>
         <li><a href="#not-a-clog">When it's not a clog</a></li>
         <li><a href="#faq">Frequently asked questions</a></li>
       </ol>
     </nav>
 
-    <div class="callout-blue">
-      <strong>Short answer:</strong> To clean clogged gas stove burners, let the cooktop cool, then remove the grates, caps, and burner heads and soak them in warm water with mild dish soap for 20 to 30 minutes. Scrub with a soft brush, rinse, and dry completely before clearing each port with a straightened paper clip or thin wire, never a drill bit. Wipe the igniter with a damp cloth only and never submerge the burner base. <a href="../">Universal Appliances Repair</a> Group Inc. serves Orange County, CA. Call <a href="tel:+19496295365">(949) 629-5365</a> if a burner still won't light after a proper clean.
-    </div>
-
     <div class="article-body">
 
       <h2 id="what-clogs-a-burner">What Actually Clogs a Gas Burner</h2>
 
-      <p>A gas burner is built from three separate pieces, and knowing which one is which matters before you clean any of them.</p>
+      <p>A gas burner has a few separate parts, and knowing which one is which matters before you clean any of them.</p>
 
       <p>The <strong>burner cap</strong> is the removable top ring with the visible flame slits, the part that boil-over and grease actually clog. It's the only piece that gets seriously dirty during normal cooking, and it's fully washable.</p>
 
-      <p>Underneath it sits the <strong>burner head</strong> (sometimes called the base). It houses a venturi tube that mixes gas and air and slides down over a fixed gas orifice, also called the spud: a precision-drilled opening that meters exactly how much gas reaches the flame. The outside of the head can be washed in soapy water; the orifice hole itself should only ever be cleared with a dry tool, never soaked or flushed with liquid.</p>
+      <p>Underneath it sits the <strong>burner head</strong>. It houses a venturi tube that mixes gas and air and slides down over a fixed gas orifice, also called the spud: a precision-drilled opening that meters exactly how much gas reaches the flame. The head can be washed in soapy water. The fixed part under it is the base: damp cloth only, never water. Don't push a wire into the gas opening (orifice): wipe around it with a damp cloth, and if it looks blocked, call us.</p>
 
       <p>Next to the burner head sits the <strong>igniter</strong>, the ceramic-tipped electrical part that generates the spark. It isn't washable at all. Manufacturer cleaning instructions describe wiping it with a damp cloth only, never letting water reach the burner base or the electrical components underneath, since that's exactly the kind of moisture that shorts out a spark.</p>
 
@@ -525,13 +540,14 @@
 
       <h2 id="step-by-step">How to Clean Clogged Gas Stove Burners, Step by Step</h2>
 
-      <p>Work through these steps in order and in full. Skipping the soak or rushing the dry time is the most common reason a first attempt doesn't fully clear a stubborn clog.</p>
+      <p>Work through these steps in order and in full. Rushing the dry time is the most common reason a first attempt doesn't fully clear a stubborn clog.</p>
+      <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911. These steps are for ranges that light with a spark. If yours has a pilot light that stays lit, stop and call us.</p>
 
       <div class="step-card">
         <div class="step-num">1</div>
         <div class="step-content">
-          <h3>Turn off the burner and let the cooktop cool completely</h3>
-          <p>Don't start on a warm range. Controls should be off and the surface fully cool to the touch before you remove anything.</p>
+          <h3>Knobs off, power off, let it cool</h3>
+          <p>Turn every knob to Off. Switch off the range's breaker, or unplug it if you can reach the plug without moving the range, and let the surface cool fully to the touch before you remove anything. Don't start on a warm range. If the clock or a light was on, check that it has gone out. Don't turn any knob while the power is off: gas can flow without a spark to light it. Can't cut the power? Stop and call us.</p>
         </div>
       </div>
 
@@ -539,15 +555,15 @@
         <div class="step-num">2</div>
         <div class="step-content">
           <h3>Remove the grate, then the cap, then lift the burner head off its pin</h3>
-          <p>Work in that order: grate first, then the cap, then lift the burner head straight up off the alignment pin it sits on. Don't force it sideways.</p>
+          <p>Work in that order: grate, cap, then the burner head, straight up off its alignment pin. If the head doesn't lift off, don't force it, and don't soak or rinse it: wipe it with a damp cloth, soak only the cap, and scrub and rinse only the parts you removed. Keep each part with its burner.</p>
         </div>
       </div>
 
       <div class="step-card">
         <div class="step-num">3</div>
         <div class="step-content">
-          <h3>Soak the cap and head in warm, soapy water for 20 to 30 minutes</h3>
-          <p>Warm water with a mild dish detergent is the method every manufacturer agrees on. A baking soda paste is a solid alternative if you'd rather not soak, or for spot-scrubbing stuck-on residue.</p>
+          <h3>Soak the parts you removed in warm, soapy water for 20 to 30 minutes</h3>
+          <p>Soak them unless your manual says not to (Thermador says not to soak its caps). Wipe the base underneath with a damp cloth; never pour water on it. Mild dish detergent is the usual choice; a baking soda paste helps with stuck-on residue.</p>
         </div>
       </div>
 
@@ -570,18 +586,44 @@
       <div class="step-card">
         <div class="step-num">6</div>
         <div class="step-content">
-          <h3>Wipe the igniter and clear the orifice, dry tools only</h3>
-          <p>Wipe the igniter tip and the burner base area with a damp (not wet) cloth. Clear the central gas orifice with a dry paper clip or thin wire. No spray, no soaking, no water anywhere near it.</p>
+          <h3>Clear the burner ports</h3>
+          <p>Clear each blocked port, in the cap or the head depending on the range, with a straightened paper clip or thin wire, straight in and out. Keep the wire away from the spark tip. Don't widen the hole.</p>
         </div>
       </div>
 
       <div class="step-card">
         <div class="step-num">7</div>
         <div class="step-content">
-          <h3>Reassemble in reverse: head first, then cap, seated flat</h3>
-          <p>Seat the burner head fully onto its alignment pin, then set the cap squarely and level on top of it. It should sit flat with no rocking. Put every piece back on the burner it came from; caps and heads are often model-specific and not interchangeable between burners on the same range.</p>
+          <h3>Wipe the igniter and gas opening, then dry for at least 30 minutes</h3>
+          <p>Wipe the burner's spark igniter tip and the base with a damp (not wet) cloth, including around the gas opening (orifice), with no spray and no metal tools on the ceramic. Don't push a wire into the opening; if it looks blocked, call us. Let everything air-dry for at least 30 minutes, longer after a spill, before it goes back together.</p>
         </div>
       </div>
+
+      <div class="step-card">
+        <div class="step-num">8</div>
+        <div class="step-content">
+          <h3>Reassemble in reverse: head first, then cap, seated flat</h3>
+          <p>Seat the burner head fully onto its alignment pin, then set the cap squarely and level on top of it. It should sit flat with no rocking. Then set the dry grate back.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">9</div>
+        <div class="step-content">
+          <h3>Smell for gas, then restore the power</h3>
+          <p><strong>Smell for gas first. If you smell it, touch nothing, leave, and call your gas company or 911 from outside.</strong> If not, check that every knob is at Off and restore the power. If it clicks with every knob at Off, switch the power off again and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>. If the breaker trips, leave it off and call us.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">10</div>
+        <div class="step-content">
+          <h3>Try the burner once</h3>
+          <p>Push and turn its knob to light.</p>
+          <ul><li><strong>It lights with an even blue flame:</strong> you're done.</li><li><strong>It doesn't light within a few seconds, burns unevenly or yellow, or keeps clicking:</strong> turn the knob to Off, leave it off and call us.</li><li><strong>It still clicks with the knob at Off:</strong> switch the power off and call us.</li></ul>
+        </div>
+      </div>
+
 
       <h2 id="never-use">What to Never Use on Your Burners</h2>
 
@@ -591,42 +633,37 @@
         <li><strong>Ammonia</strong> on the burner heads: at least one major manufacturer documents this causing discoloration.</li>
         <li><strong>Oven cleaner or any caustic cleaner</strong> on burner caps or heads: multiple manufacturers warn these can etch or damage the finish.</li>
         <li><strong>Steel wool or metal scouring pads</strong> on the cap or head: manufacturers consistently call for a non-metallic pad instead.</li>
-        <li><strong>Submerging or soaking the burner base or the igniter</strong>: confirmed as a "don't" across every brand checked for this guide. Water belongs on the cap and the outside of the head, nowhere else.</li>
+        <li><strong>Submerging or soaking the burner base or the igniter</strong>: confirmed as a "don't" across every brand checked for this guide. Water belongs on the cap and the removable head (unless your manual says not to; Thermador says not to soak its caps), never on the base underneath.</li>
       </ul>
 
       <div class="callout">
-        <strong>Bleach: check your own manual first.</strong> Manufacturers genuinely disagree here. Some prohibit bleach outright on burner components; others allow a diluted solution as a soak for caps specifically. Rather than guess, default to warm soapy water or a baking soda paste, both of which every brand agrees is safe, and check your owner's manual before reaching for bleach. Never mix bleach with ammonia or any other cleaning chemical; the combination produces toxic fumes regardless of what appliance you're cleaning.
+        <strong>Bleach: check your own manual first.</strong> Manufacturers disagree here. Some prohibit bleach outright on burner components; others allow a diluted solution as a soak for caps specifically. Rather than guess, default to warm soapy water or a baking soda paste, both of which every brand agrees is safe, and check your owner's manual before reaching for bleach. Never mix bleach with ammonia or any other cleaning chemical; the combination produces toxic fumes regardless of what appliance you're cleaning.
       </div>
 
-      <p>The same "check your manual first" rule applies to putting <strong>grates in the dishwasher</strong>. It's genuinely model-dependent: some manufacturers prohibit it outright for their grates, others allow it only if the grate is enamel-coated with any rubber feet removed first, and others say it varies by model. Cast iron grates carry the highest risk of rust or lost seasoning in a dishwasher, so hand-washing is the safer default unless your manual explicitly says otherwise.</p>
+      <p>The same "check your manual first" rule applies to putting <strong>grates in the dishwasher</strong>. It's model-dependent: some manufacturers prohibit it outright for their grates, others allow it only if the grate is enamel-coated with any rubber feet removed first, and others say it varies by model. Cast iron grates carry the highest risk of rust or lost seasoning in a dishwasher, so hand-washing is the safer default unless your manual explicitly says otherwise.</p>
 
       <h2 id="right-tool">The Right Tool for Clogged Ports</h2>
 
-      <p>This is one spot where manufacturers genuinely don't agree, so it's worth being upfront about it rather than picking a side and pretending it's settled. Recommendations range from a straight pin to a paper clip, a sewing needle, or a twist tie; at least one major manufacturer explicitly warns against a wooden toothpick, while another lists a toothpick as an acceptable option.</p>
+      <p>This is one spot where manufacturers don't agree, so it's worth being upfront about it rather than picking a side and pretending it's settled. Recommendations range from a straight pin to a paper clip, a sewing needle, or a twist tie; at least one major manufacturer explicitly warns against a wooden toothpick, while another lists a toothpick as an acceptable option.</p>
 
-      <p>Given that split, the safer default is a <strong>straightened paper clip, sewing needle, or thin wire</strong>. A wooden toothpick can snap off inside the port and lodge there, which turns a simple clog into a worse one. If your owner's manual for your specific model calls for a toothpick, that's fine to follow; when in doubt, reach for metal.</p>
+      <p>Given that split, the safer default is a <strong>straightened paper clip, sewing needle, or thin wire</strong>. A wooden toothpick can snap off inside the port and lodge there, which turns a simple clog into a worse one. Some makers allow a wooden toothpick, others warn it can break off; follow your manual.</p>
 
       <p>One rule has no disagreement at all: <strong>never use a drill bit, a nail, or any tool that could enlarge or gouge the port opening.</strong> The holes are precision-drilled at the factory, and widening even one permanently changes how that burner mixes gas and air, which changes the flame pattern for good. Work each port gently, straight in and straight out.</p>
 
-      <h2 id="drying-reassembly">Drying and Reassembly</h2>
+      <h2 id="drying-reassembly">Why Drying Matters</h2>
 
-      <p>Every manufacturer source agrees the parts need to be fully dry before they go back on the range, but none of them commit to a specific number of minutes. That's honest: drying time depends on your kitchen's humidity and how much water the parts absorbed. If you're in a hurry, blowing cool air from a hair dryer over the parts speeds things up without introducing more moisture.</p>
+      <p>Every manufacturer source agrees the parts need to be fully dry before they go back on the range, but none of them commit to a specific number of minutes, so we allow at least 30: it depends on your kitchen's humidity and how much water the parts absorbed. Cool air from a hair dryer speeds it up without adding moisture.</p>
 
       <p>Why does this matter so much? A wet or greasy igniter tip gives the spark an easier path than the gap it's supposed to jump across, so the electricity shorts against the burner instead of arcing over to ignite the gas. The igniter still clicks (it's still sparking), but the gas never lights. That's the mechanism behind almost every "burner clicks but nothing happens right after cleaning" complaint we see.</p>
 
-      <p>When you reassemble, take a second look at how the cap sits. It needs to be square and level on the burner head, with the alignment pin properly seated in its hole. A cap that's off-center or resting on an angle is one of the most common causes of a weak, off-color, or one-sided flame, even on a burner that's perfectly clean.</p>
-
       <h2 id="not-a-clog">When It's Not a Clog: Call a Professional</h2>
 
-      <div class="callout-danger">
-  <p><strong>Gas smell is a separate emergency, not a cleaning problem.</strong> If you ever smell natural gas near your range, leave the area immediately. Don't operate any switch, appliance, or phone, not even a light switch, until you're safely outside. SoCalGas, the utility serving Orange County, advises calling from a safe location at 1-800-427-2200, or 911 if there's immediate danger to life or property.</p>
-      </div>
 
       <p>A <strong>yellow or orange flame</strong> instead of blue is most often a dirty or misaligned cap, and cleaning plus reseating it correctly resolves the majority of cases. If the flame is still yellow or orange after a proper clean and correct reassembly, that points to incomplete combustion: the gas isn't mixing with enough air before it burns, which raises soot and carbon monoxide output. Don't keep cooking on it; have it serviced.</p>
 
-      <p>A flame that <strong>lifts or flutters above the burner</strong>, or burns unusually loud, is worth the same attention as a color problem; manufacturers group noisy and off-color flames together as related symptoms to investigate.</p>
+      <p>A flame that <strong>lifts or flutters above the burner</strong>, or burns unusually loud, is worth the same attention as a color problem; manufacturers group noisy and off-color flames together as related symptoms to investigate. Turn the burner off and call us.</p>
 
-      <p>If you've cleaned every part described above, dried everything fully, and reseated the cap correctly, and the burner <strong>still won't light</strong>, or the igniter is visibly cracked, or it keeps clicking with no spark at all, the issue has moved from cleaning into electrical territory: a failed spark electrode or spark module. We cover that exact failure mode, including how to tell it apart from a moisture or alignment issue, in our guide to a <a href="article-stove-burner-not-lighting-orange-county.html">stove burner not lighting after cleaning</a>.</p>
+      <p>If you've cleaned every part described above, dried everything fully, and reseated the cap correctly, and the burner <strong>still won't light</strong>, or the igniter is visibly cracked, or it keeps clicking with no spark at all, turn the knob to Off and leave it there. The issue has moved from cleaning into electrical territory: a failed spark electrode or spark module. We cover that exact failure mode, including how to tell it apart from a moisture or alignment issue, in our guide to a <a href="article-stove-burner-not-lighting-orange-county.html">stove burner not lighting after cleaning</a>.</p>
 
       <p>None of the following are DIY jobs: adjusting a gas pressure regulator, converting a burner between natural gas and propane, or replacing an igniter, spark module, or gas valve. These stay with a licensed technician. Our <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair service</a> covers gas and electric ranges for Irvine and the rest of Orange County, and a technician can usually confirm in one visit whether you're looking at a part failure or something the cleaning steps above just missed.</p>
 
@@ -634,17 +671,17 @@
 
       <div class="faq-item">
         <h3>Why won't my gas stove burner light even after I cleaned it?</h3>
-        <p>If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist.</p>
+        <p>If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist. Turn the knob to Off, leave it off and call us.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do I clean the small holes in my gas stove burner?</h3>
-        <p>Soak the burner cap in warm water with mild dish soap, then clear each port with a thin, rigid tool. Manufacturers disagree on which exact tool: some specify a straight pin or thin wire and warn against a wooden toothpick, while others name a toothpick as an option. The safer, more widely supported choice is a straightened paper clip, sewing needle, or thin wire, and never anything that could scratch or enlarge the hole.</p>
+        <p>With every knob off, the power off and the burner cool, soak the cap and removable burner head in warm soapy water unless your manual says not to (Thermador says not to soak its caps). Wipe the base with a damp cloth only. Let the parts dry, then clear each port with a straightened paper clip, sewing needle or thin wire without widening the hole. The <a href="#step-by-step">step-by-step cleaning section</a> on this page has the full order.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does my gas burner click but not light?</h3>
-        <p>This is usually a wet or greasy igniter tip, not a gas problem. Moisture or grease on the ceramic electrode gives the spark an easier path than the small gap it's supposed to jump across, so it shorts against the burner instead of igniting the gas. Manufacturer troubleshooting guidance for this exact symptom instructs drying the area, confirming moisture as the recognized cause.</p>
+        <p>Usually a wet or greasy igniter tip: moisture or grease gives the spark an easier path than the gap it is supposed to jump. Follow the <a href="#step-by-step">step-by-step cleaning section</a> on this page once, including the smell-for-gas check before the power goes back on. If it still doesn't light, turn the knob to Off, leave it off and call us. If it clicks with the knob at Off, switch the power off too.</p>
       </div>
 
       <div class="faq-item">
@@ -660,13 +697,13 @@
     </div>
 
     <div class="inline-cta">
-      <h3>Orange County Gas Stove Repair: Same-Day Available</h3>
-      <p>If a proper cleaning doesn't bring the flame back, our technicians diagnose and repair gas stoves, ranges, and cooktops across Orange County.</p>
-      <a href="../pages/contact.html">Request a Repair Visit</a>
+      <h2>Orange County Gas Stove Repair: Same-Day Available</h2>
+      <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> if a proper cleaning doesn't bring the flame back; we repair gas stoves, ranges and cooktops across Orange County.</p>
+      <a href="../pages/contact.html">Request a Repair</a>
     </div>
 
     <div style="margin-top:60px;">
-      <h2 style="font-size:11px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px;margin-top:0;">Related Articles</h2>
+      <h2 style="font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px;margin-top:0;">Related Articles</h2>
       <div class="related-grid">
         <a href="article-stove-burner-not-lighting-orange-county.html" class="related-card">
           <picture>
