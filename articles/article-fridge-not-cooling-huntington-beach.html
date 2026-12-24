@@ -107,12 +107,12 @@
       {
         "@type": "Question",
         "name": "What should I check first when my fridge stops cooling?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Start with the basics: make sure the fridge isn't in demo mode, check that the temperature controls haven't been accidentally adjusted, and verify the condenser coils aren't caked with dust. These three checks resolve a surprising number of calls without any parts needed." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Start with the basics: make sure the fridge isn't in demo mode, check that the temperature controls haven't been accidentally adjusted, and verify the condenser coils aren't caked with dust (unplug the fridge before cleaning them). These three checks resolve a surprising number of calls without any parts needed." }
       },
       {
         "@type": "Question",
         "name": "My freezer is cold but the fridge section is warm, why?",
-        "acceptedAnswer": { "@type": "Answer", "text": "This almost always means the evaporator fan motor has failed or the defrost system has iced over the evaporator coils. The refrigeration system is producing cold air in the freezer, but it's not being circulated into the fridge compartment. Listen for the evaporator fan, if you don't hear it running when the freezer door is open, that's your problem." }
+        "acceptedAnswer": { "@type": "Answer", "text": "This almost always means the evaporator fan motor has failed or the defrost system has iced over the evaporator coils. The refrigeration system is producing cold air in the freezer, but it's not being circulated into the fridge compartment. Listen for the evaporator fan, if you don't hear it running with the power on and the door switch held in (touch only the switch), that's your problem." }
       },
       {
         "@type": "Question",
@@ -298,6 +298,9 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+      .safety-box { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 16px 20px; margin: 22px 0; color: #222; font-size: 14px; line-height: 1.7; }
+    .safety-box ul { margin: 8px 0 0 18px; padding: 0; }
+    .safety-box li { margin-bottom: 8px; font-size: 14px; color: #222; }
   </style>
   <script type="application/ld+json">
   {
@@ -509,6 +512,15 @@
     <div class="article-body">
       <p>A fridge that runs but won't cool has a handful of known causes, and the good news is most of them are diagnosable in under 10 minutes. Work through these six in order, the first two are things anyone can check without tools.</p>
 
+      <div class="safety-box">
+        <strong>Before any step below:</strong>
+        <ul>
+          <li><strong>Smoke or flames:</strong> leave and call 911. Burning smell or sparks: switch off its breaker, leave it off and call us. Breaker tripped by itself: leave it off and call us.</li>
+          <li><strong>Water on the floor or near the plug:</strong> don't touch the refrigerator, plug or outlet, and stay out of the water. Switch off its breaker only from a dry spot and call us.</li>
+          <li><strong>Dry floor:</strong> unplug the refrigerator before any hands-on step (built-in: switch off its breaker). Only steps that need power, such as pressing panel buttons, checking temperatures or listening for a fan, are done with power on. Built-in: don't pull it out; call us.</li>
+        </ul>
+      </div>
+
       <h2>6 Reasons Your Fridge Stopped Cooling</h2>
 
       <div class="cause-card">
@@ -524,7 +536,7 @@
         <div class="cause-num">2</div>
         <div class="cause-content">
           <h3>Dirty Condenser Coils</h3>
-          <p>Condenser coils release heat from the refrigeration system. When they're coated in dust, the system can't shed heat, so it runs constantly but can't get cold. Unplug the fridge first (if it's built in, switch off its breaker and don't pull it out yourself). Pull the fridge out, locate the coils (back of the unit or behind the kick plate at the bottom), and vacuum them clean. In Huntington Beach homes with dogs or cats, coils can get badly clogged in just a few months. This alone fixes more "not cooling" calls than you'd expect.</p>
+          <p>Condenser coils release heat from the refrigeration system. When they're coated in dust, the system can't shed heat, so it runs constantly but can't get cold. Unplug the fridge first (if it's built in, switch off its breaker and don't pull it out yourself). Pull a freestanding fridge out, locate the coils (back of the unit or behind the kick plate at the bottom), and vacuum them clean. In Huntington Beach homes with dogs or cats, coils can get badly clogged in just a few months. This alone fixes more "not cooling" calls than you'd expect.</p>
           <span class="cause-label label-diy">DIY Fix</span>
         </div>
       </div>
@@ -533,7 +545,7 @@
         <div class="cause-num">3</div>
         <div class="cause-content">
           <h3>Evaporator Fan Motor Failed</h3>
-          <p>If your freezer is still cold but the fridge section is warm, this is the most likely cause. The evaporator fan pulls air across the cold evaporator coils and pushes it through a duct into the fridge compartment. When the motor dies, the freezer stays cold while the fridge warms up. Open the freezer and listen, you should hear the fan running. Silence confirms the diagnosis. This is a pro repair but a straightforward one, usually done in a single visit. Our <a href="article-fridge-not-cooling-la-habra.html">guide to a fridge that's warm while the freezer works</a> walks through all six causes.</p>
+          <p>If your freezer is still cold but the fridge section is warm, this is the most likely cause. The evaporator fan pulls air across the cold evaporator coils and pushes it through a duct into the fridge compartment. When the motor dies, the freezer stays cold while the fridge warms up. With the power on, hold the freezer door switch in, touching only the switch, and listen: you should hear the fan running. Silence confirms the diagnosis. This is a pro repair but a straightforward one, usually done in a single visit. Our <a href="article-fridge-not-cooling-la-habra.html">guide to a fridge that's warm while the freezer works</a> walks through all six causes.</p>
           <span class="cause-label label-pro">Pro Repair</span>
         </div>
       </div>
@@ -574,7 +586,7 @@
       <p>The diagnostic tells them apart: if frost is visibly built up on the freezer back wall, it's a defrost system issue. If the back wall looks normal but the fan is silent, it's the fan motor.</p>
 
       <div class="callout-blue">
-        <strong>Temporary workaround for defrost failure:</strong> If you suspect frost buildup and can't get a technician out until tomorrow, move the food to a cooler with ice, unplug the fridge and leave both doors open for 24–48 hours, with towels down for the water. Don't use a hair dryer or a sharp tool on the ice. The frost will melt, and the fridge will temporarily cool again once it's plugged back in. This buys time but doesn't fix the underlying defrost component, the frost will return within a few days.
+        <strong>Temporary workaround for defrost failure:</strong> If you suspect frost buildup and can't get a technician out until tomorrow, move the food to a cooler with ice. Unplug the fridge (built-in: switch off its breaker) and leave both doors open for 24–48 hours, with towels down for the water. Don't use a hair dryer or a sharp tool on the ice. Meltwater caught in towels is expected. If it reaches the plug or outlet, stop: don't touch them, and call us. Before restoring power, check that the floor, plug and outlet are dry; if not, leave it off and call us. The frost will melt, and the fridge will temporarily cool again once it's plugged back in. This buys time but doesn't fix the underlying defrost component, the frost will return within a few days.
       </div>
 
       <h2>What to Expect From a Repair Visit in Huntington Beach</h2>
@@ -587,11 +599,11 @@
       </div>
       <div class="faq-item">
         <h3 class="faq-q">What should I check first when my fridge stops cooling?</h3>
-        <div class="faq-a">Start with the basics: make sure the fridge isn't in demo mode, check that the temperature controls haven't been accidentally adjusted, and verify the condenser coils aren't caked with dust. These three checks resolve a surprising number of calls without any parts needed.</div>
+        <div class="faq-a">Start with the basics: make sure the fridge isn't in demo mode, check that the temperature controls haven't been accidentally adjusted, and verify the condenser coils aren't caked with dust (unplug the fridge before cleaning them). These three checks resolve a surprising number of calls without any parts needed.</div>
       </div>
       <div class="faq-item">
         <h3 class="faq-q">My freezer is cold but the fridge section is warm, why?</h3>
-        <div class="faq-a">This almost always means the evaporator fan motor has failed or the defrost system has iced over the evaporator coils. The refrigeration system is producing cold air in the freezer, but it's not being circulated into the fridge compartment. Listen for the evaporator fan, if you don't hear it running when the freezer door is open, that's your problem.</div>
+        <div class="faq-a">This almost always means the evaporator fan motor has failed or the defrost system has iced over the evaporator coils. The refrigeration system is producing cold air in the freezer, but it's not being circulated into the fridge compartment. Listen for the evaporator fan, if you don't hear it running with the power on and the door switch held in (touch only the switch), that's your problem.</div>
       </div>
       <div class="faq-item">
         <h3 class="faq-q">How urgent is a fridge that's not cooling?</h3>
