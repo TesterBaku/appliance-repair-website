@@ -211,7 +211,7 @@
   function closeFromOutside(hamburger, close) {
     function isOpen() { return hamburger.getAttribute('aria-expanded') === 'true'; }
     document.addEventListener('click', function (e) {
-      if (!isOpen() || e.target.closest('.nav')) return;
+      if (!isOpen() || e.target.closest('.nav, .nav-drawer')) return; // on articles the drawer is not inside .nav
       close();
       if (e.target.closest('.sticky-mobile-bar')) return;
       e.preventDefault();

@@ -8547,3 +8547,16 @@ test.describe('Accessibility (axe-core, sampled pages)', () => {
     });
   }
 });
+
+// Regression: the outside-tap handler above treated the article menu as "outside" (its drawer is a sibling
+// of .nav, not a child), so every link in the phone menu closed it without going anywhere.
+for (const url of ['/', '/pages/about.html', '/pages/blog/washer.html', '/articles/article-mini-fridge.html']) {
+  test(`phone menu links navigate when clicked: ${url}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(url);
+    await page.locator('.nav-hamburger').click();
+    await expect(page.locator('.nav-hamburger')).toHaveAttribute('aria-expanded', 'true');
+    await page.locator('.nav-drawer a[href$="testimonials.html"]').first().click();
+    await expect(page).toHaveURL(/\/pages\/testimonials\.html$/);
+  });
+}
