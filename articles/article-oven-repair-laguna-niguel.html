@@ -72,8 +72,6 @@
     .article-body strong { color: #111; font-weight: 600; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
-    .callout-gas strong { color: inherit; font-weight: 800; }
-    .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
     .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
@@ -195,19 +193,19 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
-    .related-card-cat { font-size: 11px; }
     /* 2026-12-24: one text measure, 15px text, 12px labels */
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
-    .article-body ol { margin: 14px 0 22px 20px; }
-    .article-body ol li { margin-bottom: 8px; }
-    .article-body .inline-cta h2 { font-size: 20px; margin: 0 0 8px; color: #fff; letter-spacing: 0; }
-    .tip-content p, .cause-card p, .step-content p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
-    .tip-content p, .faq-item p, .faq-a { color: #444; }
-    .tip-badge, .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
+    .faq-a, .callout, .inline-cta p { font-size: 15px; }
+    .faq-a { color: #444; }
+    .related-card-cat, .meta-tag, .article-toc__label { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
     @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
+    /* headline inset, balanced title, wider related row */
+    .article-hero h1 { text-wrap: balance; }
+    @media (min-width: 769px) { .related-grid, h2:has(+ .related-grid) { width: min(760px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
+    @media (max-width: 640px) { .article-hero .hero-text { margin: 0 -8px; } }
   </style>
   <script type="application/ld+json">
   {
@@ -303,7 +301,7 @@
         "name": "Can I still use my oven if it's not reaching the right temperature?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you smell gas, leave the home and call your gas company or 911 from outside. If there's no smell, it depends on what's wrong. No, if a gas burner or oven is slow to light or won't light: turn it off at the knob, leave it off and call us. No, if the oven trips the breaker or shows a damaged element. Yes, if it heats and only runs a little off. Check it with an oven thermometer, because guessing at temperatures risks undercooked meat and poultry."
+          "text": "Only if it heats normally and just runs a little off; check it with an oven thermometer, because guessing at temperatures risks undercooked meat and poultry. If a gas oven or burner is slow to light or won't light, turn it off at the knob, leave it off and call us. If the oven trips the breaker while heating or shows a damaged element, leave it off and call us. If you notice a burning smell or sparks, switch off its breaker if that's safe, leave the oven off and call us; for smoke or flames, get out and call 911. If you smell gas, leave the home and call your gas company or 911 from outside."
         }
       },
       {
@@ -524,7 +522,7 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your oven or range? Leave the home right away.</h2>
-      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the oven or range, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
+      On your way out, don't touch the oven or range, light anything, flip a switch or use a phone. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">Your oven stopped heating right before dinner. Or it's been running 30 degrees cool for months and you've been guessing at cook times. Either way, oven problems don't fix themselves, and getting the right diagnosis quickly is the difference between a simple part swap and a compounding failure that gets more expensive the longer it sits.</p>
@@ -545,7 +543,7 @@
 
       <h2 id="problems">The Most Common Oven Problems We See in Laguna Niguel</h2>
       <p>Most oven failures trace back to one of a handful of components. The unit itself is usually fine; it's a single part that's let go.</p>
-      <p><strong>Oven not heating at all</strong> is usually the bake element on electric ovens or the igniter on gas ovens. On a gas range, the igniter weakens over time and eventually can't draw enough current to open the gas valve. The oven clicks and tries, but no flame appears. If preheating has slowed or the igniter glows with no flame, stop using the oven and call us. On electric models, the bake element at the bottom of the cavity burns out and stops heating.</p>
+      <p><strong>Oven not heating at all</strong> is usually the bake element on electric ovens or the igniter on gas ovens. On a gas range, the igniter weakens over time and eventually can't draw enough current to open the gas valve. The oven clicks and tries, but no flame appears. If preheating has slowed or the igniter glows with no flame, turn the oven off, leave it off and call us. On electric models, the bake element at the bottom of the cavity burns out and stops heating.</p>
       <p><strong>Oven not reaching temperature</strong> often points to a failing thermostat. The thermostat reads the oven's internal temperature and cycles the element or burner on and off to maintain the set point. When it drifts, the oven never quite gets where you need it: food takes longer and baking results are inconsistent.</p>
       <p><strong>Oven heating unevenly</strong> can mean the broil element has partially failed, leaving the top of the oven cold while the bottom bakes fine. On convection models, a stuck or broken convection fan creates significant hot and cold spots. Positioning food on different racks as a workaround is a sign something's wrong.</p>
       <p>Other common issues include a faulty control board (often shows as error codes or unresponsive controls), worn door hinges that prevent a proper seal, and damaged door gaskets that let heat escape during every cycle.</p>
@@ -561,20 +559,19 @@
       <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911.</p>
 
       <ul>
-        <li><strong>Gas ovens:</strong> if the oven won't light, preheats slowly, or the igniter glows with no flame, turn the oven off, leave it off and call us. Tell the technician what you saw. Don't keep testing it. If you find its breaker tripped, reset it once with the oven off; if it holds, leave the oven off and tell us it had tripped, and if it trips again, leave it off and call us.</li>
-        <li><strong>Electric ovens: inspect the bake element first.</strong> With the oven off and cool, open it and look at the element at the bottom. Visible breaks, burn marks, or blistering confirm a failed element. If you see damage, leave the oven off, don't reset the breaker, and call us.</li>
-        <li><strong>Electric ovens: burning, smoke or sparks.</strong> A burning smell, smoke or sparks from an electric oven means switch off its breaker if that's safe, leave the oven off and call us. If there's a fire, leave the home and call 911.</li>
-        <li><strong>Check the circuit breaker.</strong> Electric ovens draw a lot of current and run on a 240V double-pole breaker. A lost breaker leg leaves the oven partially powered: the display works, but there is no heat. With no element damage, turn the oven off and reset the breaker fully once. Using the oven again is the normal check. If it trips again, leave it off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
+        <li><strong>Gas ovens:</strong> if the oven won't light, preheats slowly, or the igniter glows with no flame, turn the oven off, leave it off and call us. Tell the technician what you saw. Don't keep testing it. If its breaker has tripped, leave it off and tell us.</li>
+        <li><strong>Electric ovens, first.</strong> Burning smell or sparks: switch off its breaker if that's safe, leave the oven off and call us. Smoke or flames: get out and call 911.</li>
+        <li><strong>Electric ovens: look at the element.</strong> With the oven off and cool, open it and look at the element at the bottom. Visible breaks, burn marks, or blistering confirm a failed element. If you see damage, leave the oven off, don't reset the breaker, and call us.</li>
+        <li><strong>Electric ovens: breaker.</strong> They run on a 240V double-pole breaker. If there's no heat and you find it tripped, look at the element, then turn the oven off and reset it once. If it stays on, you can try the oven again. If it trips, smells of burning or stays cold, turn the oven off, leave the breaker off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>. If it trips while the oven is heating, leave it off and call us.</li>
         <li><strong>Check the clock and timer settings.</strong> Most ovens have a "delay bake" or "timed cook" mode. If the clock isn't set or the timer is active, many models refuse to heat at all. It's an easy thing to accidentally trigger.</li>
-        <li><strong>Inspect the bake element visually.</strong> On electric ovens, open the oven and look at the element at the bottom while the oven is off and cool. Visible breaks, burn marks, or blistering confirm a failed element. Leave the oven off and tell us what you saw when you call.</li>
-        <li><strong>Use an oven thermometer.</strong> If your oven heats but the temperature seems off, a $10 oven thermometer will confirm how far it's drifting. A 25–35°F offset can sometimes be corrected through recalibration in the oven's settings menu; check your manual before calling.</li>
+        <li><strong>Use an oven thermometer.</strong> If your oven heats normally but the temperature seems a little off, a $10 oven thermometer will confirm how far it's drifting. A 25–35°F offset can sometimes be corrected through recalibration in the oven's settings menu; check your manual before calling.</li>
       </ul>
 
       <h2 id="warning-signs">Warning Signs That Need a Technician</h2>
-      <p>Some symptoms are easy to diagnose yourself. Others mean stop using the oven and call.</p>
+      <p>These are the signs that need a technician.</p>
       <ul>
-        <li><strong>A gas oven or burner that is slow to light or won't light.</strong> Turn the oven or burner knob off, leave it off and call us. In the oven, the usual cause is a weak igniter. On a surface burner, it's usually the spark module or electrode.</li>
-        <li><strong>Visible burns or cracks on the bake or broil element.</strong> The element has failed and needs replacement. Leave the oven off and don't reset the breaker: running it risks tripping the breaker or damaging the control board.</li>
+        <li><strong>A gas oven or burner that is slow to light or won't light.</strong> With no gas smell, turn the oven or burner knob off, leave it off and call us. In the oven, the usual cause is a weak igniter. On a surface burner, it's usually the spark module or electrode.</li>
+        <li><strong>Visible burns or cracks on the bake or broil element.</strong> The element has failed and needs replacement. Leave the oven off, don't reset the breaker, and call us.</li>
         <li><strong>Error codes on the display.</strong> Most modern ovens show an F-code (F1, F3, F9, etc.) when a component fails. These codes point to specific components, so a technician can cross-reference the code to the exact part that needs attention.</li>
         <li><strong>Oven trips the breaker when heating.</strong> A shorted element or a failing control board can cause this. Turn the oven off, leave the breaker off and call us; don't keep resetting it, because something is drawing more current than it should.</li>
         <li><strong>Door doesn't close flush.</strong> A warped or damaged door lets heat escape constantly, making the oven work harder and cook unevenly. Hinge replacements and gasket swaps are quick repairs.</li>
@@ -584,7 +581,7 @@
       <div class="inline-cta">
         <h3>Seeing one of these signs?</h3>
         <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> and a technician will test the part behind it, with a written quote before any repair work.</p>
-        <a href="../pages/contact.html">Request an Oven Repair</a>
+        <a href="../pages/contact.html">Request a Repair</a>
       </div>
 
       <h2 id="visit">What an Oven Repair Visit in Laguna Niguel Looks Like</h2>
@@ -616,7 +613,7 @@
 
       <div class="faq-item">
         <div class="faq-q">Can I still use my oven if it's not reaching the right temperature?</div>
-        <div class="faq-a">If you smell gas, leave the home and call your gas company or 911 from outside. If there's no smell, it depends on what's wrong. No, if a gas burner or oven is slow to light or won't light: turn it off at the knob, leave it off and call us. No, if the oven trips the breaker or shows a damaged element. Yes, if it heats and only runs a little off. Check it with an oven thermometer, because guessing at temperatures risks undercooked meat and poultry.</div>
+        <div class="faq-a">Only if it heats normally and just runs a little off; check it with an oven thermometer, because guessing at temperatures risks undercooked meat and poultry. If a gas oven or burner is slow to light or won't light, turn it off at the knob, leave it off and call us. If the oven trips the breaker while heating or shows a damaged element, leave it off and call us. If you notice a burning smell or sparks, switch off its breaker if that's safe, leave the oven off and call us; for smoke or flames, get out and call 911. If you smell gas, leave the home and call your gas company or 911 from outside.</div>
       </div>
 
       <div class="faq-item">
@@ -629,7 +626,7 @@
     <div class="inline-cta">
       <h3>Oven not working in Laguna Niguel?</h3>
       <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> for same-day service on gas and electric ovens across Laguna Niguel, <a href="../pages/appliance-repair-mission-viejo-ca.html">Mission Viejo</a> and south Orange County (<a href="../pages/oven-stove-repair-orange-county.html">oven &amp; stove repair</a>).</p>
-      <a href="../pages/contact.html">Request an Oven Repair</a>
+      <a href="../pages/contact.html">Request a Repair</a>
     </div>
 
     <div style="margin-top:60px;">

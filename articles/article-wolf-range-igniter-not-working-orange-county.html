@@ -82,7 +82,6 @@
     .cost-table th { background: #f1f5f9; padding: 12px 14px; text-align: left; font-weight: 700; color: #111; border-bottom: 2px solid #e2e8f0; }
     .cost-table td { padding: 12px 14px; color: #444; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
-    .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
     .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
@@ -199,10 +198,10 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (max-width: 360px) { .price-pill { font-size: 12px; padding: 3px 6px; } .cost-table th, .cost-table td { padding-left: 6px; padding-right: 6px; } }
     /* price-rows: phone layout (2026-12). One block, last among the table rules so it wins. Phones only; desktop untouched.
        Each body row is one compact grid: name left, headline price right, every other cell full width below
@@ -247,20 +246,22 @@
       .price-rows.pr-inline td.pr-price:nth-child(n) { flex: 0 0 auto; }
     }
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
-    .callout-gas strong { color: inherit; font-weight: 800; }
-    .related-card-cat { font-size: 11px; }
     /* 2026-12-24: one text measure, 15px text, 12px labels */
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-body ol { margin: 14px 0 22px 20px; }
     .article-body ol li { margin-bottom: 8px; }
-    .article-body .inline-cta h2 { font-size: 20px; margin: 0 0 8px; color: #fff; letter-spacing: 0; }
-    .tip-content p, .cause-card p, .step-content p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
-    .tip-content p, .faq-item p, .faq-a { color: #444; }
-    .tip-badge, .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
+    .cause-card p, .faq-item p, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-item p { color: #444; }
+    .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
     @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
+    .article-body > h3 { font-size: 17px; font-weight: 700; color: #111; margin: 28px 0 10px; }
+    /* headline inset, balanced title, wider related row */
+    .article-hero h1 { text-wrap: balance; }
+    @media (min-width: 769px) { .related-grid, h2:has(+ .related-grid) { width: min(760px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
+    @media (max-width: 640px) { .article-hero .hero-text { margin: 0 -8px; } }
   </style>
   <script type="application/ld+json">
   {
@@ -334,17 +335,17 @@
       {
         "@type": "Question",
         "name": "Why is my Wolf range clicking but not lighting?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Clicking without ignition almost always means the ceramic igniter tip is dirty or wet. Food debris, grease, and boil-overs coat the igniter and interrupt the spark path to the gas. Follow the burner checklist on this page, which starts with every knob off and the power off. If it still won't light, call us so we can check the tip, burner head, switch, and spark module." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually because the ceramic igniter tip is dirty or wet. Food debris, grease, and boil-overs coat the igniter and interrupt the spark path to the gas. Follow the burner checklist on this page. If it still won't light, turn the knob to Off, leave it off and call us so we can check the tip, burner head, switch, and spark module." }
       },
       {
         "@type": "Question",
         "name": "Why does my Wolf range click constantly even when no knob is turned?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Constant unprompted clicking points to a failed spark module or moisture inside the igniter switch housing. The module controls when the spark fires; a failure causes continuous pulsing. With every knob at Off, turn off power to the range at the breaker, let it dry for at least 30 minutes, then restore it once. If it still clicks, switch it off again and call us." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually a failed spark module or moisture inside the igniter switch housing. Switch the power off, follow the burner checklist on this page once, and call us if it still clicks." }
       },
       {
         "@type": "Question",
         "name": "Why does only one burner on my Wolf range not light?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A single silent burner while others spark normally is the igniter switch for that position. Each burner has its own switch that signals the module to fire. Follow the burner checklist on this page, which starts with every knob off and the power off. If that burner still won't click, turn its knob to Off, leave it off and call us; the switch likely needs replacement." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually the igniter switch for that position, since each burner has its own switch that signals the module to fire. Run the burner checklist on this page once, then leave that knob at Off and call us; the switch likely needs replacement." }
       },
       {
         "@type": "Question",
@@ -354,7 +355,7 @@
       {
         "@type": "Question",
         "name": "Can I replace a Wolf range igniter myself?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Cleaning the igniter tip is safe and worth doing first, following the burner checklist on this page. Replacing the switch or module is not recommended without appliance repair experience: Wolf uses proprietary OEM connectors, and incorrect installation can cause continuous arcing or prevent the safety interlock from working correctly. Our technicians carry the most common Wolf igniter parts and can usually complete the repair in a single visit when the part is on hand." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Cleaning yes, replacing no. Clean the tip by following the burner checklist on this page. Replacing the switch or module is not recommended without appliance repair experience: Wolf uses proprietary OEM connectors, and incorrect installation can cause continuous arcing. Our technicians carry the most common Wolf igniter parts and can usually complete the repair in a single visit when the part is on hand." }
       }
     ]
   }
@@ -567,13 +568,13 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your range? Leave the home right away.</h2>
-      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the range, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
+      On your way out, don't touch the range, light anything, flip a switch or use a phone. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">You turn the knob and hear clicking, but the burner never catches. Or it's quiet when it should spark. A Wolf range that won't light is frustrating, and the cause is almost always one of four things: a dirty igniter, moisture in the assembly, a failed spark module, or a worn igniter switch. Most of these have a clear fix, and some you can check safely first.</p>
 
     <div class="callout-blue">
-      <strong>Short answer:</strong> A Wolf burner that won't light usually comes down to a dirty or wet ceramic igniter, a failed spark module, or a worn igniter switch. Universal Appliances Repair Group Inc. services Wolf ranges across Orange County, CA. Igniter repairs typically cost $200 to $450 for a switch replacement and $350 to $700 for a spark module. Our diagnostic fee is $99 and applies toward the repair. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">book online</a>.
+      <strong>Short answer:</strong> A Wolf burner that won't light usually comes down to a dirty or wet ceramic igniter, a failed spark module, or a worn igniter switch. Universal Appliances Repair Group Inc. services Wolf ranges across Orange County, CA. Igniter repairs typically cost $200 to $450 for a switch replacement and $350 to $700 for a spark module. Our diagnostic fee is $99 and applies toward the repair. Start with the <a href="#burner-checklist">burner checklist</a>. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">book online</a>.
     </div>
 
     <nav class="article-toc" aria-label="In this guide">
@@ -581,7 +582,7 @@
       <ol>
         <li><a href="#how-igniters-work">How Wolf range igniters work</a></li>
         <li><a href="#four-causes">The 4 causes: diagnosis by symptom</a></li>
-        <li><a href="#diy-checks">What you can safely check yourself</a></li>
+        <li><a href="#diy-checks">Burner checklist: what you can check</a></li>
         <li><a href="#repair-costs">Repair costs in Orange County</a></li>
         <li><a href="#faq">Frequently asked questions</a></li>
       </ol>
@@ -591,7 +592,7 @@
 
       <h2 id="how-igniters-work">How Wolf Range Igniters Work</h2>
 
-      <p>Wolf gas ranges use ceramic spark igniters positioned beside each burner head. When you turn the knob to the ignite position, a spark module sends a high-voltage pulse to every igniter simultaneously. The spark jumps from the ceramic tip to the metal burner head, igniting the gas at the burner port.</p>
+      <p>Wolf gas ranges use ceramic spark igniters positioned beside each burner head. When you turn the knob to the ignite position, a spark module sends a high-voltage pulse to the igniters. The spark jumps from the ceramic tip to the metal burner head, igniting the gas at the burner port.</p>
 
       <p>Two symptoms point in opposite directions and tell you where to start:</p>
 
@@ -609,7 +610,7 @@
         <h3>Dirty or Clogged Igniter Tip</h3>
         <p><strong>Symptom:</strong> one or more burners click but don't light, especially after a boil-over or heavy cooking session.</p>
         <p>Food residue, grease, and starchy water coat the ceramic igniter tip and disrupt the spark path. A dirty igniter can produce a visible but weak spark that does not have enough intensity to catch the gas reliably. This is the most common Wolf igniter complaint and the most fixable.</p>
-        <p><strong>Fix:</strong> clean the ceramic tip using the <a href="#diy-checks">burner checklist</a>. Do not use water directly on the igniter.</p>
+        <p><strong>Fix:</strong> clean the ceramic tip using the <a href="#burner-checklist">burner checklist</a>. Do not use water directly on the igniter.</p>
       </div>
 
       <div class="cause-card">
@@ -617,15 +618,15 @@
         <h3>Moisture in the Igniter Assembly</h3>
         <p><strong>Symptom:</strong> clicking that keeps going after the flame lights or with every knob off, or a weak, inconsistent spark that dies immediately.</p>
         <p>Water from a boil-over reaching the igniter housing, or excess moisture from cleaning, creates a conductive path that bleeds the spark away from the tip before it can jump to the burner head. You may also hear the range clicking on its own after cleaning, which means moisture entered the switch housing.</p>
-        <p><strong>Fix:</strong> dry it using the <a href="#diy-checks">burner checklist</a>, longer for stubborn moisture. If moisture entered the spark module housing, the module itself may need replacement by a technician.</p>
+        <p><strong>Lights, but keeps clicking:</strong> Wolf suggests a lower setting or a smaller pan; if it still clicks, turn it off and call us. <strong>Clicking with every knob off:</strong> switch the power off, follow the <a href="#burner-checklist">burner checklist</a> once, and call us if it still clicks. If moisture entered the spark module housing, a technician may need to replace the module.</p>
       </div>
 
       <div class="cause-card">
         <div class="cause-num">Cause 3</div>
         <h3>Failed Spark Module</h3>
         <p><strong>Symptom:</strong> constant clicking even when no knob is turned, or complete silence on all burners at once.</p>
-        <p><strong>Fix:</strong> for clicking with every knob off, switch off the range's breaker, let it dry for at least 30 minutes, then restore the power once. If it still clicks, switch it off again and call us. If every burner is silent, keep the knobs at Off and call us.</p>
-        <p>The spark module is the central control board that generates the high-voltage pulse for all igniters. When it fails in one direction, it clicks continuously regardless of knob position. When it fails in the other direction, nothing clicks at all. Either way, all burners are affected simultaneously, which distinguishes this from a single-burner igniter switch failure.</p>
+<p>The spark module is the central control board that generates the high-voltage pulse for all igniters. When it fails in one direction, it clicks continuously regardless of knob position. When it fails in the other direction, nothing clicks at all. Either way, all burners are affected simultaneously, which distinguishes this from a single-burner igniter switch failure.</p>
+        <p><strong>Fix:</strong> clicking with every knob off: switch the power off, follow the <a href="#burner-checklist">burner checklist</a> once, and call us if it still clicks. All burners silent: with every knob at Off, reset the breaker once; if they stay silent, or it trips again, leave it off and call us.</p>
         <p>Wolf uses OEM spark modules that are brand-specific. Aftermarket replacements cause persistent fitment and timing problems. Expect 2-5 business days for part sourcing from authorized distributors.</p>
         <p><strong>Repair cost:</strong> $350 to $700 parts and labor in Orange County, depending on the Wolf model series.</p>
       </div>
@@ -634,31 +635,32 @@
         <div class="cause-num">Cause 4</div>
         <h3>Failed Igniter Switch</h3>
         <p><strong>Symptom:</strong> exactly one burner produces no click at all while all other burners spark normally.</p>
-        <p><strong>Fix:</strong> turn that knob to Off, leave it off and call us.</p>
-        <p>Each burner position has its own igniter switch that tells the spark module to fire when the knob reaches the ignite position. When a switch fails, its burner goes silent while the rest of the range works normally. Switches wear out from repeated use or from moisture intrusion at the knob shaft. This is a precision repair: the knob and bezel must be removed carefully to access the switch housing without scratching the Wolf panel finish.</p>
+<p>Each burner position has its own igniter switch that tells the spark module to fire when the knob reaches the ignite position. When a switch fails, its burner goes silent while the rest of the range works normally. Switches wear out from repeated use or from moisture intrusion at the knob shaft. This is a precision repair: the knob and bezel must be removed carefully to access the switch housing without scratching the Wolf panel finish.</p>
+        <p><strong>Fix:</strong> run the <a href="#burner-checklist">burner checklist</a> once, then leave that knob at Off and call us.</p>
         <p><strong>Repair cost:</strong> $200 to $450 parts and labor, depending on burner position and model.</p>
       </div>
 
-      <h2 id="diy-checks">What You Can Safely Check Yourself</h2>
+      <h2 id="diy-checks">Burner Checklist: What You Can Safely Check</h2>
 
       <p>Before calling a technician, work through this checklist. It rules out the most common causes.</p>
 
-      <div class="callout">
-        <strong>Stop here if the range clicks constantly on its own.</strong> Continuous clicking with no knob engaged means the spark module or an igniter switch may have failed, or moisture is inside. Switch off the range's breaker, let it dry for at least 30 minutes, then restore the power once. If it still clicks, switch it off again and call us.
-      </div>
-
+      <h3 id="burner-checklist">Burner checklist</h3>
       <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911.</p>
       <ol>
         <li>Turn every knob to Off.</li>
-        <li>Unplug the range, or switch off its breaker if you can't reach the plug. Let the burner cool.</li>
-        <li>Lift off the grate and burner cap. Clean the igniter tip with a dry toothbrush.</li>
-        <li>Clear any blocked ports with a straightened paper clip or thin wire, straight in and out. Never a wooden toothpick or a drill bit.</li>
+        <li>Switch off the range's breaker, or unplug it if you can reach the plug without moving the range. Let the burner cool.</li>
+        <li>Lift off the grate and burner cap. Wipe the cap with a dry cloth. Clean the igniter tip with a dry toothbrush.</li>
+        <li>Clear blocked burner holes gently with a thin wire or, as Wolf suggests, a toothpick, taking care it doesn't break off. Don't widen the holes.</li>
         <li>Let everything air-dry for at least 30 minutes, longer after a spill.</li>
         <li>Set the cap back flat and centered, and put the grate back.</li>
-        <li>Restore the power and try the burner once. If it doesn't light within a few seconds, turn the knob to Off, leave it off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
-        <li>If it clicks with every knob off, switch the power off again and call us.</li>
+        <li>Check that every knob is at Off, then restore the power. If it clicks, or the breaker trips, switch the power off again and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
+        <li>If it's quiet, try the burner once. If it doesn't light within a few seconds or burns unevenly, turn the knob to Off, leave it off and call us.</li>
       </ol>
-      <p>All the igniters sparking when you turn one knob is normal on Wolf. If nothing clicks at all, check the circuit breaker: Wolf igniters draw from a standard 110V circuit. With every knob at Off, reset it once. If it holds, leave the burners off and tell us it had tripped; if it trips again, leave it off and call us. Check your other gas appliances too; if they're out as well, call your gas company.</p>
+      <p><strong>It lights with an even blue flame:</strong> you're done.</p>
+      <p><strong>Lights, but keeps clicking:</strong> Wolf suggests a lower setting or a smaller pan; if it still clicks, turn it off and call us.</p>
+      <p><strong>All burners silent:</strong> with every knob at Off, reset the breaker once; if they stay silent, or it trips again, leave it off and call us.</p>
+      <p><strong>One burner silent:</strong> run the checklist once, then leave that knob at Off and call us.</p>
+      <p><strong>Other gas appliances out too:</strong> call your gas company.</p>
 
       <p>If none of the self-checks restore ignition, the cause is inside the electrical assembly. At that point, the repair requires disassembly of the cooktop panel, access to the module or switch housing, and OEM replacement parts. A Wolf-experienced technician in Newport Beach, Laguna Beach, Irvine, or elsewhere in Orange County can often finish the same day when the part is on hand.</p>
 
@@ -711,12 +713,12 @@
       <div class="inline-cta">
         <h3>Wolf Range Repair Across Orange County</h3>
         <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> for same-day diagnosis from Wolf-experienced technicians with OEM parts.</p>
-        <a href="../pages/contact.html">Request a Repair Visit</a>
+        <a href="../pages/contact.html">Request a Repair</a>
       </div>
 
       <p>Wolf range repairs sit at a higher price point than standard residential ranges for two reasons: OEM parts built to tighter tolerances than commodity alternatives, and a paneled cooktop design that requires careful disassembly to avoid surface damage. Both add real cost, and both are legitimate. A standard gas range igniter switch replacement runs $120 to $250; the Wolf equivalent runs $200 to $450 because the switch is brand-specific and the access labor is greater.</p>
 
-      <p>For context, a new Wolf range starts around $4,500 for an entry-level model and reaches $12,000 for a flagship dual-fuel. An igniter repair at any cost in the table above is well inside the 50% replacement threshold on every Wolf model currently sold. Unless the cooktop has multiple simultaneous failures or structural damage to the burner manifold, repair is the right economic call.</p>
+      <p>For context, a new Wolf range starts around $4,500 for an entry-level model and reaches $12,000 for a flagship dual-fuel. An igniter repair at any cost in the table above is small next to that. Unless the cooktop has multiple simultaneous failures or structural damage to the burner manifold, repair is the right economic call.</p>
 
       <p>Our <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair service in Orange County</a> covers Wolf, Viking, Thermador, and all major residential brands. We carry Wolf igniter components for the most common Pro Range and Dual Fuel series models. For Wolf-specific service across the full lineup (ranges, ovens, cooktops, and rangetops), see our <a href="../pages/wolf-appliance-repair-orange-county.html">Wolf appliance repair in Orange County</a> page.</p>
 
@@ -724,17 +726,17 @@
 
       <div class="faq-item">
         <h3>Why is my Wolf range clicking but not lighting?</h3>
-        <p>Clicking without ignition almost always means the ceramic igniter tip is dirty or wet. Food debris, grease, and boil-overs coat the igniter and interrupt the spark path to the gas. Follow the burner checklist on this page, which starts with every knob off and the power off. If it still won't light, call us so we can check the tip, burner head, switch, and spark module.</p>
+        <p>Usually because the ceramic igniter tip is dirty or wet. Food debris, grease, and boil-overs coat the igniter and interrupt the spark path to the gas. Follow the <a href="#burner-checklist">burner checklist</a> on this page. If it still won't light, turn the knob to Off, leave it off and call us so we can check the tip, burner head, switch, and spark module.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does my Wolf range click constantly even when no knob is turned?</h3>
-        <p>Constant unprompted clicking points to a failed spark module or moisture inside the igniter switch housing. The module controls when the spark fires; a failure causes continuous pulsing. With every knob at Off, turn off power to the range at the breaker, let it dry for at least 30 minutes, then restore it once. If it still clicks, switch it off again and call us.</p>
+        <p>Usually a failed spark module or moisture inside the igniter switch housing. Switch the power off, follow the <a href="#burner-checklist">burner checklist</a> on this page once, and call us if it still clicks.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does only one burner on my Wolf range not light?</h3>
-        <p>A single silent burner while others spark normally is the igniter switch for that position. Each burner has its own switch that signals the module to fire. Follow the burner checklist on this page, which starts with every knob off and the power off. If that burner still won't click, turn its knob to Off, leave it off and call us; the switch likely needs replacement.</p>
+        <p>Usually the igniter switch for that position, since each burner has its own switch that signals the module to fire. Run the <a href="#burner-checklist">burner checklist</a> on this page once, then leave that knob at Off and call us; the switch likely needs replacement.</p>
       </div>
 
       <div class="faq-item">
@@ -744,7 +746,7 @@
 
       <div class="faq-item">
         <h3>Can I replace a Wolf range igniter myself?</h3>
-        <p>Cleaning the igniter tip is safe and worth doing first, following the burner checklist on this page. Replacing the switch or module is not recommended without appliance repair experience: Wolf uses proprietary OEM connectors, and incorrect installation can cause continuous arcing or prevent the safety interlock from working correctly. Our technicians carry the most common Wolf igniter parts and can usually complete the repair in a single visit when the part is on hand.</p>
+        <p>Cleaning yes, replacing no. Clean the tip by following the <a href="#burner-checklist">burner checklist</a> on this page. Replacing the switch or module is not recommended without appliance repair experience: Wolf uses proprietary OEM connectors, and incorrect installation can cause continuous arcing. Our technicians carry the most common Wolf igniter parts and can usually complete the repair in a single visit when the part is on hand.</p>
       </div>
 
     </div>
@@ -752,7 +754,7 @@
     <div class="inline-cta">
       <h3>Serving Newport Beach, Irvine, Laguna Beach, and All of Orange County</h3>
       <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> for Wolf range repair in Newport Beach, Irvine, Laguna Beach and across Orange County (<a href="../pages/oven-stove-repair-orange-county.html">range and oven repair</a>).</p>
-      <a href="../pages/contact.html">Request a Repair Visit</a>
+      <a href="../pages/contact.html">Request a Repair</a>
     </div>
 
     <div style="margin-top:60px;">

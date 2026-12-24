@@ -78,19 +78,12 @@
     .cause-card h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
     .cause-card p { font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 10px; }
     .cause-card p:last-child { margin-bottom: 0; }
-    .step-card { background: #fff; border-radius: 14px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); display: flex; gap: 16px; align-items: flex-start; }
-    .step-num { flex-shrink: 0; width: 32px; height: 32px; background: #cc3d12; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
-    .step-content h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 6px; }
-    .step-content p { font-size: 14px; color: #444; line-height: 1.8; margin: 0; }
-    .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
-    .callout-green { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #166534; line-height: 1.75; }
     .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
     .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
     .faq-item p { font-size: 14px; color: #555; line-height: 1.8; margin: 0; }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
-    .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
     .inline-cta a { display: inline-block; background: #fff; color: #cc3d12; font-size: 14px; font-weight: 700; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
     .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #737373; margin-bottom: 28px; flex-wrap: wrap; }
@@ -198,26 +191,29 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+    :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
-    .callout-gas strong { color: inherit; font-weight: 800; }
-    .related-card-cat { font-size: 11px; }
-    @media (max-width: 480px) { .step-card { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 20px 18px; } .step-content { display: contents; } .step-content h3 { align-self: center; margin: 0; } .step-content p { grid-column: 1 / -1; } }
+    @media (max-width: 480px) { }
     /* 2026-12-24: one text measure, 15px text, 12px labels */
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-body ol { margin: 14px 0 22px 20px; }
     .article-body ol li { margin-bottom: 8px; }
-    .article-body .inline-cta h2 { font-size: 20px; margin: 0 0 8px; color: #fff; letter-spacing: 0; }
-    .tip-content p, .cause-card p, .step-content p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
-    .tip-content p, .faq-item p, .faq-a { color: #444; }
-    .tip-badge, .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
+    .cause-card p, .faq-item p, .callout-blue, .inline-cta p { font-size: 15px; }
+    .faq-item p { color: #444; }
+    .cause-num, .related-card-cat, .meta-tag, .article-toc__label { font-size: 12px; }
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
     @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
+    .inline-cta h2 { font-size: 20px; margin: 0 0 8px; color: #fff; letter-spacing: 0; }
+    .article-body > h3 { font-size: 17px; font-weight: 700; color: #111; margin: 28px 0 10px; }
+    /* headline inset, balanced title, wider related row */
+    .article-hero h1 { text-wrap: balance; }
+    @media (min-width: 769px) { .related-grid, h2:has(+ .related-grid) { width: min(760px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
+    @media (max-width: 640px) { .article-hero .hero-text { margin: 0 -8px; } }
   </style>
   <script type="application/ld+json">
   {
@@ -291,27 +287,27 @@
       {
         "@type": "Question",
         "name": "Why won't my stove burner light after I cleaned it?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The three most common post-cleaning causes are moisture on or around the igniter tip, a burner cap that was reseated off-center or slightly tilted, and cleaning solution pushed into the burner ports. Most post-cleaning igniter failures resolve with drying and cap realignment alone. Follow the burner checklist on this page, which starts with every knob off and the power off." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually because of moisture on or around the igniter tip, a cap that went back off-center or tilted, or cleaning solution in the ports. The burner checklist on this page deals with all three." }
       },
       {
         "@type": "Question",
         "name": "How long does it take for a wet stove igniter to dry?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Give a wet igniter at least 30 minutes of open-air drying. If moisture entered the igniter switch housing from heavy cleaning or a large boil-over, give it longer. Follow the burner checklist on this page, which starts with every knob off and the power off." }
+        "acceptedAnswer": { "@type": "Answer", "text": "At least 30 minutes of open-air drying, and longer if moisture got into the igniter switch housing from heavy cleaning or a large boil-over. The burner checklist on this page shows where the wait fits." }
       },
       {
         "@type": "Question",
         "name": "Can cleaning solution damage a stove igniter?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most household cleaners do not permanently damage the ceramic igniter tip itself, but they can leave a residue that interferes with the spark path once dried. Avoid spraying cleaner directly onto the igniter area. If cleaner reached the tip, follow the burner checklist on this page, which starts with every knob off and the power off. Repeated cleaning with liquid spray near the igniter can shorten the lifespan of the igniter switch over time." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually not permanently, but cleaner can leave a residue that interferes with the spark once dried. Avoid spraying it onto the igniter. If it reached the tip, follow the burner checklist on this page. Repeated spraying near the igniter can shorten the life of the igniter switch." }
       },
       {
         "@type": "Question",
         "name": "My stove burner lights sometimes but not reliably after cleaning. What is wrong?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Intermittent ignition after cleaning usually means partial moisture or partial debris on the igniter tip, or a burner cap that is almost but not perfectly seated. Follow the burner checklist on this page, which starts with every knob off and the power off. If ignition is still inconsistent, turn the knob to Off and leave it off; the igniter switch may be starting to fail and a technician should inspect it." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually partial moisture or debris on the igniter tip, or a cap that is not quite seated. Follow the burner checklist on this page. If ignition is still inconsistent, turn the knob to Off, leave it off and call us; the igniter switch may be starting to fail." }
       },
       {
         "@type": "Question",
         "name": "Should I use compressed air to clean stove burner ports?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Compressed air is not the tool to reach for: none of the major manufacturers we checked recommend it for this. Follow the burner checklist on this page, which starts with every knob off and the power off. It clears each port with a straightened paper clip or thin wire. Skip the wooden toothpick, which can snap off and lodge inside the port, and never use anything that could enlarge or gouge the port, which permanently changes the flame pattern." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. None of the major manufacturers we checked recommend compressed air for this. Use the burner checklist on this page instead; it clears each port with a straightened paper clip or thin wire. Skip the wooden toothpick, which can snap off and lodge inside the port, and never use anything that could enlarge or gouge a port." }
       }
     ]
   }
@@ -499,7 +495,7 @@
   <div class="article-hero">
     <picture>
       <source srcset="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach-800w.webp 800w, ../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.webp 1600w" type="image/webp" sizes="100vw">
-      <img class="article-hero-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Gas cooktop burner repair in Orange County CA" width="1600" height="1200" fetchpriority="high">
+      <img class="article-hero-img" src="../images/real/business/completed-repair-range-wolf-cooktop-newport-beach.jpg" alt="Gas range cooktop with its burner caps and grates" width="1600" height="1200" fetchpriority="high">
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
@@ -524,13 +520,13 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your range? Leave the home right away.</h2>
-      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the range, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
+      On your way out, don't touch the range, light anything, flip a switch or use a phone. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
     </div>
 
-    <p class="article-intro">You cleaned the cooktop, put everything back, turned the knob, and now nothing happens. Or the igniter clicks but the flame will not catch. This is one of the most common appliance service calls we get in Orange County, and often the fix is simple: dry the burner, reseat the cap and clear the ports. Here is exactly what to check and in what order.</p>
+    <p class="article-intro">You cleaned the cooktop, put everything back, turned the knob, and now nothing happens. Or the igniter clicks but the flame will not catch. We get this call often in Orange County, and often the fix is simple: clean and clear the burner, let it dry and set the cap back. Here is exactly what to check and in what order.</p>
 
     <div class="callout-blue">
-      <strong>Short answer:</strong> A stove burner that stops lighting after cleaning is almost always caused by moisture on the igniter, an off-center burner cap, or debris pushed into the burner ports. With every knob off, unplug the range or switch off its breaker, let the stove dry for at least 30 minutes, reseat the cap flat, clear the ports with a straightened paper clip or thin wire, then restore the power. <a href="../">Universal Appliances Repair</a> Group Inc. serves Orange County, CA. Call <a href="tel:+19496295365">(949) 629-5365</a> if it still won't light.
+      <strong>Short answer:</strong> A stove burner that stops lighting after cleaning is usually caused by moisture on the igniter, an off-center burner cap, or debris pushed into the burner ports. With every knob off and the power off, clean the cap and igniter tip, clear the ports with a straightened paper clip or thin wire, let everything dry for at least 30 minutes, set the cap back flat, restore the power and try the burner once. The <a href="#burner-checklist">burner checklist</a> has each step.
     </div>
 
     <nav class="article-toc" aria-label="In this guide">
@@ -538,7 +534,7 @@
       <ol>
         <li><a href="#why-cleaning-causes-this">Why cleaning causes ignition failures</a></li>
         <li><a href="#three-causes">The 3 post-cleaning causes</a></li>
-        <li><a href="#step-by-step-fix">Step-by-step fix: dry, reset, clear</a></li>
+        <li><a href="#burner-checklist">Burner checklist: clean, dry, set back</a></li>
         <li><a href="#still-wont-light">If it still won't light after drying</a></li>
         <li><a href="#faq">Frequently asked questions</a></li>
       </ol>
@@ -561,9 +557,9 @@
       <div class="cause-card">
         <div class="cause-num">Cause 1 (Most Common)</div>
         <h3>Moisture on the Igniter Tip or in the Switch Housing</h3>
-        <p><strong>How to confirm:</strong> The burner clicked but no flame appeared, and the problem started right after cleaning. Clicking may also continue after the flame lights, or with every knob off.</p>
+        <p><strong>How to confirm:</strong> The burner clicked but no flame appeared, and the problem started right after cleaning. Clicking may also continue after the flame lights. If it clicks with every knob off, switch the power off, follow the <a href="#burner-checklist">burner checklist</a> once, and call us if it still clicks.</p>
         <p>Cleaning spray applied near the burner head, or steam and water from wiping a warm cooktop, reaches the ceramic igniter tip. The water disrupts the spark path. When moisture enters the igniter switch housing through the knob shaft, it can cause the igniter to fire continuously without any knob input.</p>
-        <p><strong>Fix:</strong> dry it using the <a href="#step-by-step-fix">burner checklist</a>. Moisture that got into the switch housing through the knob shaft can take longer to dry.</p>
+        <p><strong>Fix:</strong> dry it using the <a href="#burner-checklist">burner checklist</a>. Moisture that got into the switch housing through the knob shaft can take longer to dry.</p>
       </div>
 
       <div class="cause-card">
@@ -571,7 +567,7 @@
         <h3>Burner Cap Not Seated Correctly</h3>
         <p><strong>How to confirm:</strong> you may have noticed a spark at the igniter tip while the burner did not catch. The spark is working; the path to the gas is blocked.</p>
         <p>The burner cap sits directly over the burner head and must be flat and centered for the spark to reach the gas ports at the edge. When the cap is rotated a few degrees or slightly raised on one side, it physically covers the igniter port. The igniter functions normally, but the spark has nowhere to go.</p>
-        <p><strong>Fix:</strong> reseat the cap as in the <a href="#step-by-step-fix">burner checklist</a>. It should drop into position without force; if it has an alignment notch, orient it toward the igniter electrode.</p>
+        <p><strong>Fix:</strong> reseat the cap as in the <a href="#burner-checklist">burner checklist</a>. It should drop into position without force; if it has an alignment notch, orient it toward the igniter electrode.</p>
       </div>
 
       <div class="cause-card">
@@ -579,32 +575,31 @@
         <h3>Clogged Burner Ports</h3>
         <p><strong>How to confirm:</strong> you noticed ignition that was weak or inconsistent (flame caught briefly then died), or only part of the burner ring lit. The igniter and cap are both fine but combustion is incomplete.</p>
         <p>The burner head has a ring of small holes around its perimeter where gas exits to meet the spark. Wiping the burner surface during cleaning pushes food residue, grease, and cleaning solution into these ports. With one or more ports blocked, the gas flow is uneven and the spark cannot sustain a full flame ring.</p>
-        <p><strong>Fix:</strong> clear the ports as in the <a href="#step-by-step-fix">burner checklist</a>. <a href="https://producthelp.whirlpool.com/Cooking/Cooktops/Product_Info/Cooktop_Cleaning_and_Care/Cleaning_Gas_Cooktop_Burners_and_Ports" target="_blank" rel="noopener">Whirlpool's cooktop care guidance</a> says not to use a wooden toothpick, and never widen or gouge a port, which permanently changes the flame pattern.</p>
+        <p><strong>Fix:</strong> clear the ports as in the <a href="#burner-checklist">burner checklist</a>. <a href="https://producthelp.whirlpool.com/Cooking/Cooktops/Product_Info/Cooktop_Cleaning_and_Care/Cleaning_Gas_Cooktop_Burners_and_Ports" target="_blank" rel="noopener">Whirlpool's cooktop care guidance</a> says not to use a wooden toothpick, and never widen or gouge a port, which permanently changes the flame pattern.</p>
       </div>
 
-      <h2 id="step-by-step-fix">Step-by-Step Fix: Dry, Reset, Clear</h2>
+      <h2 id="burner-checklist">Burner Checklist: Clean, Dry, Set Back</h2>
 
-      <p>This checklist covers all three causes. Work through it in order.</p>
       <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911.</p>
       <ol>
         <li>Turn every knob to Off.</li>
-        <li>Unplug the range, or switch off its breaker if you can't reach the plug. Let the burner cool.</li>
-        <li>Lift off the grate and burner cap. Clean the igniter tip with a dry toothbrush.</li>
+        <li>Switch off the range's breaker, or unplug it if you can reach the plug without moving the range. Let the burner cool.</li>
+        <li>Lift off the grate and burner cap. Wipe the cap with a dry cloth. Clean the igniter tip with a dry toothbrush.</li>
         <li>Clear any blocked ports with a straightened paper clip or thin wire, straight in and out. Never a wooden toothpick or a drill bit.</li>
         <li>Let everything air-dry for at least 30 minutes, longer after a spill.</li>
         <li>Set the cap back flat and centered, and put the grate back.</li>
-        <li>Restore the power and try the burner once. If it doesn't light within a few seconds, turn the knob to Off, leave it off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
-        <li>If it clicks with every knob off, switch the power off again and call us.</li>
+        <li>Check that every knob is at Off, then restore the power. If it clicks, or the breaker trips, switch the power off again and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
+        <li>If it's quiet, try the burner once. If it doesn't light within a few seconds, burns unevenly, or keeps clicking after it lights, turn the knob to Off, leave it off and call us.</li>
       </ol>
-      <p>If the breaker trips when you restore the power, leave it off and call us.</p>
+      <p><strong>It lights with an even blue flame:</strong> you're done.</p>
 
-      <h2 id="still-wont-light">If It Still Won't Light After Drying and Resetting</h2>
+      <h2 id="still-wont-light">If It Still Won't Light After Drying</h2>
 
-      <p>If you have dried the igniter thoroughly, seated the cap correctly, cleared the ports, and the burner still does not light, turn the knob to Off and leave it off. The cause is inside the electrical assembly. Two components are likely:</p>
+      <p>If you have cleared the ports, dried the burner, seated the cap correctly, and the burner still does not light, turn the knob to Off and leave it off. The cause is inside the electrical assembly. Two components are likely:</p>
 
       <ul>
         <li><strong>Igniter switch.</strong> A switch that was wet during cleaning and dried with internal corrosion, or one that was already near end-of-life, can fail permanently. A failed switch on one burner leaves only that burner silent while all others spark normally. Replacement cost: $100 to $250 parts and labor.</li>
-        <li><strong>Spark module.</strong> If all burners are silent or all burners click without stopping, the spark module has likely failed. Module failures often follow a cleaning event where excess water reached the module housing. Replacement cost: $150 to $350 parts and labor.</li>
+        <li><strong>Spark module.</strong> If all burners are silent, or still click without stopping after the checklist, the spark module has likely failed. Module failures often follow a cleaning event where excess water reached the module housing. Replacement cost: $150 to $350 parts and labor.</li>
       </ul>
 
       <p><em>Estimates vary by brand, part availability, and diagnosis. Final quote provided before repair.</em></p>
@@ -617,35 +612,35 @@
 
       <div class="faq-item">
         <h3>Why won't my stove burner light after I cleaned it?</h3>
-        <p>The three most common post-cleaning causes are moisture on or around the igniter tip, a burner cap that was reseated off-center or slightly tilted, and cleaning solution pushed into the burner ports. Most post-cleaning igniter failures resolve with drying and cap realignment alone. Follow the burner checklist on this page, which starts with every knob off and the power off.</p>
+        <p>Usually because of moisture on or around the igniter tip, a cap that went back off-center or tilted, or cleaning solution in the ports. The <a href="#burner-checklist">burner checklist</a> on this page deals with all three.</p>
       </div>
 
       <div class="faq-item">
         <h3>How long does it take for a wet stove igniter to dry?</h3>
-        <p>Give a wet igniter at least 30 minutes of open-air drying. If moisture entered the igniter switch housing from heavy cleaning or a large boil-over, give it longer. Follow the burner checklist on this page, which starts with every knob off and the power off.</p>
+        <p>At least 30 minutes of open-air drying, and longer if moisture got into the igniter switch housing from heavy cleaning or a large boil-over. The <a href="#burner-checklist">burner checklist</a> on this page shows where the wait fits.</p>
       </div>
 
       <div class="faq-item">
         <h3>Can cleaning solution damage a stove igniter?</h3>
-        <p>Most household cleaners do not permanently damage the ceramic igniter tip itself, but they can leave a residue that interferes with the spark path once dried. Avoid spraying cleaner directly onto the igniter area. If cleaner reached the tip, follow the burner checklist on this page, which starts with every knob off and the power off. Repeated cleaning with liquid spray near the igniter can shorten the lifespan of the igniter switch over time.</p>
+        <p>Usually not permanently, but cleaner can leave a residue that interferes with the spark once dried. Avoid spraying it onto the igniter. If it reached the tip, follow the <a href="#burner-checklist">burner checklist</a> on this page. Repeated spraying near the igniter can shorten the life of the igniter switch.</p>
       </div>
 
       <div class="faq-item">
         <h3>My stove burner lights sometimes but not reliably after cleaning. What is wrong?</h3>
-        <p>Intermittent ignition after cleaning usually means partial moisture or partial debris on the igniter tip, or a burner cap that is almost but not perfectly seated. Follow the burner checklist on this page, which starts with every knob off and the power off. If ignition is still inconsistent, turn the knob to Off and leave it off; the igniter switch may be starting to fail and a technician should inspect it.</p>
+        <p>Usually partial moisture or debris on the igniter tip, or a cap that is not quite seated. Follow the <a href="#burner-checklist">burner checklist</a> on this page. If ignition is still inconsistent, turn the knob to Off, leave it off and call us; the igniter switch may be starting to fail.</p>
       </div>
 
       <div class="faq-item">
         <h3>Should I use compressed air to clean stove burner ports?</h3>
-        <p>Compressed air is not the tool to reach for: none of the major manufacturers we checked recommend it for this. Follow the burner checklist on this page, which starts with every knob off and the power off. It clears each port with a straightened paper clip or thin wire. Skip the wooden toothpick, which can snap off and lodge inside the port, and never use anything that could enlarge or gouge the port, which permanently changes the flame pattern.</p>
+        <p>No. None of the major manufacturers we checked recommend compressed air for this. Use the <a href="#burner-checklist">burner checklist</a> on this page instead; it clears each port with a straightened paper clip or thin wire. Skip the wooden toothpick, which can snap off and lodge inside the port, and never use anything that could enlarge or gouge a port.</p>
       </div>
 
     </div>
 
     <div class="inline-cta">
-      <h3>Orange County Gas Stove Repair: Same-Day Available</h3>
+      <h2>Orange County Gas Stove Repair: Same-Day Available</h2>
       <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> if the checklist doesn't fix it; we repair gas stoves, ranges and cooktops across Orange County (<a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair</a>).</p>
-      <a href="../pages/contact.html">Request a Repair Visit</a>
+      <a href="../pages/contact.html">Request a Repair</a>
     </div>
 
     <div style="margin-top:60px;">
