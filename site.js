@@ -197,6 +197,14 @@
     }
   }
 
+  // Dim the page behind the open drawer and stop it scrolling. A shadow on the drawer needs no extra
+  // element; clip-path keeps it below the drawer's top edge, so the nav bar stays clear.
+  function setBackdrop(drawer, open) {
+    drawer.style.boxShadow = open ? '0 0 0 100vmax rgba(0, 0, 0, 0.45)' : '';
+    drawer.style.clipPath = open ? 'inset(0 -100vmax -100vmax -100vmax)' : '';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
   // 2. Mobile nav drawer — family detected by element.
   function initDrawer() {
     var hamburger = document.querySelector('.nav-hamburger');
@@ -210,7 +218,7 @@
         hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         articleDrawer.setAttribute('aria-hidden', String(!open));
         if (open) { articleDrawer.setAttribute('data-open', ''); } else { articleDrawer.removeAttribute('data-open'); }
-        document.body.style.overflow = open ? 'hidden' : '';
+        setBackdrop(articleDrawer, open);
       };
       hamburger.addEventListener('click', function () { setNavOpen(hamburger.getAttribute('aria-expanded') !== 'true'); });
       document.addEventListener('keydown', function (e) {
@@ -228,12 +236,14 @@
     if (!drawer) return;
     function openDrawer() {
       drawer.setAttribute('data-open', '');
+      setBackdrop(drawer, true);
       hamburger.setAttribute('aria-expanded', 'true');
       hamburger.setAttribute('aria-label', 'Close navigation menu');
     }
     function closeDrawer() {
       releaseFocus(drawer, hamburger);
       hamburger.setAttribute('aria-label', 'Open navigation menu');
+      if (drawer.hasAttribute('data-open')) setBackdrop(drawer, false); // runs on every outside click: leave the lightbox's scroll lock alone
       drawer.removeAttribute('data-open');
       hamburger.setAttribute('aria-expanded', 'false');
     }
@@ -244,6 +254,20 @@
     document.addEventListener('keydown', function (e) { trapTab(e, drawer, hamburger); });
     drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeDrawer(); });
+  }
+
+  // A control focused with Shift+Tab can land under the fixed nav (WCAG 2.4.11). Bring it back into view.
+  function initFocusClearance() {
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    document.addEventListener('focusin', function (e) {
+      if (nav.contains(e.target) || !e.target.matches(':focus-visible')) return;
+      requestAnimationFrame(function () {
+        var top = e.target.getBoundingClientRect().top;
+        var limit = nav.getBoundingClientRect().bottom + 12;
+        if (top >= 0 - e.target.offsetHeight && top < limit) window.scrollBy({ top: top - limit, behavior: 'instant' });
+      });
+    });
   }
 
   // 3. FAQ accordion — single-open.
@@ -782,6 +806,7 @@
 
   initDropdowns();
   initDrawer();
+  initFocusClearance();
   initFaq();
   initJobGridCap();
   initBrandCap();

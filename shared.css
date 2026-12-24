@@ -911,6 +911,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2-brands, .v2-brands--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .v2-brands a, .v2-brands span { justify-content: flex-start; min-height: 52px; padding: 6px 10px; font-size: 14px; letter-spacing: -0.01em; text-align: left; }
   .v2-brands a::after { content: none; }
+  .v2-brands a { text-decoration: underline; text-underline-offset: 3px; } /* no arrow here, so the underline marks which names are links */
   .v2-brands .v2-brands-all { font-size: 13px; }
   .v2-brands li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
   .v2-checks li { padding: 14px 0; }
