@@ -175,7 +175,6 @@
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
     .inline-cta { background: linear-gradient(135deg, #cc3d12, #aa3210); border-radius: 16px; padding: 32px; margin: 40px 0; color: #fff; text-align: center; }
-    .inline-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .inline-cta p { font-size: 14px; color: #fff; margin-bottom: 20px; line-height: 1.6; }
     .inline-cta p a { display: inline; background: transparent; color: #fff; padding: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: inherit; }
     .inline-cta a { display: inline-block; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
@@ -307,13 +306,10 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
-    .tip-badge { font-size: 11px; }
-    .tip-content p, .faq-item p { font-size: 15px; color: #444; }
     @media (max-width: 480px) { .tip-card { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 20px 18px; } .tip-content { display: contents; } .tip-content h3 { align-self: center; margin: 0; } .tip-content p, .tip-badge { grid-column: 1 / -1; } .tip-badge { justify-self: start; margin-top: 0; } }
     /* 2026-12-24: one text measure, 15px text, 12px labels */
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
-    .article-body ol { margin: 14px 0 22px 20px; }
     .article-body ol li { margin-bottom: 8px; }
     .tip-content p, .faq-item p, .callout-blue, .inline-cta p { font-size: 15px; }
     .tip-content p, .faq-item p { color: #444; }
@@ -545,7 +541,8 @@
       <p class="article-toc__label">In this guide</p>
       <ol>
         <li><a href="#problems">Common DCS range problems</a></li>
-        <li><a href="#diy">Burner checklist: what you can handle</a></li>
+        <li><a href="#burner-checklist">Burner checklist: what you can handle</a></li>
+        <li><a href="#dual-fuel">Dual-fuel electric oven</a></li>
         <li><a href="#visit">What a repair visit looks like</a></li>
         <li><a href="#worth-it">Is it worth repairing?</a></li>
         <li><a href="#brands">Other pro brands we service</a></li>
@@ -562,7 +559,7 @@
         <div class="tip-num">1</div>
         <div class="tip-content">
           <h3>The oven won't bake, but the broiler still works</h3>
-          <p>This is the signature DCS oven fault. The bake burner has its own igniter that does two jobs: it glows hot to light the gas, and it draws enough electrical current to open the safety valve. As the igniter ages it still glows but no longer pulls enough current, so the valve never opens and the oven stays cold on bake, while the broiler, which has a separate igniter, keeps firing. A weak bake igniter is the number-one DCS repair, and swapping it brings baking right back.</p>
+          <p>This is the signature DCS oven fault. The bake burner has its own igniter that does two jobs: it glows hot to light the gas, and it draws enough electrical current to open the safety valve. As the igniter ages it still glows but no longer pulls enough current, so the valve never opens and the oven stays cold on bake, while the broiler, which has a separate igniter, keeps firing. A weak bake igniter is the number-one DCS repair, and swapping it brings baking right back. Turn the oven off and call us.</p>
           <span class="tip-badge">Most common</span>
         </div>
       </div>
@@ -571,7 +568,7 @@
         <div class="tip-num">2</div>
         <div class="tip-content">
           <h3>Slow preheat or the oven won't hold temperature</h3>
-          <p>Before an igniter fails outright, it usually weakens, and you notice the oven takes far longer to preheat or drifts below the set temperature during a long roast. The other suspect is the oven temperature sensor, which tells the control how hot the cavity really is; when it drifts, the oven under or overshoots. We test both with a meter to see which one is lying before replacing anything.</p>
+          <p>Before an igniter fails outright, it usually weakens, and you notice the oven takes far longer to preheat or drifts below the set temperature during a long roast. The other suspect is the oven temperature sensor, which tells the control how hot the cavity really is; when it drifts, the oven under or overshoots. We test both with a meter to see which one is lying before replacing anything. Turn the oven off and call us.</p>
           <span class="tip-badge">Common</span>
         </div>
       </div>
@@ -589,7 +586,7 @@
         <div class="tip-num">4</div>
         <div class="tip-content">
           <h3>The oven won't heat at all, bake or broil</h3>
-          <p>When neither bake nor broil produces heat, the problem is upstream of a single igniter. We check that the range is getting gas, then test both igniters, the safety valve, and the control. On a dual-fuel DCS with an electric oven, this shifts to the bake element and the control board instead. Either way it is a methodical, meter-in-hand diagnosis rather than a guess.</p>
+          <p>When neither bake nor broil produces heat, the problem is upstream of a single igniter. We check that the range is getting gas, then test both igniters, the safety valve, and the control. On a dual-fuel DCS with an electric oven, this shifts to the bake element and the control board instead. Either way it is a methodical, meter-in-hand diagnosis rather than a guess. Turn the oven off and call us.</p>
           <span class="tip-badge">Needs a pro</span>
         </div>
       </div>
@@ -614,33 +611,39 @@
 
       <div class="callout-blue">
         <strong>&#128161; Before you call:</strong>
-        <p><strong>Gas oven:</strong> if it won't bake or heat, or takes much longer to heat than it used to, turn the oven off, leave it off and call us: these are gas-system parts a technician has to test. Tell us whether the broiler had been working. If it had, the bake igniter or its valve is the usual cause. On a dual-fuel model, see <a href="#dual-fuel">the electric oven steps</a>.</p>
+        <p><strong>Gas oven:</strong> if it isn't lighting, preheats slowly, or glows with no flame, turn the oven off, leave it off and call us: these are gas-system parts a technician has to test. Burning smell or sparks: turn the oven off, and switch off its breaker if that's safe; call us. Tell us whether the broiler had been working. If it had, the bake igniter or its valve is the usual cause. On a dual-fuel model, see <a href="#dual-fuel">the electric oven steps</a>.</p>
+        <p><strong>Clock, delay bake or control lock (gas or electric, display only):</strong> a timed or delayed cook, an unset clock, "LOC" or "Demo" can stop the oven heating. Your manual shows how to clear it.</p>
         <p><strong>Surface burner:</strong> if it clicks without lighting, use the <a href="#burner-checklist">burner checklist</a>.</p>
       </div>
 
-      <h2 id="diy">Burner Checklist: What You Can Handle and What Needs a Technician</h2>
-      <p>The surface burners are the DIY-friendly part of a DCS. Everything on the oven side, the bake igniter, the safety valve, the temperature sensor, and the control, involves the gas system or precise current-draw parts, so those are technician work. Matching the wrong igniter is a common and expensive mistake, because an igniter that glows but draws the wrong current will not open the valve and the oven still will not bake. Our <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair service in Orange County</a> covers DCS and every other pro brand.</p>
-      <h3 id="burner-checklist">Burner checklist</h3>
+      <h2 id="burner-checklist">Burner Checklist: What You Can Handle and What Needs a Technician</h2>
+
       <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911.</p>
       <ol>
         <li>Turn every knob to Off.</li>
-        <li>Switch off the range's breaker, or unplug it if you can reach the plug without moving the range. Let the burner cool.</li>
-        <li>Lift off the grate and burner cap. Wipe the cap with a dry cloth. Clean the igniter tip with a dry toothbrush.</li>
+        <li>Switch off the range's breaker, or unplug it if you can reach the plug without moving the range. Let the burner cool. Check that the clock or a light on the range is off. Don't turn a knob to check. Can't cut the power? Stop and call us.</li>
+        <li>Lift off the grate and burner cap. Wipe the cap with a dry cloth. Clean the burner's spark igniter tip with a dry toothbrush. No water, spray or metal tools on the ceramic.</li>
         <li>Clear any blocked ports with a straightened paper clip or thin wire, straight in and out. Never a wooden toothpick or a drill bit.</li>
         <li>Let everything air-dry for at least 30 minutes, longer after a spill.</li>
         <li>Set the cap back flat and centered, and put the grate back.</li>
-        <li>Check that every knob is at Off, then restore the power. If it clicks, or the breaker trips, switch the power off again and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
-        <li>If it's quiet, try the burner once. If it doesn't light within a few seconds, burns unevenly, or keeps clicking after it lights, turn the knob to Off, leave it off and call us.</li>
+        <li>Check that every knob is at Off, then restore the power. If it clicks, switch the power off again and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>. If the breaker trips, leave it off and call us.</li>
+        <li>If it's quiet, try the burner once. Smell gas at any point? Leave, and call your gas company or 911 from outside. If it doesn't light within a few seconds, burns unevenly, burns yellow or orange, or keeps clicking after it lights, turn the knob to Off, leave it off and call us. If it keeps clicking after you turn the knob off, switch the power off.</li>
       </ol>
       <p><strong>It lights with an even blue flame:</strong> you're done.</p>
 
       <h3 id="dual-fuel">Dual-fuel DCS: the electric oven</h3>
-      <p>Burning smell or sparks: switch off its breaker if that's safe, leave the oven off and call us. Smoke or flames: get out and call 911.</p>
-      <p>If there's no heat and you find the breaker tripped, look at the element with the oven off and cool (looking is all you do). If you see damage, leave the oven off, don't reset the breaker, and call us. With no damage, turn the oven off and reset it once. If it stays on, you can try the oven again. If it trips, smells of burning or stays cold, turn the oven off, leave the breaker off and call us.</p>
+      <p>Some DCS ranges are dual-fuel, with an electric oven. An electric oven bakes with a heating element, a gas oven with a flame from a burner. Don't turn it on to find out.</p>
+      <ol>
+        <li><strong>Electric ovens: burning smell or sparks.</strong> Turn the oven off, and switch off its breaker if that's safe; call us. Smoke or flames: get out and call 911.</li>
+        <li><strong>Electric ovens: look at the element.</strong> Do this with the oven off and cool. Cold bake with a working broiler points to the element. If you see damage, leave the oven off, don't reset the breaker, and call us. If you can't see the element, don't remove anything and don't reset the breaker; call us.</li>
+        <li><strong>Electric ovens: breaker.</strong> No heat, or slow to heat, and the breaker is on: turn the oven off, leave it off and call us. If the breaker tripped while the oven was heating, leave it off and call us. If you just found it tripped, turn the oven off, let it cool and look at the element. With no damage, push the breaker fully off, then on, once. If it trips, smells of burning or there's still no heat, turn the oven off, leave the breaker off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
+      </ol>
+
+      <p>The surface burners are the DIY-friendly part of a DCS. Everything on the oven side, the bake igniter, the safety valve, the temperature sensor, and the control, involves the gas system or precise current-draw parts, so those are technician work. Matching the wrong igniter is a common and expensive mistake, because an igniter that glows but draws the wrong current will not open the valve and the oven still will not bake. Our <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair service in Orange County</a> covers DCS and every other pro brand.</p>
 
       <div class="inline-cta">
-        <h3>DCS oven not baking in Newport Beach?</h3>
-        <p>If the broiler works but the oven stays cold, call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> and tell us the model.</p>
+        <h2>DCS oven not baking in Newport Beach?</h2>
+        <p>If the broiler had been working but the oven won't bake, leave it off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
         <a href="../pages/contact.html">Request a Repair</a>
       </div>
 

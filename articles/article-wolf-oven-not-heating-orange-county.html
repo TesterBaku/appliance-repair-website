@@ -70,7 +70,6 @@
     @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
-    .article-body ul { margin: 14px 0 22px 20px; }
     .article-body li { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 8px; }
     .article-body strong { color: #111; font-weight: 600; }
     .cause-card { background: #fff; border-radius: 14px; padding: 24px 26px; margin: 20px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
@@ -262,6 +261,9 @@
     .article-hero h1 { text-wrap: balance; }
     @media (min-width: 769px) { .related-grid, h2:has(+ .related-grid) { width: min(760px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
     @media (max-width: 640px) { .article-hero .hero-text { margin: 0 -8px; } }
+    .article-body ol { margin: 14px 0 22px 20px; }
+    .article-body ol li { margin-bottom: 8px; }
+    .article-body > h3 { font-size: 17px; font-weight: 700; color: #111; margin: 28px 0 10px; }
   </style>
   <script type="application/ld+json">
   {
@@ -340,12 +342,12 @@
       {
         "@type": "Question",
         "name": "How do I know if my Wolf oven bake igniter is bad?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Signs you may already have noticed are a preheat that got slower over several weeks, an oven that stayed cold while the cooktop still worked, or a dull orange glow with no flame. A weak igniter can still glow, and glowing is not the same as working; the current draw is what opens the gas valve. If your preheat has slowed or the igniter glows with no flame, turn the oven off, leave it off and call us. We'll measure the igniter's current draw to confirm it." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Signs you may already have noticed are a preheat that got slower over several weeks, an oven that stayed cold while the cooktop still worked, or a dull orange glow with no flame. A weak igniter can still glow, and glowing is not the same as working; the current draw is what opens the gas valve. If your preheat has slowed, the igniter glows with no flame or the oven stays cold, turn the oven off, leave it off and call us. We'll measure the igniter's current draw to confirm it." }
       },
       {
         "@type": "Question",
         "name": "Is it safe to use a Wolf oven that is not heating?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. If you smell gas, leave the home and call your gas company or 911 from outside; don't touch the oven, light anything, flip a switch or use a phone on the way out. If there's no smell, turn the oven off, leave it off and call us. A weak igniter that is drawing power but failing to open the valve promptly can allow unburned gas to collect before it finally ignites, which produces a delayed flare when it does catch." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. If you smell gas, leave the home and call your gas company or 911 from outside; don't touch the oven, light anything, flip a switch or use a phone on the way out. Gas ovens: turn the oven off, leave it off and call us; a weak igniter can let unburned gas collect and flare when it catches. Dual-fuel ovens: no heat, or slow to heat, and the breaker is on: turn the oven off, leave it off and call us. If the breaker tripped while the oven was heating, leave it off and call us. If you just found it tripped, turn the oven off, let it cool and look at the element. With no damage, push the breaker fully off, then on, once. If it trips, smells of burning or there's still no heat, turn the oven off, leave the breaker off and call us. If you can't see the element, don't remove anything and don't reset the breaker; call us. Burning smell or sparks: turn the oven off, and switch off its breaker if that's safe; call us." }
       },
       {
         "@type": "Question",
@@ -571,7 +573,7 @@
       On your way out, don't touch the oven, light anything, flip a switch or use a phone. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
     </div>
 
-    <p class="article-intro">You preheated the oven for a Sunday roast and 20 minutes later it is still cold, even though the cooktop burners light without a problem. On a Wolf range the oven and cooktop are separate ignition systems, and in most cases the culprit is the oven bake igniter.</p>
+    <p class="article-intro">You preheated the oven for a Sunday roast and 20 minutes later it is still cold, even though the cooktop burners light without a problem.</p>
 
     <div class="callout-blue">
       <strong>Short answer:</strong> The most common reason a Wolf oven stops heating is a weak bake igniter that still glows but no longer draws enough current to open the safety gas valve, so the oven never lights while the cooktop works fine. Other causes are a failed safety gas valve, a broken bake element (on dual-fuel electric ovens), a bad temperature sensor, and a control board fault. Universal Appliances Repair services Wolf gas and dual-fuel ranges across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">book online</a>.
@@ -594,7 +596,9 @@
 
       <p>Wolf builds two kinds of range: all-gas models, where the oven is heated by a gas bake burner, and dual-fuel models, which pair a gas cooktop with an electric oven. The two heat completely differently, and knowing which one you own points you straight at the likely fault.</p>
 
-      <p>On an <strong>all-gas Wolf oven</strong>, a glow-bar igniter (a hot-surface igniter) sits next to the bake burner. When you set a temperature, the igniter heats up and the safety gas valve waits until the igniter is drawing enough current to prove it is hot enough to light the gas. Only then does the valve open. This current-sensing design is a safety feature meant to hold gas back until the igniter draws enough current. A badly worn igniter leaves the valve shut, so the oven stays cold even while the igniter glows. An igniter that opens the valve only after unburned gas has collected can cause a delayed flare.</p>
+      <p>On an <strong>all-gas Wolf oven</strong>, a glow-bar igniter (a hot-surface igniter) sits next to the bake burner. When you set a temperature, the igniter heats up and the safety gas valve waits until the igniter is drawing enough current to prove it is hot enough to light the gas. Only then does the valve open.</p>
+
+      <p>This current-sensing design is a safety feature meant to hold gas back until the igniter draws enough current. A badly worn igniter leaves the valve shut, so the oven stays cold even while the igniter glows. An igniter that opens the valve only after unburned gas has collected can cause a delayed flare.</p>
 
       <p>On a <strong>dual-fuel Wolf oven</strong>, there is no igniter at all in the oven. An electric bake element does the heating, a temperature sensor (an RTD probe) tells the control board the cavity temperature, and a relay on the board switches power to the element. A cold dual-fuel oven is always an electrical fault, never a gas one.</p>
 
@@ -624,7 +628,7 @@
       <div class="cause-card">
         <div class="cause-num">Cause 3</div>
         <h3>Broken Bake Element (Dual-Fuel Ovens)</h3>
-        <p><strong>Symptom:</strong> on a dual-fuel model, the oven stays cold on bake, though the broiler may still work. The bake element can be hidden under the oven floor, so there may be nothing to see. Don't remove the floor to look.</p>
+        <p><strong>Symptom:</strong> on a dual-fuel model, the oven stays cold on bake, though the broiler may still work. If you can't see the element, don't remove anything and don't reset the breaker; call us.</p>
         <p>The electric bake element is a resistance heater, and it fails the same way a light bulb does: eventually the metal fatigues and the circuit breaks. An element can lose continuity inside with no outward sign. The broiler element at the top may still work, which can make the oven seem partly alive while bake stays cold.</p>
         <p><strong>Fix:</strong> the element is replaced. A technician confirms the failure with a continuity test rather than by sight alone, since an intact-looking element can still be open internally.</p>
         <p><strong>Repair cost:</strong> $250&ndash;$450. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
@@ -653,21 +657,27 @@
       <p>These notes help narrow the diagnosis, which can shorten the service visit.</p>
       <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911.</p>
 
-      <ul>
-        <li><strong>Confirm the oven, not the cooktop, is the problem.</strong> If the burners had been lighting normally but the oven stays cold, you have an oven-side fault, which rules out the shared gas supply and points at the igniter, valve, element, sensor, or board.</li>
-        <li><strong>Note what you already saw on a gas model.</strong> A slow preheat, a glow with no flame, or no glow at all will each help the technician. In all three cases, turn the oven off, leave it off and call us. Don't remove the floor panel to check. If its breaker has tripped, leave it off and tell us.</li>
-        <li><strong>Dual-fuel ovens, first.</strong> Burning smell or sparks: switch off its breaker if that's safe, leave the oven off and call us. Smoke or flames: get out and call 911.</li>
-        <li><strong>Dual-fuel ovens: look at the element.</strong> With the oven off and cool, look inside for a break, blister or burn mark. If you see damage, leave the oven off, don't reset the breaker, and call us. The element can be hidden under the floor, so don't remove anything to look.</li>
-        <li><strong>Dual-fuel ovens: breaker.</strong> A dual-fuel oven needs a 240V circuit for the element. If there's no heat and you find the breaker tripped, look at the element, then turn the oven off and reset it once. If it stays on, you can try the oven again. If it trips, smells of burning or stays cold, turn the oven off, leave the breaker off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
-        <li><strong>Note whether the broiler had been working on a dual-fuel model.</strong> Bake cold with a working broiler points to the bake side.</li>
-        <li><strong>Note any recent power surge.</strong> If the oven quit right after an outage or a surge, mention it. That history points toward the control board and saves diagnostic time.</li>
-      </ul>
+      <p>If the burners work but the oven stays cold, the fault is on the oven side. Another model number, or a wall oven? Call us before trying any step.</p>
+
+      <h3>Gas ovens</h3>
+      <p><strong>Note what you already saw.</strong> A slow preheat, a glow with no flame, or no glow at all will each help the technician. In all three cases, turn the oven off, leave it off and call us. Don't remove the floor panel to check. If the oven's breaker has tripped, leave it off and tell us. Burning smell or sparks: turn the oven off, and switch off the oven's breaker if that's safe; call us.</p>
 
       <div class="callout">
-        <strong>Don't keep cycling the oven.</strong> A weak igniter that eventually opens the valve after unburned gas has collected can produce a delayed flare. Turn the oven off, leave it off and call us.
+        <strong>Gas ovens: don't keep cycling the oven.</strong> A weak igniter that eventually opens the valve after unburned gas has collected can produce a delayed flare. Turn the oven off, leave it off and call us.
       </div>
 
-      <p>An oven-side fault means accessing the burner, element, or control assembly with the correct OEM Wolf parts. A Wolf-experienced technician in Yorba Linda, Anaheim, Irvine, or elsewhere in Orange County can often finish the same day when the part is on hand.</p>
+      <p><strong>Clock, delay bake or control lock (gas or electric, display only):</strong> a timed or delayed cook, an unset clock, "LOC" or "Demo" can stop the oven heating. Your manual shows how to clear it.</p>
+
+      <h3>Dual-fuel ovens</h3>
+      <ol>
+        <li><strong>Electric ovens: burning smell or sparks.</strong> Turn the oven off, and switch off the oven's breaker if that's safe; call us. Smoke or flames: get out and call 911.</li>
+        <li><strong>Electric ovens: look at the element.</strong> Do this with the oven off and cool. Cold bake with a working broiler points to the element. If you see damage, leave the oven off, don't reset the breaker, and call us. If you can't see the element, don't remove anything and don't reset the breaker; call us.</li>
+        <li><strong>Electric ovens: breaker.</strong> No heat, or slow to heat, and the breaker is on: turn the oven off, leave it off and call us. If the breaker tripped while the oven was heating, leave it off and call us. If you just found it tripped, turn the oven off, let it cool and look at the element. With no damage, push the breaker fully off, then on, once. If it trips, smells of burning or there's still no heat, turn the oven off, leave the breaker off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</li>
+      </ol>
+
+      <p><strong>Note any recent power surge.</strong> If the oven quit right after an outage or a surge, mention it. That history points toward the control board and saves diagnostic time.</p>
+
+      <p>An oven-side fault means accessing the burner, element, or control assembly with the correct OEM Wolf parts. Our technicians serve Yorba Linda, Anaheim, Irvine and the rest of Orange County and can often finish the same day when the part is on hand.</p>
 
       <h2 id="repair-costs">Repair Costs in Orange County</h2>
 
@@ -734,12 +744,12 @@
 
       <div class="faq-item">
         <h3>How do I know if my Wolf oven bake igniter is bad?</h3>
-        <p>Signs you may already have noticed are a preheat that got slower over several weeks, an oven that stayed cold while the cooktop still worked, or a dull orange glow with no flame. A weak igniter can still glow, and glowing is not the same as working; the current draw is what opens the gas valve. If your preheat has slowed or the igniter glows with no flame, turn the oven off, leave it off and call us. We'll measure the igniter's current draw to confirm it.</p>
+        <p>Signs you may already have noticed are a preheat that got slower over several weeks, an oven that stayed cold while the cooktop still worked, or a dull orange glow with no flame. A weak igniter can still glow, and glowing is not the same as working; the current draw is what opens the gas valve. If your preheat has slowed, the igniter glows with no flame or the oven stays cold, turn the oven off, leave it off and call us. We'll measure the igniter's current draw to confirm it.</p>
       </div>
 
       <div class="faq-item">
         <h3>Is it safe to use a Wolf oven that is not heating?</h3>
-        <p>No. If you smell gas, leave the home and call your gas company or 911 from outside; don't touch the oven, light anything, flip a switch or use a phone on the way out. If there's no smell, turn the oven off, leave it off and call us. A weak igniter that is drawing power but failing to open the valve promptly can allow unburned gas to collect before it finally ignites, which produces a delayed flare when it does catch.</p>
+        <p>No. If you smell gas, leave the home and call your gas company or 911 from outside; don't touch the oven, light anything, flip a switch or use a phone on the way out. Gas ovens: turn the oven off, leave it off and call us; a weak igniter can let unburned gas collect and flare when it catches. Dual-fuel ovens: no heat, or slow to heat, and the breaker is on: turn the oven off, leave it off and call us. If the breaker tripped while the oven was heating, leave it off and call us. If you just found it tripped, turn the oven off, let it cool and look at the element. With no damage, push the breaker fully off, then on, once. If it trips, smells of burning or there's still no heat, turn the oven off, leave the breaker off and call us. If you can't see the element, don't remove anything and don't reset the breaker; call us. Burning smell or sparks: turn the oven off, and switch off its breaker if that's safe; call us.</p>
       </div>
 
       <div class="faq-item">
