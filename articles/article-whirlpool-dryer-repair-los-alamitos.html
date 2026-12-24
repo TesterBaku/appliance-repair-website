@@ -245,22 +245,20 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
-    @media (min-width: 769px) { .article-body > p, .article-body > ul, .article-body > ol, .cause-card p, .step-content p, .tip-content p, .faq-item p, .faq-a { max-width: 36em; } }
     .article-body ol { margin: 14px 0 22px 20px; }
     /* 2026-12-24: one text measure, 15px text, 12px labels */
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-toc { padding: 12px 18px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
     .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
     .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .dryer-compare-label { font-size: 12px; }
     .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
     .article-body li > ul { margin: 8px 0 0 18px; }
-    @media (min-width: 769px) {
-      .callout-gas, .callout, .callout-blue, .callout-green { max-width: calc(36em + 52px); }
-      .tip-card p, .tip-content p, .article-intro, .references-block li { max-width: 36em; }
-      .inline-cta p { max-width: 36em; margin-left: auto; margin-right: auto; }
-    }
+    .cost-table .pr-nw { white-space: nowrap; }
+    /* one column: every block ends at the same right edge */
+    .hero-text { max-width: 760px; margin: 0 auto; }
+    @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
     @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
     .tip-badge { color: #444; background: #eef2f6; }
     .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 32px; }
@@ -565,7 +563,7 @@
 </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
-      <div style="max-width:760px;margin:0 auto;">
+      <div class="hero-text">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Whirlpool Dryer Repair</span>
           <span class="meta-tag">Los Alamitos, CA</span>
@@ -586,7 +584,7 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your dryer? Leave the home right away.</h2>
-      Don't touch the dryer, light anything, flip a switch or use a phone on the way out. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
+      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the dryer, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">The drum still turns, but the towels come out damp. Or maybe the dryer squeals, thumps, or shuts off halfway through a load. Whirlpool dryer repair in Los Alamitos usually comes down to a short list of very familiar failures, and most of them are repairable without turning the whole laundry routine upside down.</p>
@@ -699,18 +697,20 @@
 
       <h2 id="checks">What You Can Check Before Booking Service</h2>
       <p>Whirlpool dryers can tumble on partial power and still fail to heat. If the dryer gets unusually hot to the touch, stop using it.</p>
-      <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. If you smell burning, or see a scorched plug, outlet or cord, leave the dryer off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
-      <p>A gas dryer has a gas line behind it and an ordinary plug; an electric one has a large 240-volt plug.</p>
+      <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911. If you notice a burning smell, or a scorched plug, outlet or cord, leave the dryer off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
+      <p>A gas dryer has an ordinary plug and a gas line behind it; an electric one has a large 240-volt plug. Not sure? Treat it as gas.</p>
       <ol class="dry-check">
         <li>Turn the dryer off and clean the lint screen.</li>
-        <li>Ease the dryer out just until you can reach the plug, then unplug it. If it's stacked or built in, don't move it; call us. On a gas dryer, move it gently and don't disconnect the gas line.</li>
-        <li>Loosen the clamp and take the vent hose off the dryer. Clear the hose and the wall duct, and check that the outside flap opens freely.</li>
-        <li>Put the hose back on firmly, and push the dryer back without crushing it. Never run the dryer with the hose off.</li>
-        <li>Plug it in, unless you smell gas: then leave and call from outside. <strong>Electric dryer only:</strong> switch its breaker fully off and back on, once.</li>
-        <li>Run a short heated cycle and stay with it.
+        <li>If the dryer is stacked or built in, don't move it; call us. Otherwise ease it out gently until you can reach the plug and the vent hose, and unplug it. On a gas dryer, don't disconnect or stretch the gas line. If you can't reach without pulling hard, stop and call us. If you smell gas after moving it, leave and call your gas company or 911 from outside.</li>
+        <li>Loosen the clamp and take the vent hose off the dryer. Clear the hose and the wall duct with a dryer vent brush. Check that the outside flap opens freely; if it's on the roof or out of reach, don't climb, leave it to us.</li>
+        <li>Put the hose back on firmly, and push the dryer back without crushing the hose or the gas line. Never run the dryer with the hose off.</li>
+        <li>Smell gas now? Leave, and call your gas company or 911 from outside. If not, plug the dryer in. <strong>Electric dryer only:</strong> switch its breaker fully off and back on, once.</li>
+        <li>Run a short heated cycle, and don't leave home while it runs.
           <ul>
+            <li><strong>Gas smell, smoke or flames:</strong> get out, then call 911 or your gas company from outside.</li>
+            <li><strong>Burning smell, or it won't start:</strong> turn it off and call us.</li>
             <li><strong>Warm, with strong air at the outside flap:</strong> you're done.</li>
-            <li><strong>Weak air at the flap:</strong> stop and call us. The duct may be blocked inside the wall or roof.</li>
+            <li><strong>Weak air at the flap:</strong> turn it off and call us. The duct may be blocked inside the wall or roof.</li>
             <li><strong>Strong air but no heat:</strong> turn it off and call us. A part has likely failed.</li>
             <li><strong>The breaker trips:</strong> leave it off and call us. Don't reset it again.</li>
           </ul>

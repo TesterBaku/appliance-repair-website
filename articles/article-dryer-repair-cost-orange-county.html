@@ -414,7 +414,6 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
-    @media (min-width: 769px) { .article-body > p, .article-body > ul, .article-body > ol, .cause-card p, .step-content p, .tip-content p, .faq-item p, .faq-a { max-width: 36em; } }
     @media (max-width: 480px) { .tip-card { flex-wrap: wrap; padding: 20px; gap: 12px; } .tip-content { flex: 1 1 100%; } .tip-content p { font-size: 15px; color: #444; } .tip-card .tip-content h3 { margin-top: 0; } }
     .callout-gas { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 16px; color: #7f1d1d; line-height: 1.7; }
     .callout-gas strong { color: inherit; font-weight: 800; }
@@ -422,16 +421,15 @@
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-toc { padding: 12px 18px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
     .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
     .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th, .cost-table-note, .dryer-compare-label { font-size: 12px; }
     .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
     .article-body li > ul { margin: 8px 0 0 18px; }
-    @media (min-width: 769px) {
-      .callout-gas, .callout, .callout-blue, .callout-green { max-width: calc(36em + 52px); }
-      .tip-card p, .tip-content p, .article-intro, .references-block li { max-width: 36em; }
-      .inline-cta p { max-width: 36em; margin-left: auto; margin-right: auto; }
-    }
+    .cost-table .pr-nw { white-space: nowrap; }
+    /* one column: every block ends at the same right edge */
+    .hero-text { max-width: 760px; margin: 0 auto; }
+    @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
     @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
     @media (max-width: 768px) { .also-see { font-size: 14px; } .also-see a { display: flex; align-items: center; min-height: 44px; } }
     @media (max-width: 768px) { .also-sep { display: none; } }
@@ -612,7 +610,7 @@
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
-      <div style="max-width:760px;margin:0 auto;">
+      <div class="hero-text">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Cost Guide</span>
           <span class="meta-tag">Orange County, CA</span>
@@ -632,7 +630,7 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your dryer? Leave the home right away.</h2>
-      Don't touch the dryer, light anything, flip a switch or use a phone on the way out. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
+      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the dryer, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">Most dryer repairs in Orange County cost between $120 and $400. The one exception above that range is control board replacement, which runs $250 to $450. The spread is wide because the failed part matters enormously: a thermal fuse is a $10 part and a 30-minute job, while a drive motor is a $150 part and a 2-hour job. Here is the full breakdown by failure type, so you know what a fair quote looks like before anyone shows up.</p>
@@ -807,7 +805,7 @@
       </div>
 
       <div class="callout">
-        <strong>The vent is the root cause of most dryer failures.</strong> A blocked vent causes overheating, trips the thermal fuse, extends dry times, and is a fire hazard. Clean it at least once a year. Turn the dryer off and unplug it first; the steps are in our <a href="article-dryer-not-heating-santa-ana.html#check-yourself">dryer not heating guide</a>.
+        <strong>The vent is the root cause of most dryer failures.</strong> A blocked vent causes overheating, trips the thermal fuse, extends dry times, and is a fire hazard. Clean it at least once a year: clear the lint screen and vent hose, following the <a href="article-dryer-not-heating-santa-ana.html#check-yourself">checklist in our dryer not heating guide</a>.
       </div>
 
       <h2 id="gas-vs-electric">Gas vs. Electric Dryers: Does Type Affect Repair Cost?</h2>

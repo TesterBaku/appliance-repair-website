@@ -105,7 +105,7 @@
         "name": "Why is my Amana dryer running but not heating?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On an electric Amana the usual causes are one half of the 240-volt breaker tripped, a restricted vent, a blown thermal fuse, a failed thermal cut-off, high-limit or cycling thermostat, or a burned-out heating element. On a gas Amana the gas valve solenoid coils are a common culprit. Start with the vent (unplug the dryer first) and the breaker, then have the heat parts tested."
+          "text": "On an electric Amana the usual causes are one half of the 240-volt breaker tripped, a restricted vent, a blown thermal fuse, a failed thermal cut-off, high-limit or cycling thermostat, or a burned-out heating element. On a gas Amana the gas valve solenoid coils are a common culprit. Clear the lint screen and vent hose, following the checklist above; on an electric model, the breaker reset is there too. Then have the heat parts tested."
         }
       },
       {
@@ -113,7 +113,7 @@
         "name": "Is there a reset button on an Amana dryer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A blown thermal fuse cannot be reset. It is a one-time safety part, and it has to be replaced. The reset that does help is at the breaker box: on an electric dryer, switch the double-pole breaker fully off and back on once, so both halves of the 240-volt supply come back. If it trips again, leave it off and call us. If the heat does not return after that, a part has failed and needs to be tested."
+          "text": "A blown thermal fuse cannot be reset. It is a one-time safety part, and it has to be replaced. Clear the lint screen and vent hose, following the checklist above. The reset that does help is at the breaker box: on an electric dryer, switch the double-pole breaker fully off and back on once, so both halves of the 240-volt supply come back. If it trips again, leave it off and call us. If the heat still does not return, a part has likely failed and needs to be tested."
         }
       },
       {
@@ -121,7 +121,7 @@
         "name": "Why does my dryer's thermal fuse keep blowing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Almost always because heat is not getting out. Lint packed into the vent, the lint screen housing or around the blower wheel makes the dryer overheat, and the fuse opens to protect it. A new fuse in a dryer with the same restriction blows the same way. A high-limit thermostat that sticks closed can do it too. Unplug the dryer first and clear the airflow, then have the fuse replaced."
+          "text": "Almost always because heat is not getting out. Lint packed into the vent or inside the dryer makes it overheat, and the fuse opens to protect it. A new fuse in a dryer with the same restriction blows the same way. A high-limit thermostat that sticks closed can do it too. Clear the lint screen and vent hose, following the checklist above. A technician cleans inside and replaces the fuse."
         }
       },
       {
@@ -322,11 +322,10 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
-    @media (min-width: 769px) { .article-body > p, .article-body > ul, .article-body > ol, .cause-card p, .step-content p, .tip-content p, .faq-item p, .faq-a { max-width: 36em; } }
     .callout-blue ol { margin: 10px 0 0 20px; }
     .callout-blue li { margin-bottom: 6px; }
     .faq-item p, .callout, .callout-blue { font-size: 15px; }
-    .callout { border-width: 2px; border-color: #c2410c; }
+    .callout { border-width: 2px; border-color: #d1d5db; }
     .inline-cta h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff; }
     @media (max-width: 768px) { .article-toc { padding: 16px 18px; } }
     @media (max-width: 480px) { .tip-card { flex-wrap: wrap; } .tip-content { flex: 1 1 100%; } }
@@ -334,16 +333,14 @@
     .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
     .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
     .article-toc { padding: 12px 18px; }
-    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
     .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
     .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th, .cost-table-note, .dryer-compare-label { font-size: 12px; }
     .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
     .article-body li > ul { margin: 8px 0 0 18px; }
-    @media (min-width: 769px) {
-      .callout-gas, .callout, .callout-blue, .callout-green { max-width: calc(36em + 52px); }
-      .tip-card p, .tip-content p, .article-intro, .references-block li { max-width: 36em; }
-      .inline-cta p { max-width: 36em; margin-left: auto; margin-right: auto; }
-    }
+    /* one column: every block ends at the same right edge */
+    .hero-text { max-width: 760px; margin: 0 auto; }
+    @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
     @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
   </style>
   <script type="application/ld+json">
@@ -533,7 +530,7 @@
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
-      <div style="max-width:760px;margin:0 auto;">
+      <div class="hero-text">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Dryer</span>
           <span class="meta-tag">Huntington Beach, CA</span>
@@ -554,7 +551,7 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your dryer? Leave the home right away.</h2>
-      Don't touch the dryer, light anything, flip a switch or use a phone on the way out. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
+      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the dryer, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">The drum spins, the cycle ends, and the towels come out cold and damp. Nothing about the sound of the machine seems wrong, which is what makes an Amana dryer not heating so confusing. Here's the reassuring part: the motor and the heat run on separate circuits, so a dryer that tumbles without warming up is rarely a dead machine. Usually one part has quit, and sometimes it's as simple as a breaker.</p>
@@ -584,28 +581,30 @@
       <p>On a gas Amana, the burner is opened by gas valve solenoid coils, and when those coils fail the dryer tumbles without heat. Gas components aren't a do-it-yourself test, so that's a call to a technician. The vent check below applies to both gas and electric. The breaker step and the heating element are electric only. Gas dryers have their own fuse and thermostats, which a technician tests.</p>
 
       <h2 id="check-first">Check these first: the vent and the breaker</h2>
-      <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. If you smell burning, or see a scorched plug, outlet or cord, leave the dryer off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
-      <p>A gas dryer has a gas line behind it and an ordinary plug; an electric one has a large 240-volt plug.</p>
+      <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911. If you notice a burning smell, or a scorched plug, outlet or cord, leave the dryer off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
+      <p>A gas dryer has an ordinary plug and a gas line behind it; an electric one has a large 240-volt plug. Not sure? Treat it as gas.</p>
       <ol class="dry-check">
         <li>Turn the dryer off and clean the lint screen.</li>
-        <li>Ease the dryer out just until you can reach the plug, then unplug it. If it's stacked or built in, don't move it; call us. On a gas dryer, move it gently and don't disconnect the gas line.</li>
-        <li>Loosen the clamp and take the vent hose off the dryer. Clear the hose and the wall duct, and check that the outside flap opens freely.</li>
-        <li>Put the hose back on firmly, and push the dryer back without crushing it. Never run the dryer with the hose off.</li>
-        <li>Plug it in, unless you smell gas: then leave and call from outside. <strong>Electric dryer only:</strong> switch its breaker fully off and back on, once.</li>
-        <li>Run a short heated cycle and stay with it.
+        <li>If the dryer is stacked or built in, don't move it; call us. Otherwise ease it out gently until you can reach the plug and the vent hose, and unplug it. On a gas dryer, don't disconnect or stretch the gas line. If you can't reach without pulling hard, stop and call us. If you smell gas after moving it, leave and call your gas company or 911 from outside.</li>
+        <li>Loosen the clamp and take the vent hose off the dryer. Clear the hose and the wall duct with a dryer vent brush. Check that the outside flap opens freely; if it's on the roof or out of reach, don't climb, leave it to us.</li>
+        <li>Put the hose back on firmly, and push the dryer back without crushing the hose or the gas line. Never run the dryer with the hose off.</li>
+        <li>Smell gas now? Leave, and call your gas company or 911 from outside. If not, plug the dryer in. <strong>Electric dryer only:</strong> switch its breaker fully off and back on, once.</li>
+        <li>Run a short heated cycle, and don't leave home while it runs.
           <ul>
+            <li><strong>Gas smell, smoke or flames:</strong> get out, then call 911 or your gas company from outside.</li>
+            <li><strong>Burning smell, or it won't start:</strong> turn it off and call us.</li>
             <li><strong>Warm, with strong air at the outside flap:</strong> you're done.</li>
-            <li><strong>Weak air at the flap:</strong> stop and call us. The duct may be blocked inside the wall or roof.</li>
+            <li><strong>Weak air at the flap:</strong> turn it off and call us. The duct may be blocked inside the wall or roof.</li>
             <li><strong>Strong air but no heat:</strong> turn it off and call us. A part has likely failed.</li>
             <li><strong>The breaker trips:</strong> leave it off and call us. Don't reset it again.</li>
           </ul>
         </li>
       </ol>
-      <p>Why the breaker step: an electric Amana runs on a double-pole breaker, which is two switches tied together. One side can trip while the other stays on, so the drum turns but the element gets nothing.</p>
+      <p>Why the breaker step: an electric Amana runs on a double-pole breaker, which is two switches tied together. One side can trip while the other stays on, so the drum turns but the element gets nothing. If it trips again, leave it off and call us. If the house wiring turns out to be the cause, that part is for an electrician.</p>
 
       <h2 id="heat-parts">The heat parts on an electric Amana</h2>
       <div class="callout"><strong>Safety first:</strong> This circuit carries 240 volts. Leave the cabinet closed; a technician tests the parts inside.</div>
-      <p>A technician checks each of these parts the same way: power off, wires disconnected from the part, and a multimeter set to check continuity. A good part passes current. A failed one doesn't.</p>
+      <p>A technician tests each part with a meter.</p>
 
       <div class="tip-card">
         <div class="tip-content">
@@ -617,7 +616,7 @@
       <div class="tip-card">
         <div class="tip-content">
           <h3>The thermal fuse</h3>
-          <p>This one-time safety fuse sits on the blower housing near the exhaust path. If the dryer overheats, it opens and cuts the heat. It can't be reset. If a technician finds no continuity across it, it has blown and has to be replaced. The more useful question is why it blew, which is where the next section comes in.</p>
+          <p>This one-time safety fuse sits on the blower housing near the exhaust path. If the dryer overheats, it opens and cuts the heat. It can't be reset. If a technician finds no continuity across it, it has blown and has to be replaced. The more useful question is why it blew: see <a href="#why-it-fails">Why it keeps failing</a>.</p>
         </div>
       </div>
 
@@ -638,16 +637,16 @@
 
       <div class="inline-cta">
         <h2>Not sure which part failed?</h2>
-        <p>If the checks above pass and the dryer still runs cold, a technician can tell you which part has gone. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
+        <p>Done the checks and still running cold? A technician can tell you which part has gone. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
         <a href="../pages/contact.html">Request a Dryer Repair</a>
       </div>
 
       <h2 id="why-it-fails">Why it keeps failing</h2>
-      <p>These parts usually fail for a reason. Lint packs the vent, hot air can't get out, the dryer overheats, and the fuse or cut-off opens to protect it. The element can burn out early for the same reason. Replace the part without clearing the airflow, and the new one can fail the same way. That's why a good repair includes the vent, not just the part. The vent matters beyond the heat, too: failure to clean is the leading cause of home dryer fires, according to the U.S. Fire Administration and NFPA.</p>
+      <p>These parts usually fail for a reason. Lint packs the vent, hot air can't get out, the dryer overheats, and the fuse or cut-off opens to protect it. The element can burn out early for the same reason. If the part is replaced without clearing the airflow, the new one can fail the same way. That's why a good repair includes the vent, not just the part. The vent matters beyond the heat, too: failure to clean is the leading cause of home dryer fires, according to the U.S. Fire Administration and NFPA.</p>
       <p>We cover the same no-heat problem from other angles in our guides to a <a href="article-dryer-not-heating-santa-ana.html">dryer that stopped heating in Santa Ana</a> and a <a href="article-dryer-not-heating-lake-forest.html">dryer running cold in Lake Forest</a>, including how gas models differ.</p>
 
       <h2 id="our-job">Our Huntington Beach Amana job</h2>
-      <p>The dryer in the photo below is a real job: an Amana electric dryer in Huntington Beach. We replaced its heating element and a thermostat. The coil heating element assembly is the piece resting on top of the dryer in this photo. You can see it, along with our other finished work, in the <a href="../pages/recent-repairs.html#job-dryer-amana-heating-element-thermostat-huntington-beach">recent repairs gallery</a>.</p>
+      <p>The dryer in the photo below is a real job: an Amana electric dryer in Huntington Beach. We replaced its heating element and a thermostat. You can see this job, along with our other finished work, in the <a href="../pages/recent-repairs.html#job-dryer-amana-heating-element-thermostat-huntington-beach">recent repairs gallery</a>.</p>
 
       <figure style="margin:24px auto 30px;max-width:380px;">
         <picture>
@@ -667,17 +666,17 @@
 
       <div class="faq-item">
         <h3>Why is my Amana dryer running but not heating?</h3>
-        <p>On an electric Amana the usual causes are one half of the 240-volt breaker tripped, a restricted vent, a blown thermal fuse, a failed thermal cut-off, high-limit or cycling thermostat, or a burned-out heating element. On a gas Amana the gas valve solenoid coils are a common culprit. Start with the vent (unplug the dryer first) and the breaker, then have the heat parts tested.</p>
+        <p>On an electric Amana the usual causes are one half of the 240-volt breaker tripped, a restricted vent, a blown thermal fuse, a failed thermal cut-off, high-limit or cycling thermostat, or a burned-out heating element. On a gas Amana the gas valve solenoid coils are a common culprit. Clear the lint screen and vent hose, following the checklist above; on an electric model, the breaker reset is there too. Then have the heat parts tested.</p>
       </div>
 
       <div class="faq-item">
         <h3>Is there a reset button on an Amana dryer?</h3>
-        <p>A blown thermal fuse cannot be reset. It is a one-time safety part, and it has to be replaced. The reset that does help is at the breaker box: on an electric dryer, switch the double-pole breaker fully off and back on once, so both halves of the 240-volt supply come back. If it trips again, leave it off and call us. If the heat does not return after that, a part has failed and needs to be tested.</p>
+        <p>A blown thermal fuse cannot be reset. It is a one-time safety part, and it has to be replaced. Clear the lint screen and vent hose, following the checklist above. The reset that does help is at the breaker box: on an electric dryer, switch the double-pole breaker fully off and back on once, so both halves of the 240-volt supply come back. If it trips again, leave it off and call us. If the heat still does not return, a part has likely failed and needs to be tested.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does my dryer's thermal fuse keep blowing?</h3>
-        <p>Almost always because heat is not getting out. Lint packed into the vent, the lint screen housing or around the blower wheel makes the dryer overheat, and the fuse opens to protect it. A new fuse in a dryer with the same restriction blows the same way. A high-limit thermostat that sticks closed can do it too. Unplug the dryer first and clear the airflow, then have the fuse replaced.</p>
+        <p>Almost always because heat is not getting out. Lint packed into the vent or inside the dryer makes it overheat, and the fuse opens to protect it. A new fuse in a dryer with the same restriction blows the same way. A high-limit thermostat that sticks closed can do it too. Clear the lint screen and vent hose, following the checklist above. A technician cleans inside and replaces the fuse.</p>
       </div>
 
       <div class="faq-item">
