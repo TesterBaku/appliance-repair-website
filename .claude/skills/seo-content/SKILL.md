@@ -75,7 +75,7 @@ Speed Queen is a **standard-tier** brand (owner decision, 2026-12-08): never lab
 
 U-Line is a **premium-tier** brand (owner decision, 2026-12-08): its hub (`pages/u-line-appliance-repair-orange-county.html`) uses the premium `$95 – $150` cost-table service-call row. Scope is undercounter refrigerators, refrigerator drawers, wine refrigerators, beverage centers and outdoor-rated versions of those; the business does not claim clear ice machines or standalone ice makers, so never add them. Do not state U-Line's ownership or headquarters.
 
-Rule: never claim "factory authorized" or "certified" for a brand without proof. If unverifiable, write "we service" not "we are authorized for". DCS (Dynamic Cooking Systems, Fisher & Paykel's professional cooking line) is a serviced premium cooking brand, same tier as Wolf/Viking/Thermador/Dacor, not authorized.
+Rule: never claim "factory authorized", "factory-trained" (removed by the owner, 2026-12-24) or "certified" for a brand without proof. If unverifiable, write "we service" not "we are authorized for". DCS (Dynamic Cooking Systems, Fisher & Paykel's professional cooking line) is a serviced premium cooking brand, same tier as Wolf/Viking/Thermador/Dacor, not authorized.
 
 ---
 
