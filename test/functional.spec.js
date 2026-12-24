@@ -237,6 +237,39 @@ test('homepage: a late Inter font swap causes no layout shift (CLS < 0.05)', asy
   expect(cls).toBeLessThan(0.05);
 });
 
+// ─── Touch tablets: the first tap opens a dropdown, the second follows its link ─────────
+test.describe('nav dropdowns on a touch tablet', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  for (const url of ['/', '/articles/article-mini-fridge.html']) {
+    test(`${url}: first tap opens the menu, a tap outside closes it, a second tap navigates`, async ({ page }) => {
+      await page.goto(url);
+      const start = page.url();
+      const toggle = page.locator('.nav-dropdown-toggle', { hasText: 'Service Areas' });
+      const menu = page.locator('.nav-dropdown-menu--areas');
+      await toggle.tap();
+      await expect(menu).toBeVisible();
+      expect(page.url(), 'the first tap must not follow the link').toBe(start);
+      await page.touchscreen.tap(10, 740);
+      await expect(menu).toBeHidden();
+      await toggle.tap();
+      await expect(menu).toBeVisible();
+      await toggle.tap();
+      await expect(page).toHaveURL(/service-areas\.html$/);
+    });
+
+    test(`${url}: header links and menu links are at least 44px tall`, async ({ page }) => {
+      await page.goto(url);
+      for (const toggle of await page.locator('.nav-links .nav-dropdown-toggle').all()) {
+        await toggle.tap();
+        const short = await page.evaluate(() => [...document.querySelectorAll('.nav-inner a')]
+          .filter(a => a.offsetParent && !a.classList.contains('logo') && a.getBoundingClientRect().height < 43.5)
+          .map(a => `${a.textContent.trim()} ${Math.round(a.getBoundingClientRect().height)}px`));
+        expect(short).toEqual([]);
+      }
+    });
+  }
+});
+
 // ─── Desktop nav dropdowns stay inside the viewport ────────────────────────────
 // The Service Areas mega-dropdown (.nav-dropdown-menu--areas) used to anchor to its
 // toggle with `left:-16px`, which pushed its widest columns (LA County, Riverside
@@ -4918,6 +4951,16 @@ test.describe('Blog page', () => {
     expect(await visible()).toBe(Math.min(24, total));
   });
 
+  test('phone search: Enter closes the keyboard and scrolls to the results', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.reload();
+    const input = page.locator('#blog-search');
+    await input.fill('dryer');
+    await input.press('Enter');
+    await expect(page.locator('#grid-heading')).toBeFocused();
+    await expect.poll(async () => (await page.locator('.blog-card:visible').first().boundingBox()).y).toBeLessThan(200);
+  });
+
   test('featured article is not repeated in the unfiltered grid, but filters still find it', async ({ page }) => {
     const href = await page.locator('#featured-section .read-more').getAttribute('href');
     const twin = page.locator(`.blog-card:has(a[href="${href}"])`);
@@ -8129,6 +8172,8 @@ test.describe('City hubs: long lists collapse on phones', () => {
     });
 
     test('the jump menu link opens the full neighborhoods list and lands on its heading below the nav', async ({ page }) => {
+      // A font that arrives after the jump re-wraps the text above and moves the heading about 24px.
+      await page.evaluate(() => document.fonts.ready);
       await page.locator('nav.v2-jump a[href="#neighborhoods"]').click();
       expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
       await expect(page.locator(CITY_LIST_PLACES + ' + button.v2-list-more')).toHaveAttribute('aria-expanded', 'true');

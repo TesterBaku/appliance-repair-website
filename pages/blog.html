@@ -100,6 +100,7 @@
     .blog-card { position: relative; cursor: pointer; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     /* Keeps a card scrolled into view clear of the fixed nav and the phone sticky bar. */
     .blog-card { scroll-margin: 72px 0; }
+    #grid-heading { scroll-margin-top: 72px; outline: none; }
     .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
     .blog-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
     .blog-card:focus-within { outline: 2px solid #e84c1e; outline-offset: 4px; }
@@ -192,7 +193,7 @@
           <a href="about.html">About</a>
           <div class="nav-dropdown">
             <a href="services.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
-            <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-menu" style="max-height:calc(100vh - 64px);overflow-y:auto;">
               <a href="refrigerator-repair-orange-county.html">Refrigerator Repair</a>
               <a href="washer-repair-orange-county.html">Washer Repair</a>
               <a href="dryer-repair-orange-county.html">Dryer Repair</a>
@@ -207,10 +208,10 @@
           </div>
           <div class="nav-dropdown">
             <a href="services.html#brands" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Brands <span class="nav-dropdown-arrow" aria-hidden="true">&#9660;</span></a>
-            <div class="nav-dropdown-menu nav-dropdown-menu--brands" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:-16px;">
+            <div class="nav-dropdown-menu nav-dropdown-menu--brands" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:-16px;max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;gap:0;align-items:flex-start;">
                 <div>
-                  <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Premium &amp; Luxury</span>
+                  <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Premium &amp; Luxury</span>
                   <a href="sub-zero-appliance-repair-orange-county.html">Sub-Zero</a>
                   <a href="wolf-appliance-repair-orange-county.html">Wolf</a>
                   <a href="viking-appliance-repair-orange-county.html">Viking</a>
@@ -221,7 +222,7 @@
                   <a href="u-line-appliance-repair-orange-county.html">U-Line</a>
                 </div>
                 <div>
-                  <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Household</span>
+                  <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Household</span>
                   <a href="whirlpool-appliance-repair-orange-county.html">Whirlpool</a>
                   <a href="ge-appliance-repair-orange-county.html">GE</a>
                   <a href="samsung-appliance-repair-orange-county.html">Samsung</a>
@@ -243,14 +244,14 @@
             <div class="nav-dropdown-menu nav-dropdown-menu--areas" style="width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 6px;left:50%;transform:translateX(-50%);top:calc(50% + 18px);max-height:calc(100vh - 64px);overflow-y:auto;">
               <div style="display:flex;flex-wrap:wrap;gap:0;align-items:flex-start;">
                 <div role="group" aria-labelledby="nav-region-central-oc">
-                  <span id="nav-region-central-oc" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Central OC</span>
+                  <span id="nav-region-central-oc" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Central OC</span>
                   <a href="appliance-repair-irvine-ca.html">Irvine</a>
                   <a href="appliance-repair-santa-ana-ca.html">Santa Ana</a>
                   <a href="appliance-repair-tustin-ca.html">Tustin</a>
                   <a href="appliance-repair-orange-ca.html">Orange</a>
                 </div>
                 <div role="group" aria-labelledby="nav-region-north-oc">
-                  <span id="nav-region-north-oc" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">North OC</span>
+                  <span id="nav-region-north-oc" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">North OC</span>
                   <a href="appliance-repair-anaheim-ca.html">Anaheim</a>
                   <a href="appliance-repair-fullerton-ca.html">Fullerton</a>
                   <a href="appliance-repair-brea-ca.html">Brea</a>
@@ -264,7 +265,7 @@
                   <a href="appliance-repair-stanton-ca.html">Stanton</a>
                 </div>
                 <div role="group" aria-labelledby="nav-region-coastal-oc">
-                  <span id="nav-region-coastal-oc" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Coastal OC</span>
+                  <span id="nav-region-coastal-oc" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">Coastal OC</span>
                   <a href="appliance-repair-huntington-beach-ca.html">Huntington Beach</a>
                   <a href="appliance-repair-costa-mesa-ca.html">Costa Mesa</a>
                   <a href="appliance-repair-newport-beach-ca.html">Newport Beach</a>
@@ -274,7 +275,7 @@
                 </div>
                 <div>
                   <div role="group" aria-labelledby="nav-region-south-oc">
-                    <span id="nav-region-south-oc" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">South OC</span>
+                    <span id="nav-region-south-oc" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">South OC</span>
                     <a href="appliance-repair-mission-viejo-ca.html">Mission Viejo</a>
                     <a href="appliance-repair-lake-forest-ca.html">Lake Forest</a>
                     <a href="appliance-repair-laguna-niguel-ca.html">Laguna Niguel</a>
@@ -286,7 +287,7 @@
                     <a href="appliance-repair-san-juan-capistrano-ca.html">San Juan Capistrano</a>
                   </div>
                   <div role="group" aria-labelledby="nav-region-riverside-county">
-                    <span id="nav-region-riverside-county" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 18px 6px;">Riverside County</span>
+                    <span id="nav-region-riverside-county" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 18px 6px;">Riverside County</span>
                     <a href="appliance-repair-riverside-ca.html">Riverside</a>
                     <a href="appliance-repair-corona-ca.html">Corona</a>
                     <a href="appliance-repair-norco-ca.html">Norco</a>
@@ -296,7 +297,7 @@
                 </div>
                 <div>
                   <div role="group" aria-labelledby="nav-region-la-county">
-                    <span id="nav-region-la-county" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">LA County</span>
+                    <span id="nav-region-la-county" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:4px 18px 6px;">LA County</span>
                     <a href="appliance-repair-pico-rivera-ca.html">Pico Rivera</a>
                     <a href="appliance-repair-long-beach-ca.html">Long Beach</a>
                     <a href="appliance-repair-montebello-ca.html">Montebello</a>
@@ -310,7 +311,7 @@
                     <a href="luxury-appliance-repair-manhattan-beach-ca.html">Manhattan Beach</a>
                   </div>
                   <div role="group" aria-labelledby="nav-region-san-bernardino-county">
-                    <span id="nav-region-san-bernardino-county" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 18px 6px;">San Bernardino County</span>
+                    <span id="nav-region-san-bernardino-county" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 18px 6px;">San Bernardino <br>County</span>
                     <a href="appliance-repair-chino-hills-ca.html">Chino Hills</a>
                   </div>
                 </div>
@@ -349,7 +350,7 @@
       </details>
       <details>
         <summary>Brands</summary>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Premium &amp; Luxury</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Premium &amp; Luxury</span>
         <a href="sub-zero-appliance-repair-orange-county.html">Sub-Zero</a>
         <a href="wolf-appliance-repair-orange-county.html">Wolf</a>
         <a href="viking-appliance-repair-orange-county.html">Viking</a>
@@ -358,7 +359,7 @@
         <a href="dacor-appliance-repair-orange-county.html">Dacor</a>
         <a href="dcs-appliance-repair-orange-county.html">DCS</a>
         <a href="u-line-appliance-repair-orange-county.html">U-Line</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Household</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Household</span>
         <a href="whirlpool-appliance-repair-orange-county.html">Whirlpool</a>
         <a href="ge-appliance-repair-orange-county.html">GE</a>
         <a href="samsung-appliance-repair-orange-county.html">Samsung</a>
@@ -374,12 +375,12 @@
       </details>
       <details>
         <summary>Service Areas</summary>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Central OC</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Central OC</span>
         <a href="appliance-repair-irvine-ca.html">Irvine</a>
         <a href="appliance-repair-santa-ana-ca.html">Santa Ana</a>
         <a href="appliance-repair-tustin-ca.html">Tustin</a>
         <a href="appliance-repair-orange-ca.html">Orange</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">North OC</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">North OC</span>
         <a href="appliance-repair-anaheim-ca.html">Anaheim</a>
         <a href="appliance-repair-fullerton-ca.html">Fullerton</a>
         <a href="appliance-repair-brea-ca.html">Brea</a>
@@ -391,14 +392,14 @@
         <a href="appliance-repair-la-habra-ca.html">La Habra</a>
         <a href="appliance-repair-los-alamitos-ca.html">Los Alamitos</a>
         <a href="appliance-repair-stanton-ca.html">Stanton</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Coastal OC</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Coastal OC</span>
         <a href="appliance-repair-huntington-beach-ca.html">Huntington Beach</a>
         <a href="appliance-repair-costa-mesa-ca.html">Costa Mesa</a>
         <a href="appliance-repair-newport-beach-ca.html">Newport Beach</a>
         <a href="appliance-repair-fountain-valley-ca.html">Fountain Valley</a>
         <a href="appliance-repair-westminster-ca.html">Westminster</a>
         <a href="appliance-repair-seal-beach-ca.html">Seal Beach</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">South OC</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">South OC</span>
         <a href="appliance-repair-mission-viejo-ca.html">Mission Viejo</a>
         <a href="appliance-repair-lake-forest-ca.html">Lake Forest</a>
         <a href="appliance-repair-laguna-niguel-ca.html">Laguna Niguel</a>
@@ -408,7 +409,7 @@
         <a href="appliance-repair-aliso-viejo-ca.html">Aliso Viejo</a>
         <a href="appliance-repair-rancho-santa-margarita-ca.html">Rancho Santa Margarita</a>
         <a href="appliance-repair-san-juan-capistrano-ca.html">San Juan Capistrano</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">LA County</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">LA County</span>
         <a href="appliance-repair-pico-rivera-ca.html">Pico Rivera</a>
         <a href="appliance-repair-long-beach-ca.html">Long Beach</a>
         <a href="appliance-repair-montebello-ca.html">Montebello</a>
@@ -420,13 +421,13 @@
         <a href="luxury-appliance-repair-pasadena-ca.html">Pasadena</a>
         <a href="luxury-appliance-repair-santa-monica-ca.html">Santa Monica</a>
         <a href="luxury-appliance-repair-manhattan-beach-ca.html">Manhattan Beach</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Riverside County</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">Riverside County</span>
         <a href="appliance-repair-riverside-ca.html">Riverside</a>
         <a href="appliance-repair-corona-ca.html">Corona</a>
         <a href="appliance-repair-norco-ca.html">Norco</a>
         <a href="appliance-repair-eastvale-ca.html">Eastvale</a>
         <a href="appliance-repair-palm-springs-ca.html">Palm Springs</a>
-        <span class="drawer-region" style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">San Bernardino County</span>
+        <span class="drawer-region" style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#666;padding:12px 0 2px;">San Bernardino County</span>
         <a href="appliance-repair-chino-hills-ca.html">Chino Hills</a>
         <a href="service-areas.html" class="drawer-all">All Cities &rarr;</a>
       </details>
@@ -468,7 +469,7 @@
     <div class="featured">
       <picture>
         <source srcset="../images/appliance-repair-generic-800w.webp 800w, ../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801" />
+        <img class="featured-img" src="../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" fetchpriority="high" width="1200" height="801" />
       </picture>
       <div class="featured-body">
         <span class="featured-tag">Decision Guide</span>
@@ -484,7 +485,7 @@
 
   <!-- ALL POSTS GRID -->
   <section style="padding:36px 24px 80px;max-width:1100px;margin:0 auto;">
-    <div class="grid-head"><h2 id="grid-heading">All articles</h2><span id="grid-count" role="status"></span></div>
+    <div class="grid-head"><h2 id="grid-heading" tabindex="-1">All articles</h2><span id="grid-count" role="status"></span></div>
     <div class="blog-grid">
 
       <!-- Post: Amana Dryer Not Heating Huntington Beach -->
@@ -1137,7 +1138,7 @@
         <div class="blog-body">
           <div class="blog-date">Updated December 2026</div>
           <h3 class="blog-title">Stove Burner Not Lighting After Cleaning? 3 Causes and Quick Fixes</h3>
-          <div class="blog-excerpt">Cleaned the cooktop and now a burner won't light? Almost always moisture, a misaligned cap, or clogged ports. Step-by-step fixes you can try in under five minutes.</div>
+          <div class="blog-excerpt">Cleaned the cooktop and now a burner won't light? Almost always moisture, a misaligned cap, or clogged ports. Step-by-step fixes you can try.</div>
           <a href="../articles/article-stove-burner-not-lighting-orange-county.html" class="blog-link" aria-label="Read Article: Stove Burner Not Lighting After Cleaning? 3 Causes and Quick Fixes">Read Article &rarr;</a>
         </div>
       </div>
@@ -1146,8 +1147,8 @@
       <div class="blog-card" data-category="dishwasher">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../images/real/business/completed-repair-dishwasher-pump-drain.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-pump-drain.jpg" alt="Dishwasher drain pump close-up during a Miele error-code diagnostic in Orange County" loading="lazy" width="750" height="1000" />
+            <source srcset="../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
+            <img class="blog-img" src="../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest.jpg" alt="Stainless steel dishwasher under a white countertop, between white cabinets" loading="lazy" width="768" height="1024" />
           </picture>
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
@@ -1353,7 +1354,7 @@
           <span class="blog-cat-badge">Dishwasher Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <h3 class="blog-title">Dishwasher Not Draining? 6 Common Causes & Fixes (Anaheim Homeowner's Guide)</h3>
           <div class="blog-excerpt">Standing water in your dishwasher after a cycle is almost always caused by one of six fixable issues. Learn which ones you can handle yourself and when to call a technician in Anaheim.</div>
           <a href="../articles/article-dishwasher-not-draining-anaheim.html" class="blog-link" aria-label="Read Article: Dishwasher Not Draining? 6 Common Causes &amp; Fixes (Anaheim Homeowner&#x27;s Guide)">Read Article →</a>
@@ -1872,7 +1873,7 @@
 
   <!-- FOOTER -->
 </main>
-  <footer class="footer">
+  <footer class="footer" style="box-shadow:0 8px 0 #090909;">
     <div class="footer-grid">
       <div class="footer-brand">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
@@ -1882,7 +1883,7 @@
         <p style="font-size:12px;color:#b3b3b3;line-height:1.7;max-width:220px;">Family-owned appliance repair for Orange County and parts of Los Angeles and Riverside Counties. Licensed, bonded, and insured.</p>
       </div>
       <div>
-        <div class="footer-col-label">Services</div>
+        <div class="footer-col-label" style="font-size:11px;">Services</div>
         <ul class="footer-links">
           <li><a href="refrigerator-repair-orange-county.html">Refrigerator Repair</a></li>
           <li><a href="oven-stove-repair-orange-county.html">Oven &amp; Stove Repair</a></li>
@@ -1897,7 +1898,7 @@
         </ul>
       </div>
       <div>
-        <div class="footer-col-label">Company</div>
+        <div class="footer-col-label" style="font-size:11px;">Company</div>
         <ul class="footer-links">
           <li><a href="about.html">About</a></li>
           <li><a href="recent-repairs.html">Recent Repairs</a></li>
@@ -1908,11 +1909,11 @@
         </ul>
       </div>
       <div>
-        <div class="footer-col-label">Contact</div>
-        <div class="footer-contact-line">📞 <a href="tel:+19496295365" style="color:#b3b3b3;text-decoration:none;">(949) 629-5365</a></div>
-        <div class="footer-contact-line">✉️ <a href="mailto:info@fixappliancesfast.com" style="color:#b3b3b3;text-decoration:none;">info@fixappliancesfast.com</a></div>
-        <div class="footer-contact-line">📍 10832 Asbury Ave,<br/>Stanton, CA 90680</div>
-        <div class="footer-contact-line">🕐 Mon–Sat, 8am–7pm</div>
+        <div class="footer-col-label" style="font-size:11px;">Contact</div>
+        <div class="footer-contact-line" style="align-items:center;">📞 <a href="tel:+19496295365" style="color:#b3b3b3;text-decoration:none;">(949) 629-5365</a></div>
+        <div class="footer-contact-line" style="align-items:center;">✉️ <a href="mailto:info@fixappliancesfast.com" style="color:#b3b3b3;text-decoration:none;">info@fixappliancesfast.com</a></div>
+        <div class="footer-contact-line">📍 <span>10832 Asbury Ave,<br/>Stanton, CA 90680</span></div>
+        <div class="footer-contact-line">🕐 <span>Mon–Sat, 8am–7pm</span></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2151,6 +2152,13 @@
       });
       // Warm up Pagefind as soon as the user engages the search box.
       input.addEventListener('focus', initPagefind, { once: true });
+      // Enter closes the phone keyboard and brings the results up under the header.
+      input.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' || e.isComposing || !input.value.trim() || !window.matchMedia('(max-width: 768px)').matches) return;
+        e.preventDefault();
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start' });
+      });
 
       pills.forEach(function(pill) {
         pill.addEventListener('click', function(e) {
