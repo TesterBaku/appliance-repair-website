@@ -45,7 +45,7 @@ const PARTIALS = {
   navArticle: loadPartial('nav-article.html'),
 };
 
-const FOOTER_RE = /[ \t]*<footer class="footer">[\s\S]*?<\/footer>/;
+const FOOTER_RE = /[ \t]*<footer class="footer"[^>]*>[\s\S]*?<\/footer>/;
 const NAV_MAIN_RE = /[ \t]*<nav class="nav">[\s\S]*?<\/nav>/;
 const NAV_ARTICLE_RE = /[ \t]*<nav class="nav">[\s\S]*?<\/nav>\s*<div class="nav-drawer" id="mobile-nav-drawer"[\s\S]*?<\/div>/;
 

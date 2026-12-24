@@ -90,6 +90,25 @@
         a.addEventListener('blur', scheduleClose);
       });
       toggle.addEventListener('blur', scheduleClose);
+
+      // Touch (tablets show the desktop nav): the toggles are links, so a tap used to follow the
+      // link before the menu could be used. First tap opens the menu, a second one follows the link.
+      var touchOpens = false;
+      toggle.addEventListener('pointerdown', function (e) {
+        touchOpens = e.pointerType === 'touch' && toggle.getAttribute('aria-expanded') !== 'true';
+      });
+      toggle.addEventListener('click', function (e) {
+        if (!touchOpens) return;
+        touchOpens = false;
+        e.preventDefault();
+        openMenu();
+      });
+    });
+
+    // A touch outside closes an open menu (Safari does not move focus on a tap, so blur is not enough).
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;
+      closers.forEach(function (c) { if (!c.dd.contains(e.target)) c.close(); });
     });
 
     // Escape closes every dropdown, from anywhere: a menu opened by mouse (focus
@@ -207,9 +226,14 @@
 
     var drawer = document.querySelector('.nav-drawer');
     if (!drawer) return;
-    function openDrawer() { drawer.setAttribute('data-open', ''); hamburger.setAttribute('aria-expanded', 'true'); }
+    function openDrawer() {
+      drawer.setAttribute('data-open', '');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close navigation menu');
+    }
     function closeDrawer() {
       releaseFocus(drawer, hamburger);
+      hamburger.setAttribute('aria-label', 'Open navigation menu');
       drawer.removeAttribute('data-open');
       hamburger.setAttribute('aria-expanded', 'false');
     }

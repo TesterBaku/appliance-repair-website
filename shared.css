@@ -355,13 +355,16 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .nav-dropdown-menu a:hover { background: var(--bg); color: var(--text-primary); font-weight: 500; }
 .nav-dropdown-menu .dropdown-all { border-top: 1px solid var(--border-subtle); margin-top: 4px; color: var(--brand-text); font-weight: 600; }
 .nav-dropdown-menu .dropdown-all:hover { background: #fff7f5; }
+.nav-dropdown-menu { overscroll-behavior: contain; scroll-padding-bottom: 56px; }
+.nav-dropdown-menu .dropdown-all { position: sticky; bottom: 0; background: #fff; box-shadow: 0 6px 0 #fff, 0 -14px 12px -4px #fff; }
+.nav-dropdown-menu a:focus-visible { outline-offset: -2px; }
 
 /* NAV DRAWER ACCORDION (mobile) */
 .nav-drawer details { border-bottom: 1px solid var(--border-subtle); }
-.nav-drawer details summary { font-size: 15px; color: var(--text-soft); padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.nav-drawer details summary { min-height: 44px; font-size: 15px; color: var(--text-soft); padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .nav-drawer details summary::-webkit-details-marker { display: none; }
-.nav-drawer details summary::after { content: '▾'; font-size: 11px; color: var(--text-inactive); transition: transform 0.2s; }
-.nav-drawer details[open] summary::after { transform: rotate(180deg); }
+.nav-drawer details summary::after { content: ''; width: 9px; height: 9px; margin: -4px 6px 0 12px; flex: none; border: solid var(--text-soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+.nav-drawer details[open] summary::after { transform: translateY(4px) rotate(225deg); }
 .nav-drawer details a { display: block; font-size: 13.5px; color: var(--text-sub); padding: 9px 0 9px 14px; border-bottom: 1px solid var(--border-subtle); text-decoration: none; }
 .nav-drawer details a:last-child { border-bottom: none; padding-bottom: 12px; }
 .nav-drawer details .drawer-all { color: var(--brand-text); font-weight: 600; }
@@ -382,6 +385,8 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 /* STICKY BOTTOM CALL / BOOK BAR (hidden on desktop) */
 .sticky-mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; height: 56px; }
 .sticky-call { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--brand-dark); color: var(--surface); gap: 6px; }
+/* The phone emoji is pink or red on most phones and vanishes on ember: paint it white. */
+.sticky-call span { filter: brightness(0) invert(1); }
 .sticky-book { display: flex; align-items: center; justify-content: center; flex: 1; height: 100%; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--text-primary); color: var(--surface); }
 
 /* ── COMPACT NAV: 769px to 1099px ───────────────────────────
@@ -407,12 +412,34 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   /* the logo carries an inline height to avoid layout shift, so this needs the override */
   .logo img { height: 42px !important; }
 }
+/* The row leaves 141px free at 900px and 241px at 1000px, so the wordmark returns
+   as soon as it fits at a readable size: two lines, then one. */
+/* Tablets: header links are finger targets. */
+@media (min-width: 769px) and (pointer: coarse) {
+  .nav-links > a, .nav-dropdown-toggle, .nav-phone, .nav-cta, .nav-dropdown-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-dropdown-menu a { display: flex; }
+  .nav-dropdown-menu { top: calc(50% + 18px); }
+  .footer-links a, .footer-contact-line a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-contact-line { min-height: 44px; align-items: center; }
+}
+@media (min-width: 481px) and (max-width: 768px) { .nav-phone { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (min-width: 900px) and (max-width: 1099px) {
+  .logo span { display: block; max-width: 118px; font-size: 13px; line-height: 1.2; }
+}
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .logo span { max-width: none; white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .nav-links > a, .nav-links .nav-dropdown-toggle { font-size: 12px; }
+}
 
 /* ── MOBILE: 768px ─────────────────────────────────────── */
 @media (max-width: 768px) {
   /* P6-62 tap targets: the linked brand tags rendered 38px. */
   .brand-tag { min-height: 44px; display: inline-flex; align-items: center; }
   body { padding-bottom: 64px; }
+  /* Keyboard focus must not land behind the 56px bottom bar (WCAG 2.4.11). */
+  html, .nav-drawer { scroll-padding-bottom: 76px; }
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .nav-hamburger { display: flex; }
@@ -435,6 +462,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .footer-links a { display: flex; align-items: center; padding: 8px 0; min-height: 44px; }
   /* P6-62 tap targets: the footer phone + email links are the site's primary conversion path and rendered 15px tall. */
   .footer-contact-line a { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-contact-line { min-height: 44px; align-items: center; }
   /* P6-50 tap target: the hero rating chip rendered 30px tall (padding: 6px 16px). Already
      inline-flex/align-items:center in the base rule, so min-height alone is enough. */
   .hero-rating { min-height: 44px; }
@@ -671,6 +699,10 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2-jobs .v2-job { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
 .v2-jobs .v2-job-photo { min-height: 0; aspect-ratio: 4 / 3; }
 .v2-jobs .v2-job-photo figcaption { display: none; }
+/* A hero caption that links to its job: the whole chip is the link. Photo credits with inline links must not use it. */
+.v2-hero-photo figcaption.v2-cap-link { padding: 0; }
+.v2 .v2-hero-photo .v2-cap-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.v2 .v2-hero-photo .v2-cap-link a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .v2-jobs .v2-job-body { padding: 16px 16px 6px; }
 .v2-jobs .v2-job-loc { font-size: 13px; }
 .v2-jobs .v2-job-body h3 { margin-top: 4px; font-size: 16px; letter-spacing: -0.01em; line-height: 1.3; }

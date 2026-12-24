@@ -1224,7 +1224,7 @@ if (run('footer-self-contained')) {
   // (b) every injected footer region in the served HTML
   for (const filePath of allHtml) {
     const content = fs.readFileSync(filePath, 'utf8');
-    const fm = content.match(/<footer class="footer">[\s\S]*?<\/footer>/i);
+    const fm = content.match(/<footer class="footer"[^>]*>[\s\S]*?<\/footer>/i);
     if (!fm) continue;
     checked['footer-self-contained'].files++;
     const vars = fm[0].match(VAR_RE);
