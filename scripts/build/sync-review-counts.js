@@ -138,7 +138,7 @@ const SURFACES = [
   },
   {
     name: 'testimonials-page "Google Reviews" stat number',
-    regex: />(\d+)<\/div>\s*<div[^>]*>\s*Google Reviews<\/div>/g,
+    regex: /id="google-review-total"[^>]*>(\d+)</g,
   },
 ];
 
@@ -172,9 +172,20 @@ const RATING_SURFACES = [
   { name: 'about-page "R ★★★★★ · N Google reviews" line', regex: /(\d\.\d) ★+ · \d+ Google reviews/g },
   // Meta tags only, so an article sentence such as "a 4.5-rated model" can never trip it.
   { name: '"R-rated" meta description', regex: /<meta\s[^>]*?content="[^"]*?\b(\d\.\d)-rated\b/g },
-  { name: 'testimonials-page "Google Rating" stat', regex: /&#9733; (\d\.\d)<\/div>\s*<div[^>]*>\s*Google Rating<\/div>/g },
+  { name: 'testimonials-page "Google Rating" stat', regex: /&#9733;(?:<\/span>)?\s*(\d\.\d)<\/div>\s*<div[^>]*>\s*Google Rating<\/div>/g },
 ];
 const RETIRED_PHRASE = /verified 5-star Google reviews/gi;
+
+// The two testimonials-page stats exist once each, so a markup change that stops a regex
+// from matching must fail here. It happened: a redesign turned the "Google Reviews" label
+// into a link, and the stat stayed at 171 while every other surface moved to 173.
+function assertStatsReadable() {
+  const page = fs.readFileSync(path.join(repoRoot, 'pages', 'testimonials.html'), 'utf8');
+  for (const s of [...SURFACES, ...RATING_SURFACES].filter((x) => x.name.startsWith('testimonials-page'))) {
+    const n = [...page.matchAll(s.regex)].length;
+    if (n !== 1) throw new Error(`sync-review-counts: expected one ${s.name} on pages/testimonials.html, the regex matched ${n}`);
+  }
+}
 
 function googleMeanRounded(pool) {
   const ratings = pool.reviews
@@ -248,6 +259,8 @@ function main() {
   const dataPath = path.join(repoRoot, 'data', 'testimonials.json');
   const pool = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   const google = pool._meta.sources.google;
+
+  assertStatsReadable();
 
   // Rating guard first, in every mode, so nothing is written while a stated rating is wrong.
   const rating = googleMeanRounded(pool);
