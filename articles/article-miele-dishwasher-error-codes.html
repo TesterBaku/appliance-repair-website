@@ -57,6 +57,7 @@
     .nav-links a:hover { color: #111; font-weight: 600; }
     .nav-cta { background: #cc3d12; color: #fff; font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 7px; text-decoration: none; }
     .article-hero { padding-top: 70px; position: relative; overflow: hidden; }
+    @media (max-width: 768px) { .article-hero .article-hero-img { object-position: center 40% !important; } }
     .article-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; }
     .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.50) 35%, rgba(0,0,0,0.82) 100%); }
     .article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
@@ -68,9 +69,12 @@
     .article-toc a { color: #aa3210; text-decoration: none; }
     .article-toc a:hover { text-decoration: underline; }
     @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
-    .code-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
-    .code-jump p { flex: 0 0 100%; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; }
-    .code-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 56px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; text-decoration: none; }
+.code-jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 32px; scroll-margin-top: 96px; }
+    .code-jump p { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; }
+    .code-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; text-decoration: none; }
+    @media (min-width: 601px) { .code-jump { grid-template-columns: repeat(6, 1fr); } }
+    .back-codes { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: #aa3210; }
+    .state-label { text-transform: none; letter-spacing: 0; }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
     .article-body ul { margin: 14px 0 22px 20px; }
@@ -328,12 +332,12 @@
       {
         "@type": "Question",
         "name": "How do I reset a Miele dishwasher error code?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Press and hold the Start/Stop button for 3 to 5 seconds until the display clears, then press it once to cancel the current program. Open the door, wait 30 seconds, close it, and restart. If the same code comes back on that cycle, the fault is confirmed and a reset will not resolve it. Don’t reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Don't reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too. If the breaker has tripped, leave it off and call us. For the other codes, do the check for that code first. Then press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the same code comes back, stop and call us: a reset will not resolve it." }
       },
       {
         "@type": "Question",
         "name": "What does F11 mean on a Miele dishwasher?",
-        "acceptedAnswer": { "@type": "Answer", "text": "F11 is a drainage fault: water is not leaving the machine at the end of a cycle. Switch the dishwasher off at the breaker, then clean the three-piece drain filter at the bottom of the tub; this resolves the majority of F11 codes. If the filter is clean and the code returns, the drain pump has likely failed and requires replacement, typically $250–$450 in Orange County." }
+        "acceptedAnswer": { "@type": "Answer", "text": "F11 is a drainage fault: water is not leaving the machine at the end of a cycle. Switch the dishwasher off at the breaker, let any hot water cool and scoop it out, then clean the three-piece drain filter at the bottom of the tub. Watch for broken glass, wear thick gloves and never reach in blind. This resolves the majority of F11 codes. If the filter is clean and the code returns, the drain pump has likely failed and requires replacement, typically $250–$450 in Orange County." }
       },
       {
         "@type": "Question",
@@ -536,7 +540,7 @@
   <div class="article-hero">
     <picture>
       <source srcset="../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest.webp 768w" type="image/webp" sizes="100vw">
-      <img class="article-hero-img" src="../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest.jpg" alt="Stainless steel dishwasher under a white countertop, between white cabinets" width="768" height="1024" style="object-position:center 35%;" fetchpriority="high">
+      <img class="article-hero-img" src="../images/real/business/completed-repair-dishwasher-samsung-drain-pump-lake-forest.jpg" alt="Stainless steel dishwasher under a white countertop, between white cabinets" width="768" height="1024" style="object-position:center 15%;" fetchpriority="high">
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
@@ -559,24 +563,7 @@
       <span style="color:#111;">Miele Dishwasher Error Codes</span>
     </div>
 
-    <p class="article-intro">Your Miele G series dishwasher has stopped mid-cycle and is showing a code on the display. Miele fault codes are specific and meaningful: each one points at a distinct system. This guide covers 12 of them, F11 to F84, with what it means, what to check first, and a plain answer to whether you can reset it yourself or need a technician in Newport Beach or elsewhere in Orange County.</p>
-
-    <nav class="article-toc" aria-label="In this guide">
-      <p class="article-toc__label">In this guide</p>
-      <ol>
-        <li><a href="#how-codes-work">How Miele error codes work</a></li>
-        <li><a href="#code-by-code">Code-by-code reference: F11 to F84</a></li>
-        <li><a href="#reset-vs-repair">When to reset vs when to repair</a></li>
-        <li><a href="#repair-costs">Repair costs in Orange County</a></li>
-        <li><a href="#faq">Frequently asked questions</a></li>
-      </ol>
-    </nav>
-
-    <div class="callout-blue">
-      <strong>Short answer:</strong> Common Miele dishwasher error codes are F11 (drainage fault), F14 (no water intake), F18 (Aquastop flood protection triggered), F70 (circulation pump failure), and F84 (control board fault). F18 is a technician job: do not reset or run it. Universal Appliances Repair services Miele G series dishwashers across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
-    </div>
-
-    <nav class="code-jump" aria-label="Jump to a code">
+    <nav class="code-jump" id="codes" aria-label="Jump to a code">
       <p>Jump to your code</p>
       <a class="code-chip" href="#f11">F11</a>
       <a class="code-chip" href="#f12">F12</a>
@@ -591,6 +578,23 @@
       <a class="code-chip" href="#f78">F78</a>
       <a class="code-chip" href="#f84">F84</a>
     </nav>
+
+    <p class="article-intro">Your Miele G series dishwasher has stopped mid-cycle and is showing a code on the display. Miele fault codes are specific and meaningful: each one points at a distinct system. This guide covers 12 of them, F11 to F84, with what it means, what to check first, and a plain answer to whether you can reset it yourself or need a technician in Newport Beach or elsewhere in Orange County.</p>
+
+    <nav class="article-toc" aria-label="In this guide">
+      <p class="article-toc__label">In this guide</p>
+      <ol>
+        <li><a href="#how-codes-work">How Miele error codes work</a></li>
+        <li><a href="#code-by-code">Code-by-code reference: 12 codes</a></li>
+        <li><a href="#reset-vs-repair">When to reset vs when to repair</a></li>
+        <li><a href="#repair-costs">Repair costs in Orange County</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="callout-blue">
+      <strong>Short answer:</strong> Common Miele dishwasher error codes are F11 (drainage fault), F14 (no water intake), F18 (Aquastop flood protection triggered), F36 (temperature sensor out of range), F70 (circulation pump failure), and F84 (control board fault). F18 and F36 are technician jobs: do not reset or run them. If the breaker has tripped, leave it off and call us. Universal Appliances Repair services Miele G series dishwashers across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
+    </div>
 
     <div class="article-body">
 
@@ -612,116 +616,132 @@
       <h2 id="code-by-code">Code-by-Code Reference: 12 Codes From F11 to F84</h2>
 
       <div class="callout">
-        <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test. If the breaker has tripped on its own, leave it off and call us.
+        <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test, and never for F18 or F36. If the breaker has tripped on its own, leave it off and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.
+      </div>
+
+      <div class="callout-blue" id="how-to-reset">
+        <strong>How to reset:</strong> Never on F18 or F36. For the other codes, do the check on that code's card first. Then press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.
       </div>
 
       <p><em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
 
       <div class="cause-card" id="f11">
-        <div class="error-badge error-badge-orange">F11</div>
-        <h3>Drainage Fault</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F11: Drainage Fault</h3>
         <p><strong>What it means:</strong> Water is not draining out of the tub at the end of or during a cycle. The machine expected the sump to be empty and found standing water.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Remove the bottom rack and pull out the tri-part drain filter (twist counterclockwise, lift out), watching for broken glass. Clean all three pieces under running water. Check that the drain hose you can see under the sink is not kinked or crushed. If the machine drains into a garbage disposal, confirm the disposal knockout plug was removed during installation.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Let any hot water cool, then scoop or sponge out what is standing. Remove the bottom rack and pull out the tri-part drain filter (twist counterclockwise, lift out), watching for broken glass and wearing thick gloves. Clean all three pieces under running water. Check that the drain hose you can see under the sink is not kinked or crushed. If the machine drains into a garbage disposal, and the disposal was just installed, ask the installer or us to check that its knockout plug was removed.</p>
         <p><strong>If the filter is clean and the code persists:</strong> The drain pump has likely failed. The pump impeller can also be blocked by broken glass or debris that passed through the filter. A technician will need to access the sump to check and clear the pump or replace it.</p>
         <p><strong>Repair cost if pump replacement needed:</strong> $250&ndash;$450.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f12">
-        <div class="error-badge">F12</div>
-        <h3>Water Intake Fault (Flow Meter)</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F12: Water Intake Fault (Flow Meter)</h3>
         <p><strong>What it means:</strong> The machine started a fill cycle but the flow meter did not register the expected water volume within the allotted time. Water entered, but too slowly or not at all.</p>
         <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Make sure the water valve under the sink is fully open and the fill hose you can see under the sink isn&rsquo;t kinked. Don&rsquo;t pull the dishwasher out or disconnect any hose.</p>
-        <p><strong>If the code comes back:</strong> Call us. A technician cleans the mesh inlet filter screen where the fill hose connects (mineral scale from hard Newport Beach water is a common culprit) and tests the flow meter sensor and inlet valve solenoid.</p>
+        <p><strong>If the code comes back:</strong> <a href="tel:+19496295365" style="white-space:nowrap">Call us</a>. A technician cleans the mesh inlet filter screen where the fill hose connects (mineral scale from hard Orange County water is a common culprit) and tests the flow meter sensor and inlet valve solenoid.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f13">
-        <div class="error-badge">F13</div>
-        <h3>Water Intake Quantity Fault</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F13: Water Intake Quantity Fault</h3>
         <p><strong>What it means:</strong> Water is entering the dishwasher, but the quantity measured by the flow meter does not match what the control board expected for the selected program. The machine filled, but the fill was shorter or longer than normal.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Make sure the water valve under the sink is fully open; a partially closed valve produces exactly this symptom. Check the fill hose you can see under the sink for kinks. Miele requires a minimum of 0.5 bar / 7 psi at the inlet.</p>
-        <p><strong>If the valve and hose are fine and the code comes back:</strong> Call us. The inlet screen may need cleaning, or the flow meter sensor is reporting bad data and needs replacing.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Make sure the water valve under the sink is fully open; a partially closed valve produces exactly this symptom. Check the fill hose you can see under the sink for kinks.</p>
+        <p><strong>If the valve and hose are fine and the code comes back:</strong> <a href="tel:+19496295365" style="white-space:nowrap">Call us</a>. A technician checks the inlet pressure (Miele requires a minimum of 0.5 bar / 7 psi) and the inlet screen, or replaces a flow meter sensor that is reporting bad data.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f14">
-        <div class="error-badge error-badge-orange">F14</div>
-        <h3>Water Inlet Issue: No Water Detected</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F14: Water Inlet Issue: No Water Detected</h3>
         <p><strong>What it means:</strong> The machine attempted to fill and detected no water entering at all. This is a harder fault than F12: nothing arrived at the flow meter.</p>
         <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Confirm the water supply shutoff valve under the sink is fully open. Check the fill hose under the sink for kinks. Make sure the home water supply to that area of the kitchen has not been interrupted (check other fixtures).</p>
         <p><strong>If supply is confirmed open:</strong> The water inlet valve solenoid has likely failed in the closed position. This is a common wear item on older G series dishwashers and is a straightforward technician repair.</p>
         <p><strong>Repair cost:</strong> $200&ndash;$400.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f15">
-        <div class="error-badge">F15</div>
-        <h3>Water Inlet Pressure Sensor Fault</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F15: Water Inlet Pressure Sensor Fault</h3>
         <p><strong>What it means:</strong> The pressure switch that monitors water level in the sump is reporting a reading that does not match what the fill sequence expects: either there is water present when the machine expects a dry sump, or no pressure reading is returned during a fill.</p>
         <p><strong>Check first:</strong> Switch off the dishwasher at the breaker and clean the drain filter. Then restore power and run a drain cycle (hold Start/Stop to cancel the program and allow the machine to drain). If the tub drains fully and the code clears on the next cycle, a partial-drain situation may have triggered a false reading.</p>
         <p><strong>If it persists:</strong> The pressure switch or fill valve is faulty and needs replacement by a technician.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f18">
-        <div class="error-badge error-badge-red">F18</div>
-        <h3>Aquastop Triggered: Flood Protection Active</h3>
+        <div class="error-badge state-label error-badge-red">Call a technician</div>
+        <h3>F18: Aquastop Triggered: Flood Protection Active</h3>
         <p><strong>What it means:</strong> Miele&rsquo;s Aquastop system detected moisture in the base pan of the dishwasher. The machine shut off water flow and stopped the cycle to prevent flooding. This is not a sensor glitch; it is a real leak detection event.</p>
         <p><strong>Do not reset it or run it.</strong> Running another cycle before finding the source of the leak risks significant water damage to cabinetry and subfloor, exactly what the Aquastop system was designed to prevent.</p>
-        <p><strong>What to do:</strong> Switch off the dishwasher at the breaker, close the water valve under the sink, and call us. If the breaker has already tripped, leave it off. Leave the dishwasher where it is: draining the base pan and finding the leak is technician work.</p>
+        <p><strong>What to do:</strong> Switch off the dishwasher at the breaker, close the water valve under the sink, and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If the breaker has already tripped, leave it off. Leave the dishwasher where it is: draining the base pan and finding the leak is technician work.</p>
         <p><strong>Repair:</strong> Door seal replacement, hose connection repair, or sump seal replacement depending on the source. A technician confirms the leak source before the machine runs again.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f24">
-        <div class="error-badge error-badge-orange">F24</div>
-        <h3>Pump Blocked</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F24: Pump Blocked</h3>
         <p><strong>What it means:</strong> The drain pump or circulation pump has encountered resistance and cannot spin freely. A blockage in the sump, pump housing, or impeller is the most common cause.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Clean the tri-part drain filter thoroughly, then look into the sump with a flashlight for glass shards, bone fragments, or debris that passed through the filter. Never reach in blind: lift out only what you can see, using pliers or wearing thick gloves. A single piece of broken glass lodged in the pump impeller will trigger F24 consistently.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Let any hot water cool, then scoop or sponge out what is standing. Clean the tri-part drain filter thoroughly, then look into the sump with a flashlight for glass shards, bone fragments, or debris that passed through the filter. Never reach in blind: lift out only what you can see, using pliers or wearing thick gloves. A single piece of broken glass lodged in the pump impeller will trigger F24 consistently.</p>
         <p><strong>If the sump is clear:</strong> The pump impeller may be damaged or the pump motor has seized. A technician will need to access and test the pump assembly.</p>
         <p><strong>Repair cost if pump replacement needed:</strong> $250&ndash;$450.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f32">
-        <div class="error-badge">F32</div>
-        <h3>NTC Temperature Sensor Fault</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F32: NTC Temperature Sensor Fault</h3>
         <p><strong>What it means:</strong> The NTC thermistor that measures water temperature is reading outside the expected range. The machine cannot confirm water temperature, so it halted the cycle to avoid running a wash or sanitize program at the wrong temperature.</p>
         <p><strong>Check first:</strong> Reset the machine and run a short eco cycle. If the same code comes back on that cycle, the sensor reading is truly out of range rather than a transient glitch.</p>
         <p><strong>Repair:</strong> NTC sensors on Miele dishwashers are replaceable components, but accessing the sensor requires removing the sump assembly. A technician should handle this repair.</p>
         <p><strong>Repair cost:</strong> $150&ndash;$300.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f36">
-        <div class="error-badge">F36</div>
-        <h3>Temperature Sensor Reading Out of Range</h3>
+        <div class="error-badge state-label error-badge-red">Call a technician</div>
+        <h3>F36: Temperature Sensor Reading Out of Range</h3>
         <p><strong>What it means:</strong> Related to F32. Where F32 signals a general sensor fault, F36 specifically indicates the sensor returned a temperature value outside the physically plausible range: either far below ambient temperature or above the maximum operating threshold.</p>
         <p><strong>Common causes:</strong> A broken NTC sensor element, a failed solder connection on the sensor wiring harness, or in some cases a heater element failure that is cooking the sensor. If the heater element is running unchecked, you may notice dishes coming out with unusual scale or discoloration at the same time as the code.</p>
-        <p><strong>Don&rsquo;t run it.</strong> Switch the dishwasher off at the breaker and call us.</p>
+        <p><strong>Don&rsquo;t run it.</strong> Switch the dishwasher off at the breaker and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
         <p><strong>Repair:</strong> Same as F32; technician repair required. If the heater element is implicated, repair cost moves to the higher end of the $150&ndash;$300 range or beyond depending on what needs replacement.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f70">
-        <div class="error-badge error-badge-red">F70</div>
-        <h3>Circulation Pump Fault</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F70: Circulation Pump Fault</h3>
         <p><strong>What it means:</strong> The wash motor (the pump that circulates water through the spray arms during a cycle) is not turning. Without circulation, no washing occurs. The machine detected this and stopped the cycle.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Clean the drain filter, watching for broken glass, and check that the spray arms spin freely and are not jammed by an oversized item in the rack. A severe blockage can occasionally load the motor enough to prevent it from starting. Restore power and try one cycle. If the code comes back, stop and call us.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Clean the drain filter, watching for broken glass and wearing thick gloves, and check that the spray arms spin freely and are not jammed by an oversized item in the rack. A severe blockage can occasionally load the motor enough to prevent it from starting. Restore power and try one cycle. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
         <p><strong>If blockage is ruled out:</strong> The circulation pump motor has failed. On Miele G series machines, the circulation pump and wash motor are an integrated assembly. This is one of the more significant repairs; the assembly must be removed from the sump and replaced with an OEM Miele part.</p>
         <p><strong>Repair cost:</strong> $400&ndash;$750.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f78">
-        <div class="error-badge error-badge-red">F78</div>
-        <h3>Circulation Pump Speed Too Low</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F78: Circulation Pump Speed Too Low</h3>
         <p><strong>What it means:</strong> The wash motor is running (unlike F70 where it is not) but its rotational speed is below the threshold required for effective wash pressure. You may notice dishes coming out poorly cleaned in the cycles before the code appears, because the machine ran at insufficient pressure before the speed dropped low enough to trigger the fault.</p>
         <p><strong>Common causes:</strong> Worn motor brushes on older machines, a damaged pump impeller (often from a foreign object that partially cleared), or a failing motor bearing creating drag on the rotor.</p>
-        <p><strong>Check first:</strong> The same one breaker-off check as F70: filter and spray arms, then one cycle. If the code comes back, stop and call us.</p>
+        <p><strong>Check first:</strong> The same one breaker-off check as F70: filter and spray arms, then one cycle. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
         <p><strong>Repair:</strong> Technician repair required. In most cases the full circulation pump assembly is replaced rather than individual motor components.</p>
         <p><strong>Repair cost:</strong> $400&ndash;$750.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <div class="cause-card" id="f84">
-        <div class="error-badge error-badge-red">F84</div>
-        <h3>Control Board / PCB Communication Fault</h3>
+        <div class="error-badge state-label">Try this first</div>
+        <h3>F84: Control Board / PCB Communication Fault</h3>
         <p><strong>What it means:</strong> The control board (PCB) has reported an internal communication error or failed to receive a response from one of the monitored components within the expected time window. F84 is sometimes described as a &ldquo;drain fault&rdquo; in simplified guides, but it is more accurately a control electronics fault that can manifest in multiple ways depending on the specific G series model.</p>
-        <p><strong>What to do:</strong> Reset it once to see whether it comes back. If it does, stop and call us.</p>
+        <p><strong>What to do:</strong> Reset it once to see whether it comes back. If it does, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
         <p><strong>Why it is frequently misdiagnosed:</strong> F84 can appear after power surges, after a drain pump replacement where the wiring harness was not fully reseated, or when a failed sensor is causing the PCB to lose its reference reading. Before condemning the control board (the most expensive repair in this guide), a Miele-experienced technician should test the full wiring harness, all sensor connections, and any recently replaced components.</p>
         <p><strong>Repair cost:</strong> $500&ndash;$1,100.</p>
         <p>Our <a href="../pages/miele-appliance-repair-orange-county.html">Miele appliance repair team in Orange County</a> has seen F84 resolve after a harness reseating (a ten-minute correction) just as often as it has required full PCB replacement. Accurate diagnosis saves significant cost here.</p>
+        <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
 
       <h2 id="reset-vs-repair">When to Reset vs When to Repair</h2>
@@ -731,9 +751,9 @@
       <table class="cost-table">
         <thead>
           <tr>
-            <th>Code</th>
-            <th>Safe to reset and retest?</th>
-            <th>DIY check worth trying</th>
+            <th scope="col">Code</th>
+            <th scope="col">Safe to reset and retest?</th>
+            <th scope="col">DIY check worth trying</th>
           </tr>
         </thead>
         <tbody>
@@ -860,12 +880,12 @@
 
       <div class="faq-item">
         <h3>How do I reset a Miele dishwasher error code?</h3>
-        <p>Press and hold the Start/Stop button for 3 to 5 seconds until the display clears, then press it once to cancel the current program. Open the door, wait 30 seconds, close it, and restart. If the same code comes back on that cycle, the fault is confirmed and a reset will not resolve it. Don&rsquo;t reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too.</p>
+        <p>Don't reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too. If the breaker has tripped, leave it off and call us. For the other codes, do the check for that code first. Then press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the same code comes back, stop and call us: a reset will not resolve it.</p>
       </div>
 
       <div class="faq-item">
         <h3>What does F11 mean on a Miele dishwasher?</h3>
-        <p>F11 is a drainage fault: water is not leaving the machine at the end of a cycle. Switch the dishwasher off at the breaker, then clean the three-piece drain filter at the bottom of the tub; this resolves the majority of F11 codes. If the filter is clean and the code returns, the drain pump has likely failed and requires replacement, typically $250&ndash;$450 in Orange County.</p>
+        <p>F11 is a drainage fault: water is not leaving the machine at the end of a cycle. Switch the dishwasher off at the breaker, let any hot water cool and scoop it out, then clean the three-piece drain filter at the bottom of the tub. Watch for broken glass, wear thick gloves and never reach in blind. This resolves the majority of F11 codes. If the filter is clean and the code returns, the drain pump has likely failed and requires replacement, typically $250–$450 in Orange County.</p>
       </div>
 
       <div class="faq-item">
@@ -917,7 +937,7 @@
         <a href="article-dishwasher-leaking-dana-point.html" class="related-card">
           <picture>
             <source srcset="../images/real/business/completed-repair-dishwasher-whirlpool-leak-san-clemente-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-whirlpool-leak-san-clemente.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 240px">
-            <img src="../images/real/business/completed-repair-dishwasher-whirlpool-leak-san-clemente.jpg" alt="Stainless Whirlpool built-in dishwasher pulled from the cabinet in a San Clemente kitchen, serviced for a water leak" width="768" height="1024" loading="lazy" style="object-position:center 50%;">
+            <img src="../images/real/business/completed-repair-dishwasher-whirlpool-leak-san-clemente.jpg" alt="Stainless Whirlpool built-in dishwasher pulled from the cabinet in a San Clemente kitchen, serviced for a water leak" width="768" height="1024" loading="lazy" style="object-position:center 10%;">
           </picture>
           <div class="related-card-body">
             <div class="related-card-cat">Symptom Guide</div>
