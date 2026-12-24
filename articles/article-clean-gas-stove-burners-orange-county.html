@@ -189,7 +189,18 @@
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     .related-card-cat { font-size: 11px; }
     @media (max-width: 480px) { .step-card { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 20px 18px; } .step-content { display: contents; } .step-content h3 { align-self: center; margin: 0; } .step-content p { grid-column: 1 / -1; } }
-    @media (min-width: 769px) { .article-body > p, .article-body > ul, .article-body > ol, .cause-card p, .step-content p, .tip-content p, .faq-item p, .faq-a { max-width: 36em; } }
+    /* 2026-12-24: one text measure, 15px text, 12px labels */
+    .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
+    .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
+    .article-body ol { margin: 14px 0 22px 20px; }
+    .article-body ol li { margin-bottom: 8px; }
+    .article-body .inline-cta h2 { font-size: 20px; margin: 0 0 8px; color: #fff; letter-spacing: 0; }
+    .tip-content p, .cause-card p, .step-content p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green, .inline-cta p { font-size: 15px; }
+    .tip-content p, .faq-item p, .faq-a { color: #444; }
+    .tip-badge, .cause-num, .related-card-cat, .meta-tag, .article-toc__label, .cost-table th { font-size: 12px; }
+    /* one column: every block ends at the same right edge */
+    .hero-text { max-width: 760px; margin: 0 auto; }
+    @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
   </style>
   <script type="application/ld+json">
   {
@@ -263,17 +274,17 @@
       {
         "@type": "Question",
         "name": "Why won't my gas stove burner light even after I cleaned it?",
-        "acceptedAnswer": { "@type": "Answer", "text": "If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist. If you smell gas, leave the home and call your gas company or 911 from outside." }
+        "acceptedAnswer": { "@type": "Answer", "text": "If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. Turn the knob to Off, leave it off and call us. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist." }
       },
       {
         "@type": "Question",
         "name": "How do I clean the small holes in my gas stove burner?",
-        "acceptedAnswer": { "@type": "Answer", "text": "With every knob off, the power off and the burner cool, soak the burner cap in warm water with mild dish soap, then clear each port with a thin, rigid tool. Manufacturers disagree on which exact tool: some specify a straight pin or thin wire and warn against a wooden toothpick, while others name a toothpick as an option. The safer, more widely supported choice is a straightened paper clip, sewing needle, or thin wire, and never anything that could scratch or enlarge the hole." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Follow the step-by-step cleaning section on this page, which starts with every knob off and the power off. Manufacturers disagree on which exact tool to use: some specify a straight pin or thin wire and warn against a wooden toothpick, while others name a toothpick as an option. The safer, more widely supported choice is a straightened paper clip, sewing needle, or thin wire, and never anything that could scratch or enlarge the hole." }
       },
       {
         "@type": "Question",
         "name": "Why does my gas burner click but not light?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A click with no flame is usually a wet or greasy igniter tip. Moisture or grease on the ceramic electrode gives the spark an easier path than the small gap it's supposed to jump across, so it shorts against the burner instead of igniting the gas. With every knob off, the burner cool and the power off, dry the area, which manufacturer troubleshooting guidance names for this symptom. If it still clicks, leave it off and call. If you smell gas, leave the home and call your gas company or 911 from outside." }
+        "acceptedAnswer": { "@type": "Answer", "text": "A click with no flame is usually a wet or greasy igniter tip. Moisture or grease on the ceramic electrode gives the spark an easier path than the small gap it's supposed to jump across, so it shorts against the burner instead of igniting the gas. Follow the step-by-step cleaning section on this page, which starts with every knob off and the power off. If it still clicks, turn the knob to Off, leave it off and call us." }
       },
       {
         "@type": "Question",
@@ -475,7 +486,7 @@
     </picture>
     <div class="article-hero-overlay"></div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:0 24px 48px;">
-      <div style="max-width:760px;margin:0 auto;">
+      <div class="hero-text">
         <div class="article-meta" style="margin-bottom:16px;">
           <span class="meta-tag">Maintenance Guide</span>
           <span style="font-size:12px;color:#fff;">August 26, 2026</span>
@@ -495,10 +506,15 @@
     </div>
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
-      <strong>Smell gas near your range? Leave the home right away.</strong> Don't touch the range, light anything, flip a switch, or use a phone until you're outside. Then call your gas company or 911. Call for appliance repair only after they say it's safe.
+      <h2 id="gas-lead">Smell gas near your range? Leave the home right away.</h2>
+      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the range, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">Learning how to clean clogged gas stove burners is the first thing to try before you assume your range needs a repair. Grease, boil-over, and food debris build up in the small ports where gas meets the spark, and left alone they turn a strong blue flame into something weak, uneven, or silent. Every major manufacturer describes almost the same safe method for clearing that buildup, using things most Orange County kitchens already have under the sink.</p>
+
+    <div class="callout-blue">
+      <strong>Short answer:</strong> To clean clogged gas stove burners, turn every knob off, unplug the range or switch off its breaker, let it cool, then remove the grates, caps, and burner heads and soak them in warm water with mild dish soap for 20 to 30 minutes. Scrub with a soft brush, rinse, and dry completely before clearing each port with a straightened paper clip or thin wire, never a drill bit. Wipe the igniter with a damp cloth only and never submerge the burner base. Once everything is dry and back together, restore the power. <a href="../">Universal Appliances Repair</a> Group Inc. serves Orange County, CA. Call <a href="tel:+19496295365">(949) 629-5365</a> if a burner still won't light after a proper clean.
+    </div>
 
     <nav class="article-toc" aria-label="In this guide">
       <p class="article-toc__label">In this guide</p>
@@ -512,10 +528,6 @@
         <li><a href="#faq">Frequently asked questions</a></li>
       </ol>
     </nav>
-
-    <div class="callout-blue">
-      <strong>Short answer:</strong> To clean clogged gas stove burners, turn every knob off, unplug the range or switch off its breaker, let it cool, then remove the grates, caps, and burner heads and soak them in warm water with mild dish soap for 20 to 30 minutes. Scrub with a soft brush, rinse, and dry completely before clearing each port with a straightened paper clip or thin wire, never a drill bit. Wipe the igniter with a damp cloth only and never submerge the burner base. <a href="../">Universal Appliances Repair</a> Group Inc. serves Orange County, CA. Call <a href="tel:+19496295365">(949) 629-5365</a> if a burner still won't light after a proper clean. If you smell gas, leave the home and call your gas company or 911 from outside.
-    </div>
 
     <div class="article-body">
 
@@ -534,12 +546,13 @@
       <h2 id="step-by-step">How to Clean Clogged Gas Stove Burners, Step by Step</h2>
 
       <p>Work through these steps in order and in full. Skipping the soak or rushing the dry time is the most common reason a first attempt doesn't fully clear a stubborn clog.</p>
+      <p><strong>Before you start:</strong> if you smell gas, don't touch anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911.</p>
 
       <div class="step-card">
         <div class="step-num">1</div>
         <div class="step-content">
           <h3>Turn off the burner and let the cooktop cool completely</h3>
-          <p>If you smell gas, leave the home now and call your gas company or 911 from outside. If there's no smell, turn every knob to Off, unplug the range or switch off its breaker, and let the surface cool fully to the touch before you remove anything. Don't start on a warm range.</p>
+          <p>Turn every knob to Off. Unplug the range, or switch off its breaker if you can't reach the plug, and let the surface cool fully to the touch before you remove anything. Don't start on a warm range.</p>
         </div>
       </div>
 
@@ -587,7 +600,7 @@
         <div class="step-num">7</div>
         <div class="step-content">
           <h3>Reassemble in reverse: head first, then cap, seated flat</h3>
-          <p>Seat the burner head fully onto its alignment pin, then set the cap squarely and level on top of it. It should sit flat with no rocking. Put every piece back on the burner it came from; caps and heads are often model-specific and not interchangeable between burners on the same range. Then plug the range in or switch the breaker on once. If a burner still won't light, turn it off, leave it off, and call us.</p>
+          <p>Seat the burner head fully onto its alignment pin, then set the cap squarely and level on top of it. It should sit flat with no rocking. Put every piece back on the burner it came from; caps and heads are often model-specific and not interchangeable between burners on the same range. Then restore the power and try the burner once. If it doesn't light within a few seconds, turn the knob to Off, leave it off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>. If it clicks with every knob off, switch the power off again and call us.</p>
         </div>
       </div>
 
@@ -626,13 +639,12 @@
 
       <h2 id="not-a-clog">When It's Not a Clog: Call a Professional</h2>
 
-      <p>If you smell gas, leave the home now and call your gas company or 911 from outside. SoCalGas, the utility serving Orange County, lists 1-800-427-2200. See the <a href="#gas-warning">gas warning</a>.</p>
 
       <p>A <strong>yellow or orange flame</strong> instead of blue is most often a dirty or misaligned cap, and cleaning plus reseating it correctly resolves the majority of cases. If the flame is still yellow or orange after a proper clean and correct reassembly, that points to incomplete combustion: the gas isn't mixing with enough air before it burns, which raises soot and carbon monoxide output. Don't keep cooking on it; have it serviced.</p>
 
       <p>A flame that <strong>lifts or flutters above the burner</strong>, or burns unusually loud, is worth the same attention as a color problem; manufacturers group noisy and off-color flames together as related symptoms to investigate.</p>
 
-      <p>If you've cleaned every part described above, dried everything fully, and reseated the cap correctly, and the burner <strong>still won't light</strong>, or the igniter is visibly cracked, or it keeps clicking with no spark at all, the issue has moved from cleaning into electrical territory: a failed spark electrode or spark module. We cover that exact failure mode, including how to tell it apart from a moisture or alignment issue, in our guide to a <a href="article-stove-burner-not-lighting-orange-county.html">stove burner not lighting after cleaning</a>.</p>
+      <p>If you've cleaned every part described above, dried everything fully, and reseated the cap correctly, and the burner <strong>still won't light</strong>, or the igniter is visibly cracked, or it keeps clicking with no spark at all, turn the knob to Off and leave it there. The issue has moved from cleaning into electrical territory: a failed spark electrode or spark module. We cover that exact failure mode, including how to tell it apart from a moisture or alignment issue, in our guide to a <a href="article-stove-burner-not-lighting-orange-county.html">stove burner not lighting after cleaning</a>.</p>
 
       <p>None of the following are DIY jobs: adjusting a gas pressure regulator, converting a burner between natural gas and propane, or replacing an igniter, spark module, or gas valve. These stay with a licensed technician. Our <a href="../pages/oven-stove-repair-orange-county.html">oven and stove repair service</a> covers gas and electric ranges for Irvine and the rest of Orange County, and a technician can usually confirm in one visit whether you're looking at a part failure or something the cleaning steps above just missed.</p>
 
@@ -640,17 +652,17 @@
 
       <div class="faq-item">
         <h3>Why won't my gas stove burner light even after I cleaned it?</h3>
-        <p>If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist. If you smell gas, leave the home and call your gas company or 911 from outside.</p>
+        <p>If the cap, burner head, ports, and igniter are all clean and completely dry but the burner still won't light, the most likely cause is a failed spark electrode or spark module rather than a clog. Turn the knob to Off, leave it off and call us. These are electrical components that cleaning cannot fix, and the manufacturer's own guidance at that point is to contact a trained repair specialist.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do I clean the small holes in my gas stove burner?</h3>
-        <p>With every knob off, the power off and the burner cool, soak the burner cap in warm water with mild dish soap, then clear each port with a thin, rigid tool. Manufacturers disagree on which exact tool: some specify a straight pin or thin wire and warn against a wooden toothpick, while others name a toothpick as an option. The safer, more widely supported choice is a straightened paper clip, sewing needle, or thin wire, and never anything that could scratch or enlarge the hole.</p>
+        <p>Follow the step-by-step cleaning section on this page, which starts with every knob off and the power off. Manufacturers disagree on which exact tool to use: some specify a straight pin or thin wire and warn against a wooden toothpick, while others name a toothpick as an option. The safer, more widely supported choice is a straightened paper clip, sewing needle, or thin wire, and never anything that could scratch or enlarge the hole.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does my gas burner click but not light?</h3>
-        <p>A click with no flame is usually a wet or greasy igniter tip. Moisture or grease on the ceramic electrode gives the spark an easier path than the small gap it's supposed to jump across, so it shorts against the burner instead of igniting the gas. With every knob off, the burner cool and the power off, dry the area, which manufacturer troubleshooting guidance names for this symptom. If it still clicks, leave it off and call. If you smell gas, leave the home and call your gas company or 911 from outside.</p>
+        <p>A click with no flame is usually a wet or greasy igniter tip. Moisture or grease on the ceramic electrode gives the spark an easier path than the small gap it's supposed to jump across, so it shorts against the burner instead of igniting the gas. Follow the step-by-step cleaning section on this page, which starts with every knob off and the power off. If it still clicks, turn the knob to Off, leave it off and call us.</p>
       </div>
 
       <div class="faq-item">
@@ -667,12 +679,12 @@
 
     <div class="inline-cta">
       <h3>Orange County Gas Stove Repair: Same-Day Available</h3>
-      <p>If a proper cleaning doesn't bring the flame back, our technicians diagnose and repair gas stoves, ranges, and cooktops across Orange County.</p>
+      <p>Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> if a proper cleaning doesn't bring the flame back; we repair gas stoves, ranges and cooktops across Orange County.</p>
       <a href="../pages/contact.html">Request a Repair Visit</a>
     </div>
 
     <div style="margin-top:60px;">
-      <h2 style="font-size:11px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px;margin-top:0;">Related Articles</h2>
+      <h2 style="font-size:12px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px;margin-top:0;">Related Articles</h2>
       <div class="related-grid">
         <a href="article-stove-burner-not-lighting-orange-county.html" class="related-card">
           <picture>
