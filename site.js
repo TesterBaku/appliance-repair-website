@@ -212,8 +212,11 @@
     function isOpen() { return hamburger.getAttribute('aria-expanded') === 'true'; }
     document.addEventListener('click', function (e) {
       if (!isOpen() || e.target.closest('.nav')) return;
-      if (!e.target.closest('.sticky-mobile-bar')) { e.preventDefault(); e.stopPropagation(); }
       close();
+      if (e.target.closest('.sticky-mobile-bar')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      hamburger.focus({ preventScroll: true }); // not the link or button that was under the finger
     }, true);
     window.matchMedia('(min-width: 769px)').addEventListener('change', function (m) { if (m.matches && isOpen()) close(); });
   }
@@ -641,7 +644,7 @@
       if (more) more.addEventListener('click', function () {
         expanded = !expanded;
         apply();
-        if (!expanded) grid.scrollIntoView({ block: 'nearest' });
+        if (!expanded) more.scrollIntoView({ block: 'center' }); // the reader is on this button: keep it in view, clear of the sticky bar
       });
       if (narrow.addEventListener) narrow.addEventListener('change', apply);
       if (window.ResizeObserver) new ResizeObserver(measure).observe(grid);
