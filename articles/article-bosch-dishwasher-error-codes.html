@@ -91,6 +91,7 @@
     .price-pill { display: inline-block; font-size: 13px; white-space: nowrap; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
     .callout { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #9a3412; line-height: 1.75; }
     .callout-blue { background: #eef2f6; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #444; line-height: 1.75; }
+    .code-jump { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: #214c7f; text-decoration: underline; text-underline-offset: 3px; }
     .callout-red { background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: #991b1b; line-height: 1.75; }
     .faq-item { background: #fff; border-radius: 14px; padding: 22px 26px; margin: 14px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
     .faq-item h3 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 10px; }
@@ -209,7 +210,7 @@
     /* Unified prose links: ember, 600 weight, underlined (the underline is the non-colour cue,
        WCAG 1.4.1). Last in the head and at two-class specificity so it settles the page-level
        variants; TOC lists, reference blocks, inline-CTA buttons and navs keep their own styles. */
-    :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
+    :is(.article-body, .article-intro, .faq-a, .callout, .callout-red, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)) {
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
@@ -334,7 +335,7 @@
       {
         "@type": "Question",
         "name": "Why does my Bosch dishwasher keep coming back with the E15 error after I reset it?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Because the leak that triggered it has not been fixed. Draining the base pan only lowers the float; it does nothing about the water source. Common repeat causes are a torn door gasket, a loose or split internal hose, suds overflow from using hand or regular dish soap instead of dishwasher detergent, or a leaking salt/softener reservoir. Until that source is sealed, the base pan refills and the float re-trips. A technician can pressure-test the seals and hoses to find the exact point." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Because the leak that triggered it has not been fixed. Stop resetting it: from a dry spot, switch off the breaker, then close the water valve under the sink, and call us. Draining the base pan only lowers the float; it does nothing about the water source. Common repeat causes are a torn door gasket, a loose or split internal hose, suds overflow from using hand or regular dish soap instead of dishwasher detergent, or a leaking salt/softener reservoir. Until that source is sealed, the base pan refills and the float re-trips. A technician can pressure-test the seals and hoses to find the exact point." }
       },
       {
         "@type": "Question",
@@ -344,7 +345,7 @@
       {
         "@type": "Question",
         "name": "How do I reset a Bosch dishwasher error code?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Don't use a reset for E15: switch off the breaker, close the water valve under the sink and call us. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If a breaker has tripped on its own, leave it off and call. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For E09 with none of those signs, Bosch's US support page says to switch the breaker off for 30 seconds, then back on. Do that once. If E09 comes back, switch the breaker off, leave it off and call us. For other codes, do the check for that code first and turn the breaker back on. Then, on most Bosch models, press and hold the Start button (on some models, the one marked for a 3-second hold) for about 3 to 5 seconds until the display clears or the unit begins to drain, then open the door to cancel the program. You can also power-cycle by switching off the dishwasher's breaker for 5 minutes and turning it back on. A reset clears a one-time glitch, but for codes tied to a physical issue, such as an E24 drain blockage, the code returns until you fix the cause." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Don't use a reset for E15: switch off the breaker, close the water valve under the sink and call us. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If a breaker has tripped on its own, leave it off and call. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For E09 with none of those signs, Bosch's US support page says to switch the breaker off for 30 seconds, then back on. Do that once. If E09 comes back, switch the breaker off, leave it off and call us. For other codes, do the check for that code first and turn the breaker back on. Then, on most Bosch models, press and hold the Start button (on some models, the one marked for a 3-second hold) for about 3 to 5 seconds until the display clears or the unit begins to drain, then open the door to cancel the program. You can also power-cycle by switching off the dishwasher's breaker for 30 seconds and turning it back on. A reset clears a one-time glitch, but for codes tied to a physical issue, such as an E24 drain blockage, the code returns until you fix the cause." }
       },
       {
         "@type": "Question",
@@ -354,7 +355,7 @@
       {
         "@type": "Question",
         "name": "Which Bosch dishwasher error codes need a technician?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Any code that returns after the obvious DIY check, plus anything involving the heater or electronics. Specifically: any E15 (the leak source must be found and sealed, usually with a pressure test), E09 (heating element failure), a persistent E24 or E25 after the filter and pump area are clear (failed drain pump), and any control-related fault. E22 (fine filter clogged) is the most DIY-friendly, since it is almost always solved by cleaning the filter thoroughly." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Any code that returns after the obvious DIY check, plus anything involving the heater or electronics. Specifically: any E15 (the leak source must be found and sealed, usually with a pressure test), E09 that returns after one 30-second breaker reset (heating element failure), a persistent E24 or E25 after the filter and pump area are clear (failed drain pump), and any control-related fault. E22 (fine filter clogged) is the most DIY-friendly, since it is almost always solved by cleaning the filter thoroughly." }
       }
     ]
   }
@@ -568,14 +569,14 @@
     <p class="article-intro">Your Bosch dishwasher stopped mid-cycle, the dishes are still dirty, and the panel shows an E followed by a number. Bosch fault codes are precise: each one points at a single system, and one of the most common (a clogged filter) you can often clear yourself in a few minutes. This guide walks through the codes Orange County homeowners see most, what to check first, what a repair costs, and which faults genuinely need a technician. Own a Thermador instead? It shares Bosch's BSH fault-code language, so our <a href="article-thermador-dishwasher-error-codes.html">Thermador dishwasher error code guide</a> covers those models.</p>
 
     <div class="callout-blue">
-      <strong>Short answer:</strong> The most common Bosch dishwasher error codes are E15 (water in the base pan, AquaStop flood float tripped), E24 (will not drain), E22 (fine filter clogged), E25 (drain pump cover loose or blocked), and E09 (heating element failure). E22 is usually solved by cleaning the filter; E24 needs the blockage found first. E15 is a technician job: do not reset or run it. Switch off the breaker, close the water valve under the sink, and call. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If there is no water, burning smell or tripped breaker, E09 gets one reset: 30 seconds with the breaker off. If it comes back, leave the breaker off and call us. Universal Appliances Repair fixes Bosch dishwashers across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
+      <strong>Short answer:</strong> The most common Bosch dishwasher error codes are E15 (water in the base pan, AquaStop flood float tripped), E24 (will not drain), E22 (fine filter clogged), E25 (drain pump cover loose or blocked), and E09 (heating element failure). E22 is usually solved by cleaning the filter; E24 needs the blockage found first. E15 is a technician job: do not reset or run it. Switch off the breaker, close the water valve under the sink, and call. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. E09 gets one reset, only if there is no water on the floor, no burning smell, no smoke or sparks, and no tripped breaker: breaker off for 30 seconds, then on. If it comes back, switch the breaker off, leave it off and call us. Universal Appliances Repair fixes Bosch dishwashers across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
     </div>
 
     <nav class="article-toc" aria-label="In this guide">
       <p class="article-toc__label">In this guide</p>
       <ol>
         <li><a href="#how-codes-work">How Bosch dishwasher codes work</a></li>
-        <li><a href="#code-by-code">Code-by-code reference</a></li>
+        <li><a href="#code-by-code">Code-by-code reference: E15, E22, E24, E25, E09</a></li>
         <li><a href="#quick-table">Quick reference: reset vs repair</a></li>
         <li><a href="#repair-costs">Repair costs in Orange County</a></li>
         <li><a href="#faq">Frequently asked questions</a></li>
@@ -595,15 +596,15 @@
         <li><strong>E15 is a warning, not the disease.</strong> The flood float trips because water reached the base pan. Draining the pan without finding the leak just guarantees the code comes back, often within one cycle, so E15 is a call to us.</li>
       </ul>
 
-      <p id="safety-first">If water is leaking onto the floor, switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call. For that, or a dishwasher that will not start or leaves dishes wet beyond a single code, our <a href="../pages/dishwasher-repair-orange-county.html">dishwasher repair service in Orange County</a> covers <a href="../pages/bosch-appliance-repair-orange-county.html">Bosch across all series</a> and carries the pumps, seals, and heating parts these repairs usually need.</p>
+      <p>If water is leaking onto the floor, switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call. For that, or a dishwasher that will not start or leaves dishes wet beyond a single code, our <a href="../pages/dishwasher-repair-orange-county.html">dishwasher repair service in Orange County</a> covers <a href="../pages/bosch-appliance-repair-orange-county.html">Bosch across all series</a> and carries the pumps, seals, and heating parts these repairs usually need.</p>
 
       <h2 id="code-by-code">Code-by-Code Reference</h2>
 
-      <div class="callout">
+      <div class="callout-red">
         <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test, with the filter back in place, and never for E15. If the breaker has tripped on its own, leave it off and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us.
       </div>
 
-      <div class="cause-card">
+      <div class="cause-card" id="e15">
         <div class="error-badge error-badge-red">E15</div>
         <h3>Water in the Base Pan (AquaStop tripped)</h3>
         <p><strong>What it means:</strong> Bosch&rsquo;s AquaStop flood-protection system detected water in the base pan and floated a safety switch that shuts off the cycle. This is a real leak-detection event, not a sensor glitch.</p>
@@ -612,7 +613,7 @@
         <p><strong>Repair cost for a door seal or hose-leak repair:</strong> $150&ndash;$400. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
       </div>
 
-      <div class="cause-card">
+      <div class="cause-card" id="e24">
         <div class="error-badge error-badge-orange">E24</div>
         <h3>Drainage Fault (will not drain)</h3>
         <p><strong>What it means:</strong> Water is not leaving the dishwasher within the expected time. There is standing water in the tub at the end of the cycle.</p>
@@ -630,7 +631,7 @@
         <p><strong>Repair cost if pump replacement is needed:</strong> $200&ndash;$400. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
       </div>
 
-      <div class="cause-card">
+      <div class="cause-card" id="e22">
         <div class="error-badge">E22</div>
         <h3>Fine Filter Clogged (the easy one)</h3>
         <p><strong>What it means:</strong> The fine filter is blocked with food debris and water cannot circulate or drain through it properly. This is the most DIY-friendly code in the guide.</p>
@@ -639,7 +640,7 @@
         <p><strong>Most E22 codes need no parts</strong>, just a proper filter cleaning, which is also good maintenance to do monthly.</p>
       </div>
 
-      <div class="cause-card">
+      <div class="cause-card" id="e25">
         <div class="error-badge error-badge-orange">E25</div>
         <h3>Drain Pump Cover Loose or Blocked</h3>
         <p><strong>What it means:</strong> The drain pump cover is not seated correctly, or the pump impeller is jammed by an object. E25 is the close cousin of E24; both are drain-side faults.</p>
@@ -648,12 +649,12 @@
         <p><strong>Repair cost if pump replacement is needed:</strong> $200&ndash;$400. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
       </div>
 
-      <div class="cause-card">
+      <div class="cause-card" id="e09">
         <div class="error-badge error-badge-red">E09</div>
         <h3>Heating Element Failure</h3>
         <p><strong>What it means:</strong> The flow-through heater that warms the wash water and drives the drying cycle has failed or is out of range. Telltale signs are dishes coming out cold and wet, with no heat in the cycle.</p>
-        <p><strong>What to do:</strong> With water on the floor, a burning smell, smoke, sparks or a tripped breaker, don't reset it: follow the <a href="#safety-first">safety steps</a>. Otherwise, <a href="https://www.bosch-home.com/us/owner-support/dishwashers/error-codes">Bosch's US support page</a> says to switch the breaker off for 30 seconds, then back on. Do that once. If E09 comes back, switch the breaker off, leave it off and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. Don't try to repair the heater yourself: it is integrated into the pump housing on most Bosch models.</p>
-        <p><strong>Repair:</strong> The heating element or its control needs replacement by a technician. This is a more involved repair because the heater is part of the circulation assembly.</p>
+        <p><strong>What to do:</strong> If there is water on the floor, a burning smell, smoke, sparks or a tripped breaker, don't reset it. Switch the breaker off from a dry spot, or leave it off if it tripped, and call us. If you can't reach it dry, stay out of the water and call. With none of those signs, <a href="https://www.bosch-home.com/us/owner-support/dishwashers/error-codes">Bosch's US support page</a> says to switch the breaker off for 30 seconds, then back on. Do that once. If E09 comes back, switch the breaker off, leave it off and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. Don't try to repair the heater yourself: it is integrated into the pump housing on most Bosch models.</p>
+        <p><strong>Repair:</strong> If E09 returns after that one reset, the heating element or its control needs a technician. This is a more involved repair because the heater is part of the circulation assembly.</p>
         <p><strong>Repair cost:</strong> $250&ndash;$500. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
       </div>
 
@@ -671,35 +672,35 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>E15</strong></td>
+            <td><strong><a href="#e15" class="code-jump">E15</a></strong></td>
             <td>Water in base pan (leak)</td>
-            <td>None: breaker off, water valve closed, call us</td>
+            <td>None: from a dry spot, breaker off, then water valve closed. Call us</td>
           </tr>
           <tr>
-            <td><strong>E22</strong></td>
+            <td><strong><a href="#e22" class="code-jump">E22</a></strong></td>
             <td>Fine filter clogged</td>
             <td>Breaker off; clean filter, reseat firmly</td>
           </tr>
           <tr>
-            <td><strong>E24</strong></td>
+            <td><strong><a href="#e24" class="code-jump">E24</a></strong></td>
             <td>Drainage fault</td>
             <td>Breaker off; clean filter, check hose under sink</td>
           </tr>
           <tr>
-            <td><strong>E25</strong></td>
+            <td><strong><a href="#e25" class="code-jump">E25</a></strong></td>
             <td>Pump cover loose / blocked</td>
             <td>Breaker off; clear visible debris, reseat cover</td>
           </tr>
           <tr>
-            <td><strong>E09</strong></td>
+            <td><strong><a href="#e09" class="code-jump">E09</a></strong></td>
             <td>Heating element</td>
-            <td>No water, burning smell or tripped breaker: one reset, breaker off for 30 seconds. If it returns, breaker off, call us</td>
+            <td>One reset, only if there is no water on the floor, no burning smell, no smoke or sparks, and no tripped breaker: breaker off for 30 seconds, then on. If E09 returns, breaker off, call us</td>
           </tr>
         </tbody>
       </table>
 
       <div class="callout">
-        <strong>The reset rule:</strong> If a code returns after your DIY check (filter cleaned, hose checked, pump cover reseated), the fault is real and a reset will not fix it. E15 is the exception: do not reset or run the machine at all. With E15, the water that tripped it may still be getting into the base pan and can reach cabinetry and subfloor. Schedule a visit instead.
+        <strong>The reset rule:</strong> If a code returns after your DIY check (filter cleaned, hose checked, pump cover reseated), the fault is real and a reset will not fix it. E09 gets one 30-second breaker reset, only if there is no water on the floor, no burning smell, no smoke or sparks, and no tripped breaker. E15 gets none: do not reset or run the machine at all, because the water that tripped it may still be getting into the base pan and can reach cabinetry and subfloor. Schedule a visit instead.
       </div>
 
       <p>We see these Bosch codes across the county every week, from <a href="../pages/appliance-repair-costa-mesa-ca.html">Costa Mesa</a> and Irvine to the inland cities. Same-day service is available on most dishwasher repairs.</p>
@@ -769,7 +770,7 @@
 
       <div class="faq-item">
         <h3>Why does my Bosch dishwasher keep coming back with the E15 error after I reset it?</h3>
-        <p>Because the leak that triggered it has not been fixed. Draining the base pan only lowers the float; it does nothing about the water source. Common repeat causes are a torn door gasket, a loose or split internal hose, suds overflow from using hand or regular dish soap instead of dishwasher detergent, or a leaking salt/softener reservoir. Until that source is sealed, the base pan refills and the float re-trips. A technician can pressure-test the seals and hoses to find the exact point.</p>
+        <p>Because the leak that triggered it has not been fixed. Stop resetting it: from a dry spot, switch off the breaker, then close the water valve under the sink, and call us. Draining the base pan only lowers the float; it does nothing about the water source. Common repeat causes are a torn door gasket, a loose or split internal hose, suds overflow from using hand or regular dish soap instead of dishwasher detergent, or a leaking salt/softener reservoir. Until that source is sealed, the base pan refills and the float re-trips. A technician can pressure-test the seals and hoses to find the exact point.</p>
       </div>
 
       <div class="faq-item">
@@ -779,7 +780,9 @@
 
       <div class="faq-item">
         <h3>How do I reset a Bosch dishwasher error code?</h3>
-        <p>Don't use a reset for E15: switch off the breaker, close the water valve under the sink and call us. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If a breaker has tripped on its own, leave it off and call. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For E09 with none of those signs, Bosch's US support page says to switch the breaker off for 30 seconds, then back on. Do that once. If E09 comes back, switch the breaker off, leave it off and call us. For other codes, do the check for that code first and turn the breaker back on. Then, on most Bosch models, press and hold the Start button (on some models, the one marked for a 3-second hold) for about 3 to 5 seconds until the display clears or the unit begins to drain, then open the door to cancel the program. You can also power-cycle by switching off the dishwasher's breaker for 5 minutes and turning it back on. A reset clears a one-time glitch, but for codes tied to a physical issue, such as an E24 drain blockage, the code returns until you fix the cause.</p>
+        <p>Don't use a reset for E15: switch off the breaker, close the water valve under the sink and call us. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If a breaker has tripped on its own, leave it off and call. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us.</p>
+        <p>For E09 with none of those signs, Bosch's US support page says to switch the breaker off for 30 seconds, then back on. Do that once. If E09 comes back, switch the breaker off, leave it off and call us.</p>
+        <p>For other codes, do the check for that code first and turn the breaker back on. Then, on most Bosch models, press and hold the Start button (on some models, the one marked for a 3-second hold) for about 3 to 5 seconds until the display clears or the unit begins to drain, then open the door to cancel the program. You can also power-cycle by switching off the dishwasher's breaker for 30 seconds and turning it back on. A reset clears a one-time glitch, but for codes tied to a physical issue, such as an E24 drain blockage, the code returns until you fix the cause.</p>
       </div>
 
       <div class="faq-item">
@@ -789,7 +792,7 @@
 
       <div class="faq-item">
         <h3>Which Bosch dishwasher error codes need a technician?</h3>
-        <p>Any code that returns after the obvious DIY check, plus anything involving the heater or electronics. Specifically: any E15 (the leak source must be found and sealed, usually with a pressure test), E09 (heating element failure), a persistent E24 or E25 after the filter and pump area are clear (failed drain pump), and any control-related fault. E22 (fine filter clogged) is the most DIY-friendly, since it is almost always solved by cleaning the filter thoroughly.</p>
+        <p>Any code that returns after the obvious DIY check, plus anything involving the heater or electronics. Specifically: any E15 (the leak source must be found and sealed, usually with a pressure test), E09 that returns after one 30-second breaker reset (heating element failure), a persistent E24 or E25 after the filter and pump area are clear (failed drain pump), and any control-related fault. E22 (fine filter clogged) is the most DIY-friendly, since it is almost always solved by cleaning the filter thoroughly.</p>
       </div>
 
     </div>
