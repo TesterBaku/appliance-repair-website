@@ -67,7 +67,7 @@
     .content-wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 56px; }
     .content-wrap h2 { font-size: 22px; font-weight: 700; color: #111; margin: 36px 0 12px; letter-spacing: -0.3px; }
     .content-wrap p { font-size: 14px; color: #444; line-height: 1.85; margin-bottom: 16px; }
-    .section-label { width: fit-content; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 24px; }
+    .section-label { width: fit-content; font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 0 0 24px; }
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .blog-card { position: relative; cursor: pointer; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
@@ -89,7 +89,7 @@
     .blog-card:hover .blog-img { transform: scale(1.03); }
     .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .blog-date { font-size: 11px; color: #666666; margin-bottom: 9px; }
+    .blog-date { font-size: 12px; color: #666666; margin-bottom: 9px; }
     .blog-title { font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 9px; }
     .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 14px; }
@@ -99,10 +99,20 @@
     .hero-links { display: flex; gap: 8px 24px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
     .hero-links a:hover { text-decoration-thickness: 2px; }
-    #articles { scroll-margin-top: 72px; }
     #articles:focus { outline: none; }
     /* The section itself shows no ring, so mark where the jump landed on its label. */
     #articles:focus .section-label { outline: 2px solid #e84c1e; outline-offset: 4px; }
+    /* Keeps keyboard focus and jump targets clear of the fixed top bar. */
+    html { scroll-padding-top: 80px; }
+    #articles { scroll-margin-top: 0; }
+    .content-wrap ol { margin: 0 0 18px; padding-left: 22px; font-size: 14px; color: #444; line-height: 1.85; }
+    .content-wrap ol li { margin-bottom: 6px; }
+    .service-callout .callout-alt { background: #fff; color: #aa3210; border: 1.5px solid #cc3d12; }
+    .service-callout .callout-alt:hover { background: #fff1e6; }
+    /* 44px hit area on the breadcrumb chip link without growing the chip. */
+    .page-hero > div:first-child a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: -15px -6px; padding: 0 6px; vertical-align: middle; }
+    .content-wrap p a { color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
+    .content-wrap p a:hover { text-decoration-thickness: 2px; }
     .dark-section { background: linear-gradient(145deg, #1a0a02 0%, #3d1a08 50%, #0f0503 100%); padding: 80px 24px; text-align: center; }
     @media (max-width: 768px) {
       /* P6-62 tap targets: this callout CTA rendered 33px. */
@@ -393,7 +403,8 @@
   <div style="padding: 0 24px; max-width: 1100px; margin: 40px auto 0;">
     <div class="service-callout">
       <p><strong>Need help right now?</strong> Our technicians repair all major washing machine brands, front-load and top-load, across Orange County and parts of Los Angeles and Riverside Counties. Same-day appointments available.</p>
-      <a href="../washer-repair-orange-county.html">Washer Repair Service &rarr;</a>
+      <a href="tel:+19496295365">Call (949) 629-5365</a>
+      <a href="../washer-repair-orange-county.html" class="callout-alt">Washer Repair Service &rarr;</a>
     </div>
   </div>
 
@@ -401,22 +412,30 @@
   <div class="content-wrap" style="margin-top: 8px;">
 
     <h2>The Most Common Washer Complaints, and What's Behind Them</h2>
-    <p>Pull open the lid after a cycle and find your clothes soaking wet, still dripping, and you've got one of the most common washing machine problems: the drum spun, but not fast enough to actually extract water. The spin cycle works in two stages: a slow tumble to distribute the load, then a high-speed extraction spin. If the second stage fails, the motor, lid switch, or drive belt is usually to blame. Front-load machines with this symptom are more likely pointing to the motor control board or the door latch switch, which must signal "door closed" before the machine will spin at full speed.</p>
-    <p>Not draining is a close second. Water sitting in the drum after a cycle almost always means a clogged drain pump filter or a kinked drain hose. Both are worth checking yourself before calling a technician; the filter is usually behind a small access panel at the bottom front of the machine and takes about three minutes to clean. The drain hose should drop no more than 96 inches and should never be inserted more than 4.5 inches into the standpipe or it will siphon.</p>
+    <p>Pull open the lid or door after a cycle and find your clothes soaking wet, still dripping, and you've got one of the most common washing machine problems: the drum spun, but not fast enough to actually extract water. The spin cycle works in two stages: a slow tumble to distribute the load, then a high-speed extraction spin. If the second stage fails, the motor, lid switch, or drive belt is usually to blame. Front-load machines with this symptom are more likely pointing to the motor control board or the door latch switch, which must signal "door closed" before the machine will spin at full speed. Our <a href="../../articles/article-washer-not-spinning-huntington-beach.html">washer not spinning guide</a> goes through each cause.</p>
+    <p>Not draining is a close second. Water sitting in the drum after a cycle usually means a clogged drain pump filter or a kinked drain hose. Both are worth checking before you call a technician, in this order:</p>
+    <ol>
+      <li>Unplug the washer first. If water is near the plug or outlet, don't touch either one; call us.</li>
+      <li>Let the water cool, then put towels and a shallow pan down.</li>
+      <li>Front-loaders only: the filter is usually behind a small access panel at the bottom front. If there is a small drain hose beside the filter, drain through it first. Open the filter slowly, and if water gushes, close the cap and call us. Then clear it and close it tight. Top-loaders: leave this to us.</li>
+      <li>With the washer still unplugged, check the drain hose for kinks. It shouldn't be pushed more than a few inches into the standpipe, which causes siphoning, or looped higher than your installation manual allows.</li>
+    </ol>
+    <p>Samsung owners can follow our <a href="../../articles/article-samsung-washer-not-draining-buena-park.html">Samsung washer not draining guide</a>.</p>
 
     <h2>Washer Leaks: Finding the Source Quickly</h2>
-    <p>Water on the laundry room floor is alarming, but the location of the puddle narrows the diagnosis significantly. Water forming under the front of a front-load machine usually points to the door boot seal, the rubber gasket that forms a watertight ring around the drum opening. These seals develop small tears from items left in pockets (coins, underwire, hairpins) and from mold that eats into the rubber over time. You can often see the tear or smell the mold before you see the leak.</p>
-    <p>Water pooling behind the machine typically means a leaking inlet hose, the braided metal hoses that connect the machine to your hot and cold water supply. These should be replaced every five years regardless of condition, because a failed inlet hose can empty the machine's entire drum onto your floor in minutes. Check the connections at both ends: the valve and the machine. A slow drip at the connection is almost always just a loose fitting, not a failed hose.</p>
-    <p>Water coming from the bottom of the machine during the wash cycle, not the rinse, often traces back to the door gasket on front-loaders or the pump seal on top-loaders. If you can see water spinning out while the drum turns, the tub seal has failed and the repair is significant, worth getting a repair estimate before committing, since the labor to access that seal on some machines rivals the cost of a replacement unit.</p>
+    <p><strong>Water on the floor? Stop using the washer, close the hot and cold water valves, don't run it again, and call us. Don't touch a plug or outlet near the water.</strong></p>
+    <p>The location of the puddle narrows the diagnosis significantly. Water forming under the front of a front-load machine usually points to the door boot seal, the rubber gasket that forms a watertight ring around the drum opening. These seals develop small tears from items left in pockets (coins, underwire, hairpins) and from mold that eats into the rubber over time. You can often see the tear or smell the mold before you see the leak.</p>
+    <p>Water pooling behind the machine typically means a leaking inlet hose, the rubber or braided hoses that connect the machine to your hot and cold water supply. These should be replaced every five years regardless of condition, because a failed inlet hose can empty the machine's entire drum onto your floor in minutes. A slow drip at the connection is often just a loose fitting, not a failed hose.</p>
+    <p>Water coming from the bottom of the machine during the wash cycle, not the rinse, often traces back to the door gasket on front-loaders or the pump seal on top-loaders. A leak from under the drum during spin can point to a failed tub seal. That repair is significant and worth getting a repair estimate before committing, since the labor to access that seal on some machines rivals the cost of a replacement unit. See our <a href="../../articles/article-washer-leaking-buena-park.html">washer leaking guide</a>.</p>
 
     <h2>Loud Noises During Spin: What Each Sound Means</h2>
-    <p>A banging noise during spin is usually an unbalanced load. Stop the cycle, redistribute the clothes, and restart. If the banging continues with an evenly loaded drum, the suspension rods (top-loaders) or shock absorbers (front-loaders) are worn. These components dampen drum movement and, when they fail, the drum can bang against the cabinet so hard it leaves dents in the exterior.</p>
-    <p>A grinding or scraping during spin often means a foreign object is caught between the drum and the outer tub. Coins are the most common culprits. Pause the cycle, rotate the drum by hand slowly, and listen for where the sound originates. If you can see the object through the drum holes, you may be able to remove it with needle-nose pliers without disassembling the machine.</p>
-    <p>A squealing or high-pitched noise during agitation is almost always the drive belt. Belt wear is normal after several years of use and the belt is one of the cheaper washer repairs, usually just parts and an hour of labor. Ignoring it means the belt will eventually snap mid-cycle and the drum will stop moving entirely.</p>
+    <p>A banging noise during spin is usually an unbalanced load. Stop the cycle, unplug the washer and wait for the drum to stop before you move the clothes. Then plug it back in and restart. If the banging continues with an evenly loaded drum, the suspension rods (top-loaders) or shock absorbers (front-loaders) are worn. These components dampen drum movement and, when they fail, the drum can bang against the cabinet so hard it leaves dents in the exterior. Our <a href="../../articles/article-washer-shaking-fountain-valley.html">washer shaking guide</a> covers the other causes.</p>
+    <p>A grinding or scraping during spin often means a foreign object is caught between the drum and the outer tub. Coins are the most common culprits. Stop the cycle and unplug the washer before turning the drum or reaching in. Then rotate the drum slowly by hand and listen for where the sound originates. If you can see the object through the drum holes, you may be able to remove it with needle-nose pliers without disassembling the machine.</p>
+    <p>A squealing or high-pitched noise during agitation is often the drive belt. Belt wear is normal after several years of use and the belt is one of the cheaper washer repairs, usually just parts and an hour of labor for a technician. If you smell burning, stop the washer, unplug it and call us. Ignoring it means the belt will eventually snap mid-cycle and the drum will stop moving entirely.</p>
 
     <h2>Front-Load vs. Top-Load: Where They Tend to Fail Differently</h2>
     <p>Front-load washers use less water, are gentler on clothes, and wash more efficiently, but they're more complex. The door seal, the bearing, and the control board fail more often and at higher repair costs than comparable top-load parts. They're also more prone to mold inside the gasket and drum, which can cause odor issues that no amount of cleaning fully resolves once the rubber is saturated.</p>
-    <p>Top-load washers are simpler mechanically, which makes most repairs faster and less expensive. The lid switch, drive belt, and agitator dogs (the small plastic pieces that let the agitator move in one direction) are the most common failure points and all are straightforward repairs. If you're deciding between repairing and replacing, a top-loader at seven or eight years with a belt or switch failure is almost always worth fixing. A front-loader at the same age with a bearing failure is a harder call.</p>
+    <p>Top-load washers are simpler mechanically, which makes most repairs faster and less expensive. The lid switch, drive belt, and agitator dogs (the small plastic pieces that let the agitator move in one direction) are the most common failure points and all are straightforward repairs. If you're deciding between repairing and replacing, a top-loader at seven or eight years with a belt or switch failure is almost always worth fixing. A front-loader at the same age with a bearing failure is a harder call. Our <a href="../../articles/article-washer-repair-cost-orange-county.html">washer repair cost guide</a> has typical ranges.</p>
 
   </div>
 
@@ -427,54 +446,15 @@
 
       <div class="blog-card">
         <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-washer-control-board-diagnostics.jpg" alt="Universal Appliances Repair technician diagnosing a front-load washer control board during a not-draining repair in Orange County CA" loading="lazy" width="750" height="1000" />
-          <span class="blog-cat-badge">Washer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 25, 2026</div>
-          <div class="blog-title">Miele Washer Not Draining? Causes, DIY Checks and Repair Costs</div>
-          <div class="blog-excerpt">Water sitting in the drum at the end of the cycle, or an F11 message? The five reasons a Miele washer won't drain, starting with the front drain filter you can clean yourself, plus real premium-brand repair costs.</div>
-          <a href="../../articles/article-miele-washer-not-draining-orange-county.html" class="blog-link" aria-label="Read Article: Miele Washer Not Draining? Causes, DIY Checks and Repair Costs">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-washer-samsung-not-draining-buena-park.jpg" alt="Samsung top-load washer serviced by Universal Appliances Repair for a not-draining repair in Buena Park CA" loading="lazy" width="768" height="1024" />
-          <span class="blog-cat-badge">Washer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 17, 2026</div>
-          <div class="blog-title">Samsung Washer Not Draining in Buena Park? Causes and Fixes</div>
-          <div class="blog-excerpt">Tub full of water with an nd or 5E code on your Samsung? The 6 reasons a Samsung washer won't drain in Buena Park, from a clogged filter or hose to a failed drain pump, and which you can clear yourself.</div>
-          <a href="../../articles/article-samsung-washer-not-draining-buena-park.html" class="blog-link" aria-label="Read Article: Samsung Washer Not Draining in Buena Park? Causes and Fixes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-washer-control-board-diagnostics.jpg" alt="Universal Appliances Repair technician running control-board diagnostics on a washing machine during a repair in Orange County CA" loading="lazy" width="750" height="1000" />
-          <span class="blog-cat-badge">Cost Guide</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 16, 2026</div>
-          <div class="blog-title">Washer Repair Cost in Orange County (2026 Guide)</div>
-          <div class="blog-excerpt">What does washing machine repair actually cost in 2026? Real Orange County price ranges by failure type, from a $130 drain pump to an $800 transmission, plus the repair-or-replace math.</div>
-          <a href="../../articles/article-washer-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Washer Repair Cost in Orange County (2026 Guide)">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-lg-shocks-fountain-valley-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-shocks-fountain-valley.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-shocks-fountain-valley.jpg" alt="Red LG front-load washer with three worn shock absorbers removed during a repair in Fountain Valley CA" loading="lazy" width="768" height="1024" />
+            <source srcset="../../images/real/business/completed-repair-washer-lg-shocks-fountain-valley-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-shocks-fountain-valley.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-shocks-fountain-valley.jpg" alt="Red LG front-load washer with its removed shock absorbers on the floor during a repair in Fountain Valley CA" loading="lazy" width="768" height="1024" style="object-position:center 100%;">
           </picture>
           <span class="blog-cat-badge">Washer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">July 12, 2026</div>
-          <div class="blog-title">Why Is My Washer Shaking? 6 Common Causes and Fixes</div>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Why Is My Washer Shaking? 6 Common Causes and Fixes</h3>
           <div class="blog-excerpt">Washer banging, rattling, or walking across the floor in Fountain Valley? The 6 most common causes, from the free checks you can do yourself to worn shock absorbers, and when to call a pro.</div>
           <a href="../../articles/article-washer-shaking-fountain-valley.html" class="blog-link" aria-label="Read Article: Why Is My Washer Shaking? 6 Common Causes and Fixes">Read Article &rarr;</a>
         </div>
@@ -483,78 +463,30 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-lg-dispenser-orange-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-dispenser-orange.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-dispenser-orange.jpg" alt="Graphite LG front-load washer in a laundry closet with its top panel removed and the old detergent dispenser housing lifted out during a repair in Orange" width="768" height="1024" loading="lazy" style="object-position:center 25%;">
+            <source srcset="../../images/real/business/completed-repair-washer-samsung-not-draining-buena-park-480w.webp 480w, ../../images/real/business/completed-repair-washer-samsung-not-draining-buena-park.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-samsung-not-draining-buena-park.jpg" alt="Samsung top-load washer serviced by Universal Appliances Repair for a not-draining repair in Buena Park CA" loading="lazy" width="768" height="1024">
           </picture>
           <span class="blog-cat-badge">Washer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">July 10, 2026</div>
-          <div class="blog-title">LG Washer Repair in Aliso Viejo, CA: Error Codes &amp; Common Fixes</div>
-          <div class="blog-excerpt">OE, UE, LE, and dE errors, a washer that won't drain or spin, or a stuck door: how to read your LG washer's codes and the common fixes our techs handle in Aliso Viejo.</div>
-          <a href="../../articles/article-lg-washer-repair-aliso-viejo.html" class="blog-link" aria-label="Read Article: LG Washer Repair in Aliso Viejo, CA: Error Codes &amp; Common Fixes">Read Article &rarr;</a>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Samsung Washer Not Draining in Buena Park? Causes and Fixes</h3>
+          <div class="blog-excerpt">Tub full of water with an nd or 5E code on your Samsung? The 6 reasons a Samsung washer won't drain in Buena Park, from a clogged filter or hose to a failed drain pump, and which you can clear yourself.</div>
+          <a href="../../articles/article-samsung-washer-not-draining-buena-park.html" class="blog-link" aria-label="Read Article: Samsung Washer Not Draining in Buena Park? Causes and Fixes">Read Article &rarr;</a>
         </div>
       </div>
 
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-whirlpool-door-gasket-aliso-viejo-480w.webp 480w, ../../images/real/business/completed-repair-washer-whirlpool-door-gasket-aliso-viejo.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-whirlpool-door-gasket-aliso-viejo.jpg" alt="White Whirlpool Duet front-load washer with the door open showing the new rubber door boot gasket installed during an Aliso Viejo repair" width="768" height="1024" loading="lazy" style="object-position:center 45%;">
+            <source srcset="../../images/real/business/completed-repair-washer-maytag-lid-lock-stanton-480w.webp 480w, ../../images/real/business/completed-repair-washer-maytag-lid-lock-stanton.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-maytag-lid-lock-stanton.jpg" alt="Gray Maytag top-load washer during a lid lock repair in Stanton" loading="lazy" width="768" height="1024" style="object-position:center 30%;">
           </picture>
           <span class="blog-cat-badge">Washer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">July 9, 2026</div>
-          <div class="blog-title">Whirlpool Washer Error Codes: F21, Sd, F5 E2 and More Explained</div>
-          <div class="blog-excerpt">What every common Whirlpool washer code means, from the F21 drain error to Sd excess suds. The DIY checks to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
-          <a href="../../articles/article-whirlpool-washer-error-codes.html" class="blog-link" aria-label="Read Article: Whirlpool Washer Error Codes: F21, Sd, F5 E2 and More Explained">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana.jpg" alt="White LG front-load washer with a genuine LG replacement drain pump in its box on top, after a drain pump repair in Santa Ana" width="768" height="1024" loading="lazy" style="object-position:center 20%;">
-          </picture>
-          <span class="blog-cat-badge">Washer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">June 29, 2026</div>
-          <div class="blog-title">LG Washer Error Codes: OE, UE, IE and More Explained</div>
-          <div class="blog-excerpt">What every common LG washer code means, from the OE drain error to a UE unbalanced load. The five-minute DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
-          <a href="../../articles/article-lg-washer-error-codes.html" class="blog-link" aria-label="Read Article: LG Washer Error Codes: OE, UE, IE and More Explained">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-samsung-shaking-mission-viejo-480w.webp 480w, ../../images/real/business/completed-repair-washer-samsung-shaking-mission-viejo.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-samsung-shaking-mission-viejo.jpg" alt="White Samsung top-load washer with a digital cycle panel beside a white dryer in a Mission Viejo garage laundry area after a repair for violent shaking during spin" width="768" height="1024" loading="lazy" style="object-position:center 6%;">
-          </picture>
-          <span class="blog-cat-badge">Washer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 25, 2026</div>
-          <div class="blog-title">Samsung Washer Error Codes: 4E, UE, dE, SUD and More Explained</div>
-          <div class="blog-excerpt">What every common Samsung washer code means, from the 4E water-supply fault to a UE unbalanced load. The DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
-          <a href="../../articles/article-samsung-washer-error-codes.html" class="blog-link" aria-label="Read Article: Samsung Washer Error Codes: 4E, UE, dE, SUD and More Explained">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-control-board-diagnostics.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-control-board-diagnostics.jpg" alt="Washer control board diagnostics during a not-spinning repair in Huntington Beach CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
-          </picture>
-          <span class="blog-cat-badge">Washer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">April 23, 2026</div>
-          <div class="blog-title">Washing Machine Not Spinning in Huntington Beach? 5 Common Causes</div>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Washing Machine Not Spinning in Huntington Beach? 5 Common Causes</h3>
           <div class="blog-excerpt">Pull out soaking wet laundry after every cycle? Learn the five most common reasons a washer won't spin and which ones you can fix yourself.</div>
           <a href="../../articles/article-washer-not-spinning-huntington-beach.html" class="blog-link" aria-label="Read Article: Washing Machine Not Spinning in Huntington Beach? 5 Common Causes">Read Article &rarr;</a>
         </div>
@@ -563,30 +495,14 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-lg-frontload-door-seal.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-frontload-door-seal.jpg" alt="LG front-load washer door seal repair completed in Buena Park CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
+            <source srcset="../../images/real/business/completed-repair-washer-whirlpool-duet-frontload.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-whirlpool-duet-frontload.jpg" alt="White Whirlpool Duet front-load washer and matching dryer in a laundry area" loading="lazy" width="750" height="1000" style="object-position:center 55%;">
           </picture>
           <span class="blog-cat-badge">Washer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 27, 2026</div>
-          <div class="blog-title">Washing Machine Leaking in Buena Park? Here's Why</div>
-          <div class="blog-excerpt">Water on the laundry room floor? Learn the most common causes of a washing machine leak and which ones you can rule out yourself.</div>
-          <a href="../../articles/article-washer-leaking-buena-park.html" class="blog-link" aria-label="Read Article: Washing Machine Leaking in Buena Park? Here&#x27;s Why">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-whirlpool-duet-frontload.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-whirlpool-duet-frontload.jpg" alt="Whirlpool Duet front-load washer repair completed in Garden Grove CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
-          </picture>
-          <span class="blog-cat-badge">Washer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">April 23, 2026</div>
-          <div class="blog-title">Washer Repair in Garden Grove, CA: Signs You Need a Pro</div>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Washer Repair in Garden Grove, CA: Signs You Need a Pro</h3>
           <div class="blog-excerpt">Leaking, not draining, banging through spin, or just dead? Learn what each washing machine symptom usually means and when it's time to call a technician.</div>
           <a href="../../articles/article-washer-repair-garden-grove.html" class="blog-link" aria-label="Read Article: Washer Repair in Garden Grove, CA: Signs You Need a Pro">Read Article &rarr;</a>
         </div>
@@ -595,16 +511,128 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-control-module-interior.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-control-module-interior.jpg" alt="Front-load washer control module interior repair in Irvine CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
+            <source srcset="../../images/real/business/completed-repair-washer-samsung-shaking-mission-viejo-480w.webp 480w, ../../images/real/business/completed-repair-washer-samsung-shaking-mission-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-samsung-shaking-mission-viejo.jpg" alt="White Samsung top-load washer with a digital cycle panel beside a white dryer in a Mission Viejo garage laundry area after a repair for violent shaking during spin" loading="lazy" width="768" height="1024" style="object-position:center 6%;">
           </picture>
           <span class="blog-cat-badge">Washer Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 21, 2025</div>
-          <div class="blog-title">Washer Repair in Irvine, CA: Costs, Timeline &amp; What to Expect</div>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Samsung Washer Error Codes: 4E, UE, dE, SUD and More Explained</h3>
+          <div class="blog-excerpt">What every common Samsung washer code means, from the 4E water-supply fault to a UE unbalanced load. The DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
+          <a href="../../articles/article-samsung-washer-error-codes.html" class="blog-link" aria-label="Read Article: Samsung Washer Error Codes: 4E, UE, dE, SUD and More Explained">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-lg-frontload-door-seal.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-frontload-door-seal.jpg" alt="LG front-load washer with its front panel removed to reach the door seal and drum" loading="lazy" width="750" height="1000" style="object-position:center 40%;">
+          </picture>
+          <span class="blog-cat-badge">Washer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Washing Machine Leaking in Buena Park? Here's Why</h3>
+          <div class="blog-excerpt">Water on the laundry room floor? Learn the most common causes of a washing machine leak and which ones you can rule out yourself.</div>
+          <a href="../../articles/article-washer-leaking-buena-park.html" class="blog-link" aria-label="Read Article: Washing Machine Leaking in Buena Park? Here&#x27;s Why">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-control-module-interior.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-control-module-interior.jpg" alt="Washer control module with its circuit board and wiring harness exposed" loading="lazy" width="750" height="1000" style="object-position:center 40%;">
+          </picture>
+          <span class="blog-cat-badge">Washer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Washer Repair in Irvine, CA: Costs, Timeline &amp; What to Expect</h3>
           <div class="blog-excerpt">Washing machine not spinning or leaking? Learn what common washer problems cost to fix in Irvine and when replacement makes more sense than a repair.</div>
           <a href="../../articles/article-washer-repair-irvine.html" class="blog-link" aria-label="Read Article: Washer Repair in Irvine, CA: Costs, Timeline &amp; What to Expect">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-lg-drain-pump-tustin-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-drain-pump-tustin.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-drain-pump-tustin.jpg" alt="LG front-load washer with its front panel removed for a drain pump repair in Tustin" loading="lazy" width="1200" height="1410" style="object-position:center 40%;">
+          </picture>
+          <span class="blog-cat-badge">Cost Guide</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Washer Repair Cost in Orange County (2026 Guide)</h3>
+          <div class="blog-excerpt">What does washing machine repair actually cost in 2026? Real Orange County price ranges by failure type, from a $130 drain pump to an $800 transmission, plus the repair-or-replace math.</div>
+          <a href="../../articles/article-washer-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Washer Repair Cost in Orange County (2026 Guide)">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-control-board-diagnostics.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-control-board-diagnostics.jpg" alt="Hand tracing the wiring on a washer control board during diagnostics" loading="lazy" width="750" height="1000" style="object-position:center 45%;">
+          </picture>
+          <span class="blog-cat-badge">Washer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">July 25, 2026</div>
+          <h3 class="blog-title">Miele Washer Not Draining? Causes, DIY Checks and Repair Costs</h3>
+          <div class="blog-excerpt">Water sitting in the drum at the end of the cycle, or an F11 message? The five reasons a Miele washer won't drain, starting with the front drain filter you can clean yourself, plus real premium-brand repair costs.</div>
+          <a href="../../articles/article-miele-washer-not-draining-orange-county.html" class="blog-link" aria-label="Read Article: Miele Washer Not Draining? Causes, DIY Checks and Repair Costs">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-lg-dispenser-orange-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-dispenser-orange.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-dispenser-orange.jpg" alt="Graphite LG front-load washer in a laundry closet with its top panel removed and the old detergent dispenser housing lifted out during a repair in Orange" loading="lazy" width="768" height="1024" style="object-position:center 25%;">
+          </picture>
+          <span class="blog-cat-badge">Washer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">July 10, 2026</div>
+          <h3 class="blog-title">LG Washer Repair in Aliso Viejo, CA: Error Codes &amp; Common Fixes</h3>
+          <div class="blog-excerpt">OE, UE, LE, and dE errors, a washer that won't drain or spin, or a stuck door: how to read your LG washer's codes and the common fixes our techs handle in Aliso Viejo.</div>
+          <a href="../../articles/article-lg-washer-repair-aliso-viejo.html" class="blog-link" aria-label="Read Article: LG Washer Repair in Aliso Viejo, CA: Error Codes &amp; Common Fixes">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-whirlpool-door-gasket-aliso-viejo-480w.webp 480w, ../../images/real/business/completed-repair-washer-whirlpool-door-gasket-aliso-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-whirlpool-door-gasket-aliso-viejo.jpg" alt="White Whirlpool Duet front-load washer with the door open showing the new rubber door boot gasket installed during an Aliso Viejo repair" loading="lazy" width="768" height="1024" style="object-position:center 45%;">
+          </picture>
+          <span class="blog-cat-badge">Washer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">July 9, 2026</div>
+          <h3 class="blog-title">Whirlpool Washer Error Codes: F21, Sd, F5 E2 and More Explained</h3>
+          <div class="blog-excerpt">What every common Whirlpool washer code means, from the F21 drain error to Sd excess suds. The DIY checks to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
+          <a href="../../articles/article-whirlpool-washer-error-codes.html" class="blog-link" aria-label="Read Article: Whirlpool Washer Error Codes: F21, Sd, F5 E2 and More Explained">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana-480w.webp 480w, ../../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-lg-drain-pump-santa-ana.jpg" alt="White LG front-load washer with a genuine LG replacement drain pump in its box on top, after a drain pump repair in Santa Ana" loading="lazy" width="768" height="1024" style="object-position:center 20%;">
+          </picture>
+          <span class="blog-cat-badge">Washer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">June 29, 2026</div>
+          <h3 class="blog-title">LG Washer Error Codes: OE, UE, IE and More Explained</h3>
+          <div class="blog-excerpt">What every common LG washer code means, from the OE drain error to a UE unbalanced load. The DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
+          <a href="../../articles/article-lg-washer-error-codes.html" class="blog-link" aria-label="Read Article: LG Washer Error Codes: OE, UE, IE and More Explained">Read Article &rarr;</a>
         </div>
       </div>
 
@@ -616,11 +644,11 @@
     <div style="max-width:560px;margin:0 auto;">
       <div style="background:#fff;border-radius:18px;padding:44px 52px;box-shadow:0 24px 70px rgba(0,0,0,0.5);">
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
-        <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">Washing machine issues tend to compound; a small leak becomes a flooded floor if the drain pump gives out completely. Our technicians are available same-day across Orange County and parts of Los Angeles and Riverside Counties.</p>
+        <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">Washing machine issues tend to compound; a small leak can turn into a much bigger one. Our technicians are available same-day across Orange County and parts of Los Angeles and Riverside Counties.</p>
         <p style="font-size:13px;color:#555;line-height:1.85;">Don't wait until the next load of laundry makes it worse. Give us a call.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
-          <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message &rarr;</a>
+          <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;">or send a message &rarr;</a>
         </div>
       </div>
       <div style="text-align:center;margin-top:60px;color:rgba(255,255,255,0.88);font-size:19px;font-weight:600;line-height:1.55;">

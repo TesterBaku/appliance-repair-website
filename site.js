@@ -290,7 +290,7 @@
     if (!items.length) return;
     items.forEach(function (item) {
       var btn = item.querySelector('.faq-q');
-      // Older articles ship a static, always-open FAQ list (<div class="faq-q">, no collapsed
+      // Older articles ship a static, always-open FAQ list (<h3 class="faq-q">, no collapsed
       // CSS). Only a real <button> is an accordion control; leave those lists untouched so
       // they carry no false aria-expanded and no dead click handler.
       if (!btn || btn.tagName !== 'BUTTON') return;

@@ -73,7 +73,7 @@
     .guide-list li + li { border-top: 1px solid #eee; }
     .guide-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
     .guide-list a:hover { text-decoration-thickness: 2px; }
-    .section-label { width: fit-content; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 24px; }
+    .section-label { width: fit-content; font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 0 0 24px; }
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .blog-card { position: relative; cursor: pointer; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
@@ -95,7 +95,7 @@
     .blog-card:hover .blog-img { transform: scale(1.03); }
     .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .blog-date { font-size: 11px; color: #666666; margin-bottom: 9px; }
+    .blog-date { font-size: 12px; color: #666666; margin-bottom: 9px; }
     .blog-title { font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 9px; }
     .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 14px; }
@@ -105,10 +105,18 @@
     .hero-links { display: flex; gap: 8px 24px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
     .hero-links a:hover { text-decoration-thickness: 2px; }
-    #articles { scroll-margin-top: 72px; }
     #articles:focus { outline: none; }
     /* The section itself shows no ring, so mark where the jump landed on its label. */
     #articles:focus .section-label { outline: 2px solid #e84c1e; outline-offset: 4px; }
+    /* Keeps keyboard focus and jump targets clear of the fixed top bar. */
+    html { scroll-padding-top: 80px; }
+    #articles { scroll-margin-top: 0; }
+    .content-wrap ol { margin: 0 0 18px; padding-left: 22px; font-size: 14px; color: #444; line-height: 1.85; }
+    .content-wrap ol li { margin-bottom: 6px; }
+    .service-callout .callout-alt { background: #fff; color: #aa3210; border: 1.5px solid #cc3d12; }
+    .service-callout .callout-alt:hover { background: #fff1e6; }
+    /* 44px hit area on the breadcrumb chip link without growing the chip. */
+    .page-hero > div:first-child a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: -15px -6px; padding: 0 6px; vertical-align: middle; }
     .dark-section { background: linear-gradient(145deg, #1a0a02 0%, #3d1a08 50%, #0f0503 100%); padding: 80px 24px; text-align: center; }
     @media (max-width: 768px) {
       /* P6-62 tap targets: this callout CTA rendered 33px. */
@@ -399,7 +407,8 @@
   <div style="padding: 0 24px; max-width: 1100px; margin: 40px auto 0;">
     <div class="service-callout">
       <p><strong>Need help right now?</strong> We repair chest freezers, upright freezers, and freezer compartments in refrigerators across Orange County and parts of Los Angeles and Riverside Counties. Same-day appointments available when food is at risk.</p>
-      <a href="../freezer-repair-orange-county.html">Freezer Repair in Orange County &rarr;</a>
+      <a href="tel:+19496295365">Call (949) 629-5365</a>
+      <a href="../freezer-repair-orange-county.html" class="callout-alt">Freezer Repair in Orange County &rarr;</a>
     </div>
   </div>
 
@@ -408,6 +417,13 @@
 
     <h2>Which freezer guide fits your problem?</h2>
     <p>Soft ice cream, frost on the walls and a warm cabinet can all start from different causes. Pick the guide closest to what you are seeing. Each one is written for one city, but the causes and checks apply to any freezer.</p>
+    <p><strong>Water on the floor near a plug or outlet?</strong> Don't touch either one, and stay out of the water. Switch off the breaker only if you can reach it from a dry spot, then call us. If the freezer has an ice maker, close the valve on its water line too, if you can reach it dry.</p>
+    <p><strong>Before any hands-on check in these guides:</strong></p>
+    <ol>
+      <li>Unplug the freezer. If it's built in, switch off its breaker. The one exception is listening for the fan with the door switch held in: touch only the switch.</li>
+      <li>To clear frost or ice, never use a hair dryer. Move the food to a cooler with ice and keep it at 40&deg;F or below, leave the freezer door open and let it thaw, with towels down for the water.</li>
+      <li>Leave the fan, defrost parts, thermostat, start relay, compressor, control board and anything behind an inside panel to a technician.</li>
+    </ol>
     <ul class="guide-list">
       <li><a href="../../articles/article-freezer-not-freezing-placentia.html">Stopped freezing and you want to try a fix yourself: 6 causes, and which are DIY (Placentia)</a></li>
       <li><a href="../../articles/article-freezer-not-freezing-anaheim.html">Humming or clicking but not freezing: 5 causes, including the part that starts the compressor (Anaheim)</a></li>
@@ -421,7 +437,7 @@
 
     <h2>Food safety while you wait</h2>
     <p>Keep the lid or door closed. A full freezer stays cold enough to keep food safe for about 48 hours, and a half-full one for about 24 hours, as long as it stays shut (FDA and CDC guidance). The target is 0&deg;F, and a freezer thermometer tells you where you stand.</p>
-    <p>Once the freezer is cold again, food that still has ice crystals or is at 40&deg;F or below can be refrozen or cooked. Do not judge by appearance or smell; check each package. Refrozen food can lose some quality, but it is safe to eat.</p>
+    <p>Once the freezer is cold again, food that still has ice crystals or is at 40&deg;F or below can be refrozen or cooked. Do not judge by appearance or smell; check each package. Refrozen food can lose some quality, but it is safe to eat. Food that has been above 40&deg;F for over 2 hours should be thrown out.</p>
     <p>If the freezer will not hold temperature after you have checked the basics from the guides, a technician can find the failed part faster than more guessing. <a href="../freezer-repair-orange-county.html">Our freezer repair page</a> explains what a visit covers.</p>
 
   </div>
@@ -434,62 +450,14 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar-480w.webp 480w, ../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar.webp 1200w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar.jpg" alt="Open Miele freezer with its display reading 79°F and a red alarm indicator, in a Corona del Mar kitchen" width="1200" height="1600" loading="lazy" style="object-position:center 83%;">
-          </picture>
-          <span class="blog-cat-badge">Freezer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 16, 2026</div>
-          <div class="blog-title">Freezer Not Freezing in Placentia, CA? 6 Common Causes</div>
-          <div class="blog-excerpt">Soft ice cream and a puddle where the ice should be? The six reasons a freezer stops getting cold in Placentia, from dusty condenser coils to a failed defrost system or dead evaporator fan, and which you can fix yourself.</div>
-          <a href="../../articles/article-freezer-not-freezing-placentia.html" class="blog-link" aria-label="Read Article: Freezer Not Freezing in Placentia, CA? 6 Common Causes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda-480w.webp 480w, ../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda.jpg" alt="Open Frigidaire freezer compartment showing frosted evaporator coils and fan housing, from a repair in Yorba Linda" width="768" height="1024" loading="lazy" style="object-position:center 38%;">
-          </picture>
-          <span class="blog-cat-badge">Freezer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">April 27, 2026</div>
-          <div class="blog-title">Freezer Not Freezing in Anaheim? 5 Common Causes &amp; Fixes</div>
-          <div class="blog-excerpt">Freezer humming but nothing inside is frozen? Learn the five most common causes, from dirty coils to a failing start relay, and which ones you can check yourself.</div>
-          <a href="../../articles/article-freezer-not-freezing-anaheim.html" class="blog-link" aria-label="Read Article: Freezer Not Freezing in Anaheim? 5 Common Causes &amp; Fixes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar-480w.webp 480w, ../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar.webp 1200w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar.jpg" alt="Open Miele freezer with its display reading 79°F and a red alarm indicator, in a Corona del Mar kitchen" width="1200" height="1600" loading="lazy" style="object-position:center 83%;">
-          </picture>
-          <span class="blog-cat-badge">Freezer Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">May 1, 2026</div>
-          <div class="blog-title">Freezer Not Freezing in Westminster? 5 Common Causes &amp; Fix Costs</div>
-          <div class="blog-excerpt">Ice cream soft and meat thawing? Learn the 5 most common reasons a freezer stops freezing and when to call a technician in Orange County.</div>
-          <a href="../../articles/article-freezer-not-freezing-westminster.html" class="blog-link" aria-label="Read Article: Freezer Not Freezing in Westminster? 5 Common Causes &amp; Fix Costs">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda-480w.webp 480w, ../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda.jpg" alt="Open Frigidaire freezer compartment showing frosted evaporator coils and fan housing, from a repair in Yorba Linda" width="768" height="1024" loading="lazy" style="object-position:center 38%;">
+            <source srcset="../../images/real/business/completed-repair-refrigerator-lg-ice-maker-freezer-orange-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-lg-ice-maker-freezer-orange.webp 1024w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-lg-ice-maker-freezer-orange.jpg" alt="LG freezer drawer front and liner set on the floor during an ice maker repair in Orange" loading="lazy" width="1024" height="768" style="object-position:center 50%;">
           </picture>
           <span class="blog-cat-badge">Cost Guide</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">May 3, 2026</div>
-          <div class="blog-title">Freezer Repair Cost in Rancho Santa Margarita, CA: What Homeowners Usually Pay</div>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Freezer Repair Cost in Rancho Santa Margarita, CA: What Homeowners Usually Pay</h3>
           <div class="blog-excerpt">Local cost guide covering common repair ranges in Rancho Santa Margarita and when replacement becomes the smarter call.</div>
           <a href="../../articles/article-freezer-cost-rancho-santa-margarita.html" class="blog-link" aria-label="Read Article: Freezer Repair Cost in Rancho Santa Margarita, CA: What Homeowners Usually Pay">Read Article &rarr;</a>
         </div>
@@ -498,16 +466,64 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-freezer-frigidaire-display-board-long-beach-480w.webp 480w, ../../images/real/business/completed-repair-freezer-frigidaire-display-board-long-beach.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-frigidaire-display-board-long-beach.jpg" alt="Frigidaire freezer control panel on a dark door, with the replacement panel held beside it, from a display board repair in Long Beach" width="768" height="1024" loading="lazy" style="object-position:center 35%;">
+            <source srcset="../../images/real/business/completed-repair-freezer-frigidaire-display-board-long-beach-480w.webp 480w, ../../images/real/business/completed-repair-freezer-frigidaire-display-board-long-beach.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-frigidaire-display-board-long-beach.jpg" alt="Frigidaire freezer control panel on a dark door, with the replacement panel held beside it, from a display board repair in Long Beach" loading="lazy" width="768" height="1024" style="object-position:center 35%;">
           </picture>
           <span class="blog-cat-badge">Freezer Repair</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated December 2026</div>
-          <div class="blog-title">Garage and Chest Freezer Repair in Brea, CA</div>
+          <h3 class="blog-title">Garage and Chest Freezer Repair in Brea, CA</h3>
           <div class="blog-excerpt">Garage freezer warming up? Chest and upright freezers need different checks than an indoor one: frost, lid seals, garage-rated models, saving the food, and what repairs cost in Brea.</div>
           <a href="../../articles/article-freezer-repair-brea.html" class="blog-link" aria-label="Read Article: Garage and Chest Freezer Repair in Brea, CA">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar-480w.webp 480w, ../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-miele-not-cooling-corona-del-mar.jpg" alt="Open Miele freezer with its display reading 79°F and a red alarm indicator, in a Corona del Mar kitchen" loading="lazy" width="1200" height="1600" style="object-position:center 83%;">
+          </picture>
+          <span class="blog-cat-badge">Freezer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Freezer Not Freezing in Placentia, CA? 6 Common Causes</h3>
+          <div class="blog-excerpt">Soft ice cream and a puddle where the ice should be? The six reasons a freezer stops getting cold in Placentia, from dusty condenser coils to a failed defrost system or dead evaporator fan, and which you can fix yourself.</div>
+          <a href="../../articles/article-freezer-not-freezing-placentia.html" class="blog-link" aria-label="Read Article: Freezer Not Freezing in Placentia, CA? 6 Common Causes">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda-480w.webp 480w, ../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-freezer-frigidaire-evaporator-fan-yorba-linda.jpg" alt="Open Frigidaire freezer compartment showing frosted evaporator coils and fan housing, from a repair in Yorba Linda" loading="lazy" width="768" height="1024" style="object-position:center 38%;">
+          </picture>
+          <span class="blog-cat-badge">Freezer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Freezer Not Freezing in Anaheim? 5 Common Causes &amp; Fixes</h3>
+          <div class="blog-excerpt">Freezer humming but nothing inside is frozen? Learn the five most common causes, from dirty coils to a failing start relay, and which ones you can check yourself.</div>
+          <a href="../../articles/article-freezer-not-freezing-anaheim.html" class="blog-link" aria-label="Read Article: Freezer Not Freezing in Anaheim? 5 Common Causes &amp; Fixes">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-evaporator-coil-swap.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-evaporator-coil-swap.jpg" alt="Two evaporator coils side by side on a kitchen counter" loading="lazy" width="750" height="1000" style="object-position:center 40%;">
+          </picture>
+          <span class="blog-cat-badge">Freezer Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Freezer Not Freezing in Westminster? 5 Common Causes &amp; Fix Costs</h3>
+          <div class="blog-excerpt">Ice cream soft and meat thawing? Learn the 5 most common reasons a freezer stops freezing and when to call a technician in Orange County.</div>
+          <a href="../../articles/article-freezer-not-freezing-westminster.html" class="blog-link" aria-label="Read Article: Freezer Not Freezing in Westminster? 5 Common Causes &amp; Fix Costs">Read Article &rarr;</a>
         </div>
       </div>
 
@@ -521,7 +537,7 @@
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
         <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">When food is at risk, same-day repair matters. Our technicians service chest freezers, upright freezers, and refrigerator-freezer combos across Orange County and parts of Los Angeles and Riverside Counties.</p>
         <p style="font-size:13px;color:#555;line-height:1.85;">Don't wait for the next thaw. Call us now.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
           <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message &rarr;</a>
         </div>
