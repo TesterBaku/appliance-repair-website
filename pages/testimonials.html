@@ -3539,7 +3539,7 @@
           // star-only reviews can still have a card.
           var note = sourceCounts.google + ' of these reviews are from Google and ' + sourceCounts.yelp + ' from Yelp.';
           if (googleTotal > sourceCounts.google) {
-            note += ' Google reviews with no text, and some very short ones, are not shown here, but they count toward our ' +
+            note += ' Some Google reviews, mostly those with no text or only a few words, are not shown here, but they count toward our ' +
               googleTotal + ' Google reviews.';
           }
           document.getElementById('review-source-note').textContent = note;
