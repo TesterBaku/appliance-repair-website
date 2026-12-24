@@ -7928,6 +7928,60 @@ test('static .faq-q lists carry no aria-expanded and every answer is visible', a
 });
 
 
+// Regression: tapping outside the open phone menu closes it and must not follow the link underneath;
+// focus returns to the menu button. initFocusClearance() reveals a control hidden under the fixed nav,
+// but must never move the page behind an opened photo or for the focused <main> landmark.
+test('phone menu: outside tap closes it without following the link underneath', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/pages/washer-repair-orange-county.html');
+  const url = page.url();
+  const burger = page.locator('.nav-hamburger');
+  await burger.click();
+  await expect(burger).toHaveAttribute('aria-expanded', 'true');
+  await page.evaluate(() => {
+    const a = document.createElement('a');
+    a.href = '/pages/contact.html';
+    a.textContent = 'under the backdrop';
+    a.style.cssText = 'position:fixed;left:0;right:0;bottom:80px;height:60px;z-index:1';
+    document.querySelector('main').appendChild(a);
+  });
+  await page.mouse.click(180, 812 - 110);
+  await expect(burger).toHaveAttribute('aria-expanded', 'false');
+  await expect(burger).toBeFocused();
+  expect(page.url()).toBe(url);
+});
+
+for (const width of [375, 1280]) {
+  test(`focus clearance: Shift+Tab never hides a control under the nav, and a photo does not move the page (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto('/pages/recent-repairs.html');
+    await page.evaluate(() => document.fonts.ready);
+    const photo = page.locator('.repair-card:visible .card-zoom').nth(6);
+    await photo.scrollIntoViewIfNeeded();
+    await photo.focus();
+    await page.waitForTimeout(100);
+    const before = await page.evaluate(() => scrollY);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('dialog[open]')).toBeVisible();
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+
+    await page.goto('/pages/dryer-repair-orange-county.html');
+    await page.locator('footer.footer a').first().focus();
+    const hidden = [];
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.press('Shift+Tab');
+      const h = await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const e = document.activeElement, nav = document.querySelector('.nav');
+        const box = e.getBoundingClientRect();
+        r(!nav.contains(e) && e.id !== 'main' && box.top < nav.getBoundingClientRect().bottom ? e.textContent.trim().slice(0, 40) : null);
+      }))));
+      if (h !== null) hidden.push(h);
+    }
+    expect(hidden).toEqual([]);
+  });
+}
+
 // Phone layout sweep (375px, every page): three defects were found by design critique rather than
 // by a gate, all measurable in a browser. (1) The fixed 53px nav sat on top of the first hero text
 // (404.html left 3px). (2) A table wider than its scroll wrapper silently clipped a column
