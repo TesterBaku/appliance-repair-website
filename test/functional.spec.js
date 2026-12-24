@@ -8172,6 +8172,8 @@ test.describe('City hubs: long lists collapse on phones', () => {
     });
 
     test('the jump menu link opens the full neighborhoods list and lands on its heading below the nav', async ({ page }) => {
+      // A font that arrives after the jump re-wraps the text above and moves the heading about 24px.
+      await page.evaluate(() => document.fonts.ready);
       await page.locator('nav.v2-jump a[href="#neighborhoods"]').click();
       expect(await visibleEntries(page, CITY_LIST_PLACES)).toBe(9);
       await expect(page.locator(CITY_LIST_PLACES + ' + button.v2-list-more')).toHaveAttribute('aria-expanded', 'true');
