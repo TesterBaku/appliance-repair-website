@@ -218,7 +218,8 @@
       e.stopPropagation();
       hamburger.focus({ preventScroll: true }); // not the link or button that was under the finger
     }, true);
-    window.matchMedia('(min-width: 769px)').addEventListener('change', function (m) { if (m.matches && isOpen()) close(); });
+    var wide = window.matchMedia('(min-width: 769px)');
+    if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches && isOpen()) close(); });
   }
 
   // 2. Mobile nav drawer — family detected by element.
@@ -271,15 +272,17 @@
   }
 
   // A control focused with Shift+Tab can land under the fixed nav (WCAG 2.4.11). Bring it back into view.
+  // Only page controls the nav really covers: never <main>, a dialog, or anything taller than half the screen.
   function initFocusClearance() {
     var nav = document.querySelector('.nav');
     if (!nav) return;
     document.addEventListener('focusin', function (e) {
-      if (nav.contains(e.target) || !e.target.matches(':focus-visible')) return;
+      if (nav.contains(e.target) || !e.target.matches(':focus-visible') || e.target.closest('dialog, [role="dialog"], .sticky-mobile-bar')) return;
       requestAnimationFrame(function () {
-        var top = e.target.getBoundingClientRect().top;
-        var limit = nav.getBoundingClientRect().bottom + 12;
-        if (top >= 0 - e.target.offsetHeight && top < limit) window.scrollBy({ top: top - limit, behavior: 'instant' });
+        var box = e.target.getBoundingClientRect();
+        var navBottom = nav.getBoundingClientRect().bottom;
+        if (box.height > window.innerHeight / 2 || box.bottom < 0 || box.top >= navBottom) return;
+        window.scrollBy({ top: box.top - navBottom - 12, behavior: 'instant' });
       });
     });
   }
