@@ -205,6 +205,19 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
+  // A tap on the dimmed page closes the drawer and does nothing else: it must not also follow the link
+  // underneath. The sticky Call / Request bar stays live. Turning a phone sideways can pass 768px, where
+  // the hamburger is hidden, so an open drawer closes there too.
+  function closeFromOutside(hamburger, close) {
+    function isOpen() { return hamburger.getAttribute('aria-expanded') === 'true'; }
+    document.addEventListener('click', function (e) {
+      if (!isOpen() || e.target.closest('.nav')) return;
+      if (!e.target.closest('.sticky-mobile-bar')) { e.preventDefault(); e.stopPropagation(); }
+      close();
+    }, true);
+    window.matchMedia('(min-width: 769px)').addEventListener('change', function (m) { if (m.matches && isOpen()) close(); });
+  }
+
   // 2. Mobile nav drawer — family detected by element.
   function initDrawer() {
     var hamburger = document.querySelector('.nav-hamburger');
@@ -226,9 +239,7 @@
       });
       document.addEventListener('keydown', function (e) { trapTab(e, articleDrawer, hamburger); });
       articleDrawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setNavOpen(false); }); });
-      document.addEventListener('click', function (e) {
-        if (hamburger.getAttribute('aria-expanded') === 'true' && !e.target.closest('.nav')) setNavOpen(false);
-      });
+      closeFromOutside(hamburger, function () { setNavOpen(false); });
       return;
     }
 
@@ -243,7 +254,7 @@
     function closeDrawer() {
       releaseFocus(drawer, hamburger);
       hamburger.setAttribute('aria-label', 'Open navigation menu');
-      if (drawer.hasAttribute('data-open')) setBackdrop(drawer, false); // runs on every outside click: leave the lightbox's scroll lock alone
+      setBackdrop(drawer, false);
       drawer.removeAttribute('data-open');
       hamburger.setAttribute('aria-expanded', 'false');
     }
@@ -253,7 +264,7 @@
     });
     document.addEventListener('keydown', function (e) { trapTab(e, drawer, hamburger); });
     drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeDrawer(); });
+    closeFromOutside(hamburger, closeDrawer);
   }
 
   // A control focused with Shift+Tab can land under the fixed nav (WCAG 2.4.11). Bring it back into view.
