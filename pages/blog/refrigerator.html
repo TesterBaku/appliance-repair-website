@@ -75,7 +75,7 @@
     .content-wrap ul li { font-size: 14px; color: #444; line-height: 1.85; margin-bottom: 6px; }
 
     /* ARTICLE GRID */
-    .section-label { width: fit-content; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 24px; }
+    .section-label { width: fit-content; font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 0 0 24px; }
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 0; }
     .blog-card { position: relative; cursor: pointer; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
@@ -97,7 +97,7 @@
     .blog-card:hover .blog-img { transform: scale(1.03); }
     .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .blog-date { font-size: 11px; color: #666666; margin-bottom: 9px; }
+    .blog-date { font-size: 12px; color: #666666; margin-bottom: 9px; }
     .blog-title { font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 9px; }
     .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 14px; }
@@ -107,12 +107,22 @@
     .hero-links { display: flex; gap: 8px 24px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
     .hero-links a:hover { text-decoration-thickness: 2px; }
-    #articles { scroll-margin-top: 72px; }
     #articles:focus { outline: none; }
     /* The section itself shows no ring, so mark where the jump landed on its label. */
     #articles:focus .section-label { outline: 2px solid #e84c1e; outline-offset: 4px; }
 
     /* DARK CTA */
+    /* Keeps keyboard focus and jump targets clear of the fixed top bar. */
+    html { scroll-padding-top: 80px; }
+    #articles { scroll-margin-top: 0; }
+    .content-wrap ol { margin: 0 0 18px; padding-left: 22px; font-size: 14px; color: #444; line-height: 1.85; }
+    .content-wrap ol li { margin-bottom: 6px; }
+    .service-callout .callout-alt { background: #fff; color: #aa3210; border: 1.5px solid #cc3d12; }
+    .service-callout .callout-alt:hover { background: #fff1e6; }
+    /* 44px hit area on the breadcrumb chip link without growing the chip. */
+    .page-hero > div:first-child a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: -15px -6px; padding: 0 6px; vertical-align: middle; }
+    .content-wrap p a { color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
+    .content-wrap p a:hover { text-decoration-thickness: 2px; }
     .dark-section { background: linear-gradient(145deg, #1a0a02 0%, #3d1a08 50%, #0f0503 100%); padding: 80px 24px; text-align: center; }
 
     @media (max-width: 768px) {
@@ -404,7 +414,8 @@
   <div style="padding: 0 24px; max-width: 1100px; margin: 40px auto 0;">
     <div class="service-callout">
       <p><strong>Need help right now?</strong> Our technicians service refrigerators for cooling failures, ice maker repairs, and compressor issues across Orange County and parts of Los Angeles and Riverside Counties. Same-day appointments available.</p>
-      <a href="../refrigerator-repair-orange-county.html">Refrigerator Repair Service &rarr;</a>
+      <a href="tel:+19496295365">Call (949) 629-5365</a>
+      <a href="../refrigerator-repair-orange-county.html" class="callout-alt">Refrigerator Repair Service &rarr;</a>
     </div>
   </div>
 
@@ -413,22 +424,37 @@
 
     <h2>Why Refrigerators Fail, and What It Usually Means</h2>
     <p>Your refrigerator is the one appliance that never gets a day off. It runs every minute of every day, quietly cycling its compressor and fans to keep food at safe temperatures. Most homeowners don't think about it until something goes wrong, which is exactly when knowing the basics becomes valuable.</p>
-    <p>The most common complaint is a fridge that's running but not cooling. The motor hums, the lights work, but the interior is 50°F instead of 37°F. That symptom usually points to one of a short list of failures: dirty condenser coils, a stuck evaporator fan, a failed start relay, or a refrigerant issue. Dirty coils are the most common and the easiest to fix yourself; they're accessible behind or beneath the unit and only need a vacuum and a coil brush once or twice a year.</p>
-    <p>When coils aren't the culprit, the evaporator fan is the next place to look. This fan circulates cold air from the evaporator coils through the refrigerator and freezer compartments. If it fails, the freezer may still cool while the fridge section warms up, a signature pattern. You can often hear it: open the fridge, press the door switch to simulate the door being closed, and listen for the fan. Silence when it should be running is a clear sign.</p>
+    <p>The most common complaint is a fridge that's running but not cooling. The motor hums, the lights work, but the interior is 50°F instead of 37°F. That symptom usually points to one of a short list of failures: dirty condenser coils, a stuck evaporator fan, a failed start relay, or a refrigerant issue.</p>
+    <p><strong>Food that has been above 40&deg;F for over 2 hours should be thrown out.</strong></p>
+    <p>Dirty coils are the most common cause and the easiest to fix yourself. They sit behind or beneath the unit and need cleaning once or twice a year:</p>
+    <ol>
+      <li>Unplug the fridge first. If it's built in, switch off its breaker instead, and don't pull it out yourself.</li>
+      <li>Clean the coils with a vacuum and a coil brush.</li>
+      <li>Plug it back in, or switch the breaker back on.</li>
+    </ol>
+    <p>Still warm? See our <a href="../../articles/article-fridge-not-cooling-fountain-valley.html">fridge not cooling guide</a>.</p>
+    <p>When coils aren't the culprit, the evaporator fan is the next place to look. This fan circulates cold air from the evaporator coils through the refrigerator and freezer compartments. If it fails, the freezer may still cool while the fridge section warms up, a signature pattern. You can often hear it: open the fridge, press the door switch to simulate the door being closed, and listen for the fan. Touch only the switch. Don't remove a panel or reach toward the fan; a technician tests and replaces it. Silence when it should be running is a clear sign.</p>
 
     <h2>Ice Maker and Water Dispenser Issues</h2>
     <p>Ice maker problems are among the most-searched refrigerator complaints in Orange County. The ice maker stopped working, the ice tastes odd, or the dispenser drips constantly. Each symptom leads to a different diagnosis.</p>
-    <p>An ice maker that simply stopped producing is often a frozen fill tube, the small line that feeds water into the ice mold. A hair dryer aimed at the back wall of the freezer for a few minutes can thaw it. If production resumes and then stops again after a few days, there's an underlying issue with the water inlet valve or the freezer temperature.</p>
-    <p>A water dispenser that drips continuously after you release the paddle usually means a worn out dispenser actuator or a water inlet valve that isn't seating fully. Neither is an emergency, but both can waste several gallons a week if ignored.</p>
-    <p>Ice that tastes or smells off is almost never a mechanical problem; it's usually a filter that hasn't been replaced in over six months, or food odors that have been absorbed into the ice. Swap the filter, discard two batches of ice, and the issue typically resolves.</p>
+    <p>An ice maker that simply stopped producing is often a frozen fill tube, the small line that feeds water into the ice mold. Don't use a hair dryer in the freezer. Let it thaw instead:</p>
+    <ol>
+      <li>Move the frozen food to a cooler with ice.</li>
+      <li>Unplug the fridge. If it's built in, switch off its breaker.</li>
+      <li>Leave the freezer door open until the ice melts, with towels down for the water.</li>
+      <li>Dry it, close the door and restore the power.</li>
+    </ol>
+    <p>If production resumes and then stops again after a few days, there's an underlying issue with the water inlet valve or the freezer temperature. LG owners can check the ice maker fan code in our <a href="../../articles/article-lg-refrigerator-error-codes.html">LG refrigerator error codes guide</a>.</p>
+    <p>A water dispenser that drips continuously after you release the paddle usually means a worn out dispenser actuator or a water inlet valve that isn't seating fully. Neither is an emergency, but both can waste several gallons a week if ignored. If water is pooling on the floor, stop, close the water supply valve, don't touch a plug or outlet near the water, and call us.</p>
+    <p>Ice that tastes or smells off is almost never a mechanical problem; it's usually a filter that hasn't been replaced in over six months, or food odors that have been absorbed into the ice. Unplug the fridge, swap the filter as your manual shows, then plug it back in and discard two batches of ice. The issue typically resolves.</p>
 
     <h2>Compressor Noise and When It Signals Trouble</h2>
     <p>Refrigerators make noise, clicking when the compressor kicks on, a low hum while it runs, and occasional gurgling as refrigerant moves through the lines. These are normal. What's not normal is a loud rattling, a high-pitched buzzing that doesn't stop, or a compressor that cycles on and off every few minutes.</p>
-    <p>A compressor that short-cycles, running for a minute, shutting off, starting again, is either fighting a refrigerant leak, operating with a failing start relay, or working against dirty condenser coils that won't let it shed heat. A start relay is cheap and takes about ten minutes to replace. A refrigerant leak requires a licensed technician with the right equipment.</p>
-    <p>Loud rattling from the back of the unit is usually a loose drain pan or a condenser fan hitting something. Check that the drain pan is fully seated and that nothing has fallen behind the fridge. A buzzing sound that starts when the ice maker tries to cycle usually means the water supply line isn't connected or the water pressure to the unit is too low.</p>
+    <p>A compressor that short-cycles, running for a minute, shutting off, starting again, is either fighting a refrigerant leak, operating with a failing start relay, or working against dirty condenser coils that won't let it shed heat. Leave the start relay to a technician. A refrigerant leak requires a licensed technician with the right equipment.</p>
+    <p>Loud rattling from the back of the unit is usually a loose drain pan or a condenser fan hitting something. Unplug the fridge (built in: switch off its breaker) before you check that the drain pan is fully seated and that nothing has fallen behind it. Leave the fan itself to a technician. A buzzing sound that starts when the ice maker tries to cycle usually means the water supply line isn't connected or the water pressure to the unit is too low.</p>
 
     <h2>When Repair Makes Sense vs. When to Replace</h2>
-    <p>The general rule: if the refrigerator is under eleven years old and the repair costs less than half the price of a new unit, repair is usually the right call. Compressor replacements are the exception, a compressor that's failed on an older unit often signals the refrigerant system is aging, and a new compressor may just delay the inevitable by a year or two.</p>
+    <p>The general rule for a standard refrigerator: if it's under eleven years old and the repair costs less than half the price of a new unit, repair is usually the right call. Compressor replacements are the exception. A compressor that's failed on an older unit often signals the refrigerant system is aging, and a new compressor may just delay the inevitable by a year or two. Our <a href="../../articles/article-refrigerator-repair-cost-orange-county.html">refrigerator repair cost guide</a> lays out the numbers.</p>
     <p>For any cooling failure that you can't resolve in a few minutes of troubleshooting, or any repair that requires pulling refrigerant, schedule a diagnostic. A trained technician can confirm the root cause and give you a straight answer on whether it's worth fixing.</p>
 
   </div>
@@ -441,185 +467,8 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-frigidaire-damper-control-chino-hills-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-frigidaire-damper-control-chino-hills.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-frigidaire-damper-control-chino-hills.jpg" alt="Stainless Frigidaire side-by-side refrigerator with a through-door ice and water dispenser, standing in a garage in Chino Hills" style="object-position:center 30%;" loading="lazy" width="768" height="1024" />
-          </picture>
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">October 12, 2026</div>
-          <h3 class="blog-title">Frigidaire Fridge Not Cooling, Freezer Works? Check the Damper</h3>
-          <div class="blog-excerpt">Refrigerator side warm while the freezer stays cold? How a side-by-side moves cold air through the damper, the causes to rule out, in order, safe checks, and a Frigidaire damper control job in Chino Hills.</div>
-          <a href="../../articles/article-frigidaire-refrigerator-not-cooling-freezer-works.html" class="blog-link" aria-label="Read Article: Frigidaire Fridge Not Cooling, Freezer Works? Check the Damper">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-monogram-control-inverter-boards-anaheim-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-monogram-control-inverter-boards-anaheim.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-monogram-control-inverter-boards-anaheim.jpg" alt="Monogram built-in refrigerator with its upper service compartment open during control-board and inverter-board replacement in Anaheim" loading="lazy" width="768" height="1024" />
-          </picture>
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">September 7, 2026</div>
-          <h3 class="blog-title">Inside Five GE Monogram Refrigerator Repairs in Orange County</h3>
-          <div class="blog-excerpt">Five documented jobs, five different component scopes. See the real Orange County work behind control boards, an inverter board, a display board, a condenser motor, and a compressor.</div>
-          <a href="../../articles/article-ge-monogram-refrigerator-repairs-orange-county.html" class="blog-link" aria-label="Read Article: Inside Five GE Monogram Refrigerator Repairs in Orange County">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-kitchenaid-temp-sensor-aliso-viejo.jpg" alt="Stainless KitchenAid French-door refrigerator built into dark wood cabinetry beside a stainless wall oven in an Aliso Viejo kitchen" loading="lazy" width="768" height="1024" />
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">August 4, 2026</div>
-          <h3 class="blog-title">KitchenAid Built-In Refrigerator Not Cooling: Temperature Sensor and Control Board Problems</h3>
-          <div class="blog-excerpt">There's no such thing as a "high voltage temperature sensor," but there are two real parts that sound like it: the thermistor and the High Voltage Board. What each one does, how the bimetal defrost thermostat fits in, and what KitchenAid's own alarms actually tell you.</div>
-          <a href="../../articles/article-kitchenaid-refrigerator-temperature-sensor-aliso-viejo.html" class="blog-link" aria-label="Read Article: KitchenAid Built-In Refrigerator Not Cooling: Temperature Sensor and Control Board Problems">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/technician-working-builtin-refrigerator.jpg" alt="Universal Appliances Repair technician servicing a built-in refrigerator that is not cooling in Orange County CA" loading="lazy" width="743" height="1000" />
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 25, 2026</div>
-          <h3 class="blog-title">Viking Refrigerator Not Cooling? Causes, DIY Checks and Repair Costs</h3>
-          <div class="blog-excerpt">Fridge warm but the freezer still cold, or the whole box slowly warming? The five reasons a Viking refrigerator stops cooling, from dust-clogged condenser coils and a failed evaporator fan to the defrost system, and the checks to run first.</div>
-          <a href="../../articles/article-viking-refrigerator-not-cooling-orange-county.html" class="blog-link" aria-label="Read Article: Viking Refrigerator Not Cooling? Causes, DIY Checks and Repair Costs">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Dust-coated condenser filter under an Arctic Air refrigerator in Pico Rivera" loading="lazy" width="768" height="1024" />
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Refrigerator Not Cooling but the Freezer Works? 6 Common Causes</h3>
-          <div class="blog-excerpt">Milk barely cool but ice cream rock hard? The 6 reasons a fridge stops cooling while the freezer stays cold in La Habra, from dirty condenser coils to a stopped evaporator fan, and which you can fix yourself.</div>
-          <a href="../../articles/article-fridge-not-cooling-la-habra.html" class="blog-link" aria-label="Read Article: Refrigerator Not Cooling but the Freezer Works? 6 Common Causes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/technician-working-builtin-refrigerator.jpg" alt="Universal Appliances Repair technician servicing a built-in refrigerator during a repair in Orange County CA" loading="lazy" width="743" height="1000" />
-          <span class="blog-cat-badge">Cost Guide</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Refrigerator Repair Cost in Orange County (2026 Guide)</h3>
-          <div class="blog-excerpt">What does fridge repair actually cost in 2026? Real Orange County price ranges by failure type, from a $120 door gasket to a $900 compressor, plus the repair-or-replace math.</div>
-          <a href="../../articles/article-refrigerator-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Refrigerator Repair Cost in Orange County (2026 Guide)">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-evaporator-coil.jpg" alt="Frosted refrigerator evaporator coil, a common cause of a refrigerator freezing food, serviced in Cypress CA" loading="lazy" width="1000" height="750" />
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Why Is My Refrigerator Freezing Food? 6 Common Causes</h3>
-          <div class="blog-excerpt">Lettuce snapping in half and slushy milk? The 6 reasons a fridge freezes food in Cypress, from a too-cold setting to a stuck air damper or failing thermistor, and which you can fix yourself.</div>
-          <a href="../../articles/article-refrigerator-freezing-food-cypress.html" class="blog-link" aria-label="Read Article: Why Is My Refrigerator Freezing Food? 6 Common Causes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/fridge-sidebyside-800w.webp 800w, ../../images/fridge-sidebyside.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/fridge-sidebyside.jpg" alt="Side-by-side refrigerator with a door dispenser in a bright kitchen" loading="lazy" width="1200" height="800" />
-          </picture>
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">June 29, 2026</div>
-          <h3 class="blog-title">Samsung Refrigerator Error Codes: 22E, OF OF, 40E and More Explained</h3>
-          <div class="blog-excerpt">What every common Samsung fridge code means, from the 22E evaporator-fan fault to the OF OF demo-mode message. DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
-          <a href="../../articles/article-samsung-refrigerator-error-codes.html" class="blog-link" aria-label="Read Article: Samsung Refrigerator Error Codes: 22E, OF OF, 40E and More Explained">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-lg-ice-maker-mission-viejo-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-lg-ice-maker-mission-viejo.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-lg-ice-maker-mission-viejo.jpg" alt="Black stainless LG French-door refrigerator with a door dispenser and two bottom drawers, between white cabinets in a Mission Viejo kitchen after an ice maker replacement" width="768" height="1024" loading="lazy" style="object-position:center 40%;">
-          </picture>
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">July 25, 2026</div>
-          <h3 class="blog-title">LG Refrigerator Error Codes: Er FF, Er IF, dH and More Explained</h3>
-          <div class="blog-excerpt">What every common LG fridge code means, from the Er FF freezer-fan fault to the OF F demo-mode message. DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
-          <a href="../../articles/article-lg-refrigerator-error-codes.html" class="blog-link" aria-label="Read Article: LG Refrigerator Error Codes: Er FF, Er IF, dH and More Explained">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.jpg" alt="Stainless Samsung French-door refrigerator standing slightly forward of its cabinet alcove in a Garden Grove kitchen after a condenser coil cleaning" width="768" height="1024" loading="lazy" style="object-position:center 38%;">
-          </picture>
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Samsung Refrigerator Not Cooling but Freezer Is? 6 Causes (Irvine, CA)</h3>
-          <div class="blog-excerpt">Freezer rock solid but the fridge warm on your Samsung? The 6 most common causes, the Cooling Off mode fix, repair costs, and when to call a pro in Irvine.</div>
-          <a href="../../articles/article-samsung-fridge-not-cooling-irvine.html" class="blog-link" aria-label="Read Article: Samsung Refrigerator Not Cooling but Freezer Is? 6 Causes (Irvine, CA)">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.jpg" alt="GE Monogram built-in refrigerator with refrigerant gauges connected during a repair" loading="lazy" width="750" height="1000" style="object-position:center 25%;" />
-          </picture>
-          <span class="blog-cat-badge">Repair Guide</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">Built-In Refrigerator Repair in Orange County: Sub-Zero, Thermador &amp; Miele Guide</h3>
-          <div class="blog-excerpt">What makes built-in refrigerator repair different from freestanding, brand-by-brand failure patterns for Sub-Zero, Thermador, and Miele, and what repairs cost in OC homes.</div>
-          <a href="../../articles/article-built-in-refrigerator-repair-orange-county.html" class="blog-link" aria-label="Read Article: Built-In Refrigerator Repair in Orange County: Sub-Zero, Thermador &amp; Miele Guide">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-ge-builtin-sidebyside.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-ge-builtin-sidebyside.jpg" alt="GE built-in side-by-side refrigerator repair in Huntington Beach CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
-          </picture>
-          <span class="blog-cat-badge">Refrigerator Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">April 23, 2026</div>
-          <h3 class="blog-title">Refrigerator Not Cooling in Huntington Beach? 6 Common Causes</h3>
-          <div class="blog-excerpt">Motor's running but nothing inside is cold? Learn the 6 most common reasons a fridge stops cooling and when same-day repair is the right call.</div>
-          <a href="../../articles/article-fridge-not-cooling-huntington-beach.html" class="blog-link" aria-label="Read Article: Refrigerator Not Cooling in Huntington Beach? 6 Common Causes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-evaporator-coil-swap.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-evaporator-coil-swap.jpg" alt="Refrigerator evaporator coil repair in Fountain Valley CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-evaporator-coil-swap.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-evaporator-coil-swap.jpg" alt="Two refrigerator evaporator coils side by side on a kitchen counter" loading="lazy" width="750" height="1000" style="object-position:center 40%;">
           </picture>
           <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
@@ -634,13 +483,13 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-evaporator-coil.webp 1000w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-evaporator-coil.jpg" alt="Refrigerator evaporator coil repair in Garden Grove CA" loading="lazy" width="1000" height="750" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-whirlpool-damper-control-costa-mesa-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-whirlpool-damper-control-costa-mesa.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-whirlpool-damper-control-costa-mesa.jpg" alt="Hand holding a damper control part in front of a side-by-side refrigerator in Costa Mesa" loading="lazy" width="768" height="1024" style="object-position:center 45%;">
           </picture>
           <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
+          <div class="blog-date">Updated December 2026</div>
           <h3 class="blog-title">Refrigerator Repair in Garden Grove, CA: What to Expect</h3>
           <div class="blog-excerpt">Fridge stopped cooling and food is at risk? Learn the most common refrigerator problems and what a same-day repair visit looks like in Garden Grove.</div>
           <a href="../../articles/article-fridge-repair-garden-grove.html" class="blog-link" aria-label="Read Article: Refrigerator Repair in Garden Grove, CA: What to Expect">Read Article &rarr;</a>
@@ -650,24 +499,24 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-lg-water-filter-housing-rancho-santa-margarita-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-lg-water-filter-housing-rancho-santa-margarita.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-lg-water-filter-housing-rancho-santa-margarita.jpg" alt="LG French-door refrigerator with a through-door ice and water dispenser in a Rancho Santa Margarita kitchen after a water filter housing replacement" width="768" height="1024" loading="lazy" style="object-position:center 55%;">
+            <source srcset="../../images/real/business/completed-repair-refrigerator-ge-builtin-sidebyside.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-ge-builtin-sidebyside.jpg" alt="Stainless GE built-in side-by-side refrigerator in a kitchen with dark wood cabinets" loading="lazy" width="750" height="1000" style="object-position:center 30%;">
           </picture>
-          <span class="blog-cat-badge">Brand-Specific</span>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <h3 class="blog-title">LG Refrigerator Repair in Laguna Beach, CA: Common Issues &amp; What to Expect</h3>
-          <div class="blog-excerpt">LG fridge repair in Laguna Beach? We fix cooling problems, ice makers, and compressor issues. Expert repair or honest advice on replacement.</div>
-          <a href="../../articles/article-lg-fridge-repair-laguna-beach.html" class="blog-link" aria-label="Read Article: LG Refrigerator Repair in Laguna Beach, CA: Common Issues &amp; What to Expect">Read Article &rarr;</a>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Refrigerator Not Cooling in Huntington Beach? 6 Common Causes</h3>
+          <div class="blog-excerpt">Motor's running but nothing inside is cold? Learn the 6 most common reasons a fridge stops cooling and when same-day repair is the right call.</div>
+          <a href="../../articles/article-fridge-not-cooling-huntington-beach.html" class="blog-link" aria-label="Read Article: Refrigerator Not Cooling in Huntington Beach? 6 Common Causes">Read Article &rarr;</a>
         </div>
       </div>
 
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-subzero-700bfi.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-subzero-700bfi.jpg" alt="Sub-Zero 700BFI refrigerator photographed during a repair" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-subzero-700bfi.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-subzero-700bfi.jpg" alt="Open interior of a Sub-Zero 700BFI refrigerator during a repair" loading="lazy" width="750" height="1000" style="object-position:center 30%;">
           </picture>
           <span class="blog-cat-badge">Sub-Zero Repair</span>
         </div>
@@ -682,8 +531,120 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 400px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente.jpg" alt="Stainless Sub-Zero side-by-side refrigerator built in beside white cabinets" loading="lazy" width="768" height="1024" style="object-position:50% 25%" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-frigidaire-damper-control-chino-hills-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-frigidaire-damper-control-chino-hills.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-frigidaire-damper-control-chino-hills.jpg" alt="Stainless Frigidaire side-by-side refrigerator with a through-door ice and water dispenser, standing in a garage in Chino Hills" loading="lazy" width="768" height="1024" style="object-position:center 30%;">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">October 12, 2026</div>
+          <h3 class="blog-title">Frigidaire Fridge Not Cooling, Freezer Works? Check the Damper</h3>
+          <div class="blog-excerpt">Refrigerator side warm while the freezer stays cold? How a side-by-side moves cold air through the damper, the causes to rule out, in order, safe checks, and a Frigidaire damper control job in Chino Hills.</div>
+          <a href="../../articles/article-frigidaire-refrigerator-not-cooling-freezer-works.html" class="blog-link" aria-label="Read Article: Frigidaire Fridge Not Cooling, Freezer Works? Check the Damper">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Dust-coated condenser filter under an Arctic Air refrigerator in Pico Rivera" loading="lazy" width="768" height="1024" style="object-position:center 60%;">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Refrigerator Not Cooling but the Freezer Works? 6 Common Causes</h3>
+          <div class="blog-excerpt">Milk barely cool but ice cream rock hard? The 6 reasons a fridge stops cooling while the freezer stays cold in La Habra, from dirty condenser coils to a stopped evaporator fan, and which you can fix yourself.</div>
+          <a href="../../articles/article-fridge-not-cooling-la-habra.html" class="blog-link" aria-label="Read Article: Refrigerator Not Cooling but the Freezer Works? 6 Common Causes">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/technician-working-builtin-refrigerator-480w.webp 480w, ../../images/real/business/technician-working-builtin-refrigerator.webp 743w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/technician-working-builtin-refrigerator.jpg" alt="Technician working on the open top compartment of a built-in refrigerator" loading="lazy" width="743" height="1000" style="object-position:center 30%;">
+          </picture>
+          <span class="blog-cat-badge">Cost Guide</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Refrigerator Repair Cost in Orange County (2026 Guide)</h3>
+          <div class="blog-excerpt">What does fridge repair actually cost in 2026? Real Orange County price ranges by failure type, from a $120 door gasket to a $900 compressor, plus the repair-or-replace math.</div>
+          <a href="../../articles/article-refrigerator-repair-cost-orange-county.html" class="blog-link" aria-label="Read Article: Refrigerator Repair Cost in Orange County (2026 Guide)">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-evaporator-coil.webp 1000w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-evaporator-coil.jpg" alt="Evaporator coil exposed inside a refrigerator compartment with its back panel removed" loading="lazy" width="1000" height="750">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Why Is My Refrigerator Freezing Food? 6 Common Causes</h3>
+          <div class="blog-excerpt">Lettuce snapping in half and slushy milk? The 6 reasons a fridge freezes food in Cypress, from a too-cold setting to a stuck air damper or failing thermistor, and which you can fix yourself.</div>
+          <a href="../../articles/article-refrigerator-freezing-food-cypress.html" class="blog-link" aria-label="Read Article: Why Is My Refrigerator Freezing Food? 6 Common Causes">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.jpg" alt="Stainless Samsung French-door refrigerator standing slightly forward of its cabinet alcove in a Garden Grove kitchen after a condenser coil cleaning" loading="lazy" width="768" height="1024" style="object-position:center 38%;">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Samsung Refrigerator Not Cooling but Freezer Is? 6 Causes (Irvine, CA)</h3>
+          <div class="blog-excerpt">Freezer rock solid but the fridge warm on your Samsung? The 6 most common causes, the Cooling Off mode fix, repair costs, and when to call a pro in Irvine.</div>
+          <a href="../../articles/article-samsung-fridge-not-cooling-irvine.html" class="blog-link" aria-label="Read Article: Samsung Refrigerator Not Cooling but Freezer Is? 6 Causes (Irvine, CA)">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-ge-monogram-builtin.jpg" alt="GE Monogram built-in refrigerator with refrigerant gauges connected during a repair" loading="lazy" width="750" height="1000" style="object-position:center 30%;">
+          </picture>
+          <span class="blog-cat-badge">Repair Guide</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Built-In Refrigerator Repair in Orange County: Sub-Zero, Thermador &amp; Miele Guide</h3>
+          <div class="blog-excerpt">What makes built-in refrigerator repair different from freestanding, brand-by-brand failure patterns for Sub-Zero, Thermador, and Miele, and what repairs cost in OC homes.</div>
+          <a href="../../articles/article-built-in-refrigerator-repair-orange-county.html" class="blog-link" aria-label="Read Article: Built-In Refrigerator Repair in Orange County: Sub-Zero, Thermador &amp; Miele Guide">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-lg-water-filter-housing-rancho-santa-margarita-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-lg-water-filter-housing-rancho-santa-margarita.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-lg-water-filter-housing-rancho-santa-margarita.jpg" alt="LG French-door refrigerator with a through-door ice and water dispenser in a Rancho Santa Margarita kitchen after a water filter housing replacement" loading="lazy" width="768" height="1024" style="object-position:center 55%;">
+          </picture>
+          <span class="blog-cat-badge">Brand-Specific</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">LG Refrigerator Repair in Laguna Beach, CA: Common Issues &amp; What to Expect</h3>
+          <div class="blog-excerpt">LG fridge repair in Laguna Beach? We fix cooling problems, ice makers, and compressor issues. Expert repair or honest advice on replacement.</div>
+          <a href="../../articles/article-lg-fridge-repair-laguna-beach.html" class="blog-link" aria-label="Read Article: LG Refrigerator Repair in Laguna Beach, CA: Common Issues &amp; What to Expect">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-sub-zero-water-leak-drain-line-clean-san-clemente.jpg" alt="Stainless Sub-Zero side-by-side refrigerator built in beside white cabinets" loading="lazy" width="768" height="1024" style="object-position:50% 25%;">
           </picture>
           <span class="blog-cat-badge">Cost Guide</span>
         </div>
@@ -698,8 +659,8 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-ice-dispenser.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-ice-dispenser.jpg" alt="Refrigerator ice and water dispenser repair in Orange County CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-ice-dispenser.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-ice-dispenser.jpg" alt="Refrigerator door with the ice and water dispenser cover removed and its wiring exposed" loading="lazy" width="750" height="1000" style="object-position:center 30%;">
           </picture>
           <span class="blog-cat-badge">Decision Guide</span>
         </div>
@@ -714,9 +675,9 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-  <source srcset="../../images/kitchen-modern-fridge-800w.webp 800w, ../../images/kitchen-modern-fridge.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/kitchen-modern-fridge.jpg" alt="Refrigerator maintenance tips for Orange County homeowners" loading="lazy" width="1200" height="800" />
-</picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-sub-zero-maintenance-coil-cleaning-newport-beach.jpg" alt="Built-in Sub-Zero refrigerator with cream cabinet panels and a top grille in Newport Beach" loading="lazy" width="768" height="1024" style="object-position:center 20%;">
+          </picture>
           <span class="blog-cat-badge">Maintenance</span>
         </div>
         <div class="blog-body">
@@ -730,9 +691,9 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-  <source srcset="../../images/fridge-mini-800w.webp 800w, ../../images/fridge-mini.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/fridge-mini.jpg" alt="Best mini fridges for students and college dorms" loading="lazy" width="1200" height="1800" />
-</picture>
+            <source srcset="../../images/fridge-mini-800w.webp 800w, ../../images/fridge-mini.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/fridge-mini.jpg" alt="Small white mini fridge built into a counter under a staircase" loading="lazy" width="1200" height="1800" style="object-position:center 60%;">
+          </picture>
           <span class="blog-cat-badge">Buying Guide</span>
         </div>
         <div class="blog-body">
@@ -746,8 +707,8 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-samsung-condenser-coil-garden-grove.jpg" alt="Stainless Samsung French-door refrigerator in a Garden Grove kitchen after a condenser coil cleaning" loading="lazy" width="768" height="1024" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-lg-compressor-orange-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-lg-compressor-orange.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-lg-compressor-orange.jpg" alt="LG compressor in the open bottom compartment of a refrigerator in Orange" loading="lazy" width="768" height="1024" style="object-position:center 40%;">
           </picture>
           <span class="blog-cat-badge">Refrigerator Repair</span>
         </div>
@@ -756,6 +717,86 @@
           <h3 class="blog-title">Refrigerator Not Cooling in Long Beach? 5 Common Causes and What Repair Typically Costs</h3>
           <div class="blog-excerpt">Milk gone warm and the freezer still fine, or both sides off? The 5 most common reasons a Long Beach fridge stops cooling, typical repair costs, and what California's new AB 628 fridge law means for renters.</div>
           <a href="../../articles/article-refrigerator-not-cooling-long-beach.html" class="blog-link" aria-label="Read Article: Refrigerator Not Cooling in Long Beach? 5 Common Causes and What Repair Typically Costs">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-monogram-control-inverter-boards-anaheim-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-monogram-control-inverter-boards-anaheim.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-monogram-control-inverter-boards-anaheim.jpg" alt="Monogram built-in refrigerator with its upper service compartment open during control-board and inverter-board replacement in Anaheim" loading="lazy" width="768" height="1024" style="object-position:center 12%;">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">September 7, 2026</div>
+          <h3 class="blog-title">Inside Five GE Monogram Refrigerator Repairs in Orange County</h3>
+          <div class="blog-excerpt">Five documented jobs, five different component scopes. See the real Orange County work behind control boards, an inverter board, a display board, a condenser motor, and a compressor.</div>
+          <a href="../../articles/article-ge-monogram-refrigerator-repairs-orange-county.html" class="blog-link" aria-label="Read Article: Inside Five GE Monogram Refrigerator Repairs in Orange County">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-kitchenaid-temp-sensor-aliso-viejo-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-kitchenaid-temp-sensor-aliso-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-kitchenaid-temp-sensor-aliso-viejo.jpg" alt="Stainless KitchenAid French-door refrigerator built into dark wood cabinetry beside a stainless wall oven in an Aliso Viejo kitchen" loading="lazy" width="768" height="1024">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">August 4, 2026</div>
+          <h3 class="blog-title">KitchenAid Built-In Refrigerator Not Cooling: Temperature Sensor and Control Board Problems</h3>
+          <div class="blog-excerpt">There's no such thing as a "high voltage temperature sensor," but there are two real parts that sound like it: the thermistor and the High Voltage Board. What each one does, how the bimetal defrost thermostat fits in, and what KitchenAid's own alarms actually tell you.</div>
+          <a href="../../articles/article-kitchenaid-refrigerator-temperature-sensor-aliso-viejo.html" class="blog-link" aria-label="Read Article: KitchenAid Built-In Refrigerator Not Cooling: Temperature Sensor and Control Board Problems">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-viking-evaporator-fan-costa-mesa-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-viking-evaporator-fan-costa-mesa.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-viking-evaporator-fan-costa-mesa.jpg" alt="Stainless Viking French-door refrigerator beside a wall oven in Costa Mesa" loading="lazy" width="768" height="1024" style="object-position:center 30%;">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">July 25, 2026</div>
+          <h3 class="blog-title">Viking Refrigerator Not Cooling? Causes, DIY Checks and Repair Costs</h3>
+          <div class="blog-excerpt">Fridge warm but the freezer still cold, or the whole box slowly warming? The five reasons a Viking refrigerator stops cooling, from dust-clogged condenser coils and a failed evaporator fan to the defrost system, and the checks to run first.</div>
+          <a href="../../articles/article-viking-refrigerator-not-cooling-orange-county.html" class="blog-link" aria-label="Read Article: Viking Refrigerator Not Cooling? Causes, DIY Checks and Repair Costs">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-refrigerator-lg-ice-maker-mission-viejo-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-lg-ice-maker-mission-viejo.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-lg-ice-maker-mission-viejo.jpg" alt="Black stainless LG French-door refrigerator with a door dispenser and two bottom drawers, between white cabinets in a Mission Viejo kitchen after an ice maker replacement" loading="lazy" width="768" height="1024" style="object-position:center 40%;">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">July 25, 2026</div>
+          <h3 class="blog-title">LG Refrigerator Error Codes: Er FF, Er IF, dH and More Explained</h3>
+          <div class="blog-excerpt">What every common LG fridge code means, from the Er FF freezer-fan fault to the OF F demo-mode message. DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
+          <a href="../../articles/article-lg-refrigerator-error-codes.html" class="blog-link" aria-label="Read Article: LG Refrigerator Error Codes: Er FF, Er IF, dH and More Explained">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/fridge-sidebyside-480w.webp 480w, ../../images/fridge-sidebyside-800w.webp 800w, ../../images/fridge-sidebyside.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/fridge-sidebyside.jpg" alt="Side-by-side refrigerator with a door dispenser in a bright kitchen" loading="lazy" width="1200" height="800">
+          </picture>
+          <span class="blog-cat-badge">Refrigerator Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">June 29, 2026</div>
+          <h3 class="blog-title">Samsung Refrigerator Error Codes: 22E, OF OF, 40E and More Explained</h3>
+          <div class="blog-excerpt">What every common Samsung fridge code means, from the 22E evaporator-fan fault to the OF OF demo-mode message. DIY fixes to try first, repair cost ranges, and which faults need a technician in Orange County.</div>
+          <a href="../../articles/article-samsung-refrigerator-error-codes.html" class="blog-link" aria-label="Read Article: Samsung Refrigerator Error Codes: 22E, OF OF, 40E and More Explained">Read Article &rarr;</a>
         </div>
       </div>
 
@@ -769,7 +810,7 @@
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
         <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">Refrigerator problems don't wait for a convenient time. Our technicians are available same-day across Orange County and parts of Los Angeles and Riverside Counties, no diagnostic fee if you approve the repair.</p>
         <p style="font-size:13px;color:#555;line-height:1.85;">Reading our guides is a great start, but when food is at risk, call us.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
           <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message &rarr;</a>
         </div>
