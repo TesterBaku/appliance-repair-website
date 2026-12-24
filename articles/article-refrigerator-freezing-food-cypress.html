@@ -320,6 +320,9 @@
       color: #aa3210; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
     }
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
+      .safety-box { background: #fef2f2; border: 2px solid #b91c1c; border-radius: 12px; padding: 16px 20px; margin: 22px 0; color: #222; font-size: 14px; line-height: 1.7; }
+    .safety-box ul { margin: 8px 0 0 18px; padding: 0; }
+    .safety-box li { margin-bottom: 8px; font-size: 14px; color: #222; }
   </style>
   <script type="application/ld+json">
   {
@@ -544,7 +547,16 @@
 
       <p>We see this one a lot in Cypress kitchens, from the newer builds near Cypress College to the long-established homes off Valley View and Katella. The good news: a fridge that freezes food is almost always cheaper and easier to fix than one that has stopped cooling, because the cooling system itself is working fine. The problem is that something is telling it to run too cold, or letting freezer air into the wrong compartment. Let's walk through the six reasons this happens, roughly in order of how often we find each one.</p>
 
-      <div class="tip-card" id="causes">
+      <div class="safety-box" id="causes">
+        <strong>Before any step below:</strong>
+        <ul>
+          <li><strong>Smoke or flames:</strong> leave and call 911. Burning smell, sparks, or a breaker that trips by itself: leave the refrigerator off and call us.</li>
+          <li><strong>Water on the floor or near the plug:</strong> don't touch the refrigerator, plug or outlet, and stay out of the water. Switch off its breaker only from a dry spot and call us.</li>
+          <li><strong>Dry floor:</strong> unplug the refrigerator before any hands-on step (built-in: switch off its breaker). Only steps that need power, such as pressing panel buttons, checking temperatures or listening for a fan, are done with power on. Built-in: don't pull it out; call us.</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
         <div class="tip-num">1</div>
         <div class="tip-content">
           <h3>The temperature is set too cold</h3>
