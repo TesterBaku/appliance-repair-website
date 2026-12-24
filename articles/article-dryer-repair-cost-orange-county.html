@@ -282,7 +282,7 @@
     .dryer-compare-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
     .dryer-electric .dryer-compare-label { color: #1e40af; }
     .dryer-gas .dryer-compare-label { color: #92400e; }
-    .dryer-compare-card li { font-size: 13px; color: #444; line-height: 1.7; margin-bottom: 6px; margin-left: 16px; }
+    .dryer-compare-card li { font-size: 15px; color: #444; line-height: 1.7; margin-bottom: 6px; margin-left: 16px; }
 
     /* FAQ */
     .faq-section { margin: 32px 0; }
@@ -431,10 +431,10 @@
     .hero-text { max-width: 760px; margin: 0 auto; }
     @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
     .article-hero h1 { text-wrap: balance; }
-    @media (min-width: 769px) { .related-grid { width: min(760px, 100vw - 40px); margin-left: calc(50% - min(380px, 50vw - 20px)); } }
+    @media (min-width: 769px) { .related-grid, h2:has(+ .related-grid) { width: min(760px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
     @media (max-width: 768px) { .article-wrap { max-width: none; padding-left: 20px; padding-right: 20px; } .hero-text { margin: 0 -4px; } }
     .references-block li, .cost-table td { font-size: 14px; }
-    @media (min-width: 769px) { .also-see a { white-space: nowrap; } }
+    @media (min-width: 769px) { .also-see a { display: block; width: fit-content; } }
     @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
     @media (max-width: 768px) { .also-see { font-size: 14px; } .also-see a { display: flex; align-items: center; min-height: 44px; } }
     @media (max-width: 768px) { .also-sep { display: none; } }
@@ -635,7 +635,7 @@
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
       <h2 id="gas-lead">Smell gas near your dryer? Leave the home right away.</h2>
-      Once you're outside, call your gas company or 911, not us. On the way out, don't touch the dryer, light anything, flip a switch or use a phone. Call for appliance repair only after they say it's safe.
+      On your way out, don't touch the dryer, light anything, flip a switch or use a phone. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">Most dryer repairs in Orange County cost between $120 and $400. The one exception above that range is control board replacement, which runs $250 to $450. The spread is wide because the failed part matters enormously: a thermal fuse is a $10 part and a 30-minute job, while a drive motor is a $150 part and a 2-hour job. Here is the full breakdown by failure type, so you know what a fair quote looks like before anyone shows up.</p>
@@ -754,7 +754,7 @@
         <div class="tip-num">2</div>
         <div class="tip-content">
           <h3>Dryer Won't Start</h3>
-          <p>When the dryer doesn't respond at all, the door switch is usually the first thing to check: a cheap part ($15&ndash;$30) and a quick fix. A faulty start switch or tripped thermal fuse are also common. A failed control board is the most expensive no-start cause, running $250&ndash;$450 depending on the brand.</p>
+          <p>Our technicians check the door switch first when a dryer doesn't respond at all: a cheap part ($15&ndash;$30) and a quick fix. A faulty start switch or tripped thermal fuse are also common. A failed control board is the most expensive no-start cause, running $250&ndash;$450 depending on the brand.</p>
           <div class="tip-badges">
             <span class="tip-badge">Very common</span>
             <span class="tip-cost">$120&ndash;$450 by cause</span>
@@ -802,7 +802,7 @@
         <div class="tip-num">6</div>
         <div class="tip-content">
           <h3>Dryer Stops Mid-Cycle</h3>
-          <p>A dryer that shuts off before clothes are dry is usually overheating and cutting out for safety. The cycling thermostat or high-limit thermostat ($120&ndash;$180) is the typical fix. On models with digital displays, error codes appear at shutdown and should be noted before calling for service: they significantly narrow the diagnosis and can reduce the service time.</p>
+          <p>A dryer that shuts off before clothes are dry is usually overheating and cutting out for safety. Stop using it and call us. The cycling thermostat or high-limit thermostat ($120&ndash;$180) is the typical fix. On models with digital displays, error codes appear at shutdown and should be noted before calling for service: they significantly narrow the diagnosis and can reduce the service time.</p>
           <div class="tip-badges">
             <span class="tip-badge">Moderate</span>
             <span class="tip-cost">$120&ndash;$180 typical</span>
@@ -811,7 +811,7 @@
       </div>
 
       <div class="callout">
-        <strong>The vent is the root cause of most dryer failures.</strong> A blocked vent causes overheating, trips the thermal fuse, extends dry times, and is a fire hazard. Clean the lint screen after every load, and clear the vent hose at least once a year, following the <a href="article-dryer-not-heating-santa-ana.html#check-yourself">checklist in our dryer not heating guide</a>. If you smell burning, stop the dryer and call us. For smoke or flames, get out and call 911.
+        <strong>The vent is the root cause of most dryer failures.</strong> A blocked vent causes overheating, trips the thermal fuse, extends dry times, and is a fire hazard. Clean the lint screen after every load, and clear the vent hose at least once a year, following the <a href="article-dryer-not-heating-santa-ana.html#check-yourself">checklist in our dryer not heating guide</a>.<span style="display:block;margin-top:10px;"><strong>If you smell burning,</strong> stop the dryer and call us. For smoke or flames, get out and call 911.</span>
       </div>
 
       <h2 id="gas-vs-electric">Gas vs. Electric Dryers: Does Type Affect Repair Cost?</h2>
@@ -822,19 +822,19 @@
         <div class="dryer-compare-card dryer-electric">
           <div class="dryer-compare-label">Electric dryer</div>
           <ul>
-            <li>Heating element: $30&ndash;$80 (parts)</li>
-            <li>Cycling thermostat: $15&ndash;$35</li>
-            <li>High-limit thermostat: $10&ndash;$25</li>
-            <li>Total repair typical: $150&ndash;$250</li>
+            <li>Heating element: <span style="white-space:nowrap">$30&ndash;$80</span> (parts)</li>
+            <li>Cycling thermostat: <span style="white-space:nowrap">$15&ndash;$35</span></li>
+            <li>High-limit thermostat: <span style="white-space:nowrap">$10&ndash;$25</span></li>
+            <li>Total repair typical: <span style="white-space:nowrap">$150&ndash;$250</span></li>
           </ul>
         </div>
         <div class="dryer-compare-card dryer-gas">
           <div class="dryer-compare-label">Gas dryer</div>
           <ul>
-            <li>Igniter: $20&ndash;$50 (parts)</li>
-            <li>Gas valve coils: $30&ndash;$60</li>
-            <li>Flame sensor: $10&ndash;$25</li>
-            <li>Total repair typical: $140&ndash;$230</li>
+            <li>Igniter: <span style="white-space:nowrap">$20&ndash;$50</span> (parts)</li>
+            <li>Gas valve coils: <span style="white-space:nowrap">$30&ndash;$60</span></li>
+            <li>Flame sensor: <span style="white-space:nowrap">$10&ndash;$25</span></li>
+            <li>Total repair typical: <span style="white-space:nowrap">$140&ndash;$230</span></li>
           </ul>
         </div>
       </div>
@@ -842,7 +842,7 @@
       <p>Labor cost is nearly identical for both types. Gas dryer work requires a technician certified to work on gas appliances; we service both types across all Orange County cities.</p>
 
       <div class="callout-blue">
-        <strong>Note your dryer type before calling:</strong> Electric dryers use a 240V outlet (large, 3- or 4-prong). Gas dryers have a standard 120V plug plus a gas line connection at the back. Knowing which you have helps us bring the right parts on the first visit.
+        <strong>Note your dryer type before calling:</strong> An electric dryer has a large 240-volt plug; a gas dryer has an ordinary 120-volt plug and a gas line. Don't pull the dryer out to check. If you can't tell, treat it as gas and say so when you call. Knowing helps us bring the right parts on the first visit.
       </div>
 
       <h2 id="repair-or-replace">Repair or Replace? The Numbers That Matter</h2>
@@ -856,7 +856,7 @@
       <p>Long-lived brands change the math. A Speed Queen or Miele dryer is engineered for 20&ndash;25 years of use. Repairing one of those machines, even at an advanced age, often makes more sense than replacing with a lower-quality unit. We'll always give you an honest assessment before any work begins. If repair doesn't make sense for your machine, we'll tell you. For Speed Queen machines, see <a href="../pages/speed-queen-appliance-repair-orange-county.html">our Speed Queen repair service</a>, including how the maker's warranty works.</p>
 
       <div class="callout-green">
-        <strong>One repair in wear-out phase: normal. Two different failures within 24 months: a signal.</strong> Multiple component failures in quick succession means the machine is aging across the board. At that point, the cumulative repair cost typically exceeds the value of keeping the appliance.
+        <strong>One repair in wear-out phase: normal. Two different failures within 24 months: a signal.</strong> Multiple component failures in quick succession mean the machine is aging across the board. At that point, the cumulative repair cost typically exceeds the value of keeping the appliance.
       </div>
 
       <div class="inline-cta">
@@ -864,7 +864,6 @@
         <p>Most dryer repairs are diagnosed and completed in a single 1&ndash;2 hour visit. $99 diagnostic fee applied toward the repair if you proceed. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
         <a href="../pages/contact.html">Request a Dryer Repair</a>
       </div>
-      <p>See everything we fix on the <a href="../pages/dryer-repair-orange-county.html">dryer repair Orange County hub</a>, or see our <a href="../pages/dryer-repair-cost-orange-county.html">dryer repair cost page</a>.</p>
 
       <h2 id="faq">Frequently Asked Questions</h2>
 
@@ -931,7 +930,7 @@
             <div class="related-card-body"><div class="related-card-cat">Advice</div><div class="related-card-title">Repair or Replace? The 50% Rule Explained</div></div>
           </a>
         </div>
-        <p class="also-see" style="margin-top:14px;font-size:14px;color:#666;">Also see: <a href="article-whirlpool-dryer-repair-los-alamitos.html">Whirlpool Dryer Repair in Los Alamitos, CA</a> <span class="also-sep">&middot;</span> <a href="article-dryer-takes-too-long-yorba-linda.html">Dryer Takes Too Long in Yorba Linda</a> <span class="also-sep">&middot;</span> <a href="../pages/appliance-repair-lake-forest-ca.html">Appliance Repair in Lake Forest, CA</a></p>
+        <p class="also-see" style="margin-top:14px;font-size:14px;color:#666;">Also see: <a href="article-whirlpool-dryer-repair-los-alamitos.html">Whirlpool Dryer Repair in Los Alamitos, CA</a> <a href="article-dryer-takes-too-long-yorba-linda.html">Dryer Takes Too Long in Yorba Linda</a> <a href="../pages/appliance-repair-lake-forest-ca.html">Appliance Repair in Lake Forest, CA</a> <a href="../pages/dryer-repair-orange-county.html">Everything we fix: Dryer Repair in Orange County</a> <a href="../pages/dryer-repair-cost-orange-county.html">How Much Does Dryer Repair Cost in Orange County?</a></p>
       </div>
 
     </div>
