@@ -1743,7 +1743,7 @@ if (run('faq-jsonld-parity')) {
     // THREE accordion markup families exist site-wide; all three must be parsed or
     // the check silently skips whole page classes:
     //   1. hubs      — <button class="faq-q">…</button> + <div class="faq-a">
-    //   2. articles  — <div class="faq-q">…</div>       + <div class="faq-a">
+    //   2. articles  — <h3 class="faq-q">…</h3>         + <div class="faq-a">
     //   3. articles  — <div class="faq-item"><h3>Q</h3><p>A</p></div>  (no faq-q/faq-a)
     const vis = [];
     const Q = /<(button|div|h[2-4])\b[^>]*\bclass="[^"]*\bfaq-q\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/g;
