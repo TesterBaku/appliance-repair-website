@@ -71,10 +71,12 @@
     @media (max-width: 768px) { .article-toc li { margin-bottom: 0; } .article-toc a { display: flex; align-items: center; min-height: 44px; } }
 .code-jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 32px; scroll-margin-top: 96px; }
     .code-jump p { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; }
-    .code-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .code-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #e7ded5; border-radius: 8px; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; text-decoration: none; }
     @media (min-width: 601px) { .code-jump { grid-template-columns: repeat(6, 1fr); } }
     .back-codes { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: #aa3210; }
     .state-label { text-transform: none; letter-spacing: 0; }
+    .error-badge.state-label:not(.error-badge-red) { background: #fff7ed; color: #7c2d12; border: 1px solid #fed7aa; }
+    .code-warn { font-size: 14px; line-height: 1.6; color: #9a3412; margin: 0 0 12px; }
     .article-body h2 { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 44px 0 14px; }
     .article-body p { font-size: 15px; color: #444; line-height: 1.85; margin-bottom: 18px; }
     .article-body ul { margin: 14px 0 22px 20px; }
@@ -332,7 +334,7 @@
       {
         "@type": "Question",
         "name": "How do I reset a Miele dishwasher error code?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Don't reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too. If the breaker has tripped, leave it off and call us. For the other codes, do the check for that code first. Then press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the same code comes back, stop and call us: a reset will not resolve it." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Don't reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped, leave it off and call us. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For the other codes, do the check for that code first. Then turn the breaker back on, press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the same code comes back, stop and call us: a reset will not resolve it." }
       },
       {
         "@type": "Question",
@@ -563,6 +565,8 @@
       <span style="color:#111;">Miele Dishwasher Error Codes</span>
     </div>
 
+    <p class="code-warn"><strong>Burning smell, smoke, sparks or a tripped breaker?</strong> Switch off the breaker, leave it off and <a href="tel:+19496295365" style="white-space:nowrap;color:#aa3210">call us</a>.</p>
+
     <nav class="code-jump" id="codes" aria-label="Jump to a code">
       <p>Jump to your code</p>
       <a class="code-chip" href="#f11">F11</a>
@@ -616,11 +620,11 @@
       <h2 id="code-by-code">Code-by-Code Reference: 12 Codes From F11 to F84</h2>
 
       <div class="callout">
-        <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test, and never for F18 or F36. If the breaker has tripped on its own, leave it off and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.
+        <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test, and never for F18 or F36. If the breaker has tripped on its own, leave it off and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us.
       </div>
 
       <div class="callout-blue" id="how-to-reset">
-        <strong>How to reset:</strong> Never on F18 or F36. For the other codes, do the check on that code's card first. Then press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.
+        <strong>How to reset:</strong> Never on F18 or F36. For the other codes, do the check on that code's card first. Then turn the breaker back on, press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.
       </div>
 
       <p><em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
@@ -667,7 +671,7 @@
         <div class="error-badge state-label">Try this first</div>
         <h3>F15: Water Inlet Pressure Sensor Fault</h3>
         <p><strong>What it means:</strong> The pressure switch that monitors water level in the sump is reporting a reading that does not match what the fill sequence expects: either there is water present when the machine expects a dry sump, or no pressure reading is returned during a fill.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker and clean the drain filter. Then restore power and run a drain cycle (hold Start/Stop to cancel the program and allow the machine to drain). If the tub drains fully and the code clears on the next cycle, a partial-drain situation may have triggered a false reading.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker, let any hot water cool, then scoop or sponge out what is standing. Wearing thick gloves and watching for broken glass, clean the drain filter. Never reach in blind. Refit it, then restore power and run a drain cycle (hold Start/Stop to cancel the program and allow the machine to drain). If the tub drains fully and the code clears on the next cycle, a partial-drain situation may have triggered a false reading.</p>
         <p><strong>If it persists:</strong> The pressure switch or fill valve is faulty and needs replacement by a technician.</p>
         <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
@@ -677,7 +681,7 @@
         <h3>F18: Aquastop Triggered: Flood Protection Active</h3>
         <p><strong>What it means:</strong> Miele&rsquo;s Aquastop system detected moisture in the base pan of the dishwasher. The machine shut off water flow and stopped the cycle to prevent flooding. This is not a sensor glitch; it is a real leak detection event.</p>
         <p><strong>Do not reset it or run it.</strong> Running another cycle before finding the source of the leak risks significant water damage to cabinetry and subfloor, exactly what the Aquastop system was designed to prevent.</p>
-        <p><strong>What to do:</strong> Switch off the dishwasher at the breaker, close the water valve under the sink, and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If the breaker has already tripped, leave it off. Leave the dishwasher where it is: draining the base pan and finding the leak is technician work.</p>
+        <p><strong>What to do:</strong> Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. If the breaker has already tripped, leave it off. Leave the dishwasher where it is: draining the base pan and finding the leak is technician work.</p>
         <p><strong>Repair:</strong> Door seal replacement, hose connection repair, or sump seal replacement depending on the source. A technician confirms the leak source before the machine runs again.</p>
         <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
@@ -716,7 +720,7 @@
         <div class="error-badge state-label">Try this first</div>
         <h3>F70: Circulation Pump Fault</h3>
         <p><strong>What it means:</strong> The wash motor (the pump that circulates water through the spray arms during a cycle) is not turning. Without circulation, no washing occurs. The machine detected this and stopped the cycle.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker. Clean the drain filter, watching for broken glass and wearing thick gloves, and check that the spray arms spin freely and are not jammed by an oversized item in the rack. A severe blockage can occasionally load the motor enough to prevent it from starting. Restore power and try one cycle. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker, let any hot water cool, then scoop or sponge out what is standing. Clean the drain filter, watching for broken glass and wearing thick gloves, refit it, and check that the spray arms spin freely and are not jammed by an oversized item in the rack. A severe blockage can occasionally load the motor enough to prevent it from starting. Restore power and try one cycle. If the code comes back, stop and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
         <p><strong>If blockage is ruled out:</strong> The circulation pump motor has failed. On Miele G series machines, the circulation pump and wash motor are an integrated assembly. This is one of the more significant repairs; the assembly must be removed from the sump and replaced with an OEM Miele part.</p>
         <p><strong>Repair cost:</strong> $400&ndash;$750.</p>
         <a class="back-codes" href="#codes">Back to the code list</a>
@@ -880,7 +884,7 @@
 
       <div class="faq-item">
         <h3>How do I reset a Miele dishwasher error code?</h3>
-        <p>Don't reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too. If the breaker has tripped, leave it off and call us. For the other codes, do the check for that code first. Then press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the same code comes back, stop and call us: a reset will not resolve it.</p>
+        <p>Don't reset or run the machine on F18 or F36: switch it off at the breaker and call us, and for F18 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped, leave it off and call us. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For the other codes, do the check for that code first. Then turn the breaker back on, press and hold the Start/Stop button for 3 to 5 seconds until the display clears and press it once to cancel the program. Open the door, wait 30 seconds, close it and restart. If the same code comes back, stop and call us: a reset will not resolve it.</p>
       </div>
 
       <div class="faq-item">
@@ -927,7 +931,7 @@
         <a href="article-dishwasher-not-draining-anaheim.html" class="related-card">
           <picture>
             <source srcset="../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia-480w.webp 480w, ../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia.webp 1137w" type="image/webp" sizes="(max-width:768px) 100vw, 240px">
-            <img src="../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia.jpg" alt="Whirlpool dishwasher with its door open and racks pulled into view, in for a drain line repair in a Placentia kitchen" width="1137" height="1600" loading="lazy" style="object-position:center 55%;">
+            <img src="../images/real/business/completed-repair-dishwasher-whirlpool-drain-line-placentia.jpg" alt="Whirlpool dishwasher with its door open and racks visible, in for a drain line repair in a Placentia kitchen" width="1137" height="1600" loading="lazy" style="object-position:center 55%;">
           </picture>
           <div class="related-card-body">
             <div class="related-card-cat">Symptom Guide</div>

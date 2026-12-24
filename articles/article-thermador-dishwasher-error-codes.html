@@ -75,10 +75,12 @@
     .article-body strong { color: #111; font-weight: 600; }
 .code-jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 32px; scroll-margin-top: 96px; }
     .code-jump p { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.08em; }
-    .code-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .code-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #e7ded5; border-radius: 8px; background: #fff; color: #aa3210; font-size: 14px; font-weight: 700; text-decoration: none; }
     @media (min-width: 601px) { .code-jump { grid-template-columns: repeat(8, 1fr); } }
     .back-codes { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: #aa3210; }
     .state-label { text-transform: none; letter-spacing: 0; }
+    .error-badge.state-label:not(.error-badge-red) { background: #fff7ed; color: #7c2d12; border: 1px solid #fed7aa; }
+    .code-warn { font-size: 14px; line-height: 1.6; color: #9a3412; margin: 0 0 12px; }
     .cause-card { background: #fff; border-radius: 14px; padding: 24px 26px; margin: 20px 0; box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
     .cause-num { display: inline-block; font-size: 11px; font-weight: 700; color: #cc3d12; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
     .cause-card h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 10px; }
@@ -331,12 +333,12 @@
       {
         "@type": "Question",
         "name": "How do I reset a Thermador dishwasher error code?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Don't reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. If the breaker has tripped on its own, leave it off and call us. For the other codes, do the check for that code first. Then press and hold the Start button for 3 to 5 seconds until the display clears, close the door, switch the machine off at the breaker for two minutes, power it back on and start a short cycle. If the same code comes back, the fault is confirmed and a reset will not resolve it." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Don't reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped on its own, leave it off and call us. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For the other codes, do the check for that code first. Then turn the breaker back on and press and hold the Start button for 3 to 5 seconds until the display clears, close the door, switch the machine off at the breaker for two minutes, turn it back on and start a short cycle. If the same code comes back, the fault is confirmed and a reset will not resolve it." }
       },
       {
         "@type": "Question",
         "name": "What does E15 mean on a Thermador dishwasher?",
-        "acceptedAnswer": { "@type": "Answer", "text": "E15 is the anti-flood fault: a float switch in the base pan has detected water where there should be none, so the machine keeps draining and will not start a cycle. Don't try to clear it yourself: switch off the dishwasher at the breaker, close the water valve under the sink, and call us. A technician drains the base pan and finds the leak, checking the door gasket, hose clamps, sump seal and spray arm connections. Until it is fixed, E15 will return." }
+        "acceptedAnswer": { "@type": "Answer", "text": "E15 is the anti-flood fault: a float switch in the base pan has detected water where there should be none, so the machine keeps draining and will not start a cycle. Don't try to clear it yourself. Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call us. A technician drains the base pan and finds the leak, checking the door gasket, hose clamps, sump seal and spray arm connections. Until it is fixed, E15 will return." }
       },
       {
         "@type": "Question",
@@ -562,6 +564,8 @@
       <span style="color:#111;">Thermador Dishwasher Error Codes</span>
     </div>
 
+    <p class="code-warn"><strong>Burning smell, smoke, sparks or a tripped breaker?</strong> Switch off the breaker, leave it off and <a href="tel:+19496295365" style="white-space:nowrap;color:#aa3210">call us</a>.</p>
+
     <nav class="code-jump" id="codes" aria-label="Jump to a code">
       <p>Jump to your code</p>
       <a class="code-chip" href="#e01">E01</a>
@@ -574,7 +578,11 @@
       <a class="code-chip" href="#e25">E25</a>
     </nav>
 
-    <p class="article-intro">Your Thermador dishwasher stopped mid-cycle and there is an E code on the display. Thermador shares its fault-code language with the wider BSH family, so each E code points at a specific system rather than a vague warning. This guide walks through the codes you are most likely to see, from E15 anti-flood to E24 drainage, with what each one means, what to check first, and a plain answer on whether it is safe to reset yourself or time to call a technician in Costa Mesa or elsewhere in Orange County.</p>
+    <div class="callout-blue">
+      <strong>Short answer:</strong> Common Thermador dishwasher error codes are E15 (anti-flood float triggered), E16 (inlet valve stuck open), E22 (drain filter blocked), E24 (drain hose blockage), and E09 (flow-through heater fault). Do not reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped, leave it off and call us. Universal Appliances Repair services Thermador Sapphire and Emerald series dishwashers across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
+    </div>
+
+    <p class="article-intro">Your Thermador dishwasher stopped mid-cycle and there is an E code on the display. Thermador shares its fault-code language with the wider BSH family, so each E code points at a specific system rather than a vague warning. This guide walks through the codes you are most likely to see, from E15 anti-flood to E24 drainage, and whether each is safe to reset or needs a technician in Costa Mesa or elsewhere in Orange County.</p>
 
     <nav class="article-toc" aria-label="In this guide">
       <p class="article-toc__label">In this guide</p>
@@ -586,10 +594,6 @@
         <li><a href="#faq">Frequently asked questions</a></li>
       </ol>
     </nav>
-
-    <div class="callout-blue">
-      <strong>Short answer:</strong> Common Thermador dishwasher error codes are E15 (anti-flood float triggered), E16 (inlet valve stuck open), E22 (drain filter blocked), E24 (drain hose blockage), and E09 (flow-through heater fault). Do not reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. If the breaker has tripped, leave it off and call us. Universal Appliances Repair services Thermador Sapphire and Emerald series dishwashers across Orange County, CA. Call <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a> or <a href="../pages/contact.html">request a repair online</a>.
-    </div>
 
     <div class="article-body">
 
@@ -611,7 +615,7 @@
       <h2 id="code-by-code">Code-by-Code Reference: 8 Common Codes</h2>
 
       <div class="callout">
-        <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test, and never for E09, E15 or E16. If the breaker has tripped on its own, leave it off and call us.
+        <strong>Before any hands-on check:</strong> switch off the dishwasher at the breaker, and turn it back on only to test, and never for E09, E15 or E16. If the breaker has tripped on its own, leave it off and call us. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us.
       </div>
 
       <div class="cause-card" id="e01">
@@ -648,7 +652,7 @@
         <h3>E15: Anti-Flood Triggered: Water in the Base Pan</h3>
         <p><strong>What it means:</strong> A float switch in the base of the dishwasher detected water and activated the anti-flood protection. The machine runs its drain pump continuously and will not start a cycle. A water-tap symbol often shows alongside the code. This is a real leak-detection event, not a sensor glitch.</p>
         <p><strong>Do not reset it or run it.</strong> The base pan has water in it because something upstream is leaking. Running another cycle before finding the source risks the exact cabinet and subfloor damage the anti-flood system is designed to prevent.</p>
-        <p><strong>What to do:</strong> Switch off the dishwasher at the breaker, close the water valve under the sink, and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. Leave the dishwasher where it is: a technician drains the base pan and checks the door gasket, the hose clamps at the inlet and drain, the sump seal, and the spray arm connections for the leak source.</p>
+        <p><strong>What to do:</strong> Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. Leave the dishwasher where it is: a technician drains the base pan and checks the door gasket, the hose clamps at the inlet and drain, the sump seal, and the spray arm connections for the leak source.</p>
         <p><strong>Repair:</strong> Door seal, hose, or sump seal replacement depending on the source. A technician should confirm the leak is fixed before you run the machine again.</p>
         <a class="back-codes" href="#codes">Back to the code list</a>
       </div>
@@ -657,7 +661,7 @@
         <div class="error-badge state-label error-badge-red">Call a technician</div>
         <h3>E16: Water Inlet Valve Stuck Open</h3>
         <p><strong>What it means:</strong> The machine detected water entering when it should not be, which points to a water inlet valve that has stuck in the open position. Left unchecked, this is one of the faults that can eventually trigger the E15 anti-flood as well.</p>
-        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker, then close the water supply valve under the sink to stop any active overfill. This is a containment step, not a fix. Don&rsquo;t run the machine; <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
+        <p><strong>Check first:</strong> Switch off the dishwasher at the breaker from a dry spot, then close the water valve under the sink to stop any active overfill. If you can't reach the breaker dry, stay out of the water and <a href="tel:+19496295365" style="white-space:nowrap">call us</a>. This is a containment step, not a fix. Don&rsquo;t run the machine; <a href="tel:+19496295365" style="white-space:nowrap">call us</a>.</p>
         <p><strong>Repair:</strong> The inlet valve solenoid has failed and needs replacement by a technician. It is a common wear item and a straightforward repair once the machine is accessed.</p>
         <p><strong>Repair cost:</strong> $200&ndash;$400. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
         <a class="back-codes" href="#codes">Back to the code list</a>
@@ -683,10 +687,10 @@
       </div>
 
       <div class="cause-card" id="e25">
-        <div class="error-badge state-label">Try this first</div>
+        <div class="error-badge state-label">Check, then call</div>
         <h3>E25: Drain Pump Blocked or Disconnected</h3>
         <p><strong>What it means:</strong> The drain pump cannot turn freely or the control board is not seeing it. A foreign object in the pump housing (broken glass, a fruit pit, a bone fragment) is the most common mechanical cause.</p>
-        <p><strong>Check first:</strong> With the machine empty and switched off at the breaker, remove the filter and the pump cover at the bottom of the sump. Look at the impeller with a flashlight for debris. Never reach in blind: lift out only what you can see, using pliers or wearing thick gloves. A single glass shard lodged in the impeller will trigger E25 every cycle.</p>
+        <p><strong>Check first:</strong> With the machine empty of dishes and switched off at the breaker, let any hot water cool, then scoop or sponge out what is standing. Wearing thick gloves and watching for broken glass, remove the filter and the pump cover at the bottom of the sump. Look at the impeller with a flashlight for debris. Never reach in blind: lift out only what you can see, using pliers or wearing thick gloves. Refit the cover and filter before you restore power. A single glass shard lodged in the impeller will trigger E25 every cycle.</p>
         <p><strong>If the housing is clear:</strong> The pump motor has seized or the wiring connection has failed, both of which need a technician.</p>
         <p><strong>Repair cost if pump replacement needed:</strong> $250&ndash;$450. <em>Estimates vary by brand, part availability, and diagnosis. Final quote is provided before repair.</em></p>
         <a class="back-codes" href="#codes">Back to the code list</a>
@@ -742,7 +746,7 @@
           </tr>
           <tr>
             <td><strong>E25</strong></td>
-            <td>Yes, after clearing the pump housing</td>
+            <td>Once, after clearing the pump housing; then call</td>
             <td>Breaker off; look with a flashlight, never reach in blind</td>
           </tr>
         </tbody>
@@ -819,12 +823,12 @@
 
       <div class="faq-item">
         <h3>How do I reset a Thermador dishwasher error code?</h3>
-        <p>Don't reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. If the breaker has tripped on its own, leave it off and call us. For the other codes, do the check for that code first. Then press and hold the Start button for 3 to 5 seconds until the display clears, close the door, switch the machine off at the breaker for two minutes, power it back on and start a short cycle. If the same code comes back, the fault is confirmed and a reset will not resolve it.</p>
+        <p>Don't reset or run the machine on E09, E15 or E16: switch it off at the breaker and call us, and for E15 or E16 close the water valve under the sink too. With water around, use the breaker only from a dry spot. If you can't reach it dry, stay out of the water and call us. If the breaker has tripped on its own, leave it off and call us. If you notice a burning smell, smoke or sparks, switch off the breaker, leave it off and call us. For the other codes, do the check for that code first. Then turn the breaker back on and press and hold the Start button for 3 to 5 seconds until the display clears, close the door, switch the machine off at the breaker for two minutes, turn it back on and start a short cycle. If the same code comes back, the fault is confirmed and a reset will not resolve it.</p>
       </div>
 
       <div class="faq-item">
         <h3>What does E15 mean on a Thermador dishwasher?</h3>
-        <p>E15 is the anti-flood fault: a float switch in the base pan has detected water where there should be none, so the machine keeps draining and will not start a cycle. Don't try to clear it yourself: switch off the dishwasher at the breaker, close the water valve under the sink, and call us. A technician drains the base pan and finds the leak, checking the door gasket, hose clamps, sump seal and spray arm connections. Until it is fixed, E15 will return.</p>
+        <p>E15 is the anti-flood fault: a float switch in the base pan has detected water where there should be none, so the machine keeps draining and will not start a cycle. Don't try to clear it yourself. Switch off the breaker from a dry spot first. If you can't reach it dry, stay out of the water and call us. Otherwise, close the water valve under the sink and call us. A technician drains the base pan and finds the leak, checking the door gasket, hose clamps, sump seal and spray arm connections. Until it is fixed, E15 will return.</p>
       </div>
 
       <div class="faq-item">
