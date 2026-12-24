@@ -247,6 +247,28 @@
     :is(.article-body, .article-intro, .faq-a, .callout, .callout-blue) a:not([class]):not(:where(.inline-cta *, .article-toc *, .references-block *, nav *)):hover { text-decoration-thickness: 2px; }
     @media (min-width: 769px) { .article-body > p, .article-body > ul, .article-body > ol, .cause-card p, .step-content p, .tip-content p, .faq-item p, .faq-a { max-width: 36em; } }
     .article-body ol { margin: 14px 0 22px 20px; }
+    /* 2026-12-24: one text measure, 15px text, 12px labels */
+    .callout-gas h2 { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; color: inherit; letter-spacing: 0; }
+    .article-intro { background: none; border: 0; border-radius: 0; padding: 0; }
+    .article-toc { padding: 12px 18px; }
+    .tip-content p, .tip-card p, .faq-item p, .faq-a, .callout, .callout-blue, .callout-green { font-size: 15px; }
+    .tip-content p, .tip-card p, .faq-item p, .faq-a { color: #444; }
+    .tip-badge, .tip-cost, .related-card-cat, .meta-tag, .article-toc__label, .dryer-compare-label { font-size: 12px; }
+    .tip-card .tip-content h3, .inline-cta h2, .inline-cta h3 { margin-top: 0; }
+    .article-body li > ul { margin: 8px 0 0 18px; }
+    @media (min-width: 769px) {
+      .callout-gas, .callout, .callout-blue, .callout-green { max-width: calc(36em + 52px); }
+      .tip-card p, .tip-content p, .article-intro, .references-block li { max-width: 36em; }
+      .inline-cta p { max-width: 36em; margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
+    .tip-badge { color: #444; background: #eef2f6; }
+    .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 32px; }
+    .article-toc__label { font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .article-toc ol { margin-left: 18px; }
+    .article-toc li { font-size: 14px; line-height: 1.7; }
+    .article-toc a { color: #aa3210; text-decoration: none; }
+    @media (max-width: 768px) { .article-toc a { display: flex; align-items: center; min-height: 44px; } }
   </style>
 
   <script type="application/ld+json">
@@ -343,7 +365,7 @@
         "name": "Why is my Whirlpool dryer running but not drying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The most common reasons are a blocked vent, failed heating element, blown thermal fuse, or gas ignition problem. Turning without drying does not narrow it down to one part, but it does tell you where to start. On a gas dryer, if you smell gas, leave the home and call your gas company or 911 from outside."
+          "text": "The most common reasons are a blocked vent, failed heating element, blown thermal fuse, or gas ignition problem. Turning without drying does not narrow it down to one part, but it does tell you where to start."
         }
       },
       {
@@ -563,21 +585,30 @@
     </div>
 
     <div class="callout-gas" id="gas-warning" role="note" style="scroll-margin-top:90px;">
-      <strong>Smell gas near your dryer? Leave the home right away.</strong> Don't touch the dryer, light anything, flip a switch, or use a phone until you're outside. Then call your gas company or 911. Call for appliance repair only after they say it's safe.
+      <h2 id="gas-lead">Smell gas near your dryer? Leave the home right away.</h2>
+      Don't touch the dryer, light anything, flip a switch or use a phone on the way out. Once you're outside, call your gas company or 911, not us. Call for appliance repair only after they say it's safe.
     </div>
 
     <p class="article-intro">The drum still turns, but the towels come out damp. Or maybe the dryer squeals, thumps, or shuts off halfway through a load. Whirlpool dryer repair in Los Alamitos usually comes down to a short list of very familiar failures, and most of them are repairable without turning the whole laundry routine upside down.</p>
 
 
+    <nav class="article-toc" aria-label="In this guide">
+      <p class="article-toc__label">In this guide</p>
+      <ol>
+        <li><a href="#costs">What repair costs</a></li>
+        <li><a href="#checks">What you can check yourself</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
     <div class="article-body">
 
-      <p>Whirlpool dryers are common across Los Alamitos because they are simple, durable, and easy to pair with matching washer sets. That also means their failure patterns are predictable. When one stops heating, starts taking too long, or gets noisy, the problem usually sits in the heating circuit, the airflow path, or the drum support system. This guide answers the questions Los Alamitos homeowners ask most: what part usually fails, how much the fix costs, and whether repair still makes financial sense. If your Whirlpool washer, refrigerator, or range needs attention too, see our <a href="../pages/whirlpool-appliance-repair-orange-county.html">Whirlpool appliance repair service across Orange County</a>.</p>
+      <p>Whirlpool dryers are common across Los Alamitos because they are simple, durable, and easy to pair with matching washer sets. That also means their failure patterns are predictable. When one stops heating, starts taking too long, or gets noisy, the problem usually sits in the heating circuit, the airflow path, or the drum support system. This guide answers the questions Los Alamitos homeowners ask most: what part usually fails, how much the fix costs, and whether repair still makes financial sense. If your Whirlpool washer, refrigerator, or range needs attention too, see our <a href="../pages/whirlpool-appliance-repair-orange-county.html">Whirlpool appliance repair service across Orange County</a>. For dryers, see our <a href="../pages/dryer-repair-orange-county.html">dryer repair service</a> and <a href="../pages/appliance-repair-los-alamitos-ca.html">Los Alamitos appliance repair</a> pages.</p>
 
       <h2>The Whirlpool Dryer Problems We See Most Often</h2>
 
       <div class="tip-card">
         <h3>No Heat or Very Weak Heat</h3>
-        <p>On electric Whirlpool dryers, this usually points to a blown thermal fuse, failed heating element, or bad high-limit thermostat. On gas models, the likely suspects are igniter issues, gas valve coils, or poor airflow causing the heat cycle to cut out early. When the drum still tumbles normally but clothes stay damp, the machine is telling you it can move air but cannot keep the right temperature. On a gas dryer, if you smell gas, leave the home and call your gas company or 911 from outside.</p>
+        <p>On electric Whirlpool dryers, this usually points to a blown thermal fuse, failed heating element, or bad high-limit thermostat. On gas models, the likely suspects are igniter issues, gas valve coils, or poor airflow causing the heat cycle to cut out early. When the drum still tumbles normally but clothes stay damp, the machine is telling you it can move air but cannot keep the right temperature. Gas parts are technician jobs.</p>
         <span class="tip-badge">Most common repair</span>
       </div>
 
@@ -599,7 +630,7 @@
         <span class="tip-badge">Check vent before replacing parts</span>
       </div>
 
-      <h2>What Whirlpool Dryer Repair Usually Costs in Los Alamitos</h2>
+      <h2 id="costs">What Whirlpool Dryer Repair Usually Costs in Los Alamitos</h2>
 
       <p>Dryer repair cost depends more on the failed part than the brand name. Whirlpool parts are common and usually less expensive than specialty brands, which is one reason repair often makes sense. The bigger variable is labor time: some fixes take 20 minutes, while others require a partial teardown of the cabinet and drum.</p>
 
@@ -649,7 +680,7 @@
 
       <div class="inline-cta">
         <h3>Need help in Los Alamitos?</h3>
-        <p>We can diagnose your Whirlpool dryer and explain the repair cost before work starts.</p>
+        <p>We diagnose your Whirlpool dryer and explain the cost before work starts.</p>
         <div class="inline-cta-btns">
           <a href="tel:+19496295365">Call (949) 629-5365</a>
           <a href="../pages/contact.html" class="cta-outline">Request a Repair</a>
@@ -666,29 +697,33 @@
         <strong>Practical rule:</strong> If the repair restores normal performance for under half the cost of replacing the dryer with a similar Whirlpool model, repair is usually the better move. That is especially true when the matching washer is still working and you want to keep the pair together.
       </div>
 
-      <h2>What You Can Check Before Booking Service</h2>
-      <p>Gas dryer? If you smell gas at any point, including after moving it, leave the home now and call your gas company or 911 from outside. <a href="#gas-warning">Read the gas warning</a>. Then work in this order.</p>
-      <ol>
-        <li>Clean the lint screen and check it is not coated with fabric-softener residue, which can reduce airflow even when it looks clean.</li>
-        <li>Unplug the dryer.</li>
-        <li>Pull it out gently. On a gas model, don't strain the gas connector.</li>
-        <li>Make sure the vent hose is not kinked or crushed, and clear any lint from the hose and wall duct.</li>
-        <li>Reattach the vent hose firmly. Never run the dryer with the hose off, and don't disconnect the gas line.</li>
-        <li>Push the dryer back without crushing the hose, then plug it in.</li>
-        <li>Electric only: switch the dryer's breaker fully off and back on, once. Whirlpool dryers can tumble on partial power and still fail to heat.</li>
-        <li>Run a short heated cycle and check the outside vent hood. Airflow should be strong and warm, not weak and damp. If the breaker trips again, leave it off and call us. If it still runs cold, turn it off, leave it off and call.</li>
+      <h2 id="checks">What You Can Check Before Booking Service</h2>
+      <p>Whirlpool dryers can tumble on partial power and still fail to heat. If the dryer gets unusually hot to the touch, stop using it.</p>
+      <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. If you smell burning, or see a scorched plug, outlet or cord, leave the dryer off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
+      <p>A gas dryer has a gas line behind it and an ordinary plug; an electric one has a large 240-volt plug.</p>
+      <ol class="dry-check">
+        <li>Turn the dryer off and clean the lint screen.</li>
+        <li>Ease the dryer out just until you can reach the plug, then unplug it. If it's stacked or built in, don't move it; call us. On a gas dryer, move it gently and don't disconnect the gas line.</li>
+        <li>Loosen the clamp and take the vent hose off the dryer. Clear the hose and the wall duct, and check that the outside flap opens freely.</li>
+        <li>Put the hose back on firmly, and push the dryer back without crushing it. Never run the dryer with the hose off.</li>
+        <li>Plug it in, unless you smell gas: then leave and call from outside. <strong>Electric dryer only:</strong> switch its breaker fully off and back on, once.</li>
+        <li>Run a short heated cycle and stay with it.
+          <ul>
+            <li><strong>Warm, with strong air at the outside flap:</strong> you're done.</li>
+            <li><strong>Weak air at the flap:</strong> stop and call us. The duct may be blocked inside the wall or roof.</li>
+            <li><strong>Strong air but no heat:</strong> turn it off and call us. A part has likely failed.</li>
+            <li><strong>The breaker trips:</strong> leave it off and call us. Don't reset it again.</li>
+          </ul>
+        </li>
       </ol>
-      <p>Also listen for unusual sounds right when the drum starts turning. That often helps separate drum support wear from a motor issue.</p>
-
-      <p>These checks do not replace a diagnosis, but they can keep you from paying for a part when the real problem is a blocked vent or partial power supply. They also help identify urgent cases. If you smell burning lint or the dryer gets unusually hot to the touch, stop using it until the airflow path is inspected.</p>
-
+      <p>These checks do not replace a diagnosis, but they can keep you from paying for a part when the real problem is a blocked vent or partial power supply.</p>
       <h2>What a Whirlpool Dryer Repair Visit Looks Like</h2>
 
       <p>A technician usually starts by confirming the exact symptom under load. That matters because “not drying” can mean no heat, weak heat, bad airflow, or poor moisture sensing. From there, the visit usually includes electrical or gas checks, airflow testing, and inspection of high-wear parts around the drum and blower housing.</p>
 
       <p>Most Whirlpool dryers are friendly to service. Parts are available, the layout is familiar, and common repairs are often finished on the first trip.</p>
 
-      <h2>FAQ</h2>
+      <h2 id="faq">FAQ</h2>
 
       <div class="faq-item">
         <h3>What is the most common Whirlpool dryer problem?</h3>
@@ -707,7 +742,7 @@
 
       <div class="faq-item">
         <h3>Why is my Whirlpool dryer running but not drying?</h3>
-        <p>The most common reasons are a blocked vent, failed heating element, blown thermal fuse, or gas ignition problem. Turning without drying does not narrow it down to one part, but it does tell you where to start. On a gas dryer, if you smell gas, leave the home and call your gas company or 911 from outside.</p>
+        <p>The most common reasons are a blocked vent, failed heating element, blown thermal fuse, or gas ignition problem. Turning without drying does not narrow it down to one part, but it does tell you where to start.</p>
       </div>
 
       <div class="faq-item">
@@ -717,7 +752,7 @@
 
       <div class="inline-cta">
         <h3>Need help in Los Alamitos?</h3>
-        <p>If your Whirlpool dryer is running hot, staying cold, or taking all afternoon to finish a load, we can diagnose it and explain the repair cost before work starts. <strong>The $99 diagnostic fee is credited toward the repair when you proceed.</strong></p>
+        <p>Running hot, staying cold or taking all afternoon? <strong>The $99 diagnostic fee is credited toward the repair when you proceed.</strong></p>
         <div class="inline-cta-btns">
           <a href="tel:+19496295365">Call (949) 629-5365</a>
           <a href="../pages/contact.html" class="cta-outline">Request a Repair</a>
@@ -727,7 +762,7 @@
       <h2>Related Articles</h2>
       <div class="related-grid">
         <a class="related-card" href="../articles/article-dryer-not-heating-santa-ana.html">
-          <img src="../images/real/business/completed-repair-dryer-lg-not-heating-santa-ana.jpg" alt="Dryer not heating in Santa Ana" width="1200" height="1797" loading="lazy">
+          <img src="../images/real/business/completed-repair-dryer-lg-not-heating-santa-ana.jpg" alt="Opened LG dryer on a white pedestal with its front panel removed, showing the drum opening, blower housing and wiring, in a Santa Ana home" width="1200" height="1797" loading="lazy">
           <div class="related-card-body">
             <div class="related-card-cat">Dryer Repair</div>
             <div class="related-card-title">Dryer Not Heating in Santa Ana? Here's Why and What to Do</div>
@@ -741,7 +776,7 @@
           </div>
         </a>
         <a class="related-card" href="../articles/article-dryer-repair-cost-orange-county.html">
-          <img src="../images/real/business/completed-repair-dryer-frontload-motor-blower.jpg" alt="Dryer repair guide in Orange County" width="1200" height="1797" loading="lazy">
+          <img src="../images/real/business/completed-repair-dryer-frontload-motor-blower.jpg" alt="Front-load dryer opened up for a motor and blower repair" width="1200" height="1797" loading="lazy">
           <div class="related-card-body">
             <div class="related-card-cat">Dryer Repair</div>
             <div class="related-card-title">Dryer Repair in Orange County, CA: Common Problems & When to Call a Pro</div>
