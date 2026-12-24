@@ -7897,16 +7897,16 @@ test.describe('Regression: FAQ aria-expanded synced on load (pre-opened items)',
   }
 });
 
-// ─── Regression: static <div class="faq-q"> lists stay out of the accordion wiring ───
-// Older articles render their FAQ as a plain always-visible list (<div class="faq-q">, no
+// ─── Regression: static (non-button) .faq-q lists stay out of the accordion wiring ───
+// Older articles render their FAQ as a plain always-visible list (<h3 class="faq-q">, a <div> until 2026-12-24; no
 // display:none on .faq-a). initFaq() once treated them as accordions, stamping an invalid
-// aria-expanded="false" on a generic <div> and telling assistive tech the visible answer
+// aria-expanded="false" on a non-interactive element and telling assistive tech the visible answer
 // was collapsed. The page list is derived from the file tree.
 const FAQ_STATIC_URLS = collectPageUrls(path.join(__dirname, '..'), path.join(__dirname, '..'))
-  .filter(u => fs.readFileSync(path.join(__dirname, '..', u), 'utf8').includes('<div class="faq-q"'))
+  .filter(u => fs.readFileSync(path.join(__dirname, '..', u), 'utf8').match(/<(?:h[2-6]|div) class="faq-q"/))
   .sort();
 
-test('static div.faq-q lists carry no aria-expanded and every answer is visible', async ({ page }) => {
+test('static .faq-q lists carry no aria-expanded and every answer is visible', async ({ page }) => {
   expect(FAQ_STATIC_URLS.length).toBeGreaterThan(0);
   const offenders = [];
   for (const url of FAQ_STATIC_URLS) {
