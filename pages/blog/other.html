@@ -67,7 +67,7 @@
     .content-wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 56px; }
     .content-wrap h2 { font-size: 22px; font-weight: 700; color: #111; margin: 36px 0 12px; letter-spacing: -0.3px; }
     .content-wrap p { font-size: 14px; color: #444; line-height: 1.85; margin-bottom: 16px; }
-    .section-label { width: fit-content; font-size: 11px; font-weight: 700; color: #666666; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 24px; }
+    .section-label { width: fit-content; font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.3px; margin: 0 0 24px; }
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .blog-card { position: relative; cursor: pointer; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(0,0,0,0.12); }
@@ -89,7 +89,7 @@
     .blog-card:hover .blog-img { transform: scale(1.03); }
     .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); color: #aa3210; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px; }
     .blog-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .blog-date { font-size: 11px; color: #666666; margin-bottom: 9px; }
+    .blog-date { font-size: 12px; color: #666666; margin-bottom: 9px; }
     .blog-title { font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; margin-bottom: 9px; }
     .blog-excerpt { font-size: 12.5px; color: #666; line-height: 1.75; flex: 1; }
     .blog-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #aa3210; text-decoration: none; margin-top: 14px; }
@@ -99,10 +99,20 @@
     .hero-links { display: flex; gap: 8px 24px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
     .hero-links a:hover { text-decoration-thickness: 2px; }
-    #articles { scroll-margin-top: 72px; }
     #articles:focus { outline: none; }
     /* The section itself shows no ring, so mark where the jump landed on its label. */
     #articles:focus .section-label { outline: 2px solid #e84c1e; outline-offset: 4px; }
+    /* Keeps keyboard focus and jump targets clear of the fixed top bar. */
+    html { scroll-padding-top: 80px; }
+    #articles { scroll-margin-top: 0; }
+    .content-wrap ol { margin: 0 0 18px; padding-left: 22px; font-size: 14px; color: #444; line-height: 1.85; }
+    .content-wrap ol li { margin-bottom: 6px; }
+    .service-callout .callout-alt { background: #fff; color: #aa3210; border: 1.5px solid #cc3d12; }
+    .service-callout .callout-alt:hover { background: #fff1e6; }
+    /* 44px hit area on the breadcrumb chip link without growing the chip. */
+    .page-hero > div:first-child a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: -15px -6px; padding: 0 6px; vertical-align: middle; }
+    .content-wrap p a { color: #aa3210; text-decoration: underline; text-underline-offset: 3px; }
+    .content-wrap p a:hover { text-decoration-thickness: 2px; }
     .dark-section { background: linear-gradient(145deg, #1a0a02 0%, #3d1a08 50%, #0f0503 100%); padding: 80px 24px; text-align: center; }
     @media (max-width: 768px) {
       /* P6-62 tap targets: this callout CTA rendered 33px. */
@@ -393,7 +403,8 @@
   <div style="padding: 0 24px; max-width: 1100px; margin: 40px auto 0;">
     <div class="service-callout">
       <p><strong>Need help with an appliance?</strong> We service microwaves, garbage disposals, wine coolers, and more across Orange County and parts of Los Angeles and Riverside Counties. Same-day appointments available.</p>
-      <a href="../services.html">View All Services &rarr;</a>
+      <a href="tel:+19496295365">Call (949) 629-5365</a>
+      <a href="../services.html" class="callout-alt">View All Services &rarr;</a>
     </div>
   </div>
 
@@ -402,22 +413,38 @@
 
     <h2>Microwave Not Heating: Why It Happens</h2>
     <p>The turntable spins, the light comes on, the fan runs, but whatever you put inside comes out exactly as cold as it went in. A microwave that runs without heating has failed in one of a small number of ways, and not all of them are worth repairing.</p>
-    <p>The most common cause is a failed magnetron, the component that actually generates the microwave energy that heats food. Magnetrons fail after years of use, and their replacement cost on a mid-range microwave often approaches the cost of a new unit. Before writing off the appliance, check the cheaper components first: the door interlock switches. Microwaves have two or three switches that must all signal "door closed" before the magnetron is allowed to operate. When one switch fails, the microwave runs but the magnetron stays off as a safety measure. Switch replacements are inexpensive and worth doing before assuming the magnetron has failed.</p>
+    <p><strong>Never take the cover off a microwave, even when it's unplugged. Leave everything inside to a technician.</strong></p>
+    <p>The most common cause is a failed magnetron, the component that actually generates the microwave energy that heats food. Magnetrons fail after years of use, and their replacement cost on a mid-range microwave often approaches the cost of a new unit. Before writing off the appliance, have a technician check the cheaper parts first: the door interlock switches. Microwaves have two or three switches that must all signal "door closed" before the magnetron is allowed to operate. When one switch fails, the microwave runs but the magnetron stays off as a safety measure. Switch replacements are inexpensive and worth doing before assuming the magnetron has failed. See our <a href="../../articles/article-microwave-not-heating-mission-viejo.html">microwave not heating guide</a>.</p>
     <p>The high-voltage diode is another failure point; it converts the transformer's AC output to the DC voltage the magnetron needs. A failed diode often produces a loud humming noise during operation. The capacitor, which stores a large charge to power the magnetron, can also fail silently. Both the diode and capacitor store dangerous voltage even when the microwave is unplugged; these repairs should only be done by a trained technician.</p>
 
     <h2>Garbage Disposal Problems: What Each Symptom Means</h2>
     <p>Push the button and nothing happens. Or it hums without spinning. Or it spins but drains slowly. Each symptom points to a different problem.</p>
-    <p>A disposal that does nothing at all (completely silent) has usually tripped its internal overload protector. There's a small red reset button on the bottom of most disposals. Press it, then try the switch again. If the disposal hums but doesn't spin, the grinding plate is jammed. Look down into the drain opening with a flashlight, find the obstruction, and remove it with tongs. Never put your hand in. Most disposals come with a hex wrench that fits a socket in the bottom of the motor housing; insert it and manually turn the plate back and forth to free the jam. Then hit the reset button again.</p>
-    <p>A disposal that runs fine but drains slowly usually means the drain line downstream is partially blocked, not the disposal itself. Run water with the disposal off; if it drains slowly then too, the clog is in the drain line. If it drains fine without the disposal but slowly with it, the discharge port on the disposal side is partially obstructed. A disposal that leaks from the flange (the top connection to the sink) needs the mounting screws tightened or new plumber's putty, a DIY fix. Leaking from the side or bottom usually means the disposal body has cracked internally, which is typically cause for replacement.</p>
+    <p>A disposal that does nothing at all (completely silent) has usually tripped its internal overload protector. There's a small red reset button on the bottom of most disposals:</p>
+    <ol>
+      <li>Turn the wall switch off and switch off the disposal's breaker.</li>
+      <li>Press the red reset button.</li>
+      <li>Turn the breaker back on, run water, and try the switch.</li>
+    </ol>
+    <p>If the disposal hums but doesn't spin, the grinding plate is jammed. Turn it off right away, then:</p>
+    <ol>
+      <li>Leave the wall switch off and switch off the breaker.</li>
+      <li>Look down into the drain opening with a flashlight and remove the obstruction with tongs. Never put your hand in.</li>
+      <li>Most disposals come with a hex wrench that fits a socket in the bottom of the motor housing. Turn the plate back and forth with it to free the jam.</li>
+      <li>Press the reset button, turn the breaker back on, run water, and try the switch.</li>
+    </ol>
+    <p>Our <a href="../../articles/article-garbage-disposal-repair-costa-mesa.html">garbage disposal repair guide</a> covers both problems.</p>
+    <p>A disposal that runs fine but drains slowly usually means the drain line downstream is partially blocked, not the disposal itself. Run water with the disposal off; if it drains slowly then too, the clog is in the drain line. If it drains fine without the disposal but slowly with it, the discharge port on the disposal side is partially obstructed.</p>
+    <p><strong>Leaking? Stop using the disposal and don't run the tap. If water is near a plug or outlet, don't touch either one; close the water valves and call us.</strong></p>
+    <p>A disposal that leaks from the flange (the top connection to the sink) needs the mounting screws tightened or new plumber's putty, a DIY fix once the wall switch and breaker are off. Leaking from the side or bottom usually means the disposal body has cracked internally, which is typically cause for replacement.</p>
 
     <h2>Wine Cooler Not Cooling: Compressor vs. Thermoelectric</h2>
     <p>Wine coolers come in two types, and the failure mode is completely different depending on which you have. Compressor-based units cool the same way a refrigerator does; they're more powerful, quieter over time, and better for long-term storage. Thermoelectric units use the Peltier effect to create a temperature difference across a panel; they're quieter initially, vibration-free, and ideal for small collections.</p>
-    <p>A compressor wine cooler that isn't cooling is diagnosed the same way as a refrigerator: check the condenser coils at the back for dust buildup (they need to breathe), confirm the evaporator fan is running, and check whether the compressor is starting. Dirty coils are the most common cause in wine coolers kept in enclosed cabinetry where airflow is restricted.</p>
-    <p>A thermoelectric unit that isn't cooling usually means the Peltier module itself has failed or the heat sink on the warm side is clogged with dust. These units need adequate ventilation to work; the warm side must be able to shed heat. If the unit is in an enclosed space or the ambient temperature in the room is over 80°F, thermoelectric coolers struggle to maintain temperature regardless of whether they're functioning properly. Clean the heat sink fins with compressed air, ensure ventilation clearance, and test again before assuming the module has failed.</p>
+    <p>A compressor wine cooler that isn't cooling is diagnosed the same way as a refrigerator. Unplug it first (built in: switch off its breaker, and don't pull it out yourself), then check the condenser coils at the back for dust buildup (they need to breathe). A technician checks whether the evaporator fan is running and the compressor is starting. Dirty coils are the most common cause in wine coolers kept in enclosed cabinetry where airflow is restricted. Our <a href="../../articles/article-wine-cooler-not-cooling-seal-beach.html">wine cooler not cooling guide</a> lists the other causes.</p>
+    <p>A thermoelectric unit that isn't cooling usually means the Peltier module itself has failed or the heat sink on the warm side is clogged with dust. These units need adequate ventilation to work; the warm side must be able to shed heat. If the unit is in an enclosed space or the ambient temperature in the room is over 80°F, thermoelectric coolers struggle to maintain temperature regardless of whether they're functioning properly. Unplug the unit first (built in: switch off its breaker). If you can reach the heat sink fins without removing a panel, clean them with compressed air. Then ensure ventilation clearance and test again before assuming the module has failed.</p>
 
     <h2>Repair or Replace: How to Make the Right Call</h2>
     <p>The general rule across most appliances: if the repair costs less than 50% of the replacement cost and the unit is less than halfway through its expected lifespan, repair is usually the right call. That rule shifts when parts availability is poor (older or discontinued models) or when the failure is a symptom of broader wear.</p>
-    <p>For microwaves: if the magnetron has failed on a unit that cost less than $200, replacement is almost always cheaper than repair. On a higher-end over-the-range unit, repair makes more sense. For garbage disposals: units older than 12 years with a failed motor are generally worth replacing; newer units are quieter, use less power, and the installation is straightforward. For wine coolers: a compressor failure on a unit over ten years old often isn't worth repairing. A thermoelectric module failure on a newer unit is worth replacing the module.</p>
+    <p>For microwaves: if the magnetron has failed on a unit that cost less than $200, replacement is almost always cheaper than repair. On a higher-end over-the-range unit, repair makes more sense. For garbage disposals: units older than 12 years with a failed motor are generally worth replacing; newer units are quieter, use less power, and the installation is straightforward. For wine coolers: a compressor failure on a unit over ten years old often isn't worth repairing. A thermoelectric module failure on a newer unit is worth replacing the module. Our <a href="../../articles/article-repair-replace.html">repair or replace guide</a> goes further.</p>
 
   </div>
 
@@ -429,91 +456,14 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera-480w.webp 480w, ../../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera.jpg" alt="Viking dishwasher we repaired in Pico Rivera, Los Angeles County" loading="lazy" width="768" height="1024" style="object-position:center 20%;" />
+            <source srcset="../../images/real/business/completed-repair-disposal-kitchenaid-replacement-480w.webp 480w, ../../images/real/business/completed-repair-disposal-kitchenaid-replacement.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-disposal-kitchenaid-replacement.jpg" alt="Two garbage disposal units standing on a kitchen counter during a replacement" loading="lazy" width="750" height="1000" style="object-position:center 55%;">
           </picture>
-          <span class="blog-cat-badge">Data &amp; Statistics</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">November 6, 2026</div>
-          <div class="blog-title">Hard Water in Los Angeles County: Hardness by City, and What It Does to Your Appliances</div>
-          <div class="blog-excerpt">Your hardness depends on your water provider, not your city. Grains per gallon by provider for seven LA County cities, and what to do about it in a dishwasher or ice maker.</div>
-          <a href="../../articles/article-hard-water-los-angeles-county.html" class="blog-link" aria-label="Read Article: Hard Water in Los Angeles County: Hardness by City, and What It Does to Your Appliances">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-maintenance-refrigerator-jennair-fullerton-480w.webp 480w, ../../images/real/business/completed-maintenance-refrigerator-jennair-fullerton.webp 1200w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-maintenance-refrigerator-jennair-fullerton.jpg" alt="Stainless JennAir side-by-side refrigerator built into white kitchen cabinetry, from a maintenance visit in Fullerton" width="1200" height="1600" loading="lazy" style="object-position:center 22%;">
-          </picture>
-          <span class="blog-cat-badge">Data &amp; Statistics</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <div class="blog-title">The Real Cost of Skipping Appliance Maintenance: Repair Statistics by Type (2026)</div>
-          <div class="blog-excerpt">What missed appliance maintenance can affect, by appliance type. NFPA dryer-fire data and PNNL condenser-coil guidance.</div>
-          <a href="../../articles/article-maintenance-skip-cost-statistics.html" class="blog-link" aria-label="Read Article: The Real Cost of Skipping Appliance Maintenance: Repair Statistics by Type (2026)">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch-480w.webp 480w, ../../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.webp 1024w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.jpg" alt="Graphite LG front-load washer and dryer side by side in a Foothill Ranch laundry room during a maintenance visit" width="1024" height="768" loading="lazy" style="object-position:center 60%;">
-          </picture>
-          <span class="blog-cat-badge">Data &amp; Statistics</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">May 23, 2026</div>
-          <div class="blog-title">How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand</div>
-          <div class="blog-excerpt">Average lifespans for refrigerators, washers, dryers, dishwashers, ovens, and microwaves, broken out by budget, mid-range, and premium brand tiers. Sourced from US Department of Energy rulemakings, Consumer Reports, and Miele design specs.</div>
-          <a href="../../articles/article-appliance-lifespan-data-2026.html" class="blog-link" aria-label="Read Article: How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-            <source srcset="../../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach-480w.webp 480w, ../../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.webp 768w" type="image/webp" sizes="(max-width:768px) 100vw, 340px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.jpg" alt="Stacked Bosch washer and dryer in a Laguna Beach laundry closet after a washer drain pump replacement" width="768" height="1024" loading="lazy" style="object-position:center 60%;">
-          </picture>
-          <span class="blog-cat-badge">Data &amp; Statistics</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <div class="blog-title">Appliance Reliability and Lifespan Guide (2026)</div>
-          <div class="blog-excerpt">What appliance age can and cannot tell you about a repair decision, with service-life context and diagnosis guidance.</div>
-          <a href="../../articles/article-appliance-failure-rates-by-year.html" class="blog-link" aria-label="Read Article: Appliance Reliability and Lifespan Guide (2026)">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-  <source srcset="../../images/microwave-800w.webp 800w, ../../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/microwave.jpg" alt="Microwave not heating in Costa Mesa CA" loading="lazy" width="1200" height="800" />
-</picture>
-          <span class="blog-cat-badge">Microwave Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">April 23, 2026</div>
-          <div class="blog-title">Microwave Not Heating in Costa Mesa? Here's Why</div>
-          <div class="blog-excerpt">Turntable spins but food stays cold? Learn the most common causes of a microwave that runs without heating and when to call a pro.</div>
-          <a href="../../articles/article-microwave-not-heating-costa-mesa.html" class="blog-link" aria-label="Read Article: Microwave Not Heating in Costa Mesa? Here&#x27;s Why">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <img class="blog-img" src="../../images/real/business/completed-repair-disposal-kitchenaid-replacement.jpg" alt="Garbage disposal repair in Costa Mesa CA" loading="lazy" width="750" height="1000" />
           <span class="blog-cat-badge">Garbage Disposal Repair</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated December 2026</div>
-          <div class="blog-title">Garbage Disposal Repair in Costa Mesa, CA</div>
+          <h3 class="blog-title">Garbage Disposal Repair in Costa Mesa, CA</h3>
           <div class="blog-excerpt">Disposal humming, not turning on, or leaking? Most garbage disposal problems have a simple fix; learn which ones you can handle yourself and when to call a pro.</div>
           <a href="../../articles/article-garbage-disposal-repair-costa-mesa.html" class="blog-link" aria-label="Read Article: Garbage Disposal Repair in Costa Mesa, CA">Read Article &rarr;</a>
         </div>
@@ -522,30 +472,94 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-wine-cooler-undercounter-drawer.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-wine-cooler-undercounter-drawer.jpg" alt="Undercounter wine cooler repair in Newport Beach CA" loading="lazy" width="750" height="1000" style="object-position:center 30%;" />
+            <source srcset="../../images/microwave-800w.webp 800w, ../../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/microwave.jpg" alt="Over-the-range microwave in a white kitchen" loading="lazy" width="1200" height="800">
           </picture>
-          <span class="blog-cat-badge">Wine Cooler Repair</span>
+          <span class="blog-cat-badge">Microwave Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 28, 2026</div>
-          <div class="blog-title">Wine Cooler Repair in Newport Beach, CA: What to Expect</div>
-          <div class="blog-excerpt">Wine fridge not maintaining temperature? Learn the most common causes (dirty coils to a failing thermostat) and when to call a technician.</div>
-          <a href="../../articles/article-wine-cooler-repair-newport-beach.html" class="blog-link" aria-label="Read Article: Wine Cooler Repair in Newport Beach, CA: What to Expect">Read Article &rarr;</a>
+          <div class="blog-date">Updated December 2026</div>
+          <h3 class="blog-title">Microwave Not Heating in Costa Mesa? Here's Why</h3>
+          <div class="blog-excerpt">Turntable spins but food stays cold? Learn the most common causes of a microwave that runs without heating and when to call a pro.</div>
+          <a href="../../articles/article-microwave-not-heating-costa-mesa.html" class="blog-link" aria-label="Read Article: Microwave Not Heating in Costa Mesa? Here&#x27;s Why">Read Article &rarr;</a>
         </div>
       </div>
 
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-  <source srcset="../../images/microwave-800w.webp 800w, ../../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/microwave.jpg" alt="Microwave not heating in Mission Viejo CA" loading="lazy" width="1200" height="800" />
-</picture>
+            <source srcset="../../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera-480w.webp 480w, ../../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-dishwasher-viking-not-draining-pico-rivera.jpg" alt="Viking dishwasher we repaired in Pico Rivera, Los Angeles County" loading="lazy" width="768" height="1024" style="object-position:center 20%;">
+          </picture>
+          <span class="blog-cat-badge">Data &amp; Statistics</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">November 6, 2026</div>
+          <h3 class="blog-title">Hard Water in Los Angeles County: Hardness by City, and What It Does to Your Appliances</h3>
+          <div class="blog-excerpt">Your hardness depends on your water provider, not your city. Grains per gallon by provider for seven LA County cities, and what to do about it in a dishwasher or ice maker.</div>
+          <a href="../../articles/article-hard-water-los-angeles-county.html" class="blog-link" aria-label="Read Article: Hard Water in Los Angeles County: Hardness by City, and What It Does to Your Appliances">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-maintenance-refrigerator-jennair-fullerton-480w.webp 480w, ../../images/real/business/completed-maintenance-refrigerator-jennair-fullerton.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-maintenance-refrigerator-jennair-fullerton.jpg" alt="Stainless JennAir side-by-side refrigerator built into white kitchen cabinetry, from a maintenance visit in Fullerton" loading="lazy" width="1200" height="1600" style="object-position:center 22%;">
+          </picture>
+          <span class="blog-cat-badge">Data &amp; Statistics</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">The Real Cost of Skipping Appliance Maintenance: Repair Statistics by Type (2026)</h3>
+          <div class="blog-excerpt">What missed appliance maintenance can affect, by appliance type. NFPA dryer-fire data and PNNL condenser-coil guidance.</div>
+          <a href="../../articles/article-maintenance-skip-cost-statistics.html" class="blog-link" aria-label="Read Article: The Real Cost of Skipping Appliance Maintenance: Repair Statistics by Type (2026)">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch-480w.webp 480w, ../../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.webp 1024w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-dryer-lg-maintenance-foothill-ranch.jpg" alt="Graphite LG front-load washer and dryer side by side in a Foothill Ranch laundry room during a maintenance visit" loading="lazy" width="1024" height="768" style="object-position:center 60%;">
+          </picture>
+          <span class="blog-cat-badge">Data &amp; Statistics</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand</h3>
+          <div class="blog-excerpt">Average lifespans for refrigerators, washers, dryers, dishwashers, ovens, and microwaves, broken out by budget, mid-range, and premium brand tiers. Sourced from US Department of Energy rulemakings, Consumer Reports, and Miele design specs.</div>
+          <a href="../../articles/article-appliance-lifespan-data-2026.html" class="blog-link" aria-label="Read Article: How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach-480w.webp 480w, ../../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-washer-bosch-drain-pump-laguna-beach.jpg" alt="Stacked Bosch washer and dryer in a Laguna Beach laundry closet after a washer drain pump replacement" loading="lazy" width="768" height="1024" style="object-position:center 60%;">
+          </picture>
+          <span class="blog-cat-badge">Data &amp; Statistics</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Appliance Reliability and Lifespan Guide (2026)</h3>
+          <div class="blog-excerpt">What appliance age can and cannot tell you about a repair decision, with service-life context and diagnosis guidance.</div>
+          <a href="../../articles/article-appliance-failure-rates-by-year.html" class="blog-link" aria-label="Read Article: Appliance Reliability and Lifespan Guide (2026)">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/microwave-800w.webp 800w, ../../images/microwave.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/microwave.jpg" alt="Over-the-range microwave in a white kitchen" loading="lazy" width="1200" height="800">
+          </picture>
           <span class="blog-cat-badge">Microwave Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 29, 2025</div>
-          <div class="blog-title">Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It</div>
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It</h3>
           <div class="blog-excerpt">Microwave not heating in Mission Viejo? Learn the 5 most common causes and how we repair them. Same-day service available.</div>
           <a href="../../articles/article-microwave-not-heating-mission-viejo.html" class="blog-link" aria-label="Read Article: Microwave Not Heating in Mission Viejo? 5 Common Causes &amp; How to Fix It">Read Article &rarr;</a>
         </div>
@@ -554,30 +568,14 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-wine-cooler-viking-costa-mesa-compressor-480w.webp 480w, ../../images/real/business/completed-repair-wine-cooler-viking-costa-mesa-compressor.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-wine-cooler-viking-costa-mesa-compressor.jpg" alt="Universal Appliances Repair technician replacing the compressor on a Viking wine cooler in a Costa Mesa driveway" loading="lazy" width="1200" height="1600" style="object-position:center 45%;" />
+            <source srcset="../../images/appliance-repair-generic-480w.webp 480w, ../../images/appliance-repair-generic-800w.webp 800w, ../../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/appliance-repair-generic.jpg" alt="Close-up of hands using a cordless driver on a metal latch" loading="lazy" width="1200" height="801">
           </picture>
-          <span class="blog-cat-badge">Wine Cooler Repair</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">May 2, 2026</div>
-          <div class="blog-title">Wine Cooler Not Cooling in Seal Beach? 6 Common Causes</div>
-          <div class="blog-excerpt">Wine fridge runs all day but bottles still feel warm? Here are the six most common reasons Seal Beach units lose cooling.</div>
-          <a href="../../articles/article-wine-cooler-not-cooling-seal-beach.html" class="blog-link" aria-label="Read Article: Wine Cooler Not Cooling in Seal Beach? 6 Common Causes">Read Article &rarr;</a>
-        </div>
-      </div>
-
-      <div class="blog-card">
-        <div class="blog-img-wrap">
-          <picture>
-  <source srcset="../../images/appliance-repair-generic-800w.webp 800w, ../../images/appliance-repair-generic.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/appliance-repair-generic.jpg" alt="Repair or replace your appliance guide" loading="lazy" width="1200" height="801" />
-</picture>
           <span class="blog-cat-badge">Advice</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated September 2026</div>
-          <div class="blog-title">Repair or Replace? How to Decide What to Do With a Broken Appliance</div>
+          <h3 class="blog-title">Appliance Repair or Replace? The 50% Rule + What It Costs in 2026 (OC)</h3>
           <div class="blog-excerpt">When your stove stops working or your washer leaks, should you repair it or buy new? The answer depends on age, repair cost, and efficiency.</div>
           <a href="../../articles/article-repair-replace.html" class="blog-link" aria-label="Read Article: Repair or Replace? How to Decide What to Do With a Broken Appliance">Read Article &rarr;</a>
         </div>
@@ -586,14 +584,14 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-  <source srcset="../../images/dorm-appliances-800w.webp 800w, ../../images/dorm-appliances.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-  <img class="blog-img" src="../../images/dorm-appliances.jpg" alt="Must-have appliances for dorm life" loading="lazy" width="1200" height="900" />
-</picture>
+            <source srcset="../../images/dorm-appliances-800w.webp 800w, ../../images/dorm-appliances.webp 1200w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/dorm-appliances.jpg" alt="Dorm room desk with a blue folding chair, shelves above and jackets hanging beside it" loading="lazy" width="1200" height="900">
+          </picture>
           <span class="blog-cat-badge">Buying Guide</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">April 2, 2025</div>
-          <div class="blog-title">5 Must-Have Appliances for Dorm Life</div>
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">5 Must-Have Appliances for Dorm Life</h3>
           <div class="blog-excerpt">College dorm life is tight on space. Every appliance has to pull its weight; here are 5 compact, student-friendly picks that are functional and worth every penny.</div>
           <a href="../../articles/article-dorm-appliances.html" class="blog-link" aria-label="Read Article: 5 Must-Have Appliances for Dorm Life">Read Article &rarr;</a>
         </div>
@@ -602,14 +600,30 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-dryer-whirlpool-not-heating-long-beach-480w.webp 480w, ../../images/real/business/completed-repair-dryer-whirlpool-not-heating-long-beach.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-dryer-whirlpool-not-heating-long-beach.jpg" alt="Whirlpool dryer serviced for a heating failure in a Long Beach, Los Angeles County home" loading="lazy" width="768" height="1024" />
+            <source srcset="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Dust-coated condenser filter under an Arctic Air refrigerator in Pico Rivera" loading="lazy" width="768" height="1024">
+          </picture>
+          <span class="blog-cat-badge">Data &amp; Statistics</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">Updated September 2026</div>
+          <h3 class="blog-title">How Long Do Appliances Actually Last in Los Angeles County?</h3>
+          <div class="blog-excerpt">LA County's median home was built in 1966, older than Orange County's. See how that housing stock, DOE's 2023-2024 service-life data, and Consumer Reports' shorter figures all fit together.</div>
+          <a href="../../articles/article-appliance-lifespan-los-angeles-county.html" class="blog-link" aria-label="Read Article: How Long Do Appliances Actually Last in Los Angeles County?">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-dryer-whirlpool-not-heating-long-beach-480w.webp 480w, ../../images/real/business/completed-repair-dryer-whirlpool-not-heating-long-beach.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-dryer-whirlpool-not-heating-long-beach.jpg" alt="Whirlpool dryer serviced for a heating failure in a Long Beach, Los Angeles County home" loading="lazy" width="768" height="1024">
           </picture>
           <span class="blog-cat-badge">Data &amp; Statistics</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">Updated August 2026</div>
-          <div class="blog-title">The Real Cost of Skipping Appliance Maintenance in Los Angeles County</div>
+          <h3 class="blog-title">The Real Cost of Skipping Appliance Maintenance in Los Angeles County</h3>
           <div class="blog-excerpt">AB 628 now ties a working stove and fridge to habitability on LA County leases. NFPA dryer-fire data, PNNL's coil-cleaning guidance, and who actually pays when upkeep gets skipped in a rental.</div>
           <a href="../../articles/article-maintenance-skip-cost-los-angeles-county.html" class="blog-link" aria-label="Read Article: The Real Cost of Skipping Appliance Maintenance in Los Angeles County">Read Article &rarr;</a>
         </div>
@@ -618,14 +632,14 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-range-viking-not-turning-on-pico-rivera-800w.webp 800w, ../../images/real/business/completed-repair-range-viking-not-turning-on-pico-rivera.webp 1024w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-range-viking-not-turning-on-pico-rivera.jpg" alt="Range repaired for a no-power failure in a Los Angeles County rental kitchen" loading="lazy" width="1024" height="768" />
+            <source srcset="../../images/real/business/completed-repair-range-viking-not-turning-on-pico-rivera-800w.webp 800w, ../../images/real/business/completed-repair-range-viking-not-turning-on-pico-rivera.webp 1024w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-range-viking-not-turning-on-pico-rivera.jpg" alt="Stainless Viking range with a griddle, from a repair in Pico Rivera" loading="lazy" width="1024" height="768">
           </picture>
           <span class="blog-cat-badge">Legal &amp; Compliance</span>
         </div>
         <div class="blog-body">
           <div class="blog-date">August 9, 2026</div>
-          <div class="blog-title">Broken Stove or Fridge in an LA County Rental? What the 2026 Law Requires</div>
+          <h3 class="blog-title">Broken Stove or Fridge in an LA County Rental? What the 2026 Law Requires</h3>
           <div class="blog-excerpt">From January 2026, California AB 628 makes a working stove and refrigerator a condition of tenantability on new, amended or extended leases. What that covers, what it does not, and where the 30-day rule actually applies.</div>
           <a href="../../articles/article-rental-appliance-law-los-angeles-county.html" class="blog-link" aria-label="Read Article: Broken Stove or Fridge in an LA County Rental? What the 2026 Law Requires">Read Article &rarr;</a>
         </div>
@@ -634,16 +648,32 @@
       <div class="blog-card">
         <div class="blog-img-wrap">
           <picture>
-            <source srcset="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera-480w.webp 480w, ../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 800px">
-            <img class="blog-img" src="../../images/real/business/completed-repair-refrigerator-arctic-air-condenser-coil-cleaning-pico-rivera.jpg" alt="Refrigerator condenser coils cleaned during a service call in Pico Rivera, Los Angeles County" loading="lazy" width="768" height="1024" />
+            <source srcset="../../images/real/business/completed-repair-wine-cooler-viking-costa-mesa-compressor-480w.webp 480w, ../../images/real/business/completed-repair-wine-cooler-viking-costa-mesa-compressor.webp 768w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-wine-cooler-viking-costa-mesa-compressor.jpg" alt="Universal Appliances Repair technician replacing the compressor on a Viking wine cooler in a Costa Mesa driveway" loading="lazy" width="1200" height="1600" style="object-position:center 45%;">
           </picture>
-          <span class="blog-cat-badge">Data &amp; Statistics</span>
+          <span class="blog-cat-badge">Wine Cooler Repair</span>
         </div>
         <div class="blog-body">
-          <div class="blog-date">Updated September 2026</div>
-          <div class="blog-title">How Long Do Appliances Actually Last in Los Angeles County?</div>
-          <div class="blog-excerpt">LA County's median home was built in 1966, older than Orange County's. See how that housing stock, DOE's 2023-2024 service-life data, and Consumer Reports' shorter figures all fit together.</div>
-          <a href="../../articles/article-appliance-lifespan-los-angeles-county.html" class="blog-link" aria-label="Read Article: How Long Do Appliances Actually Last in Los Angeles County?">Read Article &rarr;</a>
+          <div class="blog-date">May 2, 2026</div>
+          <h3 class="blog-title">Wine Cooler Not Cooling in Seal Beach? 6 Common Causes</h3>
+          <div class="blog-excerpt">Wine fridge runs all day but bottles still feel warm? Here are the six most common reasons Seal Beach units lose cooling.</div>
+          <a href="../../articles/article-wine-cooler-not-cooling-seal-beach.html" class="blog-link" aria-label="Read Article: Wine Cooler Not Cooling in Seal Beach? 6 Common Causes">Read Article &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <picture>
+            <source srcset="../../images/real/business/completed-repair-wine-cooler-undercounter-drawer.webp 750w" type="image/webp" sizes="(max-width: 768px) 100vw, 340px">
+            <img class="blog-img" src="../../images/real/business/completed-repair-wine-cooler-undercounter-drawer.jpg" alt="Wood-front undercounter drawers of a wine cooler below a stone countertop" loading="lazy" width="750" height="1000" style="object-position:center 30%;">
+          </picture>
+          <span class="blog-cat-badge">Wine Cooler Repair</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">April 28, 2026</div>
+          <h3 class="blog-title">Wine Cooler Repair in Newport Beach, CA: What to Expect</h3>
+          <div class="blog-excerpt">Wine fridge not maintaining temperature? Learn the most common causes (dirty coils to a failing thermostat) and when to call a technician.</div>
+          <a href="../../articles/article-wine-cooler-repair-newport-beach.html" class="blog-link" aria-label="Read Article: Wine Cooler Repair in Newport Beach, CA: What to Expect">Read Article &rarr;</a>
         </div>
       </div>
 
@@ -657,7 +687,7 @@
         <div style="font-size:12px;color:#666666;margin-bottom:16px;">From the team at Universal Appliances Repair 🔧</div>
         <p style="font-size:13px;color:#555;line-height:1.85;margin-bottom:14px;">Not sure if your appliance is worth fixing? Our technicians diagnose honestly; we'll tell you upfront whether repair or replacement makes more sense. Same-day service across Orange County and parts of Los Angeles and Riverside Counties.</p>
         <p style="font-size:13px;color:#555;line-height:1.85;">Give us a call and get a straight answer.</p>
-        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
           <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#cc3d12;color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;text-decoration:none;">Call (949) 629-5365</a>
           <a href="../contact.html" class="cta-text-link" style="color:#666;font-size:13px;font-weight:500;text-decoration:none;">or send a message &rarr;</a>
         </div>

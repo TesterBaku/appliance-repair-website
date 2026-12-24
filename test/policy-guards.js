@@ -41,6 +41,9 @@
  *                      live page plus partials/*.html. One exact exception, PHONE_LABEL_ALLOW:
  *                      pages/contact.html prints it once as the label of its own tel: button (owner,
  *                      2026-12-09); any other count there still fails.
+ *   business-address   every JSON-LD PostalAddress is the business's own address in Stanton (street, city,
+ *                      state, ZIP). Older articles named the article's city there, which told Google the
+ *                      business sits in Irvine, Brea, ... An article's city belongs in areaServed.
  *   dead-link          every <a> has an href that is present, non-empty, not exactly `#` and not
  *                      `javascript:`. In-page anchors such as `#main` are fine. Same scope.
  *   booking-control    a <button> labelled like a booking ask (request repair, book, schedule, call now/us)
@@ -188,6 +191,13 @@ const BUTTON_CLASS_RE = /^(btn([-_][\w-]+)?|sticky-call|sticky-book|nav-cta)$/;
 // ---------- matchers: (relPath, content) -> array of violation strings ----------
 
 const matchers = {
+  'business-address': (rel, content) => {
+    const want = { streetAddress: '10832 Asbury Avenue', addressLocality: 'Stanton', addressRegion: 'CA', postalCode: '90680' };
+    return (content.match(/\{[^{}]*"@type"\s*:\s*"PostalAddress"[^{}]*\}/g) || []).flatMap((block) =>
+      Object.entries(want)
+        .filter(([k, v]) => (block.match(new RegExp(`"${k}"\\s*:\\s*"([^"]*)"`)) || [])[1] !== v)
+        .map(([k, v]) => `JSON-LD PostalAddress ${k} must be "${v}" (the business address, not the page's city)`));
+  },
   'brand-name': (rel, content) => {
     const stripped = content.replace(/fixappliancesfast\.com/gi, '');
     const m = /Fix Appliances Fast/i.exec(stripped);
@@ -356,6 +366,10 @@ function requiredFilesCheck(trackedPaths, exists) {
 // ---------- self-test ----------
 
 const fixtures = {
+  'business-address': {
+    bad: ['x.html', '{ "@type": "PostalAddress", "addressLocality": "Irvine", "addressRegion": "CA" }'],
+    good: ['x.html', '{ "@type": "PostalAddress", "streetAddress": "10832 Asbury Avenue", "addressLocality": "Stanton", "addressRegion": "CA", "postalCode": "90680" }'],
+  },
   'brand-name': {
     bad: ['x.html', '<p>Call Fix Appliances Fast today</p>'],
     good: ['x.html', '<a href="https://fixappliancesfast.com/">Universal Appliances Repair</a>'],
@@ -625,6 +639,7 @@ function main() {
   const linkFiles = all.filter((f) => isHtml(f) && !f.startsWith('test/') && liveHtml(f));
   run('unlinked-phone', linkFiles, matchers['unlinked-phone']);
   run('dead-link', linkFiles, matchers['dead-link']);
+  run('business-address', linkFiles, matchers['business-address']);
   run('booking-control', linkFiles, matchers['booking-control']);
 
   // coverage-claims: region statements, city completeness, retired phrases
