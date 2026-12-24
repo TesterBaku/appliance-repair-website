@@ -259,6 +259,11 @@
     /* one column: every block ends at the same right edge */
     .hero-text { max-width: 760px; margin: 0 auto; }
     @media (min-width: 769px) { .article-wrap { max-width: 640px; } .hero-text { max-width: 592px; } }
+    .article-hero h1 { text-wrap: balance; }
+    @media (min-width: 769px) { .related-grid { width: min(760px, 100vw - 40px); margin-left: calc(50% - min(380px, 50vw - 20px)); } }
+    @media (max-width: 768px) { .article-wrap { max-width: none; padding-left: 20px; padding-right: 20px; } .hero-text { margin: 0 -4px; } }
+    .cost-table th:not(:last-child) { white-space: nowrap; }
+    .price-rows td[data-label="What It Usually Means"]:not(.pr-price)::before { content: none; }
     @media (max-width: 480px) { .callout-gas { padding: 14px 16px; margin-top: 0; } }
     .tip-badge { color: #444; background: #eef2f6; }
     .article-toc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 32px; }
@@ -347,7 +352,7 @@
         "name": "How much does Whirlpool dryer repair cost in Los Alamitos, CA?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most repairs fall between $140 and $420. Thermal fuse and thermostat jobs sit at the lower end; motor, control board, or major drum support repairs run higher. The $99 diagnostic fee is credited toward the repair when you proceed."
+          "text": "Most repairs fall between $140 and $420. Thermal fuse and thermostat jobs sit at the lower end; motor or control board repairs run higher. The $99 diagnostic fee is credited toward the repair when you proceed."
         }
       },
       {
@@ -606,7 +611,7 @@
 
       <div class="tip-card">
         <h3>No Heat or Very Weak Heat</h3>
-        <p>On electric Whirlpool dryers, this usually points to a blown thermal fuse, failed heating element, or bad high-limit thermostat. On gas models, the likely suspects are igniter issues, gas valve coils, or poor airflow causing the heat cycle to cut out early. When the drum still tumbles normally but clothes stay damp, the machine is telling you it can move air but cannot keep the right temperature. Gas parts are technician jobs.</p>
+        <p>On electric Whirlpool dryers, this usually points to a blown thermal fuse, failed heating element, or bad high-limit thermostat. On gas models, the likely suspects are igniter issues, gas valve coils, or poor airflow causing the heat cycle to cut out early. Part replacement, gas or electric, is a technician's job. When the drum still tumbles normally but clothes stay damp, the machine is telling you it can move air but cannot keep the right temperature.</p>
         <span class="tip-badge">Most common repair</span>
       </div>
 
@@ -624,7 +629,7 @@
 
       <div class="tip-card">
         <h3>Starts Then Shuts Off</h3>
-        <p>If the dryer runs for a few minutes and then quits, overheating is a likely cause. That can happen because of restricted venting, a weak motor that overheats under load, or a control problem that interrupts the cycle. Many homeowners assume the board is bad first, but airflow is the cheaper thing to rule out.</p>
+        <p>If the dryer runs for a few minutes and then quits, overheating is a likely cause. That can happen because of restricted venting, a weak motor that overheats under load, or a control problem that interrupts the cycle. Many homeowners assume the board is bad first, but airflow is the cheaper thing to rule out: <a href="#checks">start with the vent checks</a>. If the dryer runs unusually hot, skip them and call us.</p>
         <span class="tip-badge">Check vent before replacing parts</span>
       </div>
 
@@ -696,18 +701,22 @@
       </div>
 
       <h2 id="checks">What You Can Check Before Booking Service</h2>
-      <p>Whirlpool dryers can tumble on partial power and still fail to heat. If the dryer gets unusually hot to the touch, stop using it.</p>
-      <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911. If you notice a burning smell, or a scorched plug, outlet or cord, leave the dryer off and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
-      <p>A gas dryer has an ordinary plug and a gas line behind it; an electric one has a large 240-volt plug. Not sure? Treat it as gas.</p>
+            <p><strong>Before you start:</strong> if you smell gas, don't unplug or move anything. Leave the home and call your gas company or 911 from outside. For smoke or flames, get out and call 911. If you notice a burning smell, an unusually hot dryer, or a scorched plug, outlet or cord, leave the dryer off, skip these checks and call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a>.</p>
+      <p><strong>Don't move the dryer</strong> if it's stacked, built in, or hard to pull. Call us.</p>
+      <p>A gas dryer has an ordinary plug and a gas line behind it; an electric one has a large 240-volt plug. Not sure? Treat it as gas. You'll need a screwdriver for the clamp and a dryer vent brush.</p>
       <ol class="dry-check">
         <li>Turn the dryer off and clean the lint screen.</li>
-        <li>If the dryer is stacked or built in, don't move it; call us. Otherwise ease it out gently until you can reach the plug and the vent hose, and unplug it. On a gas dryer, don't disconnect or stretch the gas line. If you can't reach without pulling hard, stop and call us. If you smell gas after moving it, leave and call your gas company or 911 from outside.</li>
-        <li>Loosen the clamp and take the vent hose off the dryer. Clear the hose and the wall duct with a dryer vent brush. Check that the outside flap opens freely; if it's on the roof or out of reach, don't climb, leave it to us.</li>
-        <li>Put the hose back on firmly, and push the dryer back without crushing the hose or the gas line. Never run the dryer with the hose off.</li>
-        <li>Smell gas now? Leave, and call your gas company or 911 from outside. If not, plug the dryer in. <strong>Electric dryer only:</strong> switch its breaker fully off and back on, once.</li>
+        <li>Ease the dryer out gently until you can reach the plug and the vent hose. Don't stretch or disconnect a gas line.</li>
+        <li><strong>Smell gas now? Touch nothing, leave, and call your gas company or 911 from outside.</strong> If not, unplug the dryer.</li>
+        <li>Loosen the clamp and take the vent hose off. Clear the hose and the wall duct with the brush. If the hose is torn or crushed, stop and call us.</li>
+        <li>Check that the outside flap opens freely. If it's on the roof or out of reach, don't climb. Put the hose back on, leave the dryer unplugged and call us.</li>
+        <li>Put the hose back on and tighten the clamp. Never run the dryer with the hose off.</li>
+        <li><strong>Smell gas? Leave, as in step 3.</strong> If not, plug the dryer in, then ease it back without crushing the hose or the gas line.</li>
+        <li><strong>Electric dryer only:</strong> switch its breaker fully off and back on, once. One half can trip on its own, so the drum turns but there's no heat.</li>
         <li>Run a short heated cycle, and don't leave home while it runs.
           <ul>
-            <li><strong>Gas smell, smoke or flames:</strong> get out, then call 911 or your gas company from outside.</li>
+            <li><strong>Smoke or flames:</strong> get out and call 911.</li>
+            <li><strong>Gas smell:</strong> leave, and call your gas company or 911 from outside.</li>
             <li><strong>Burning smell, or it won't start:</strong> turn it off and call us.</li>
             <li><strong>Warm, with strong air at the outside flap:</strong> you're done.</li>
             <li><strong>Weak air at the flap:</strong> turn it off and call us. The duct may be blocked inside the wall or roof.</li>
@@ -716,6 +725,7 @@
           </ul>
         </li>
       </ol>
+      <p>Call us at <a href="tel:+19496295365" style="white-space:nowrap">(949) 629-5365</a></p>
       <p>These checks do not replace a diagnosis, but they can keep you from paying for a part when the real problem is a blocked vent or partial power supply.</p>
       <h2>What a Whirlpool Dryer Repair Visit Looks Like</h2>
 
@@ -732,7 +742,7 @@
 
       <div class="faq-item">
         <h3>How much does Whirlpool dryer repair cost in Los Alamitos, CA?</h3>
-        <p>Most repairs fall between $140 and $420. Thermal fuse and thermostat jobs sit at the lower end; motor, control board, or major drum support repairs run higher. The $99 diagnostic fee is credited toward the repair when you proceed.</p>
+        <p>Most repairs fall between $140 and $420. Thermal fuse and thermostat jobs sit at the lower end; motor or control board repairs run higher. The $99 diagnostic fee is credited toward the repair when you proceed.</p>
       </div>
 
       <div class="faq-item">
