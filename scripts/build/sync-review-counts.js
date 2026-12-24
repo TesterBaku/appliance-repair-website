@@ -42,8 +42,6 @@
  *     (aria-label ending ". Opens Google", same span) and the "From our N Google
  *     reviews" heading line. Verified by corrupting each one on
  *     pages/freezer-repair-orange-county.html: --check named it, apply restored it.
- *     v2 pages carry no "Read all N reviews" link.
- *   - "Read all N reviews" link text
  *   - the testimonials-page "Google Reviews" stat number (labelled "Verified Google
  *     Reviews" until 2026-12-05)
  *
@@ -131,10 +129,6 @@ const SURFACES = [
   {
     name: 'N Google reviews (rated-5.0 prose, meta descriptions, hero-rating copy + aria-label)',
     regex: /\b(\d+) Google reviews\b/g,
-  },
-  {
-    name: 'Read all N reviews (link text)',
-    regex: /Read all (\d+) reviews/g,
   },
   {
     name: 'testimonials-page "Google Reviews" stat number',
