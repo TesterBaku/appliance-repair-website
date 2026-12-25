@@ -914,7 +914,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2-brands .v2-brands-all { font-size: 13px; }
   .v2-brands li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
   .v2-checks li { padding: 14px 0; }
-  .v2 [data-list-cap="4"]:not(.is-open) > li:nth-child(n+5), .v2 [data-list-cap="6"]:not(.is-open) > li:nth-child(n+7) { display: none; }
+  .v2 [data-list-cap="4"]:not(.is-open) > li:nth-child(n+5), .v2 [data-list-cap="6"]:not(.is-open) > li:nth-child(n+7), .v2 dl[data-list-cap="3"]:not(.is-open) > div:nth-child(n+4) { display: none; }
   .v2 .v2-list-more { display: flex; width: 100%; margin-top: 16px; }
   .v2-reviews, .v2-reviews--3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .v2-foot-actions { width: 100%; }
