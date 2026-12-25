@@ -46,6 +46,9 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
 .v2 .faq-a p + p { margin-top: 10px; }
 .v2 .faq-group { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 32px 0 8px; }
 .v2 .faq-list > .faq-group:first-child { margin-top: 8px; }
+/* Four job tiles and no disclosure: two by two on tablets, so the fourth is never alone on a row. */
+@media (min-width: 769px) and (max-width: 960px) { .v2-wrap > .v2-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 343px) { .v2-cta .v2-btn { white-space: nowrap; padding-inline: 12px; } }
   </style>
 
   <script type="application/ld+json">
@@ -694,7 +697,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
             <h3>Amana Dryer Heating Element and Thermostat Replacement</h3>
             <div class="v2-job-links">
               <a class="v2-link" href="pages/recent-repairs.html#job-dryer-amana-heating-element-thermostat-huntington-beach" aria-label="See this repair: Amana Dryer Heating Element and Thermostat Replacement, Huntington Beach, CA">See this <span class="nb">repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
-              <a class="v2-link" href="pages/appliance-repair-huntington-beach-ca.html" aria-label="Appliance repair in Huntington Beach: Amana Dryer Heating Element and Thermostat Replacement">Appliance repair in Huntington&nbsp;<span class="nb">Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
+              <a class="v2-link" href="pages/appliance-repair-huntington-beach-ca.html" aria-label="Appliance repair in Huntington Beach: Amana Dryer Heating Element and Thermostat Replacement">Appliance repair in Huntington <span class="nb">Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></span></a>
             </div>
           </div>
         </article>
@@ -802,9 +805,9 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
         </figure>
       </div>
       <div class="v2-foot">
-        <a href="https://www.google.com/maps?cid=6142328803939874574" class="v2-rating" aria-label="5.0, 173 Google reviews, rated 5 out of 5. Opens Google">
+        <a href="https://www.google.com/maps?cid=6142328803939874574" class="v2-rating" aria-label="5.0, 173 Google reviews. See them on Google. Rated 5 out of 5">
           <span class="v2-stars" aria-hidden="true">★★★★★</span>
-          <span>5.0 &middot; 173 Google reviews</span>
+          <span>5.0 &middot; 173 Google reviews. <span class="nb">See them on Google</span></span>
         </a>
         <div class="v2-foot-actions">
           <a class="v2-btn" href="pages/contact.html">Request a Repair</a>
@@ -841,7 +844,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
     <div class="v2-wrap v2-split">
       <div>
         <h2 id="process-title">Diagnosed First. Quoted Honestly. Fixed Right.</h2>
-        <p>A broken appliance doesn't wait for a good time. We send a licensed technician the same day you call, diagnose the problem before touching anything, and give you an honest quote. You decide whether to proceed. We service refrigerators, washers, dryers, dishwashers, ovens, and stoves.</p>
+        <p>A broken appliance doesn't wait for a good time. We send a licensed technician the same day you call, diagnose the problem before touching anything, and give you an honest quote. We service refrigerators, washers, dryers, dishwashers, ovens, and stoves.</p>
         <a href="pages/contact.html" class="v2-btn">Request a Repair <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
       </div>
       <ol class="v2-steps">
@@ -864,6 +867,9 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
           <li><strong>Same-day visits</strong> cost the same as standard appointments</li>
           <li><strong>20% off labor</strong> for seniors 60+ &amp; returning customers</li>
         </ul>
+        <div class="v2-foot">
+          <a class="v2-link" href="pages/appliance-repair-cost-orange-county.html">See the Pricing Guide <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -904,7 +910,7 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       <div>
         <div class="v2-prose">
         <p>Universal Appliances Repair Group Inc. provides appliance repair services in Orange County, California, plus parts of Los Angeles and Riverside Counties, including refrigerator repair, washer repair, dryer repair, dishwasher repair, oven repair, stove repair, freezer repair, and garbage disposal repair. We serve <a href="pages/appliance-repair-stanton-ca.html">Stanton</a>, <a href="pages/appliance-repair-irvine-ca.html">Irvine</a>, <a href="pages/appliance-repair-anaheim-ca.html">Anaheim</a>, <a href="pages/appliance-repair-santa-ana-ca.html">Santa Ana</a>, <a href="pages/appliance-repair-huntington-beach-ca.html">Huntington Beach</a>, <a href="pages/appliance-repair-costa-mesa-ca.html">Costa Mesa</a>, <a href="pages/appliance-repair-fullerton-ca.html">Fullerton</a>, <a href="pages/appliance-repair-garden-grove-ca.html">Garden Grove</a>, <a href="pages/appliance-repair-tustin-ca.html">Tustin</a>, <a href="pages/appliance-repair-lake-forest-ca.html">Lake Forest</a>, <a href="pages/appliance-repair-mission-viejo-ca.html">Mission Viejo</a>, and nearby Orange County cities.</p>
-        <p>Beyond Orange County we also serve <a href="pages/appliance-repair-long-beach-ca.html">Long Beach</a>, <a href="pages/appliance-repair-pico-rivera-ca.html">Pico Rivera</a>, <a href="pages/appliance-repair-riverside-ca.html">Riverside</a>, <a href="pages/appliance-repair-corona-ca.html">Corona</a>, <a href="pages/appliance-repair-palm-springs-ca.html">Palm Springs</a> and <a href="pages/appliance-repair-chino-hills-ca.html">Chino Hills</a>. Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> or <a href="pages/contact.html">book online</a>.</p>
+        <p>Beyond Orange County we also serve <a href="pages/appliance-repair-long-beach-ca.html">Long Beach</a>, <a href="pages/appliance-repair-pico-rivera-ca.html">Pico Rivera</a>, <a href="pages/appliance-repair-riverside-ca.html">Riverside</a>, <a href="pages/appliance-repair-corona-ca.html">Corona</a>, <a href="pages/appliance-repair-palm-springs-ca.html">Palm Springs</a> and <a href="pages/appliance-repair-chino-hills-ca.html">Chino Hills</a>. Call <a class="v2-tel" href="tel:+19496295365">(949) 629-5365</a> or <a href="pages/contact.html">request a repair online</a>.</p>
         </div>
         <a class="v2-link" href="pages/service-areas.html">See every city we serve <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>
       </div>
@@ -1011,11 +1017,11 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
       <h2 id="guides-title">Latest from the Blog</h2>
       <div>
         <ul class="v2-guides">
-          <li><a href="articles/article-appliance-lifespan-data-2026.html">How Long Do Appliances Actually Last? 2026 Lifespan Data by Type and Brand <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
-          <li><a href="articles/article-viking-oven-not-heating-orange-county.html">Viking Oven Not Heating? Causes, DIY Checks and Repair Costs <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
-          <li><a href="articles/article-gas-stove-igniter-not-working-orange-county.html">Gas Stove Igniter Not Working? 5 Causes and Fixes <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
-          <li><a href="articles/article-gas-vs-electric-range-repair-cost-orange-county.html">Gas Range vs Electric Range Repair Costs in Orange County (2026) <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
-          <li><a href="articles/article-dishwasher-maintenance-fullerton.html">5 Dishwasher Maintenance Tips to Avoid Breakdowns in Fullerton <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-amana-dryer-not-heating-huntington-beach.html">Amana Dryer Not Heating? What We Fixed in Huntington Beach <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-hard-water-los-angeles-county.html">Hard Water in Los Angeles County: Hardness by City, and What It Does to Your Appliances <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-frigidaire-refrigerator-not-cooling-freezer-works.html">Frigidaire Fridge Not Cooling, Freezer Works? Check the Damper <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-kitchenaid-dishwasher-control-board-santa-ana.html">KitchenAid Dishwasher Control Board Replacement: Signs, Cost and What We Check First <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
+          <li><a href="articles/article-refrigerator-not-cooling-long-beach.html">Refrigerator Not Cooling in Long Beach? 5 Common Causes and What Repair Typically Costs <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a></li>
         </ul>
         <div class="v2-foot">
           <a class="v2-link" href="pages/blog.html">View all articles <svg class="v2-ico" aria-hidden="true"><use href="#v2-arrow"/></svg></a>

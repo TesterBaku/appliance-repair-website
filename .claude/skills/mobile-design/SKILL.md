@@ -64,7 +64,7 @@ Rules:
 
 Every clickable element must be at least **44 × 44px** on mobile per Apple HIG and WCAG 2.1.
 
-Enforced for `<a>` height by the tap-target sweep in `test/functional.spec.js` (baseline `test/tap-target-baseline.json`, may only shrink). `<button>` and width are not measured: check those by hand (FAQ accordion buttons, the testimonials filter pills).
+Enforced for `<a>` height by the tap-target sweep in `test/functional.spec.js` (baseline `test/tap-target-baseline.json`, may only shrink). `<button>` and width are not measured: check those by hand (FAQ accordion buttons, the testimonials filter-line buttons).
 
 ---
 
