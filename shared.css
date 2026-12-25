@@ -945,6 +945,18 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2-job-body { padding: 20px 20px 12px; }
 }
 
+/* Small phones: long brand names (KitchenAid, Thermador, InSinkErator) outgrow a third of the row and push their tile into the next one, and the closing call button breaks the phone number */
+@media (max-width: 374px) {
+  .v2-brands a, .v2-brands span { padding-inline: 7px; }
+  .v2-cta-actions .v2-btn { padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .v2-brands:not(.v2-brands--services) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-brands:not(.v2-brands--services) a, .v2-brands:not(.v2-brands--services) span { padding-inline: 12px; }
+  .v2-brands:not(.v2-brands--services) li:last-child { grid-column: auto; }
+  .v2-brands:not(.v2-brands--services) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 /* Three-column plain tables (Electrolux error codes): the same column widths in every table on the page */
 .v2-table--3col { table-layout: fixed; }
 .v2-table--3col th:nth-child(1) { width: 14%; }
