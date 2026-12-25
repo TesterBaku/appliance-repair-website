@@ -46,6 +46,9 @@ body { font-family: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', sans-ser
 .v2 .faq-a p + p { margin-top: 10px; }
 .v2 .faq-group { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 32px 0 8px; }
 .v2 .faq-list > .faq-group:first-child { margin-top: 8px; }
+/* Four job tiles and no disclosure: two by two on tablets, so the fourth is never alone on a row. */
+@media (min-width: 769px) and (max-width: 960px) { .v2-wrap > .v2-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 343px) { .v2-cta .v2-btn { white-space: nowrap; padding-inline: 12px; } }
   </style>
 
   <script type="application/ld+json">

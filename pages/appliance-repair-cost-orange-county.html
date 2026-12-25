@@ -159,7 +159,7 @@
       {
         "@type": "Question",
         "name": "What factors drive appliance repair costs up?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Six factors most commonly affect repair costs: (1) the specific failure; (2) brand and parts availability (luxury brands carry higher parts prices); (3) age of the appliance (older units may need multiple components replaced); (4) repair complexity (sealed-system refrigerator work or smart-appliance control boards take more labor); (5) parts on the truck; (6) scheduling. We communicate all costs before work starts." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Five factors most commonly affect repair costs: (1) the specific failure; (2) brand and parts availability (luxury brands carry higher parts prices); (3) age of the appliance (older units may need multiple components replaced); (4) repair complexity (sealed-system refrigerator work or smart-appliance control boards take more labor); (5) parts on the truck. We communicate all costs before work starts." }
       },
       {
         "@type": "Question",
@@ -252,6 +252,17 @@
     /* Freezer and Microwave have no symptom block: mark the table row the price list jumps to. */
     .cost-table tr:has(td:target) { outline: 2px solid #111; outline-offset: -2px; }
     .cost-table tr:has(td:target) td { background: #e2e8f0; }
+    /* Desktop: land low enough that the table header stays under the nav (never so low that the row leaves a short window). */
+    @media (min-width: 769px) {
+      #price-freezer { scroll-margin-top: min(480px, calc(100vh - 90px)); }
+      #price-microwave { scroll-margin-top: min(550px, calc(100vh - 90px)); }
+    }
+    @media (min-width: 1000px) {
+      #price-freezer { scroll-margin-top: min(390px, calc(100vh - 90px)); }
+      #price-microwave { scroll-margin-top: min(450px, calc(100vh - 90px)); }
+    }
+    /* The same mark on the symptom block the other rows jump to; the shadow gives the fill some room. */
+    .symptom-appliance:target { background: #e2e8f0; box-shadow: 0 0 0 8px #e2e8f0; outline: 2px solid #111; outline-offset: 8px; border-radius: 2px; }
     .cost-range { font-weight: 700; color: #aa3210; white-space: nowrap; }
     /* DISCLAIMER */
     .disclaimer-box { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 24px 0; font-size: 14px; color: #555; }
@@ -275,7 +286,7 @@
 
     /* DIAGNOSTIC CALLOUT */
     .diagnostic-card { background: linear-gradient(135deg, #1a0a02 0%, #3d1a08 100%); border-radius: 16px; padding: 40px; text-align: center; margin-top: 32px; }
-    .diagnostic-card h3 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -0.4px; }
+    .diagnostic-card h2 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -0.4px; }
     .diagnostic-card p { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto; }
     .diagnostic-badge { color: rgba(255,255,255,0.9); font-size: 15px; font-weight: 600; margin-bottom: 8px; }
     /* PRICING POLICY ROWS */
@@ -837,7 +848,7 @@
     <div class="container">
       <div class="diagnostic-card">
         <div class="diagnostic-badge">$99 Diagnostic Fee, Applied Toward Your Repair</div>
-        <h3>Honest, Predictable Pricing</h3>
+        <h2>Honest, Predictable Pricing</h2>
         <p>A licensed technician diagnoses your appliance, identifies the exact cause, and provides a written estimate before any work begins. The diagnostic visit is $99, and that $99 is applied toward the repair if you approve it. If you decide not to proceed, you pay only the diagnostic fee.</p>
 
         <div class="policy-rows">
@@ -937,7 +948,7 @@
         </div>
       </div>
 
-      <p class="section-note">We service Whirlpool, GE, Samsung, LG, Sub-Zero, Wolf, Bosch, Viking, KitchenAid, Maytag, Frigidaire, Kenmore, Thermador, Miele, and Dacor across all of Orange County.</p>
+      <p class="section-note">We service Whirlpool, GE, Samsung, LG, Sub-Zero, Wolf, Bosch, Viking, KitchenAid, Maytag, Frigidaire, Kenmore, Thermador, Miele, Dacor, DCS, Electrolux, Speed Queen, and U-Line across all of Orange County.</p>
     </div>
   </section>
 
@@ -992,7 +1003,7 @@
 
         <div class="faq-item">
           <button class="faq-q">What factors drive appliance repair costs up?<span class="icon">+</span></button>
-          <div class="faq-a">Six factors most commonly affect repair costs: (1) the specific failure; (2) brand and parts availability (luxury brands carry higher parts prices); (3) age of the appliance (older units may need multiple components replaced); (4) repair complexity (sealed-system refrigerator work or smart-appliance control boards take more labor); (5) parts on the truck; (6) scheduling. We communicate all costs before work starts.</div>
+          <div class="faq-a">Five factors most commonly affect repair costs: (1) the specific failure; (2) brand and parts availability (luxury brands carry higher parts prices); (3) age of the appliance (older units may need multiple components replaced); (4) repair complexity (sealed-system refrigerator work or smart-appliance control boards take more labor); (5) parts on the truck. We communicate all costs before work starts.</div>
         </div>
 
         <div class="faq-item">
@@ -1007,7 +1018,7 @@
 
         <div class="faq-item">
           <button class="faq-q">How much does oven or dishwasher repair cost in Orange County?<span class="icon">+</span></button>
-          <div class="faq-a">Oven and stove repair in Orange County typically runs $100–$400. An igniter replacement, bake element, or thermostat usually costs $100–$250; a control board or burner valve costs more. <a href="../articles/article-dishwasher-cost-orange-county.html">Dishwasher repair</a> typically runs $130–$400: a drain pump, door latch, or spray arm is usually $130–$250; a wash motor or control module is $250–$400. Estimates vary by brand, part availability, and diagnosis; a final quote is provided before any work starts.</div>
+          <div class="faq-a">Oven and stove repair in Orange County typically runs $100–$400. An igniter replacement, bake element, or thermostat usually costs $100–$250; a control board or burner valve costs more. <a href="dishwasher-repair-cost-orange-county.html">Dishwasher repair</a> typically runs $130–$400: a drain pump, door latch, or spray arm is usually $130–$250; a wash motor or control module is $250–$400. Estimates vary by brand, part availability, and diagnosis; a final quote is provided before any work starts.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q">If I pay the $99 diagnostic fee but want to think about the repair, is the $99 still credited toward the repair later?<span class="icon">+</span></button>

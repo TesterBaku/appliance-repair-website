@@ -15,12 +15,13 @@
  * This makes the property enforced rather than remembered: it scans every
  * `test(...)` block in test/**\/*.spec.js for a reference, inside the test's
  * BODY (after the `=>` of its callback, never inside the test's own title
- * string; see bodySlice below), to one of three submit-candidate tokens: a
+ * string; see bodySlice below), to one of four submit-candidate tokens: a
  * bare `#form-submit` or `#contact-form` selector literal (quote-anchored,
  * any of `` ` ``/`'`/`"`, so an unrelated string like `'form#contact-form'`
  * does not count), the word `formspree` inside any quoted string (case
  * insensitive), or a `getByRole('button', { name: 'Request a Repair' })`
- * lookup (the submit button's accessible name). If
+ * lookup, or a button-scoped text locator for the same label
+ * (`locator('button').filter({ hasText: ... })`, `button:has-text(...)`). If
  * the test body references any of those, it fails unless that reference is
  * preceded, inside the SAME test block, by a `page.route('...formspree...', ...)`
  * stub. A beforeEach-registered route does NOT count on purpose: this check
@@ -51,16 +52,17 @@
  * selector class; the `formspree` token and the role-plus-name pattern catch
  * the other two by matching on text those calls do still contain, even though
  * they do not contain the ID. The name alone is deliberately not a token:
- * "Request a Repair" is also the label of links all over the site.
+ * "Request a Repair" is also the label of links all over the site, so it only
+ * counts next to the word `button` in the same statement.
  *
  * Stated, real boundary of this heuristic (not fixed here, because a regex
  * cannot fix it without becoming a JS parser): a selector assembled at
  * runtime, whether by string concatenation (`'#form-' + 'submit'`), template
  * interpolation of a variable, or a helper function that returns the
  * selector, never appears as one contiguous quoted literal, so none of the
- * three tokens above can see it. A `page.getByRole(...)` lookup written any
- * other way (the name as a regex or a variable, or `name` outside the same
- * options object) is the same gap by the same cause. Closing this
+ * tokens above can see it. A label held in a variable, a `getByRole` `name`
+ * outside the same options object, or a button reached by text alone
+ * (`getByText('Request a Repair')`) is the same gap by the same cause. Closing this
  * fully requires evaluating the test file's AST, not scanning its text.
  *
  * Bracket depth is tracked at the character level to find the end of each
@@ -97,7 +99,7 @@ const testDir = path.join(root, 'test');
 // block" the backlog item is scoped to.
 const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 
-// Three submit-candidate tokens, any one of which marks a test body as
+// Four submit-candidate tokens, any one of which marks a test body as
 // referencing the contact form's submit control (see the docblock above for
 // the fixture each one exists to catch):
 //   1. `#form-submit` or `#contact-form` as an entire, quote-anchored string
@@ -116,10 +118,19 @@ const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 //      checked test.
 //   3. `getByRole('button', { name: 'Request a Repair' ... })`, which contains
 //      neither `#form-submit`/`#contact-form` nor `formspree`. Role and name
-//      must both match, so a link with the same label is not flagged.
-// Case-insensitive throughout ('i' flag) since none of the three tokens
+//      must both match, so a link with the same label is not flagged. The name
+//      may be a string or a regex.
+//   4. A button-scoped text locator for that label: `button` as a tag name (not
+//      part of a class or id), then `hasText:`, `:has-text(`, `:text(` or
+//      `text=` with the label, before the statement's `;`.
+// Case-insensitive throughout ('i' flag) since none of the four tokens
 // needs case sensitivity to stay precise.
-const SUBMIT_RE = /[`'"]#(?:form-submit|contact-form)[`'"]|[`'"][^`'"]*formspree[^`'"]*[`'"]|getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name:\s*[`'"]Request a Repair[`'"]/gi;
+const SUBMIT_RE = new RegExp([
+  /[`'"]#(?:form-submit|contact-form)[`'"]/,
+  /[`'"][^`'"]*formspree[^`'"]*[`'"]/,
+  /getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name:\s*[`'"\/]\^?Request a Repair/,
+  /(?<![\w.#\-])button(?![\w\-])[^;]{0,200}?(?:hasText:\s*[`'"\/]|:(?:has-text|text|text-is)\(\s*\\?[`'"]|\btext=\\?["']?)\^?Request a Repair/
+].map((r) => r.source).join('|'), 'gi');
 
 // A Formspree route stub, matching the pattern every existing test already uses:
 // page.route('**formspree.io/**', ...).
@@ -309,7 +320,7 @@ if (violations.length) {
   violations.forEach((v) => console.error('  ' + v));
   console.error(
     "\nEvery test whose body references '#form-submit', '#contact-form', the word formspree, " +
-      "or getByRole('button', { name: 'Request a Repair' }) must register " +
+      "or a button locator by the \"Request a Repair\" label must register " +
       "page.route('**formspree.io/**', ...) earlier in the SAME test() body. Without it, a real " +
       'submission reaches the live Formspree endpoint and creates a fake lead in the owner\'s inbox ' +
       '(P6-47 Incident 2).'

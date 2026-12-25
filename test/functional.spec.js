@@ -745,7 +745,7 @@ test.describe('Contact page', () => {
     let posts = 0;
     await page.route('**formspree.io/**', (route) => { posts++; return route.fulfill(stubFormspreeOk); });
     await fillContactForm(page);
-    for (const bad of ['abc', '1', '949555123']) {
+    for (const bad of ['abc', '1', '949555123', '1234567890']) {
       await page.fill('#phone', bad);
       await page.click('#form-submit');
       expect(await page.locator('#phone').evaluate(el => el.validity.valid), bad).toBe(false);
@@ -761,6 +761,59 @@ test.describe('Contact page', () => {
       expect(posts, value).toBe(n + 1);
       await page.click('#form-again');
     }
+  });
+
+  test('requestSubmit with a bad phone set without events sends nothing and is cancelled', async ({ page }) => {
+    let posts = 0;
+    await page.route('**formspree.io/**', (route) => { posts++; return route.fulfill(stubFormspreeOk); });
+    await fillContactForm(page);
+    const cancelled = await page.evaluate(() => {
+      const form = document.getElementById('contact-form');
+      let prevented = null;
+      form.addEventListener('submit', (event) => { prevented = event.defaultPrevented; });
+      document.getElementById('phone').value = '123';
+      form.requestSubmit();
+      return prevented;
+    });
+    expect(cancelled).toBe(true);
+    await expect(page.locator('#phone-error')).toBeVisible();
+    await expect(page.locator('#phone')).toBeFocused();
+    expect(posts).toBe(0);
+  });
+
+  test('the confirmed number is the one that was sent, not one changed while sending', async ({ page }) => {
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    let sent = '';
+    await page.route('**formspree.io/**', async (route) => {
+      sent = route.request().postData();
+      await held;
+      await route.fulfill(stubFormspreeOk);
+    });
+    await fillContactForm(page);
+    await page.fill('#phone', '949.555.0142 ext 7');
+    await page.click('#form-submit');
+    await expect(page.locator('#phone')).toBeDisabled();
+    await page.locator('#phone').evaluate((el) => { el.value = '(714) 555-9999'; });
+    release();
+    await expect(page.locator('#success-phone')).toHaveText('(949) 555-0142 ext. 7');
+    expect(sent).toContain('949.555.0142 ext 7');
+    expect(sent).toContain('Irvine');
+  });
+
+  test('a bad phone keeps a text error under the field until it is fixed', async ({ page }) => {
+    await page.route('**formspree.io/**', (route) => route.fulfill(stubFormspreeOk));
+    await fillContactForm(page);
+    await page.fill('#phone', '123');
+    await page.click('#form-submit');
+    const phone = page.locator('#phone');
+    await expect(page.locator('#phone-error')).toHaveText('Enter a 10-digit phone number so we can call you.');
+    await expect(phone).toHaveAttribute('aria-invalid', 'true');
+    await expect(phone).toHaveAttribute('aria-describedby', 'phone-error');
+    await expect(phone).toBeFocused();
+    await page.fill('#phone', '(949) 555-1234');
+    await expect(page.locator('#phone-error')).toHaveCount(0);
+    await expect(phone).not.toHaveAttribute('aria-invalid', 'true');
   });
 
   test('?appliance= preselects a known appliance, including every Services page link', async ({ page }) => {
@@ -2827,8 +2880,10 @@ test.describe('Testimonials page', () => {
   test('review cards run newest month first', async ({ page }) => {
     await page.route('**formspree.io/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
     const months = await page.locator('#reviews-grid .t-card .t-source').evaluateAll(els => els.map(e => {
+      const names = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
       const d = e.textContent.trim().match(/([A-Z][a-z]{2}) (\d{4})$/);
-      return d ? Number(d[2]) * 12 + 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(d[1]) / 3 : null;
+      const month = d ? names.indexOf(d[1]) : -1;
+      return month < 0 ? null : Number(d[2]) * 12 + month;
     }));
     expect(months.length).toBeGreaterThan(0);
     expect(months.length).toBe(await page.locator('#reviews-grid .t-card').count());
