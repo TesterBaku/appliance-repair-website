@@ -744,7 +744,7 @@
   }
 
   // 10. Long lists on phones. On the five main service pages the brand notes (brands-title section, dl.v2-defs) show
-  // their first 3 entries the same way (owner, 2026-12-25). City pages: The neighborhoods list (#neighborhoods ul.v2-places) and the common
+  // their first 3 entries the same way (owner, 2026-12-25). City pages: the neighborhoods list (#neighborhoods ul.v2-places) and the common
   // problems list (ul.v2-checks in the issues-title section, or salt-title on two beach-city pages) show their first 4 and 6 entries at
   // (max-width: 768px), the rest behind a reversible button placed right after the list. The hiding and the
   // button's visibility are CSS (shared.css), keyed on the data-list-cap attribute set here, so crossing 768px
