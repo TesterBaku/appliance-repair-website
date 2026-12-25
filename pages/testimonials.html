@@ -3606,6 +3606,8 @@
             panel.className = '';
             panel.style.display = 'block';
             bar.style.position = 'static';
+            bar.style.flexWrap = 'wrap';
+            panel.style.flex = '0 0 100%';
           }
           trigger.addEventListener('click', function () { if (panel.open) closePanel(true); else openPanel(); });
           panel.addEventListener('cancel', function (e) { e.preventDefault(); closePanel(true); });
