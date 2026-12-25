@@ -15,13 +15,14 @@
  * This makes the property enforced rather than remembered: it scans every
  * `test(...)` block in test/**\/*.spec.js for a reference, inside the test's
  * BODY (after the `=>` of its callback, never inside the test's own title
- * string; see bodySlice below), to one of four submit-candidate tokens: a
+ * string; see bodySlice below), to one of these submit-candidate tokens: a
  * bare `#form-submit` or `#contact-form` selector literal (quote-anchored,
  * any of `` ` ``/`'`/`"`, so an unrelated string like `'form#contact-form'`
  * does not count), the word `formspree` inside any quoted string (case
  * insensitive), or a `getByRole('button', { name: 'Request a Repair' })`
  * lookup, or a button-scoped text locator for the same label
- * (`locator('button').filter({ hasText: ... })`, `button:has-text(...)`). If
+ * (`locator('button').filter({ hasText: ... })`, `button:has-text(...)`),
+ * a `type=submit` selector, or `getByText('Request a Repair')`. If
  * the test body references any of those, it fails unless that reference is
  * preceded, inside the SAME test block, by a `page.route('...formspree...', ...)`
  * stub. A beforeEach-registered route does NOT count on purpose: this check
@@ -61,8 +62,7 @@
  * interpolation of a variable, or a helper function that returns the
  * selector, never appears as one contiguous quoted literal, so none of the
  * tokens above can see it. A label held in a variable, a `getByRole` `name`
- * outside the same options object, or a button reached by text alone
- * (`getByText('Request a Repair')`) is the same gap by the same cause. Closing this
+ * outside the same options object is the same gap by the same cause. Closing this
  * fully requires evaluating the test file's AST, not scanning its text.
  *
  * Bracket depth is tracked at the character level to find the end of each
@@ -99,7 +99,7 @@ const testDir = path.join(root, 'test');
 // block" the backlog item is scoped to.
 const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 
-// Four submit-candidate tokens, any one of which marks a test body as
+// Submit-candidate tokens, any one of which marks a test body as
 // referencing the contact form's submit control (see the docblock above for
 // the fixture each one exists to catch):
 //   1. `#form-submit` or `#contact-form` as an entire, quote-anchored string
@@ -120,12 +120,15 @@ const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 //      neither `#form-submit`/`#contact-form` nor `formspree`. Role and name
 //      must both match, so a link with the same label is not flagged. The name
 //      may be a string or a regex.
+//      The `role=button[name=...]` selector engine form counts too.
 //   4. A button-scoped text locator for that label: `button` as a tag name (not
 //      part of a class or id), then `hasText:`, `:has-text(`, `:text(` or
 //      `text=` with the label, before the statement's `;`.
 //   5. `getByText('Request a Repair')`: the element type is unknown, so it is
 //      always counted. To pick a link, use getByRole('link', ...).
-// Case-insensitive throughout ('i' flag) since none of the five tokens
+//   6. `type=submit` inside a quoted selector (`[type=submit]:has-text(...)`,
+//      `button[type="submit"]`): reaches the button by attribute alone.
+// Case-insensitive throughout ('i' flag) since none of the tokens
 // needs case sensitivity to stay precise.
 const SUBMIT_RE = new RegExp([
   /[`'"]#(?:form-submit|contact-form)[`'"]/,
@@ -133,6 +136,7 @@ const SUBMIT_RE = new RegExp([
   /getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name\s*:\s*[`'"\/]\^?Request a Repair/,
   /role=button\s*\[\s*name\s*\*?=\s*\\?[`'"\/]\^?Request a Repair/,
   /getByText\(\s*[`'"\/]\^?Request a Repair\$?[`'"\/]/,
+  /\[\s*type\s*=\s*\\?[`'"]?submit\b/,
   /(?<![\w.#\-])button(?![\w\-])[^;]{0,200}?(?:hasText:\s*[`'"\/]|:(?:has-text|text|text-is)\(\s*\\?[`'"]|\btext=\\?["']?)\^?Request a Repair/
 ].map((r) => r.source).join('|'), 'gi');
 

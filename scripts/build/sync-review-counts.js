@@ -39,7 +39,7 @@
  *     The v2 hub template (`<main class="v2">`) is covered by these same two regexes:
  *     its hero `a.v2-rating` (aria-label="5.0, N Google reviews, rated 5 out of 5" and
  *     `<span>5.0 &middot; N Google reviews</span>`), the `a.v2-rating` under the reviews
- *     (aria-label ending ". Opens Google", same span) and the "From our N Google
+ *     (same aria-label, same span) and the "From our N Google
  *     reviews" heading line. Verified by corrupting each one on
  *     pages/freezer-repair-orange-county.html: --check named it, apply restored it.
  *   - the testimonials-page "Google Reviews" stat number (labelled "Verified Google

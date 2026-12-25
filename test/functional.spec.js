@@ -99,6 +99,16 @@ test.describe('Homepage (index.html)', () => {
     await expect(dropdown.locator('.nav-dropdown-menu')).toBeVisible();
   });
 
+  // Owner, 2026-12-25: sentences are 14px or larger on phones, in the footer and the fact cards.
+  test('phone: the footer company line and the fact-card sentences are 14px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const sel of ['.footer p', '.v2-facts li > span']) {
+      const sizes = await page.locator(sel).evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));
+      expect(sizes.length, sel).toBeGreaterThan(0);
+      expect(Math.min(...sizes), sel).toBeGreaterThanOrEqual(14);
+    }
+  });
+
   test('footer contains refrigerator link', async ({ page }) => {
     const links = await hrefs(page, '.footer-links a');
     expect(links.some(h => h && h.includes('refrigerator'))).toBe(true);
