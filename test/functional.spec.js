@@ -826,7 +826,7 @@ test.describe('Contact page', () => {
     await expect(phone).not.toHaveAttribute('aria-invalid', 'true');
   });
 
-  test('?appliance= preselects a known appliance, including every Services page link', async ({ page }) => {
+  test('?appliance= preselects every appliance the form supports', async ({ page }) => {
     await page.route('**formspree.io/**', (route) => route.fulfill(stubFormspreeOk));
     const select = page.locator('#appliance');
     await page.goto('/pages/contact.html?appliance=wine-cooler');
@@ -834,12 +834,14 @@ test.describe('Contact page', () => {
     await page.goto('/pages/contact.html?appliance=nonsense');
     await expect(select).toHaveValue('');
 
-    await page.goto('/pages/services.html');
-    const links = [...new Set(await hrefs(page, 'a[href*="contact.html?appliance="]'))];
-    expect(links.length).toBeGreaterThan(0);
-    for (const href of links) {
-      await page.goto('/pages/' + href);
-      await expect(select, href).not.toHaveValue('');
+    const supported = {
+      refrigerator: 'Refrigerator', washer: 'Washer', dryer: 'Dryer', dishwasher: 'Dishwasher',
+      'oven-stove': 'Oven / Stove', freezer: 'Freezer', 'wine-cooler': 'Wine Cooler',
+      'garbage-disposal': 'Garbage Disposal', microwave: 'Microwave',
+    };
+    for (const [key, value] of Object.entries(supported)) {
+      await page.goto('/pages/contact.html?appliance=' + key);
+      await expect(select, key).toHaveValue(value);
     }
   });
 
@@ -996,18 +998,49 @@ test.describe('Services page', () => {
     await page.goto('/pages/services.html');
   });
 
-  test('links to refrigerator hub', async ({ page }) => {
-    const links = await hrefs(page, '.service-card a');
-    expect(links.some(h => h && h.includes('refrigerator'))).toBe(true);
+  test('eight appliance cards, each one link to its own page, no request button', async ({ page }) => {
+    const cards = page.locator('.v2-appliances > li');
+    await expect(cards).toHaveCount(8);
+    await expect(page.locator('.v2-appliances a')).toHaveCount(8);
+    expect(await hrefs(page, '.v2-appliances a')).toEqual([
+      'refrigerator', 'oven-stove', 'washer', 'dryer', 'dishwasher', 'freezer', 'wine-cooler', 'garbage-disposal',
+    ].map(s => s + '-repair-orange-county.html'));
   });
 
-  test('has at least one contact CTA', async ({ page }) => {
-    const links = await hrefs(page, '.service-card a');
-    expect(links.some(h => h && h.includes('contact'))).toBe(true);
+  test('pricing block keeps every rule', async ({ page }) => {
+    const rules = page.locator('.v2-policy > li');
+    await expect(rules).toHaveCount(4);
+    await expect(page.locator('.v2-price')).toBeAttached();
+    const text = await page.locator('.v2-policy').textContent();
+    for (const part of ['$99', '30 days', '$49', '20% off labor', 'seniors 60+']) expect(text).toContain(part);
   });
 
-  test('pricing block present', async ({ page }) => {
-    await expect(page.locator('.pricing-policy-card')).toBeAttached();
+  test('desktop: the facts come before the appliance list', async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.reload();
+    await expect(page.locator('.v2-hero-photo')).toBeVisible();
+    const appliances = await page.locator('.v2-appliances').boundingBox();
+    const facts = await page.locator('section.v2-facts').boundingBox();
+    expect(facts.y).toBeLessThan(appliances.y);
+  });
+});
+
+// Its own describe: a desktop load first would leave the large photo cached, and Chromium then reuses it on the phone.
+test.describe('Services page on a phone', () => {
+  test.use({ viewport: MOBILE });
+
+  test('phone: the hero photo and note are hidden and the large photo is not requested; facts follow the appliances', async ({ page }) => {
+    const requested = [];
+    page.on('request', r => requested.push(r.url()));
+    await page.goto('/pages/services.html');
+    await expect(page.locator('.v2-hero-photo')).toBeHidden();
+    await expect(page.locator('.v2-hero-note')).toBeHidden();
+    // The hidden hero resolves to the small file the refrigerator card already uses, so it costs nothing extra.
+    expect(await page.locator('.v2-hero-photo img').evaluate(i => i.currentSrc)).toMatch(/ge-builtin-sidebyside-480w\.webp$/);
+    expect(requested.filter(u => /ge-builtin-sidebyside\.(webp|jpg)$/.test(u))).toEqual([]);
+    const appliances = await page.locator('.v2-appliances').boundingBox();
+    const facts = await page.locator('section.v2-facts').boundingBox();
+    expect(facts.y).toBeGreaterThan(appliances.y + appliances.height);
   });
 });
 
@@ -1148,6 +1181,15 @@ for (const name of V2_PAGES) {
     test('breadcrumb has Home and Services links', async ({ page }) => {
       // Service Areas is the top of the city tree and has no breadcrumb; a city hub's parent is Service Areas.
       if (name === 'service-areas.html') { await expect(page.locator('nav.v2-crumbs')).toHaveCount(0); return; }
+      if (name === 'services.html') {
+        // This page is "Services" itself: Home is the one link and the current page is plain text.
+        const own = page.locator('nav.v2-crumbs');
+        await expect(own).toHaveAttribute('aria-label', 'Breadcrumb');
+        await expect(own.locator('a')).toHaveCount(1);
+        await expect(own.locator('a[href="../"]')).toHaveCount(1);
+        await expect(own.locator('span').last()).toHaveText('Services');
+        return;
+      }
       const crumbs = page.locator('nav.v2-crumbs');
       await expect(crumbs).toHaveAttribute('aria-label', 'Breadcrumb');
       await expect(crumbs.locator('a[href="../"]')).toHaveCount(1);
@@ -1190,6 +1232,18 @@ for (const name of V2_PAGES) {
       }
       const brands = page.locator('ul.v2-brands');
       const cross = page.locator('ul.v2-cross');
+      if (name === 'services.html') {
+        // The all-brands list itself: two plain ul.v2-brands (8 premium, then 11 household), all linked, no "All brands" card.
+        await expect(brands).toHaveCount(2);
+        await expect(cross).toHaveCount(0);
+        await expect(brands.nth(0).locator('a')).toHaveCount(8);
+        await expect(brands.nth(1).locator('a')).toHaveCount(11);
+        await expect(brands.locator('a.v2-brands-all')).toHaveCount(0);
+        const hrefList = await hrefs(page, 'ul.v2-brands a');
+        expect(new Set(hrefList).size).toBe(19);
+        for (const h of hrefList) expect(resolves(h), `${h} exists`).toBe(true);
+        return;
+      }
       if (CITY_NAME_RE.test(name)) {
         // A city hub carries two plain ul.v2-brands lists (the 8 services, then the 15 brands), all linked.
         await expect(brands).toHaveCount(2);
@@ -1242,6 +1296,8 @@ for (const name of V2_PAGES) {
 
     test('FAQ accordion opens and closes with aria-expanded kept in sync', async ({ page }) => {
       const items = page.locator('.faq-list .faq-item');
+      // The Services page has no FAQ section (its questions live on the appliance pages).
+      if (name === 'services.html') { await expect(items).toHaveCount(0); return; }
       expect(await items.count()).toBeGreaterThan(1);
       // Second item: the first is pre-opened on some pages.
       const item = items.nth(1);
