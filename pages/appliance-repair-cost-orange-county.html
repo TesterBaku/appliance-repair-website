@@ -232,12 +232,14 @@
     /* TYPICAL COST LIST */
     .price-list { padding: 22px 20px; background: #fff; }
     .price-list-inner { max-width: 560px; margin: 0 auto; }
-    .price-list h2 { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 8px; }
+    .price-list h2 { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 4px; }
     .price-list ul { list-style: none; padding: 0; margin: 0; }
     .price-list li { border-top: 1px solid #e2e8f0; }
     .price-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; color: #111; font-size: 16px; text-decoration: none; }
     .price-list a:hover { background: #f7fafc; }
     .price-list strong { font-weight: 700; white-space: nowrap; }
+    .price-list-hint { font-size: 14px; color: #555; margin-bottom: 8px; }
+    @media (min-width: 769px) { .price-list h2, .price-list-hint { text-align: center; } }
     .section-sub { text-align: center; font-size: 14px; color: #666; max-width: 72ch; margin: 10px auto 0; }
     .section-note { text-align: center; font-size: 14px; color: #666; margin: 20px auto 0; max-width: 72ch; }
 
@@ -247,6 +249,9 @@
     .cost-table td { padding: 14px 18px; border-bottom: 1px solid #f0f0f0; color: #333; line-height: 1.5; }
     .cost-table tr:nth-child(even) td { background: #fafafa; }
     .cost-table tr:hover td { background: #fff7ed; }
+    /* Freezer and Microwave have no symptom block: mark the table row the price list jumps to. */
+    .cost-table tr:has(td:target) { outline: 2px solid #111; outline-offset: -2px; }
+    .cost-table tr:has(td:target) td { background: #e2e8f0; }
     .cost-range { font-weight: 700; color: #aa3210; white-space: nowrap; }
     /* DISCLAIMER */
     .disclaimer-box { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 24px 0; font-size: 14px; color: #555; }
@@ -669,6 +674,7 @@
   <section class="price-list" aria-labelledby="price-list-title">
     <div class="price-list-inner">
       <h2 id="price-list-title">Typical repair cost</h2>
+      <p class="price-list-hint">Tap an appliance for details.</p>
       <ul>
         <li><a href="#price-refrigerator"><span>Refrigerator</span><strong>$150–$650 <span aria-hidden="true">&rsaquo;</span></strong></a></li>
         <li><a href="#price-washer"><span>Washer</span><strong>$120–$400 <span aria-hidden="true">&rsaquo;</span></strong></a></li>
@@ -800,17 +806,6 @@
           <p class="guide-link"><a href="dryer-repair-cost-orange-county.html">Full dryer repair cost guide &rarr;</a></p>
         </div>
 
-        <div class="symptom-appliance" id="price-oven-stove">
-          <h3>Oven / Stove</h3>
-          <div class="symptom-rows">
-            <div class="symptom-row"><span class="symptom-label">Oven not heating</span><span class="symptom-range">$100–$280</span></div>
-            <div class="symptom-row"><span class="symptom-label">Burner won't ignite</span><span class="symptom-range">$100–$220</span></div>
-            <div class="symptom-row"><span class="symptom-label">Clicking cooktop</span><span class="symptom-range">$120–$250</span></div>
-            <div class="symptom-row"><span class="symptom-label">Temperature inaccurate</span><span class="symptom-range">$120–$280</span></div>
-          </div>
-          <p class="guide-link"><a href="oven-repair-cost-orange-county.html">Full oven &amp; stove repair cost guide &rarr;</a></p>
-        </div>
-
         <div class="symptom-appliance" id="price-dishwasher">
           <h3>Dishwasher</h3>
           <div class="symptom-rows">
@@ -820,6 +815,17 @@
             <div class="symptom-row"><span class="symptom-label">Control board</span><span class="symptom-range">$200–$450</span></div>
           </div>
           <p class="guide-link"><a href="dishwasher-repair-cost-orange-county.html">Full dishwasher repair cost guide &rarr;</a></p>
+        </div>
+
+        <div class="symptom-appliance" id="price-oven-stove">
+          <h3>Oven / Stove</h3>
+          <div class="symptom-rows">
+            <div class="symptom-row"><span class="symptom-label">Oven not heating</span><span class="symptom-range">$100–$280</span></div>
+            <div class="symptom-row"><span class="symptom-label">Burner won't ignite</span><span class="symptom-range">$100–$220</span></div>
+            <div class="symptom-row"><span class="symptom-label">Clicking cooktop</span><span class="symptom-range">$120–$250</span></div>
+            <div class="symptom-row"><span class="symptom-label">Temperature inaccurate</span><span class="symptom-range">$120–$280</span></div>
+          </div>
+          <p class="guide-link"><a href="oven-repair-cost-orange-county.html">Full oven &amp; stove repair cost guide &rarr;</a></p>
         </div>
 
       </div>
@@ -939,7 +945,7 @@
   <section class="section section-white" style="padding-top:0;padding-bottom:48px;">
     <div class="container">
       <div class="mid-cta-strip">
-        <span class="mid-cta-text">Ready to book a repair?</span>
+        <span class="mid-cta-text">Ready to request a repair?</span>
         <a href="tel:+19496295365" class="mid-cta-phone">Call (949) 629-5365</a>
         <span class="mid-cta-text">or</span>
         <a href="contact.html" class="mid-cta-book">Request online</a>
@@ -1023,7 +1029,7 @@
   <!-- TESTIMONIALS -->
   <section class="section section-gray" style="text-align:center;">
     <div class="container">
-      <h2 class="h2-standard">What Customers Say About Our Pricing</h2>
+      <h2 class="h2-standard">What Our Customers Say</h2>
       <p style="font-size:14px;color:#666;margin-top:8px;">From our 173 Google reviews, rated 5.0</p>
       <div class="testimonials-grid testimonials-grid--stack-768">
 

@@ -716,27 +716,26 @@ test.describe('Contact page', () => {
 
   const stubFormspreeOk = { status: 200, contentType: 'application/json', body: '{"ok":true}' };
 
-  test('links to this page in the sticky bar and drawer keep typed values and show the form', async ({ page }) => {
+  test('links to this page in the sticky bar and drawer keep typed values and go to the send button', async ({ page }) => {
     await page.route('**formspree.io/**', (route) => route.fulfill(stubFormspreeOk));
     await page.setViewportSize(MOBILE);
     await page.goto('/pages/contact.html');
     await fillContactForm(page);
-    const formInView = () => page.evaluate(() => {
-      const r = document.getElementById('contact-form').getBoundingClientRect();
-      return r.top >= 0 && r.top < window.innerHeight / 2;
-    });
+    const submit = page.locator('#form-submit');
     const toBottom = () => page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
 
     await toBottom();
-    expect(await formInView()).toBe(false);
+    await expect(submit).not.toBeInViewport();
     await page.locator('.sticky-mobile-bar a[href*="contact.html"]').click();
-    await expect.poll(formInView).toBe(true);
+    await expect(submit).toBeFocused();
+    await expect(submit).toBeInViewport({ ratio: 1 });
     await expect(page.locator('#firstName')).toHaveValue('Test');
 
     await toBottom();
     await page.locator('.nav-hamburger').click();
     await page.locator('.nav-drawer').getByRole('link', { name: 'Contact', exact: true }).click();
-    await expect.poll(formInView).toBe(true);
+    await expect(submit).toBeFocused();
+    await expect(submit).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.nav-hamburger')).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('#firstName')).toHaveValue('Test');
     await expect(page.locator('#appliance')).toHaveValue('Refrigerator');
@@ -2734,18 +2733,16 @@ test.describe('Testimonials page', () => {
     });
   }
 
-  test('a combination with no result shows the empty message and a button back to all', async ({ page }) => {
+  test('a choice that would show no reviews is disabled', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     // General reviews have no photos today; strip any a later batch adds so the state stays reachable.
     await page.evaluate(() => document.querySelectorAll('.t-card[data-category~="general"] .t-review-photo').forEach(i => i.remove()));
     await page.locator('#t-trigger').click();
     await page.locator('.filter-pill[data-filter="general"]').click();
-    await page.locator('#t-photos').click();
-    await expect(page.locator('#review-status')).toHaveText('No general reviews with photos.');
-    await expect(page.locator('#no-results')).toBeVisible();
-    await page.locator('#t-empty-clear').click();
-    await expect(page.locator('#no-results')).toBeHidden();
+    await expect(page.locator('#t-photos')).toHaveAttribute('aria-disabled', 'true');
+    await page.locator('#t-photos').click({ force: true });
     await expect(page.locator('#t-photos')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#no-results')).toBeHidden();
   });
 
   test('Read more grows only the opened card; row neighbours keep their height; collapsing restores the row', async ({ page }) => {

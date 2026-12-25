@@ -119,8 +119,14 @@
     .form-submit { font-size: 14px; min-height: 44px; }
     .form-trust { margin-top: 14px; font-size: 14px; line-height: 1.6; color: #444; text-align: center; }
     .form-trust span { display: block; }
+    .form-trust a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
+    .form-reply { margin-top: 10px; font-size: 14px; line-height: 1.6; color: #444; text-align: center; text-wrap: balance; }
+    /* The global ring is Ember, which is nearly invisible on the orange call box. */
+    .contact-call a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .contact-pricing-callout { margin-top: 14px; padding-top: 14px; border-top: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #666; text-align: center; }
-    #form-error a { display: inline-flex; align-items: center; min-height: 44px; }
+    /* Inline with vertical padding: a 44px tap area that does not open the line it sits in. */
+    #form-error a { padding: 14px 0; }
+    .section { padding-top: 32px; }
     @media (max-width: 768px) {
       .page-hero { padding: 72px 16px 18px; }
       .page-hero p { margin-top: 8px; line-height: 1.5; }
@@ -131,6 +137,7 @@
       .form-submit { min-height: 44px; width: 100%; font-size: 15px; }
       .form-card { padding: 20px; }
       .contact-info-card { padding: 24px 20px; }
+      .contact-call { display: none; } /* the sticky bar and the info card already give the number */
       html { scroll-padding-bottom: 72px; } /* focus scrolling keeps a field (and the textarea caret) clear of the fixed 56px Call/Request bar; the v2 rule in shared.css does not reach this page */
     }
   </style>
@@ -521,16 +528,18 @@
               <input type="email" id="email" name="email" class="form-input" placeholder="john@email.com" autocomplete="email" />
             </div>
             <button type="submit" id="form-submit" class="btn-primary form-submit" style="width:100%;text-align:center;cursor:pointer;border:none;font-family:'Inter',sans-serif;">Request a Repair</button>
+            <p id="form-sending" role="status" tabindex="-1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"></p>
+            <p class="form-reply">We usually reply within an hour, Mon–Sat 8am–7pm.</p>
 
             <!-- Error state (hidden until failure) -->
             <div id="form-error" role="alert" style="display:none;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;padding:14px 16px;margin-top:12px;font-size:14px;color:#b91c1c;">
               <strong id="form-error-reason" style="display:none;"></strong>
               <span id="form-error-generic">Something went wrong.</span>
-              <span>Please try again or call us at <a href="tel:+19496295365" style="color:#b91c1c;font-weight:600;">(949) 629-5365</a>.</span>
+              <span>Please try again or call us at <span style="white-space:nowrap;"><a href="tel:+19496295365" style="color:#b91c1c;font-weight:600;">(949) 629-5365</a>.</span></span>
             </div>
 
             <p class="form-trust">
-              <span>5.0 &middot; 173 Google reviews</span>
+              <span><a href="testimonials.html">5.0 &middot; 173 Google reviews</a></span>
               <span>Warranty: 90 days parts, 30 days labor</span>
               <span>Licensed, bonded, and insured</span>
             </p>
@@ -545,7 +554,7 @@
             <div style="font-size:48px;margin-bottom:16px;" aria-hidden="true">✅</div>
             <h2 style="font-size:20px;font-weight:700;color:#111;margin-bottom:8px;">Request sent</h2>
             <p style="font-size:14px;color:#555;line-height:1.6;">We'll call you at <strong id="success-phone" style="white-space:nowrap;"></strong>.<br>We usually reply within an hour, Mon–Sat 8am–7pm.</p>
-            <p style="font-size:14px;color:#555;line-height:1.6;margin-top:8px;">For same-day service, call <a href="tel:+19496295365" style="color:var(--brand-text);font-weight:600;white-space:nowrap;">(949) 629-5365</a>.</p>
+            <p style="font-size:14px;color:#555;line-height:1.6;margin-top:8px;">Need it sooner? Call <a href="tel:+19496295365" style="color:var(--brand-text);font-weight:600;white-space:nowrap;">(949) 629-5365</a>.</p>
             <button type="button" id="form-again" style="margin-top:16px;background:none;border:none;padding:14px 16px;min-height:44px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--brand-text);text-decoration:underline;cursor:pointer;">Send another request</button>
           </div>
 
@@ -582,15 +591,15 @@
               <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               <div>
                 <div class="contact-info-label">Hours</div>
-                <div class="contact-info-value">Mon – Sat: 8am – 7pm</div>
+                <div class="contact-info-value">Mon–Sat, 8am–7pm</div>
                 <div class="contact-info-sub">Sunday: By appointment</div>
               </div>
             </div>
           </div>
 
           <!-- Call CTA -->
-          <div style="margin-top:20px;background:linear-gradient(135deg,#cc3d12,#9e300a);border-radius:16px;padding:28px;text-align:center;color:#fff;">
-            <div style="font-size:22px;margin-bottom:8px;">📞</div>
+          <div class="contact-call" style="margin-top:20px;background:linear-gradient(135deg,#cc3d12,#9e300a);border-radius:16px;padding:28px;text-align:center;color:#fff;">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 10px;"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
             <div style="font-size:18px;font-weight:700;margin-bottom:4px;">(949) 629-5365</div>
             <div style="font-size:14px;margin-bottom:16px;">Same-day service</div>
             <a href="tel:+19496295365" style="display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--brand-text);font-size:14px;font-weight:700;min-height:44px;padding:0 24px;border-radius:8px;text-decoration:none;">Call Us Now</a>
@@ -683,12 +692,14 @@
       var sending = false;
       var reasonEl = document.getElementById('form-error-reason');
       var genericEl = document.getElementById('form-error-generic');
+      var sendingEl = document.getElementById('form-sending');
 
       // Restore the button to its resting state. Called from BOTH the failure
       // path and the reset link: the success path leaves it disabled and reading
       // "Sending...", so without this the form comes back permanently unusable.
       function resetButton() {
         sending = false;
+        if (sendingEl) sendingEl.textContent = '';
         button.disabled = false;
         button.textContent = idleLabel;
         button.style.cursor = 'pointer';
@@ -713,7 +724,8 @@
           var main = v.trim().replace(/\s*(?:x|ext\.?|extension)\s*\d{1,6}$/i, '');
           var digits = main.replace(/\D/g, '');
           return /^[\d\s()\[\].+\-]+$/.test(main) &&
-            (digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1'));
+            (digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1')) &&
+            !/^(\d)\1{9}$/.test(digits.slice(-10)); // 000-000-0000, 111-111-1111 and the like
         }, 'Enter a 10-digit phone number so we can call you.'],
         [document.getElementById('firstName'), function (v) { return v.trim() !== ''; }, 'Enter your first name.'],
         [document.getElementById('lastName'), function (v) { return v.trim() !== ''; }, 'Enter your last name.']
@@ -735,6 +747,11 @@
 
         sending = true;
         error.style.display = 'none';
+        // A disabled button drops focus to <body>, so the status line holds it (and announces) meanwhile.
+        if (sendingEl) {
+          sendingEl.textContent = 'Sending your request...';
+          sendingEl.focus({ preventScroll: true });
+        }
         button.disabled = true;
         button.textContent = 'Sending...';
         // The button carries an inline cursor:pointer, which would otherwise keep
@@ -763,6 +780,7 @@
               }
               // Hide the form, and with it the trust lines and payment note inside it.
               if (successPhone) successPhone.textContent = phone.value.trim();
+              if (sendingEl) sendingEl.textContent = '';
               form.style.display = 'none';
               reveal(success);
               return;
@@ -830,9 +848,19 @@
     })();
 
     // Links to this very page (sticky bar, nav, drawer, footer) would reload it and wipe
-    // whatever was typed. Take the visitor to the form, or to the success block, instead.
+    // whatever was typed. Take the visitor to the form, or to the success block, instead. Once
+    // something is typed, go on to what is left to do: the first invalid field, else the button.
+    // Nothing is ever submitted from here.
     (function () {
       function page(path) { return path.replace(/\.html$/, ''); }
+      // Values are compared rather than input events counted: a browser restores them silently on Back.
+      // An appliance that only came from ?appliance= was not typed.
+      function typed(form) {
+        return ['firstName', 'lastName', 'phone', 'city', 'appliance', 'message', 'email'].some(function (id) {
+          var field = form.elements[id];
+          return field.value !== '' && field.value !== field.getAttribute('data-preset');
+        });
+      }
       document.addEventListener('click', function (event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         var link = event.target.closest('a[href]');
@@ -844,8 +872,14 @@
         event.preventDefault();
         var burger = document.querySelector('.nav-hamburger');
         if (burger && burger.getAttribute('aria-expanded') === 'true') burger.click();
-        target.setAttribute('tabindex', '-1');
-        target.scrollIntoView({ block: 'start' });
+        var block = 'start';
+        if (target !== success && typed(target)) {
+          target.dispatchEvent(new Event('change')); // re-run the checks on values filled without an event
+          var next = target.querySelector(':invalid') || document.getElementById('form-submit');
+          if (!next.disabled) { target = next; block = 'center'; }
+        }
+        if (block === 'start') target.setAttribute('tabindex', '-1');
+        target.scrollIntoView({ block: block });
         target.focus({ preventScroll: true });
       });
     })();
@@ -858,7 +892,11 @@
         'garbage-disposal': 'Garbage Disposal', microwave: 'Microwave'
       };
       var key = window.URLSearchParams && new URLSearchParams(location.search).get('appliance');
-      if (key && Object.prototype.hasOwnProperty.call(names, key)) document.getElementById('appliance').value = names[key];
+      if (key && Object.prototype.hasOwnProperty.call(names, key)) {
+        var select = document.getElementById('appliance');
+        select.value = names[key];
+        select.setAttribute('data-preset', names[key]);
+      }
     })();
   </script>
 </body>
