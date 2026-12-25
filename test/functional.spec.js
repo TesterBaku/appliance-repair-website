@@ -8354,6 +8354,29 @@ const CITY_LIST_PAGES = fs.readdirSync(path.join(__dirname, '..', 'pages'))
 const visibleEntries = (page, sel) => page.evaluate(
   s => Array.from(document.querySelectorAll(s + ' > li')).filter(li => li.getClientRects().length > 0).length, sel);
 
+// The five main service pages show 3 of their brand notes on phones (owner, 2026-12-25).
+test.describe('Service pages: brand notes collapse on phones', () => {
+  const NOTES = 'section[aria-labelledby="brands-title"] dl.v2-defs';
+  const shown = page => page.locator(NOTES + ' > div').evaluateAll(els => els.filter(e => e.getClientRects().length).length);
+  for (const [slug, total] of [['refrigerator', 11], ['washer', 8], ['dryer', 8], ['dishwasher', 8], ['oven-stove', 8]]) {
+    test(`${slug}: 3 of ${total} on a phone, all after the button, all on desktop`, async ({ page }) => {
+      await page.setViewportSize(MOBILE);
+      await page.goto(`/pages/${slug}-repair-orange-county.html`);
+      const btn = page.locator(NOTES + ' + button.v2-list-more');
+      await expect(btn).toHaveText(`Show all ${total} brand notes`);
+      expect(await shown(page)).toBe(3);
+      await btn.click();
+      await expect(btn).toHaveAttribute('aria-expanded', 'true');
+      expect(await shown(page)).toBe(total);
+      await btn.click();
+      expect(await shown(page)).toBe(3);
+      await page.setViewportSize(DESKTOP);
+      await expect(btn).toBeHidden();
+      expect(await shown(page)).toBe(total);
+    });
+  }
+});
+
 test.describe('City hubs: long lists collapse on phones', () => {
   test.describe('375px', () => {
     test.beforeEach(async ({ page }) => {
@@ -8446,9 +8469,9 @@ test.describe('City hubs: long lists collapse on phones', () => {
       await expect(page.locator('button.v2-list-more')).toHaveCount(0);
     });
 
-    test('the washer service page is untouched', async ({ page }) => {
+    test('the washer service page keeps its whole problem list', async ({ page }) => {
       await page.goto('/pages/washer-repair-orange-county.html');
-      await expect(page.locator('button.v2-list-more')).toHaveCount(0);
+      await expect(page.locator('section[aria-labelledby="problems-title"] button.v2-list-more')).toHaveCount(0);
       const sel = 'section[aria-labelledby="problems-title"] ul.v2-checks';
       const total = await page.locator(sel + ' > li').count();
       expect(total).toBeGreaterThan(0);

@@ -127,7 +127,8 @@ const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 //   5. `getByText('Request a Repair')`: the element type is unknown, so it is
 //      always counted. To pick a link, use getByRole('link', ...).
 //   6. `type=submit` inside a quoted selector (`[type=submit]:has-text(...)`,
-//      `button[type="submit"]`): reaches the button by attribute alone.
+//      `button[type="submit"]`), or a partial match on its letters
+//      (`[type^="sub"]`, `[type*=submit]`): reaches the button by attribute alone.
 // Case-insensitive throughout ('i' flag) since none of the tokens
 // needs case sensitivity to stay precise.
 const SUBMIT_RE = new RegExp([
@@ -136,7 +137,7 @@ const SUBMIT_RE = new RegExp([
   /getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name\s*:\s*[`'"\/]\^?Request a Repair/,
   /role=button\s*\[\s*name\s*\*?=\s*\\?[`'"\/]\^?Request a Repair/,
   /getByText\(\s*[`'"\/]\^?Request a Repair\$?[`'"\/]/,
-  /\[\s*type\s*=\s*\\?[`'"]?submit\b/,
+  /\[\s*type\s*(?:=\s*\\?[`'"]?submit\b|[*^$~|]=\s*\\?[`'"]?[submit]+\\?[`'"\s\]])/,
   /(?<![\w.#\-])button(?![\w\-])[^;]{0,200}?(?:hasText:\s*[`'"\/]|:(?:has-text|text|text-is)\(\s*\\?[`'"]|\btext=\\?["']?)\^?Request a Repair/
 ].map((r) => r.source).join('|'), 'gi');
 
