@@ -4,20 +4,6 @@ Freely licensed photos of recognizable places, used as city page hero placeholde
 Each file set (jpg plus 480w, 768w and 1200w webp) is cropped and resized only. Author, licence and URLs are
 taken from the hero caption on each city page.
 
-## Laguna Niguel: Chet Holifield Federal Building
-- Files: `laguna-niguel-chet-holifield-federal-building.*`
-- Author: CashewCraver
-- Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
-- Commons file page: https://commons.wikimedia.org/wiki/File:Chet_Holifield_Federal_Building_2020.jpg
-- Changes: cropped and resized
-
-## Placentia: A. S. Bradford House
-- Files: `placentia-bradford-house.*`
-- Author: Cbl62
-- Licence: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
-- Commons file page: https://commons.wikimedia.org/wiki/File:A._S._Bradford_House.JPG
-- Changes: cropped and resized
-
 ## Westminster: Asian Garden Mall, Little Saigon
 - Files: `westminster-asian-garden-mall.*`
 - Author: DHN
