@@ -506,6 +506,41 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 }
 
 /* ── REDUCED MOTION ────────────────────────────────────── */
+/* ---- Services page: one linked card per appliance (see DESIGN.md section 7, "Services page") ---- */
+.v2 .v2-appliances { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.v2 .v2-appliances li { display: flex; }
+.v2 .v2-appliances a { display: flex; flex: 1; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; color: var(--muted); font-weight: 400; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.v2 .v2-appliances a:hover { border-color: var(--ember); box-shadow: 0 2px 12px rgba(20, 48, 59, .08); }
+.v2 .v2-appliances a:hover h3 { color: var(--ember-dark); }
+.v2 .v2-appliances img { width: 100%; height: 190px; object-fit: cover; }
+.v2 .v2-appliances a > div { padding: 16px 18px 18px; }
+.v2 .v2-appliances p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+/* The freezer photo file shows a temperature display low down; this crop keeps it out of view */
+.v2 .v2-appliances .v2-appliances-freezer { object-position: 50% 15%; }
+.v2 .v2-appliances + .v2-note { margin-top: 24px; }
+.v2 .v2-brands-group { margin-bottom: 12px; font-size: 16px; }
+.v2 .v2-brands + .v2-brands-group { margin-top: 28px; }
+/* Four narrow cards: a shorter photo keeps the same crops (and the freezer display out of view) */
+@media (min-width: 769px) and (max-width: 999px) {
+  .v2 .v2-appliances img { height: 140px; }
+  .v2 .v2-appliances a > div { padding: 14px; }
+}
+@media (max-width: 768px) {
+  .v2 .v2-desk-only { display: none; }
+  .v2 .v2-swap { display: flex; flex-direction: column; }
+  .v2 .v2-swap > .v2-facts { order: 1; padding-top: 28px; border-top: 1px solid var(--line); }
+  .v2 .v2-sec--appliances { padding-top: 24px; }
+  .v2 .v2-appliances { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .v2 .v2-appliances a { flex-direction: row; align-items: stretch; }
+  .v2 .v2-appliances picture { position: relative; flex: none; width: 84px; min-height: 84px; overflow: hidden; }
+  .v2 .v2-appliances img { position: absolute; inset: 0; height: 100%; }
+  /* Taller than its box, anchored top: the temperature display falls below the thumbnail */
+  .v2 .v2-appliances .v2-appliances-freezer { height: 145%; object-position: 50% 0; }
+  .v2 .v2-appliances a > div { align-self: center; min-width: 0; padding: 10px 14px; }
+  .v2 .v2-appliances h3 { font-size: 17px; }
+  .v2 .v2-appliances p { margin-top: 2px; font-size: 14px; line-height: 1.4; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -351,6 +351,16 @@ Brand hub pages use the same template. Section order: hero, jump menu, four fact
 - **`.v2-sticky p + p`**: a second paragraph in the FAQ left column sits 12px below the first (the page intro, then "Still have a question? Call ..." as two separate paragraphs).
 - **Brand-hub conventions** (exemplars: LG, Sub-Zero; the rules are in `progress/brands-v2-brief.md`): one `faq-item open` carries `aria-expanded="true"` in the markup (every other button `false`), so the state is right with and without JavaScript; review footers join name, the old card's label (only if it had one) and location with `&nbsp;·` before each dot so a dot never starts a wrapped line; the job-tile h3 is brand, appliance word, old title, with the appliance word left out when the title already contains it; the "See all recent repairs" foot button exists only when the old jobs section linked to `recent-repairs.html`; the cost disclaimer and the old cost-guide or $99 paragraph are two separate `p.v2-fine v2-prose` after the table, in the old order.
 
+### Services page
+
+`pages/services.html` (owner-approved 2026-12-25). Order: hero, four fact cards, appliances ("What needs fixing?") with the microwave note, reviews, process band, Pricing & Discounts, brands (`id="brands"`, two `.v2-brands--4` lists), closing panel. No jump menu, FAQ or "All brands" card.
+
+- **`.v2-appliances`:** one card per appliance, the whole card one link (photo, `h3`, one line of symptoms), no request button. Four across above 768px (photo 190px tall, 140px from 769px to 999px); at 768px and below a single column of compact rows with an 84px photo on the left.
+- **`.v2-appliances-freezer`:** holds the freezer photo crop that keeps its temperature display out of view in the card.
+- **`.v2-swap`:** wraps the fact cards and the appliance section; at 768px and below the facts move under the list (the block holds no links, so tab order is unaffected).
+- **`.v2-desk-only`:** hidden at 768px and below (hero photo and note). The hero `<picture>` offers the large file only from 769px (`<source media>` and the preload); phones resolve the hidden image to the 480w file the refrigerator card already loads, so they download nothing extra.
+- **`.v2-brands-group`:** the h3 above each brand list. **`.v2-sec--appliances`:** trims the section top padding on phones.
+
 ### City pages
 
 City pages (`pages/appliance-repair-<city>-ca.html`) use the same template. Exemplar: Santa Ana. They carry local material the appliance and brand pages do not, so the order differs (owner-approved 2026-11-22, pilot: Santa Ana, Irvine, Tustin, Orange).
