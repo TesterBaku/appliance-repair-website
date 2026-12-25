@@ -517,7 +517,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .v2-appliances p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
 /* The freezer photo file shows a temperature display low down; this crop keeps it out of view */
 .v2 .v2-appliances .v2-appliances-freezer { object-position: 50% 15%; }
-.v2 .v2-appliances + .v2-note { margin-top: 24px; }
+.v2 .v2-appliances + .v2-note { margin-top: 24px; max-width: 62ch; }
 .v2 .v2-brands-group { margin-bottom: 12px; font-size: 16px; }
 .v2 .v2-brands + .v2-brands-group { margin-top: 28px; }
 /* Four narrow cards: a shorter photo keeps the same crops (and the freezer display out of view) */
