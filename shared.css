@@ -705,7 +705,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .v2-hero-photo .v2-cap-link a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .v2-jobs .v2-job-body { padding: 16px 16px 6px; }
 .v2-jobs .v2-job-loc { font-size: 13px; }
-.v2-jobs .v2-job-body > p:last-child { margin-bottom: 10px; } /* a tile with no link row */
+.v2-job-body > p:last-child { margin-bottom: 10px; } /* a tile with no link row */
 .v2-jobs .v2-job-body h3 { margin-top: 4px; font-size: 16px; letter-spacing: -0.01em; line-height: 1.3; }
 .v2-jobs .v2-job-links { padding-top: 4px; }
 /* Gallery tiles that carry a body paragraph: wider tiles, three across */
