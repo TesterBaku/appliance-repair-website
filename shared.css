@@ -705,6 +705,7 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
 .v2 .v2-hero-photo .v2-cap-link a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .v2-jobs .v2-job-body { padding: 16px 16px 6px; }
 .v2-jobs .v2-job-loc { font-size: 13px; }
+.v2-job-body > p:last-child { margin-bottom: 10px; } /* a tile with no link row */
 .v2-jobs .v2-job-body h3 { margin-top: 4px; font-size: 16px; letter-spacing: -0.01em; line-height: 1.3; }
 .v2-jobs .v2-job-links { padding-top: 4px; }
 /* Gallery tiles that carry a body paragraph: wider tiles, three across */
@@ -943,6 +944,18 @@ a.brand-chip:focus-visible, .brand-chips-more:focus-visible { outline: 2px solid
   .v2 h1 { font-size: 30px; }
   .v2-price-top strong { font-size: 54px; }
   .v2-job-body { padding: 20px 20px 12px; }
+}
+
+/* Small phones: long brand names (KitchenAid, Thermador, InSinkErator) outgrow a third of the row and push their tile into the next one, and the closing call button breaks the phone number */
+@media (max-width: 374px) {
+  .v2-brands a, .v2-brands span { padding-inline: 7px; }
+  .v2-cta-actions .v2-btn { padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .v2-brands:not(.v2-brands--services) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-brands:not(.v2-brands--services) a, .v2-brands:not(.v2-brands--services) span { padding-inline: 12px; }
+  .v2-brands:not(.v2-brands--services) li:last-child { grid-column: auto; }
+  .v2-brands:not(.v2-brands--services) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* Three-column plain tables (Electrolux error codes): the same column widths in every table on the page */
