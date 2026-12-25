@@ -3600,6 +3600,13 @@
           }
           function isDropDown() { return panel.open && !panel.classList.contains('is-sheet'); }
 
+          // No <dialog> support (iOS before 15.4): show the choices in the page instead of behind the button.
+          if (!panel.show) {
+            trigger.style.display = 'none';
+            panel.className = '';
+            panel.style.display = 'block';
+            bar.style.position = 'static';
+          }
           trigger.addEventListener('click', function () { if (panel.open) closePanel(true); else openPanel(); });
           panel.addEventListener('cancel', function (e) { e.preventDefault(); closePanel(true); });
           panel.addEventListener('close', function () { closePanel(true); });

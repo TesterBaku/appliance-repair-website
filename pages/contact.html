@@ -727,7 +727,7 @@
           var main = v.trim().replace(/\s*(?:x|ext\.?|extension)\s*\d{1,6}$/i, '');
           var digits = main.replace(/\D/g, '');
           return /^[\d\s()\[\].+\-]+$/.test(main) &&
-            (digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1')) &&
+            (/^\s*\+/.test(main) ? /^1\d{10}$/ : /^1?\d{10}$/).test(digits) && // after a +, only the US code
             !/^(\d)\1{9}$/.test(digits.slice(-10)) && // 000-000-0000, 111-111-1111 and the like
             digits.slice(-10) !== '1234567890';
         }, 'Enter a 10-digit phone number so we can call you.'],

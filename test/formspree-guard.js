@@ -123,12 +123,15 @@ const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 //   4. A button-scoped text locator for that label: `button` as a tag name (not
 //      part of a class or id), then `hasText:`, `:has-text(`, `:text(` or
 //      `text=` with the label, before the statement's `;`.
-// Case-insensitive throughout ('i' flag) since none of the four tokens
+//   5. `getByText('Request a Repair')`: the element type is unknown, so it is
+//      always counted. To pick a link, use getByRole('link', ...).
+// Case-insensitive throughout ('i' flag) since none of the five tokens
 // needs case sensitivity to stay precise.
 const SUBMIT_RE = new RegExp([
   /[`'"]#(?:form-submit|contact-form)[`'"]/,
   /[`'"][^`'"]*formspree[^`'"]*[`'"]/,
-  /getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name:\s*[`'"\/]\^?Request a Repair/,
+  /getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name\s*:\s*[`'"\/]\^?Request a Repair/,
+  /getByText\(\s*[`'"\/]\^?Request a Repair\$?[`'"\/]/,
   /(?<![\w.#\-])button(?![\w\-])[^;]{0,200}?(?:hasText:\s*[`'"\/]|:(?:has-text|text|text-is)\(\s*\\?[`'"]|\btext=\\?["']?)\^?Request a Repair/
 ].map((r) => r.source).join('|'), 'gi');
 

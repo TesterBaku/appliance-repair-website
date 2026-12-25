@@ -745,7 +745,7 @@ test.describe('Contact page', () => {
     let posts = 0;
     await page.route('**formspree.io/**', (route) => { posts++; return route.fulfill(stubFormspreeOk); });
     await fillContactForm(page);
-    for (const bad of ['abc', '1', '949555123', '1234567890']) {
+    for (const bad of ['abc', '1', '949555123', '1234567890', '+1 949555123', '+45 32 12 34 56']) {
       await page.fill('#phone', bad);
       await page.click('#form-submit');
       expect(await page.locator('#phone').evaluate(el => el.validity.valid), bad).toBe(false);
