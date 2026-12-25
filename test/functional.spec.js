@@ -497,7 +497,7 @@ test.describe('Contact page', () => {
     expect(action).toMatch(/formspree/);
   });
 
-  test('pricing callout present above form', async ({ page }) => {
+  test('payment and discount note present', async ({ page }) => {
     await expect(page.locator('.contact-pricing-callout')).toBeAttached();
   });
 
@@ -523,7 +523,6 @@ test.describe('Contact page', () => {
     await expect(page.locator('#form-success')).toBeVisible();
     await expect(page.locator('#contact-form')).toBeHidden();
     // Copy that only makes sense while the form exists must go with it.
-    await expect(page.locator('#form-intro')).toBeHidden();
     await expect(page.locator('.contact-pricing-callout')).toBeHidden();
     expect(page.url()).toContain('contact.html');
   });
@@ -602,7 +601,6 @@ test.describe('Contact page', () => {
 
     await expect(page.locator('#contact-form')).toBeVisible();
     await expect(page.locator('#form-success')).toBeHidden();
-    await expect(page.locator('#form-intro')).toBeVisible();
     await expect(page.locator('.contact-pricing-callout')).toBeVisible();
     // Reset, not just re-shown: the previous answers must not be resubmitted.
     await expect(page.locator('#firstName')).toHaveValue('');
@@ -627,7 +625,7 @@ test.describe('Contact page', () => {
 
     await page.click('#form-again');
     await expect(page.locator('#form-submit')).toBeEnabled();
-    await expect(page.locator('#form-submit')).toHaveText('Send Message');
+    await expect(page.locator('#form-submit')).toHaveText('Request a Repair');
 
     await fillContactForm(page);
     await page.click('#form-submit');
@@ -715,6 +713,88 @@ test.describe('Contact page', () => {
     );
     expect(delivered).toBe(false);
   });
+
+  const stubFormspreeOk = { status: 200, contentType: 'application/json', body: '{"ok":true}' };
+
+  test('links to this page in the sticky bar and drawer keep typed values and show the form', async ({ page }) => {
+    await page.route('**formspree.io/**', (route) => route.fulfill(stubFormspreeOk));
+    await page.setViewportSize(MOBILE);
+    await page.goto('/pages/contact.html');
+    await fillContactForm(page);
+    const formInView = () => page.evaluate(() => {
+      const r = document.getElementById('contact-form').getBoundingClientRect();
+      return r.top >= 0 && r.top < window.innerHeight / 2;
+    });
+    const toBottom = () => page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+
+    await toBottom();
+    expect(await formInView()).toBe(false);
+    await page.locator('.sticky-mobile-bar a[href*="contact.html"]').click();
+    await expect.poll(formInView).toBe(true);
+    await expect(page.locator('#firstName')).toHaveValue('Test');
+
+    await toBottom();
+    await page.locator('.nav-hamburger').click();
+    await page.locator('.nav-drawer').getByRole('link', { name: 'Contact', exact: true }).click();
+    await expect.poll(formInView).toBe(true);
+    await expect(page.locator('.nav-hamburger')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#firstName')).toHaveValue('Test');
+    await expect(page.locator('#appliance')).toHaveValue('Refrigerator');
+  });
+
+  test('a phone number without 10 digits is not sent; usual formats are', async ({ page }) => {
+    let posts = 0;
+    await page.route('**formspree.io/**', (route) => { posts++; return route.fulfill(stubFormspreeOk); });
+    await fillContactForm(page);
+    for (const bad of ['abc', '1', '949555123']) {
+      await page.fill('#phone', bad);
+      await page.click('#form-submit');
+      expect(await page.locator('#phone').evaluate(el => el.validity.valid), bad).toBe(false);
+      await expect(page.locator('#contact-form')).toBeVisible();
+    }
+    expect(posts).toBe(0);
+    const good = ['(949) 555-1234', '+1 949 555 1234', '949-555-1234 x12'];
+    for (const [n, value] of good.entries()) {
+      await fillContactForm(page);
+      await page.fill('#phone', value);
+      await page.click('#form-submit');
+      await expect(page.locator('#form-success')).toBeVisible();
+      expect(posts, value).toBe(n + 1);
+      await page.click('#form-again');
+    }
+  });
+
+  test('?appliance= preselects a known appliance, including every Services page link', async ({ page }) => {
+    await page.route('**formspree.io/**', (route) => route.fulfill(stubFormspreeOk));
+    const select = page.locator('#appliance');
+    await page.goto('/pages/contact.html?appliance=wine-cooler');
+    await expect(select).toHaveValue('Wine Cooler');
+    await page.goto('/pages/contact.html?appliance=nonsense');
+    await expect(select).toHaveValue('');
+
+    await page.goto('/pages/services.html');
+    const links = [...new Set(await hrefs(page, 'a[href*="contact.html?appliance="]'))];
+    expect(links.length).toBeGreaterThan(0);
+    for (const href of links) {
+      await page.goto('/pages/' + href);
+      await expect(select, href).not.toHaveValue('');
+    }
+  });
+
+  test('no answer from Formspree ends in the error state with the values kept', async ({ page }) => {
+    await page.route('**formspree.io/**', () => { /* never answered */ });
+    await page.clock.install();
+    await page.goto('/pages/contact.html');
+    await fillContactForm(page);
+    await page.click('#form-submit');
+    await expect(page.locator('#form-submit')).toBeDisabled();
+    await page.clock.fastForward(16000);
+    await expect(page.locator('#form-error')).toContainText('We got no answer');
+    await expect(page.locator('#form-error a[href^="tel:"]')).toBeVisible();
+    await expect(page.locator('#firstName')).toHaveValue('Test');
+    await expect(page.locator('#phone')).toHaveValue('(949) 000-0000');
+    await expect(page.locator('#form-submit')).toBeEnabled();
+  });
 });
 
 // ─── FAQ accordion keeps the tapped question in view (owner, 2026-11-15) ─────────────────
@@ -788,6 +868,27 @@ test.describe('FAQ page', () => {
 test.describe('Cost hub (appliance-repair-cost-orange-county.html)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/pages/appliance-repair-cost-orange-county.html');
+  });
+
+  test('the short price list matches the table and each row jumps below the nav (375px)', async ({ page }) => {
+    await page.route('**formspree.io/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+    await page.setViewportSize(MOBILE);
+    const list = await page.locator('.price-list li a').evaluateAll(els => els.map(a => [
+      a.querySelector('span').textContent.trim(), a.querySelector('strong').firstChild.textContent.trim()]));
+    const table = await page.locator('.cost-table tbody tr').evaluateAll(rows => rows.map(r => [
+      r.cells[0].textContent.trim(), r.querySelector('.cost-range').textContent.trim()]));
+    expect(list.length).toBeGreaterThan(0);
+    expect(list).toEqual(table);
+
+    for (const link of await page.locator('.price-list li a').all()) {
+      const id = (await link.getAttribute('href')).slice(1);
+      await expect(page.locator('#' + id), id).toHaveCount(1);
+      await link.click();
+      await expect.poll(() => page.evaluate((target) => {
+        const top = document.getElementById(target).getBoundingClientRect().top;
+        return top >= document.querySelector('.nav').getBoundingClientRect().bottom && top < window.innerHeight;
+      }, id), { message: id }).toBe(true);
+    }
   });
 
   test('cost table present', async ({ page }) => {
@@ -2474,12 +2575,14 @@ test.describe('Testimonials page', () => {
     const expected = await page.locator('#reviews-grid .t-card').evaluateAll(
       els => els.filter(e => (e.dataset.category || '').split(' ').includes('washer')).length);
     expect(n).toBe(expected);
+    await page.locator('#t-trigger').click();
     await washerPill.click();
     const shownNow = await visibleCards(page).count();
     expect(shownNow).toBe(Math.min(24, n));
     await expect(status).toContainText(n <= 24 ? 'Showing all ' + n + ' washer reviews' : 'Showing 24 of ' + n + ' washer reviews');
 
     // The All pill keeps its static text and restores the full set at the first batch.
+    await page.locator('#t-trigger').click();
     await page.locator('.filter-pill[data-filter="all"]').click();
     expect(await visibleCards(page).count()).toBe(24);
     await expect(status).toHaveText('Showing 24 of ' + total + ' reviews.');
@@ -2580,62 +2683,69 @@ test.describe('Testimonials page', () => {
     }
   });
 
-  test('filter pills: one sideways-scrolling row on a phone, the chosen pill is scrolled fully into view', async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.evaluate(() => document.fonts.ready);
-    const m = await page.evaluate(() => {
-      const bar = document.querySelector('.filter-bar');
-      const pills = [...bar.querySelectorAll('.filter-pill')];
-      return { tops: pills.map(p => Math.round(p.getBoundingClientRect().top)), heights: pills.map(p => p.getBoundingClientRect().height),
-        scrollW: bar.scrollWidth, clientW: bar.clientWidth, docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-    });
-    expect(new Set(m.tops).size).toBe(1);
-    for (const h of m.heights) expect(h).toBeGreaterThanOrEqual(44);
-    expect(m.scrollW).toBeGreaterThan(m.clientW);
-    expect(m.docOverflow).toBeLessThanOrEqual(0);
-
-    const last = page.locator('.filter-pill').last();
-    await last.click();
-    // The scroll is smooth unless reduced motion is on: wait for it to settle.
-    await expect.poll(async () => page.evaluate(() => {
-      const r = document.querySelector('.filter-pill:last-child').getBoundingClientRect();
-      return r.left >= 0 && r.right <= document.documentElement.clientWidth;
-    })).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  test('filter line: one row with 44px targets on a phone, at 320 too with the longest choice', async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto('/pages/testimonials.html');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#t-trigger').click();
+      await page.locator('.filter-pill[data-filter="refrigerator"]').click();
+      await page.locator('#t-panel-show').click();
+      await page.locator('#t-photos').click();
+      const m = await page.evaluate(() => {
+        const t = document.getElementById('t-trigger');
+        return { boxes: [...document.querySelectorAll('.filter-bar > button')].map(b => { const r = b.getBoundingClientRect(); return { mid: Math.round(r.top + r.height / 2), h: r.height, l: r.left, r: r.right }; }),
+          clipped: t.scrollWidth - t.clientWidth, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      expect(m.boxes.length).toBe(3);
+      expect(new Set(m.boxes.map(b => b.mid)).size).toBe(1);
+      for (const b of m.boxes) { expect(b.h).toBeGreaterThanOrEqual(44); expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(width); }
+      expect(m.clipped).toBeLessThanOrEqual(0);
+      expect(m.over).toBeLessThanOrEqual(0);
+    }
   });
 
-  test('filter pills: Tab keeps each focused pill fully on screen and the edge fade follows the scroll position', async ({ page }) => {
-    await page.setViewportSize(MOBILE);
-    await page.evaluate(() => document.fonts.ready);
-    const fade = () => page.evaluate(() => {
-      const bar = document.querySelector('.filter-bar');
-      return { start: bar.hasAttribute('data-fade-start'), end: bar.hasAttribute('data-fade-end'), mask: getComputedStyle(bar).maskImage || getComputedStyle(bar).webkitMaskImage };
+  for (const [label, vp, sheet] of [['phone sheet', MOBILE, true], ['desktop drop-down', DESKTOP, false]]) {
+    test(`appliance panel (${label}): arrows choose, Escape and outside click close, focus returns`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      const trigger = page.locator('#t-trigger');
+      const panel = page.locator('#t-panel');
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      await expect(panel).toBeVisible();
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      expect(await panel.evaluate(p => p.classList.contains('is-sheet'))).toBe(sheet);
+      await expect(panel.locator('[role="radio"]')).toHaveCount(8);
+      await expect(panel.locator('[data-filter="all"]')).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+      await expect(panel.locator('[data-filter="washer"]')).toHaveAttribute('aria-checked', 'true');
+      await expect(page.locator('#review-status')).toContainText('washer reviews.');
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await expect(trigger).toHaveText('Washer');
+      await trigger.click();
+      await page.mouse.click(5, 100);
+      await expect(panel).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await page.locator('#t-clear').click();
+      await expect(page.locator('#review-status')).toContainText('of ' + await page.locator('#reviews-grid .t-card').count() + ' reviews.');
+      await expect(trigger).toBeFocused();
     });
-    const first = await fade();
-    expect(first.end).toBe(true);
-    expect(first.start).toBe(false);
-    expect(first.mask).not.toBe('none');
+  }
 
-    await page.locator('.filter-pill').first().focus();
-    const count = await page.locator('.filter-pill').count();
-    expect(count).toBe(9);
-    for (let i = 0; i < count; i++) {
-      if (i > 0) await page.keyboard.press('Tab');
-      const r = await page.evaluate(() => {
-        const a = document.activeElement.getBoundingClientRect();
-        return { cls: document.activeElement.className, left: a.left, right: a.right, iw: window.innerWidth };
-      });
-      expect(r.cls).toContain('filter-pill');
-      expect(r.left).toBeGreaterThanOrEqual(0);
-      expect(r.right).toBeLessThanOrEqual(r.iw);
-    }
-    await expect.poll(async () => (await fade()).end).toBe(false);
-    expect((await fade()).start).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-
+  test('a combination with no result shows the empty message and a button back to all', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    const desk = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.filter-bar')); return s.maskImage || s.webkitMaskImage || 'none'; });
-    expect(desk).toBe('none');
+    // General reviews have no photos today; strip any a later batch adds so the state stays reachable.
+    await page.evaluate(() => document.querySelectorAll('.t-card[data-category~="general"] .t-review-photo').forEach(i => i.remove()));
+    await page.locator('#t-trigger').click();
+    await page.locator('.filter-pill[data-filter="general"]').click();
+    await page.locator('#t-photos').click();
+    await expect(page.locator('#review-status')).toHaveText('No general reviews with photos.');
+    await expect(page.locator('#no-results')).toBeVisible();
+    await page.locator('#t-empty-clear').click();
+    await expect(page.locator('#no-results')).toBeHidden();
+    await expect(page.locator('#t-photos')).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('Read more grows only the opened card; row neighbours keep their height; collapsing restores the row', async ({ page }) => {
@@ -2666,9 +2776,9 @@ test.describe('Testimonials page', () => {
     after.heights.forEach((h, i) => expect(Math.abs(h - before.heights[i])).toBeLessThanOrEqual(1));
   });
 
-  test('With photos pill: count equals the cards with a photo and the status line says so', async ({ page }) => {
+  test('With photos toggle: count equals the cards with a photo and the status line says so', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    const pill = page.locator('.filter-pill[data-filter="photos"]');
+    const pill = page.locator('#t-photos');
     const n = Number((await pill.innerText()).match(/\((\d+)\)\s*$/)[1]);
     expect(n).toBe(await page.locator('#reviews-grid .t-card:has(.t-review-photo)').count());
     await pill.click();
@@ -2715,6 +2825,18 @@ test.describe('Testimonials page', () => {
       const r = q.getBoundingClientRect(); return r.height / parseFloat(getComputedStyle(q).lineHeight); })));
     expect(longest).toBeGreaterThan(5.5);
     await ctx.close();
+  });
+
+  test('review cards run newest month first', async ({ page }) => {
+    await page.route('**formspree.io/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+    const months = await page.locator('#reviews-grid .t-card .t-source').evaluateAll(els => els.map(e => {
+      const d = e.textContent.trim().match(/([A-Z][a-z]{2}) (\d{4})$/);
+      return d ? Number(d[2]) * 12 + 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(d[1]) / 3 : null;
+    }));
+    expect(months.length).toBeGreaterThan(0);
+    expect(months.length).toBe(await page.locator('#reviews-grid .t-card').count());
+    expect(months).not.toContain(null);
+    expect(months).toEqual([...months].sort((a, b) => b - a));
   });
 });
 

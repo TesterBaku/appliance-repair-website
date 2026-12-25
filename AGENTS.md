@@ -98,7 +98,7 @@ Page types: homepage `index.html`, static pages and hubs in `pages/` (service `<
 
 ### Data
 
-`data/testimonials.json` is the canonical source for all customer review TEXT. `pages/testimonials.html` is **hand-maintained, not generated**: the displayed review cards are a curated subset of the JSON pool (with per-card review photos and ordering not derivable from the JSON), so add or edit cards directly.
+`data/testimonials.json` is the canonical source for all customer review TEXT. `pages/testimonials.html` is **hand-maintained, not generated**: the displayed review cards are a curated subset of the JSON pool (with per-card review photos and ordering not derivable from the JSON), so add or edit cards directly. Cards run newest review month first (test-enforced): insert a new card above the first card of its month.
 
 Review counters live in `_meta.sources.google` of `data/testimonials.json` (`totalReviewsOnListing`, `publishedCount`, `capturedCount`); the header of `scripts/build/sync-review-counts.js` defines them. The weekly publish batch procedure lives only in `tasks/runbook-weekly-review-batch.md` (gitignored): read it before running a batch and never archive it.
 
@@ -146,7 +146,7 @@ What it does not tell you, stated rather than implied: the site's own domain is 
 >
 > **`display: inline` links are exempt only in running text:** links in `.footer-links`, `.nav-links`, `.nav-drawer` and `.sticky-mobile-bar` are always measured; `.breadcrumb` links are exempt by name.
 >
-> **Known gaps, stated rather than implied:** `<a>` only — `<button>` is not covered, so `pages/testimonials.html`'s filter pills (P6-53) sit outside this gate; `display: inline` links are exempt per WCAG 2.5.8 and P6-50; and it checks height only, not WCAG 2.5.8's 24×24 both-axes rule.
+> **Known gaps, stated rather than implied:** `<a>` only — `<button>` is not covered, so `pages/testimonials.html`'s filter-line buttons (P6-53) sit outside this gate; `display: inline` links are exempt per WCAG 2.5.8 and P6-50; and it checks height only, not WCAG 2.5.8's 24×24 both-axes rule.
 
 **Accessibility (axe-core)**: the functional suite runs it on `AXE_PAGES` (`test/functional.spec.js`) and fails on serious or critical findings missing from `test/axe-baseline.json`, which may only shrink. Do not add an entry to silence a new failure; fix the markup. It covers what the contrast and tap-target gates cannot see: accessible names, roles, ARIA validity, labels, duplicate ids, image alternatives.
 

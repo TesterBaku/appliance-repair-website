@@ -19,7 +19,8 @@
  * bare `#form-submit` or `#contact-form` selector literal (quote-anchored,
  * any of `` ` ``/`'`/`"`, so an unrelated string like `'form#contact-form'`
  * does not count), the word `formspree` inside any quoted string (case
- * insensitive), or the string `Send Message` inside any quoted string. If
+ * insensitive), or a `getByRole('button', { name: 'Request a Repair' })`
+ * lookup (the submit button's accessible name). If
  * the test body references any of those, it fails unless that reference is
  * preceded, inside the SAME test block, by a `page.route('...formspree...', ...)`
  * stub. A beforeEach-registered route does NOT count on purpose: this check
@@ -44,21 +45,22 @@
  * fixture set: a backtick-delimited selector (`` page.click(`#form-submit`) ``)
  * was missed because the old character class was quote-only; an alternate CSS
  * selector reaching the same button (`page.click('form[action*="formspree"]
- * button[type="submit"]')`) and `page.getByRole('button', {name: 'Send
- * Message'})` were both missed entirely because neither contains the literal
+ * button[type="submit"]')`) and a `page.getByRole('button', ...)` lookup by the
+ * button's name were both missed entirely because neither contains the literal
  * string `#form-submit` or `#contact-form`. The backtick is now in the
- * selector class; the `formspree` and `Send Message` tokens catch the other
- * two by matching on text that selector-by-attribute and getByRole calls do
- * still contain, even though they do not contain the ID.
+ * selector class; the `formspree` token and the role-plus-name pattern catch
+ * the other two by matching on text those calls do still contain, even though
+ * they do not contain the ID. The name alone is deliberately not a token:
+ * "Request a Repair" is also the label of links all over the site.
  *
  * Stated, real boundary of this heuristic (not fixed here, because a regex
  * cannot fix it without becoming a JS parser): a selector assembled at
  * runtime, whether by string concatenation (`'#form-' + 'submit'`), template
  * interpolation of a variable, or a helper function that returns the
  * selector, never appears as one contiguous quoted literal, so none of the
- * three tokens above can see it. `page.getByRole(...)` used with no textual
- * overlap against any of the three tokens (e.g. matched by an accessible name
- * that isn't `Send Message`) is the same gap by the same cause. Closing this
+ * three tokens above can see it. A `page.getByRole(...)` lookup written any
+ * other way (the name as a regex or a variable, or `name` outside the same
+ * options object) is the same gap by the same cause. Closing this
  * fully requires evaluating the test file's AST, not scanning its text.
  *
  * Bracket depth is tracked at the character level to find the end of each
@@ -112,12 +114,12 @@ const TEST_CALL_RE = /\btest(?:\.only|\.skip)?\s*\(/g;
 //      is harmless: a stub always precedes its own URL literal, so it can
 //      never itself trigger a violation, only get (correctly) counted as a
 //      checked test.
-//   3. The string `Send Message` inside any quoted string. Catches
-//      `page.getByRole('button', { name: 'Send Message' })`, which contains
-//      neither `#form-submit`/`#contact-form` nor `formspree`.
+//   3. `getByRole('button', { name: 'Request a Repair' ... })`, which contains
+//      neither `#form-submit`/`#contact-form` nor `formspree`. Role and name
+//      must both match, so a link with the same label is not flagged.
 // Case-insensitive throughout ('i' flag) since none of the three tokens
 // needs case sensitivity to stay precise.
-const SUBMIT_RE = /[`'"]#(?:form-submit|contact-form)[`'"]|[`'"][^`'"]*formspree[^`'"]*[`'"]|[`'"][^`'"]*Send Message[^`'"]*[`'"]/gi;
+const SUBMIT_RE = /[`'"]#(?:form-submit|contact-form)[`'"]|[`'"][^`'"]*formspree[^`'"]*[`'"]|getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name:\s*[`'"]Request a Repair[`'"]/gi;
 
 // A Formspree route stub, matching the pattern every existing test already uses:
 // page.route('**formspree.io/**', ...).
@@ -295,7 +297,7 @@ for (const file of resolveTargets(process.argv[2])) {
     if (!stubComesFirst) {
       violations.push(
         `${rel}:${lineOf(src, block.start + bodyOffset + submitMatch.index)}: references #form-submit / ` +
-          `#contact-form / formspree / "Send Message" without a preceding page.route('**formspree.io/**', ...) ` +
+          `#contact-form / formspree / the "Request a Repair" button without a preceding page.route('**formspree.io/**', ...) ` +
           `stub in the same test block`
       );
     }
@@ -306,9 +308,8 @@ if (violations.length) {
   console.error(`formspree-guard: ${violations.length} unguarded contact-form submit(s) found:`);
   violations.forEach((v) => console.error('  ' + v));
   console.error(
-    "\nEvery test whose body references '#form-submit', '#contact-form', the word formspree, or " +
-      "\"Send Message\" (in a quoted selector, a page.press(...) target, an .evaluate()/.dispatchEvent() " +
-      "call, a getByRole() name, or any other trigger built from that text) must register " +
+    "\nEvery test whose body references '#form-submit', '#contact-form', the word formspree, " +
+      "or getByRole('button', { name: 'Request a Repair' }) must register " +
       "page.route('**formspree.io/**', ...) earlier in the SAME test() body. Without it, a real " +
       'submission reaches the live Formspree endpoint and creates a fake lead in the owner\'s inbox ' +
       '(P6-47 Incident 2).'
