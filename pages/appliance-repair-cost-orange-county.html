@@ -253,11 +253,11 @@
     .cost-table tr:has(td:target) { outline: 2px solid #111; outline-offset: -2px; }
     .cost-table tr:has(td:target) td { background: #e2e8f0; }
     /* Desktop: land low enough that the table header stays under the nav (never so low that the row leaves a short window). */
-    @media (min-width: 901px) {
+    @media (min-width: 901px) and (min-height: 641px) {
       #price-freezer { scroll-margin-top: min(480px, calc(100vh - 90px)); }
       #price-microwave { scroll-margin-top: min(550px, calc(100vh - 90px)); }
     }
-    @media (min-width: 1000px) {
+    @media (min-width: 1000px) and (min-height: 561px) {
       #price-freezer { scroll-margin-top: min(390px, calc(100vh - 90px)); }
       #price-microwave { scroll-margin-top: min(450px, calc(100vh - 90px)); }
     }
@@ -367,8 +367,8 @@
       .diagnostic-card { padding: 28px 20px; }
       .policy-row { gap: 12px; }
     }
-    /* Cost table at phone and tablet widths (same pattern as article-dishwasher-cost-orange-county): restack each row so every column is visible without sideways scrolling. CSS only; cell text and header cells are unchanged. */
-    @media (max-width: 900px) {
+    /* Cost table at phone and tablet widths, and in windows too short to show the header and the jumped-to row together (same pattern as article-dishwasher-cost-orange-county): restack each row so every column is visible without sideways scrolling. CSS only; cell text and header cells are unchanged. */
+    @media (max-width: 900px), (max-height: 560px), (max-width: 999px) and (max-height: 640px) {
       .cost-table-wrap { overflow-x: visible !important; }
       .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       .cost-table tbody, .cost-table tr { display: block; }

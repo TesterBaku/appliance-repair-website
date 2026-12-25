@@ -3660,7 +3660,7 @@
             b.addEventListener('click', function () {
               var stuck = isStuck();
               apply('all', false);
-              trigger.focus({ preventScroll: true });
+              (panel.show ? trigger : panel.querySelector('.filter-pill[aria-checked="true"]')).focus({ preventScroll: true });
               if (stuck) toStart();
             });
           });

@@ -131,6 +131,7 @@ const SUBMIT_RE = new RegExp([
   /[`'"]#(?:form-submit|contact-form)[`'"]/,
   /[`'"][^`'"]*formspree[^`'"]*[`'"]/,
   /getByRole\(\s*[`'"]button[`'"]\s*,\s*\{[^{}]*?name\s*:\s*[`'"\/]\^?Request a Repair/,
+  /role=button\s*\[\s*name\s*\*?=\s*\\?[`'"\/]\^?Request a Repair/,
   /getByText\(\s*[`'"\/]\^?Request a Repair\$?[`'"\/]/,
   /(?<![\w.#\-])button(?![\w\-])[^;]{0,200}?(?:hasText:\s*[`'"\/]|:(?:has-text|text|text-is)\(\s*\\?[`'"]|\btext=\\?["']?)\^?Request a Repair/
 ].map((r) => r.source).join('|'), 'gi');

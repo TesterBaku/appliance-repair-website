@@ -688,7 +688,7 @@
       var error = document.getElementById('form-error');
       var button = document.getElementById('form-submit');
       var successPhone = document.getElementById('success-phone');
-      if (!form || !success || !error || !button || !window.fetch) return;
+      if (!form || !success || !error || !button || !window.fetch || !window.AbortController) return; // the plain form post still works
 
       var idleLabel = button.textContent;
       var sending = false;
@@ -822,11 +822,11 @@
         button.style.cursor = 'progress';
 
         // Give up after 15s so a weak signal does not leave "Sending..." on screen forever.
-        var controller = window.AbortController ? new AbortController() : null;
-        var timer = controller && setTimeout(function () { controller.abort(); }, 15000);
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 15000);
 
         fetch(form.action, {
-          signal: controller ? controller.signal : undefined,
+          signal: controller.signal,
           method: 'POST',
           body: data,
           headers: { Accept: 'application/json' }
