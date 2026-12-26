@@ -1,16 +1,20 @@
 {
   "_meta": {
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sources": {
       "google": {
         "name": "Google Business Profile",
         "listingId": "0x8b077922f41c72e9:0x553def80f47c770e",
         "businessName": "Universal Appliances Repair Group INC",
-        "totalReviewsOnListing": 173,
-        "publishedCount": 173,
-        "capturedCount": 173,
+        "totalReviewsOnListing": 175,
+        "publishedCount": 175,
+        "capturedCount": 175,
         "ratingAverage": 5,
         "captureHistory": [
+          {
+            "date": "2026-12-25",
+            "note": "TRACK A CAPTURE + TRACK B PUBLISH (branch content/two-reviews-175): two new Google reviews read from the public Google Maps listing sorted Newest, header 5.0 / 175. Records added: Samir Kambarov (google-samir-kambarov-2026-12) and Tom H (google-tom-h-2026-12), both 5-star, one photo each. They account for the 173 to 175 move. publishedCount 173 to 175 via build:review-counts --publish. Owner replies posted the same day."
+          },
           {
             "date": "2026-12-23",
             "note": "TRACK A CAPTURE + TRACK B PUBLISH (branch content/three-jobs-two-reviews): two new Google reviews read on 2026-12-23 from the public Google Maps listing sorted Newest, header 5.0 / 173. Records added: Angela G (5-star, '5 hours ago', no photo; google-angela-g-2026-12) and Randall Gamache (5-star, '7 hours ago', one photo; google-randall-gamache-2026-12). They account for the 171 to 173 move. Evidence: .audits/work/review-batch-2026-12-23/listing-newest-173-angela-g.jpg (SHA-256 50f212e131d03a1d0f108e74df42e38ce48ce2f2bf88e03551c8a6d36bca1097); .audits/work/review-batch-2026-12-23/listing-newest-173-randall-gamache.jpg (SHA-256 9e19a407d22c412c30122512a3f1a38d0f2e53629f1180a65ddaff9089ad9a52). capturedCount 171 to 173. Angela placed on pages/kenmore-appliance-repair-orange-county.html (replacing Muhammed Nusratli) and pages/appliance-repair-rancho-santa-margarita-ca.html (replacing Mark Koss); Randall on pages/appliance-repair-lake-forest-ca.html (featured with the Samsung job) and pages/samsung-appliance-repair-orange-county.html (replacing Who-Bangin Sports Talk); both carded on pages/testimonials.html. publishedCount 171 to 173 via build:review-counts --publish."
@@ -3291,6 +3295,42 @@
       "profilePhoto": null,
       "reviewPhoto": "images/real/reviews/range-samsung-randall-gamache.webp",
       "_note": "Source: read on 2026-12-23 from the public Google Maps listing sorted Newest, header 5.0 / 173. Evidence .audits/work/review-batch-2026-12-23/listing-newest-173-randall-gamache.jpg (SHA-256 9e19a407d22c412c30122512a3f1a38d0f2e53629f1180a65ddaff9089ad9a52). NEW badge, one photo, downloaded with owner permission to images/real/reviews/range-samsung-randall-gamache.webp (768x1020). Body verbatim; 'very penny' is the reviewer's typo, shown on the site as 'every penny'. Structured fields, recorded only and never rendered: Great price, response 0-1 hr. Location 'Lake Forest, CA' under Exception 2. Part 1, visual match with images/real/business/completed-repair-range-samsung-bake-igniter-lake-forest.jpg: same speckled granite counter, wood knife block with black-handled knives, painted spoon rest, blue patterned screwdriver on the counter, honey-colored raised-panel cabinets, oven display at 350, display clocks minutes apart (1:33 and 1:36). Part 2, owner attestation 2026-12-23 (Rufat Malikov) that this review is for the Samsung job and that the job was in Lake Forest. Quality floor: clause (a) passes (photo and body of at least 2 words). Exception 1 fails (the text names no city). Placement: featured with the Samsung job on pages/appliance-repair-lake-forest-ca.html (no review-row card removed), review row on pages/samsung-appliance-repair-orange-county.html (replacing Who-Bangin Sports Talk) and a card on pages/testimonials.html (Oven & Stove category). Both hub slots used. Owner reply posted 2026-12-23 (\"Thank you, Randall! We're happy we had the right part with us and could get your oven heating again in one visit. Enjoy your cooking!\"), not rendered anywhere."
+    },
+    {
+      "id": "google-samir-kambarov-2026-12",
+      "source": "google",
+      "name": "Samir Kambarov",
+      "location": "Orange County, CA",
+      "appliance": "refrigerator",
+      "brand": "Samsung",
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "18 hours ago",
+      "isNew": true,
+      "body": "Are ice maker won’t make ice. AG replaced ice maker. Christmas party save. Highly recommend",
+      "bodyStatus": "complete",
+      "bodyHasTypos": true,
+      "profilePhoto": null,
+      "reviewPhoto": "images/real/reviews/refrigerator-samsung-samir-kambarov.webp",
+      "_note": "Source: read on 2026-12-25 from the public Google Maps listing sorted Newest, header 5.0 / 175. Evidence .audits/work/review-batch-2026-12-25/listing-newest-175-samir-kambarov.jpg (SHA-256 ab56a094c4d71b30fdfe022358e7e6037161bd1f5b5978e768801a9e983a8502). NEW badge, one photo. Body copied verbatim. Location \"Orange County, CA\" (default): the text names no city and there is no job photo match. Publication approved by the owner on 2026-12-25. Appliance and brand: the photo shows an ice maker inside a refrigerator whose label prints the Samsung service number; the label carries the serial number, so it is cropped off the site copy. Shown on the site with \"Are\" corrected to \"Our\". Recorded only: $400-450, response 0-1 hr, repair wait 2-3 hr. Placement: pages/refrigerator-repair-orange-county.html (replacing Rosalyn Darling) and pages/testimonials.html."
+    },
+    {
+      "id": "google-tom-h-2026-12",
+      "source": "google",
+      "name": "Tom H",
+      "location": "Orange County, CA",
+      "appliance": "microwave",
+      "brand": "GE",
+      "rating": 5,
+      "approxDate": "2026-12",
+      "dateText": "18 hours ago",
+      "isNew": true,
+      "body": "AG fixed are Genital Electric  microwave.Amazing service. Recommended!!!",
+      "bodyStatus": "complete",
+      "bodyHasTypos": true,
+      "profilePhoto": null,
+      "reviewPhoto": "images/real/reviews/microwave-ge-tom-h.webp",
+      "_note": "Source: read on 2026-12-25 from the public Google Maps listing sorted Newest, header 5.0 / 175. Evidence .audits/work/review-batch-2026-12-25/listing-newest-175-tom-h.jpg (SHA-256 386278a41a53846b660806d53669c62541923792a8d7e60bd9c9c2fc2cf3ce61). NEW badge, one photo. Body copied verbatim. Location \"Orange County, CA\" (default): the text names no city and there is no job photo match. Publication approved by the owner on 2026-12-25. Appliance and brand from the body and the GE badge in the photo (white over-the-range microwave). Shown on the site as \"our General Electric microwave. Amazing\" (spelling and spacing only). Recorded only: $300-350, response 0-1 hr, repair wait 1-2 hr. Placement: pages/ge-appliance-repair-orange-county.html (replacing Michele Ohanian) and pages/testimonials.html."
     }
   ]
 }

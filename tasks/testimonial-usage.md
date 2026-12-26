@@ -1,6 +1,6 @@
 # Testimonial Hub-Usage Tracker
 
-> **Auto-generated from live HTML on 2026-12-23** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
+> **Auto-generated from live HTML on 2026-12-25** by `scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py`
 > (parses `Review.author.name` JSON-LD across every hub page). Do not hand-edit the tables below —
 > re-run the script (`python scripts/oneoff/audit-testimonial-hub-usage-2026-06-10.py --emit-tracker`)
 > after any hub testimonial change so this stays ground-truth, not a drifted hand-log.
@@ -15,14 +15,14 @@ The **homepage** and the **testimonials page** are NOT hubs and do NOT count tow
 
 | Metric | Value |
 |---|---|
-| Distinct reviews currently on >=1 hub | 148 |
-| On exactly 1 hub (1 free slot each) | 47 |
-| On exactly 2 hubs (at cap) | 97 |
+| Distinct reviews currently on >=1 hub | 149 |
+| On exactly 1 hub (1 free slot each) | 49 |
+| On exactly 2 hubs (at cap) | 96 |
 | On 3 hubs (grandfathered exceptions) | 4 |
-| **Free hub-slots available now** | **47** |
-| Approx. new city hubs supportable @ 3/hub | **~15** (before appliance-match / brand-variety / row-balance filters) |
+| **Free hub-slots available now** | **49** |
+| Approx. new city hubs supportable @ 3/hub | **~16** (before appliance-match / brand-variety / row-balance filters) |
 
-The pool is **not** exhausted: the 47 reviews sitting on a single hub each have a free
+The pool is **not** exhausted: the 49 reviews sitting on a single hub each have a free
 second slot. Allocate from the "1 free slot" list below when building new hubs.
 
 ## Accepted exceptions (3 hubs each — grandfathered, DO NOT move)
@@ -69,17 +69,19 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Mark Koss | thermador-hub |
 | Matt Semonza | whirlpool-hub |
 | Matt Snyder | pico-rivera |
-| Michele Ohanian | ge-hub |
 | Muhammed Nusratli | oven-repair-cost-hub |
 | Naoki MacInnes | wine-cooler-repair-hub |
 | Peyman Khalilov | brea |
 | Roger Antonie | viking-pico-rivera |
+| Rosalyn Darling | corona |
+| Samir Kambarov | refrigerator-repair-hub |
 | Satara Armstrong Charlson | viking-hub |
 | Sonny Todorovich | dishwasher-repair-cost-hub |
 | Stacey Etnire | washer-repair-cost-hub |
 | T G | san-juan-capistrano |
 | Thang Bui | u-line-hub |
 | Tog Valizada | sub-zero-hub |
+| Tom H | ge-hub |
 | Who-Bangin Sports Talk | lg-hub |
 | William Nugent | la-habra |
 | atlindacity | whirlpool-hub |
@@ -168,7 +170,6 @@ not as violations to fix. No other review may exceed 2 hubs.
 | Reuben Johnson | la-mirada, samsung-hub |
 | Richard Vincent | dacor-hub, oven-stove-repair-hub |
 | Robert Clemmons | mission-viejo, dishwasher-repair-hub |
-| Rosalyn Darling | corona, refrigerator-repair-hub |
 | Russell Kadota | laguna-beach, washer-repair-hub |
 | Sam Sippl | riverside, garbage-disposal-repair-hub |
 | Shawne King | cost-hub, cypress |
