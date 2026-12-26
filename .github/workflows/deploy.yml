@@ -82,14 +82,19 @@ jobs:
         uses: actions/checkout@v4
 
       # Strip committed dev/internal files so they are not served on the public
-      # Pages domain (rules, plans, logs, agent configs, build scripts, tests).
+      # Pages domain (rules, plans, logs, agent configs, build inputs and scripts, tests).
       # Runs against the throwaway CI checkout only; the repo is untouched.
       # The static site references none of these at runtime.
       - name: Prune non-public files
         run: |
           rm -rf .claude .agents .codex .hermes .impeccable \
-                 tasks logs test scripts docs .github \
-                 AGENTS.md CLAUDE.md PRODUCT.md DESIGN.md README.md
+                 tasks logs test scripts docs .github .husky \
+                 data partials social review-artifacts \
+                 AGENTS.md CLAUDE.md PRODUCT.md DESIGN.md README.md CONTRIBUTING.md \
+                 package.json package-lock.json skills-lock.json \
+                 playwright.config.js tailwind.config.js \
+                 .mcp.json .env.example .editorconfig .gitattributes .gitignore \
+                 .secretlintignore .secretlintrc.json
 
       # deploy-pages fails unless exactly one "github-pages" artifact exists on
       # the run. A full re-run ("Re-run all jobs") uploads again beside the one
